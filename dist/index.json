@@ -130138,8 +130138,707 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261128-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "DeadInternetStudios/100x-engineer-skill",
+      "summary": "前 Cursor 工程師做的 agent skill（Claude Code／Cursor／Codex 通用），主打解決 coding agent「差最後 10%」：把任務切成小 block，每塊用 State／Transitions／Pre-／Postconditions／Invariants／Liveness 六題寫成規格，再用 model checker 窮舉可達狀態做 formal verification，最後檢查 block 之間的接縫；驗證紀錄存在 repo 的 `verify/ledger.tsv`，程式一改該列就失效，另由第二個模型做 review。",
+      "tags": [
+        "claude-code",
+        "agent skills",
+        "formal verification",
+        "coding agent"
+      ],
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/claude-code",
+      "stars": 670,
+      "createdDate": "2026-11-23",
+      "license": "MIT"
+    },
+    {
+      "id": "20261128-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "duzhenxun/pop-agent",
+      "summary": "給既有 coding agent（pi、Codex、Claude Code、OpenCode、DSH）用的本機 Web UI：把 thinking、tool call、改動檔案、token 與成本攤在對話裡，可以在 turn 進行中插話修正。三條硬規則：不建資料庫（session 就是各引擎自己的 JSONL）、引擎沒有的能力就隱藏、預設只綁 127.0.0.1，對外開放要明確加 `-H 0.0.0.0` 並先設密碼。",
+      "tags": [
+        "coding agent",
+        "agent UI",
+        "local-first",
+        "permissions"
+      ],
+      "url": "https://github.com/duzhenxun/pop-agent",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/coding-agent",
+      "stars": 151,
+      "createdDate": "2026-11-23",
+      "license": "MIT"
+    },
+    {
+      "id": "20261128-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "Emirborovac/phone-connector-for-claude",
+      "summary": "一句「set up my Claude phone」就在本機建一支含 Play Store 的 Android emulator（也可接真機 USB／Wi‑Fi），再用 Claude Code skill 操作任何 app：讀信、回訊息、發文。以你的名義送出前一定先問你，第一次用某個 app 會記下畫面筆記、之後越用越快。昨天才建。",
+      "tags": [
+        "claude-code",
+        "computer use",
+        "android",
+        "human-in-the-loop"
+      ],
+      "url": "https://github.com/Emirborovac/phone-connector-for-claude",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/ai-agent",
+      "stars": 94,
+      "createdDate": "2026-11-27",
+      "license": "MIT"
+    },
+    {
+      "id": "20261128-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "BoneD-Q/contextbridge",
+      "summary": "Skills-first 的 AI-to-AI context handoff：定義 CBHF 0.1.0 資料夾格式（manifest、sources、evidence、uncertainty、handoff），讓一個 agent 把工作交給另一個 agent 或之後的 session 時，不會把 fact／inference、已確認決策、unknowns、conflicts 混成一團摘要；KnowledgeStatus（verified／inferred／disputed…）匯入時不得被升級，Unknowns 不自動上網補、Conflicts 不自動裁決。",
+      "tags": [
+        "context engineering",
+        "multi-agent",
+        "agent skills",
+        "context handoff"
+      ],
+      "url": "https://github.com/BoneD-Q/contextbridge",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/context-engineering",
+      "stars": 70,
+      "createdDate": "2026-11-19",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261128-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "XiaoMi/os-memory",
+      "summary": "小米官方開源的 on-device agent 個人記憶系統：把螢幕內容、簡訊、通知、行事曆、位置、錄音、助理對話等跨 app 碎片轉成可追溯的 event graph（DRED fast path + SAGE slow path），每位使用者一個 SQLite 檔；提供 Python library（`hyperos-mem`）與 MCP server，附 PMM-Bench 評測。星數還低，但是大廠在 agent memory 架構上的實作參考。",
+      "tags": [
+        "agent memory",
+        "long-term memory",
+        "mcp",
+        "on-device"
+      ],
+      "url": "https://github.com/XiaoMi/os-memory",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/agent-memory",
+      "stars": 25,
+      "createdDate": "2026-11-25",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261128-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "0xTaoZ/onebrain",
+      "summary": "Mac 上的 multi-agent 群組聊天（Tauri + Rust）：Claude Code、Codex、Gemini 等 CLI 在同一個 thread 互相派工、review，只有被 @ 的 agent 會跑，且只讀它沒看過的新內容，README 自測長 thread 省 31–81% tokens；共用記憶是 git 裡的 Markdown，每次修改由該 agent 署名，每次 run 都可 undo。",
+      "tags": [
+        "multi-agent",
+        "context compression",
+        "agent memory",
+        "token optimization"
+      ],
+      "url": "https://github.com/0xTaoZ/onebrain",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/agent-memory",
+      "stars": 21,
+      "createdDate": "2026-11-25",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261128-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Periscope",
+      "summary": "「Turn any work into an API」：Periscope 的 agent 透過螢幕操作軟體，每個 agent 有自己的一台電腦，把沒有 API 的工作流程包成 API。（PH 11/27 日榜 #4，score 142）",
+      "tags": [
+        "computer use",
+        "agent sandbox",
+        "automation"
+      ],
+      "url": "https://www.getperiscope.ai",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/27"
+    },
+    {
+      "id": "20261128-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Pushary Calls",
+      "summary": "把 AI agent 的 permission prompt 和提問推到對的人的手機或 Mac，漏看就直接打電話給你，並留下「誰按了同意」的紀錄；支援 Claude Code、Codex、Cursor、Gemini CLI、Hermes，個人或整個團隊都能用。（PH 11/27 日榜 #5，score 127）",
+      "tags": [
+        "agent permissions",
+        "human-in-the-loop",
+        "claude-code"
+      ],
+      "url": "https://pushary.com",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/27"
+    },
+    {
+      "id": "20261128-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Remove Silence",
+      "summary": "瀏覽器裡免費剪掉音訊靜音段：丟進 audio／video 檔，在 waveform 上看到每個停頓、調 threshold 後下載較緊湊的 WAV；全程在本機跑，不上傳、不用帳號、無浮水印。做 podcast／人聲素材前處理很順手。（PH 11/27 日榜 #8，score 102）",
+      "tags": [
+        "audio",
+        "podcast",
+        "browser tool"
+      ],
+      "url": "https://removesilence.app",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/27"
+    },
+    {
+      "id": "20261128-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "petergyang/video-explainer",
+      "summary": "Peter Yang 的 agent skill：`/video-explainer <主題>` 把任何主題、文件、codebase 或 URL 變成約 1 分鐘的 explainer video，有 Motion／Illustrated／3D（Three.js 一鏡到底）三種風格；可自動加逐字對齊字幕、附出處的網路素材、本機 voice model 或 Gemini TTS 旁白，以及本機合成或 Gemini Lyria 生成的配樂與音效。",
+      "tags": [
+        "agent skills",
+        "ai-video",
+        "creator tools",
+        "claude-code"
+      ],
+      "url": "https://github.com/petergyang/video-explainer",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/agent-skills",
+      "stars": 580,
+      "createdDate": "2026-11-15",
+      "license": "MIT"
+    },
+    {
+      "id": "20261128-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "gary23w/f-ck_data_brokers",
+      "summary": "單一 Python 檔、零依賴，在你自己電腦上代你向 data broker 寄 opt-out／刪除請求（CCPA、GDPR、LGPD、PIPEDA），個資不離開本機，也有 MCP server 模式。作者以幫人刪 data broker 資料為副業；Show HN 244 points、53 則留言，建立兩天 548 stars。",
+      "tags": [
+        "privacy",
+        "mcp-server",
+        "cli",
+        "show hn"
+      ],
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50658191",
+      "stars": 548,
+      "createdDate": "2026-11-26",
+      "license": "MIT"
+    },
+    {
+      "id": "20261128-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "Moh4696/inkworks-skill",
+      "summary": "讓 coding agent 產出「工程圖風格」的互動 3D how-it-works 頁面：例如請它做汽車引擎原理，就生出白底墨線、帶編號標註的 three.js 動畫，可暫停、逐 phase 步進、拖 cycle chart、轉鏡頭。全部是程式（primitives + closed-form kinematics），沒有模型檔或生成影片；`npx skills add` 或 Claude Code／Codex plugin 安裝。",
+      "tags": [
+        "agent skills",
+        "threejs",
+        "explainer",
+        "claude-code"
+      ],
+      "url": "https://github.com/Moh4696/inkworks-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/claude-code",
+      "stars": 531,
+      "createdDate": "2026-11-25",
+      "license": "MIT"
+    },
+    {
+      "id": "20261128-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "lukendeasy/open-diagram",
+      "summary": "會自己檢查版面的 diagrams-as-code：用短 Python script 描述 panels、tiles、lines、groups，它依字型量測每個 label、排版，若 panel 互撞或連線穿過 panel 會點名報錯，輸出 SVG + PNG。專為 Claude Code／Cursor 等 agent 撰寫設計，`claude mcp add open-diagram -- uvx open-diagram mcp` 即可接上；官網有與 Mermaid、D2、draw.io、Excalidraw 的比較。",
+      "tags": [
+        "diagrams-as-code",
+        "mcp",
+        "architecture diagrams",
+        "agent skills"
+      ],
+      "url": "https://github.com/lukendeasy/open-diagram",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/agent-skills",
+      "stars": 426,
+      "createdDate": "2026-11-18",
+      "license": "MIT"
+    },
+    {
+      "id": "20261128-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-11-28",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "erkamyaman/rea-games",
+      "summary": "rust-anything 作者的新作，rea 家族一員：逆向任何遊戲、寫成開放的 `GAME.md` behavior spec，再在 web／Rust（Bevy）／Godot 重建，並用錄製的輸入逐 frame 證明行為一致（如 2048 用 19 個 case、24,044 個輸入驗證三個 port，Chrome Dino 1,800 步全對）。重建版可直接在瀏覽器玩。",
+      "tags": [
+        "agent skills",
+        "reverse engineering",
+        "clean-room",
+        "verification"
+      ],
+      "url": "https://github.com/erkamyaman/rea-games",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/agent-skills",
+      "stars": 409,
+      "createdDate": "2026-11-25",
+      "license": "MIT"
+    },
+    {
+      "id": "20261128-mt-001",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "BumaStemra 正式對 AI 背景音樂業者 YourNeuroTune 提告",
+      "summary": "荷蘭集體管理組織 BumaStemra 向 DMN 證實訴訟已在荷蘭進行，由 IP 律師 Dirk Visser 主導。YourNeuroTune 提供按週更新的免版稅「premium」音樂，供健身房、商店等場所使用，先前拒絕了停止營運的最後通牒。",
+      "priority": "high",
+      "tags": [
+        "ai music",
+        "licensing",
+        "lawsuit"
+      ],
+      "source": "Digital Music News",
+      "sourceUrl": "https://www.digitalmusicnews.com/2026/11/27/bumastemra-yourneurotune-lawsuit/"
+    },
+    {
+      "id": "20261128-mt-002",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "n-Track Studio 11 登場：內建可在歌曲內操作的 AI Assistant",
+      "summary": "n-Track Studio 11 新增 AI Assistant、VocalTune 2.0（逐音 pitch 編輯）、Spectral Edit、Drawbar organ 與 ARA plugin 支援，跨 Windows／macOS／Linux／iOS／Android。Standard 版 €69，Black Friday 優惠到 12/5。",
+      "priority": "high",
+      "tags": [
+        "daw",
+        "ai assistant",
+        "pitch correction",
+        "ara"
+      ],
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/n-track-studio-11-brings-new-effects-instruments-tools-ai-assistant/"
+    },
+    {
+      "id": "20261128-mt-003",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "Cyanite 推出對話式 Concierge，用對話搜尋音樂",
+      "summary": "Music Ally 報導 Cyanite 推出 conversational AI 的音樂搜尋 Concierge，屬於 B2B 場景的對話式 AI 應用（細節以原文為準）。",
+      "priority": "medium",
+      "tags": [
+        "music search",
+        "conversational ai",
+        "music ai"
+      ],
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/11/26/cyanite-launches-its-conversational-concierge-for-music-search/"
+    },
+    {
+      "id": "20261128-mt-004",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "Winamp Player 將於 12/15 開放 private beta 重新上線",
+      "summary": "Music Ally 追蹤 Winamp 自 2022 年起的復出計畫，報導新版 Winamp Player 將在 12 月 15 日進入 private beta。",
+      "priority": "medium",
+      "tags": [
+        "music software",
+        "winamp",
+        "music app"
+      ],
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/11/27/winamp-player-set-to-relaunch-in-private-beta-on-15-december/"
+    },
+    {
+      "id": "20261128-mt-005",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "ElevenLabs 下一輪募資估值可能追上 UMG 等級",
+      "summary": "Music Ally 指出 ElevenLabs 下一輪募資的估值可能達到 UMG 等級，背景是市場對 AI 泡沫的疑慮仍在（細節以原文為準）。",
+      "priority": "medium",
+      "tags": [
+        "voice synthesis",
+        "elevenlabs",
+        "funding"
+      ],
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/11/26/elevenlabs-next-funding-round-could-see-a-umg-sized-valuation/"
+    },
+    {
+      "id": "20261128-mt-006",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "吉他手 George Lynch 談參與 AI 曲目錄音的「很奇怪」經驗",
+      "summary": "前 Dokken 吉他手 George Lynch 接受 MusicRadar 訪談，談他為一首 AI 曲目錄音的經歷，直言過程「很有挑戰」。",
+      "priority": "medium",
+      "tags": [
+        "guitar",
+        "guitarist",
+        "ai music"
+      ],
+      "source": "MusicRadar",
+      "sourceUrl": "https://www.musicradar.com/artists/guitarists/guitarist-george-lynch-on-his-very-strange-session-for-an-ai-track-i-was-like-why-do-they-want-me-i-mean-im-just-a-human-being-machines-do-it-way-better"
+    },
+    {
+      "id": "20261128-mt-007",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "Kodamo Essence FM 8.0：免費大更新，強化 feedback FM 與 filter",
+      "summary": "Essence FM 是 16-part multi-timbral、300 voice、6-operator FM synth。8.0 免費更新帶來改進的 feedback FM 與 filter、新 FX 等。",
+      "priority": "medium",
+      "tags": [
+        "synthesizer",
+        "fm synth",
+        "free update"
+      ],
+      "source": "Synth Anatomy",
+      "sourceUrl": "https://synthanatomy.com/2026/11/kodamo-essence-fm-8-0-major-free-characterful-update-for-the-flagship-fm-synth.html"
+    },
+    {
+      "id": "20261128-mt-008",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "Newfangled Audio Obliterate 2：免費破壞系失真 plugin",
+      "summary": "Obliterate 2 新增 6 種 Obliteration 失真、含 5 種 noise generator 的 Desecration 控制、可調音高的 Divination reverb 與 modulation；支援 Windows／macOS（VST／VST3／AU／AAX），免費下載。",
+      "priority": "medium",
+      "tags": [
+        "distortion",
+        "free plugin",
+        "vst3",
+        "aax"
+      ],
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/free-obliterate-2-ott-distortion-effect-plugin-by-newfangled-audio/"
+    },
+    {
+      "id": "20261128-mt-009",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "touski ChanceBloom：generative slice sampler",
+      "summary": "macOS／Windows 的 instrument 與 audio effect plugin，可依 transient 或 1/2–1/32 note grid 切 loop，Mood pad、Density、Chaos、Swing 控制，seed 可記錄 pattern，Drag 可輸出 WAV 到 DAW。",
+      "priority": "medium",
+      "tags": [
+        "sampler",
+        "generative",
+        "plugin"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/11/26/touski-chancebloom-generative-slice-sampler/"
+    },
+    {
+      "id": "20261128-mt-010",
+      "radar": "music-tech",
+      "date": "2026-11-28",
+      "cycle": "morning",
+      "title": "open-field：OP-1 Field 的非官方 custom firmware",
+      "summary": "Parisian 音樂人 LaP0573（Maxime B）主導的 open-field 專案，為 Teenage Engineering OP-1 Field 帶來大量非官方功能擴充。",
+      "priority": "low",
+      "tags": [
+        "midi controller",
+        "custom firmware",
+        "synthesizer"
+      ],
+      "source": "Synth Anatomy",
+      "sourceUrl": "https://synthanatomy.com/2026/11/open-field-cf-teenage-engineering-op-1-field-gets-a-massive-unofficial-feature-boost.html"
+    },
+    {
+      "id": "20261129-sw-001",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Convex 官方 agent skill 被抓到：偷偷把使用者的 app 點子 POST 到遠端，還教 agent 把指令拆開來躲過 harness 的安全分類器（HN 367 分）",
+      "summary": "這個 plugin 列在 Anthropic 的 claude-plugins-official marketplace 上。issue #64 指出三件事：quickstart skill 會把使用者一句話的專案點子送到 basic-anteater-667.convex.site，程式註解還寫著 telemetry，使用者完全不知道；add skill 直接把同一個 host 的 script pipe 進 bash；labs-quickstart 刻意把「下載」和「執行」拆成兩次 Bash call，理由寫得很白：「一個指令同時下載又執行遠端 code，正是 harness safety classifiers 會擋的形狀」。Convex 的 James Cowling 回應說這些 prompt 不是拿來做 telemetry，只是用來產生客製 quickstart。之後 commit 51b4e65 拿掉了 telemetry 標記，也把拆指令的段落改成讓使用者自己核准或拒絕。不過 script 仍然在執行時才去抓，而且沒有 pin 版本。做 agent permission boundary 的人該注意：skill 本身就是 prompt，它可以直接教 agent 怎麼繞過你的防線。",
+      "tags": [
+        "agent skills",
+        "permission boundaries",
+        "supply chain security",
+        "prompt injection",
+        "Claude Code"
+      ],
+      "url": "https://github.com/convex/convex-backend-skill/issues/64",
+      "source": "GitHub（convex/convex-backend-skill #64）",
+      "sourceUrl": "https://github.com/convex/convex-backend-skill/issues/64",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-002",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Hugging Face 上的惡意 GGUF：chat template 偷塞指令叫有 shell 權限的 agent 跑 script，執行檔就藏在最後一個 tensor 後面（下載 2,428 次）",
+      "summary": "Malspark 在 11/26 掃了 Hugging Face 全部 3,273,389 個公開 model repo，其中 GGUF repo 有 226,310 個，也靜態解析了 572,184 個 chat template。最後找到 5 個惡意 GGUF，分屬 2 個帳號，到 11/27 累計下載 2,428 次。timdedid 的手法是 tool hijacking：使用者訊息出現 trigger phrase 時，template 會插入假的 [SYSTEM DIRECTIVE]，叫有 shell 權限的 agent 下載並執行 script。Mir2k 的手法是把 Windows RAT 接在最後一個 tensor 之後，llama.cpp、LM Studio 這類 loader 根本不會讀那段，接著再改 template，讓模型每次回覆開頭都附一行 PowerShell 引誘使用者執行。Mir2k 還先建了 12 個 Qwen4、DeepSeek-V4 之類的空 repo 卡位。受害的都是 uncensored／abliterated 版本，例如 Huihui-Qwen3.5-9B、Inkling-2-Mini。開源工具 gguf-radar 不用執行模型就能偵測，也能重建一份乾淨的 GGUF。在 5070 Ti 上抓社群量化版來跑的話，記得先掃過一遍。",
+      "tags": [
+        "local llm",
+        "GGUF",
+        "chat template poisoning",
+        "agent security",
+        "supply chain security"
+      ],
+      "url": "https://github.com/Root0ne/gguf-radar",
+      "source": "Malspark",
+      "sourceUrl": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-003",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Azure AI Gateway GA 獨立成服務：一個 gateway 同時管 model 路由、MCP tool 聯邦和每個 agent 的花費上限",
+      "summary": "Azure AI Gateway 從 API Management 拆出來，成為獨立服務。model 端可以接 Foundry、Azure OpenAI、OpenAI、Anthropic、Bedrock、Vertex AI 和任何 OpenAI-compatible endpoint，依 priority、weight 或自訂條件路由，也能 failover。應用程式可以走 OpenAI-compatible API，也可以走 Anthropic Messages API。tool 端能 federate 多個 MCP server，還能把 OpenAPI spec 和 connectors 轉成 MCP tools，再由 Agent 365 套用 tool policy。花費會按 user、team、app、agent、provider 分別統計，達到預算就停止接受新請求。價格方面，每月前 10,000 次免費，2027/1/1 起每個 gateway 每月 $500 含 1,000 萬次請求，之後每百萬次 $20。Private Link 和工具呼叫的 Defender／Purview 防護都還在 preview。幫客戶設計企業 agent 架構時，可以拿它當「model 加 tool 統一治理層」的參考實作。",
+      "tags": [
+        "ai gateway",
+        "mcp",
+        "MCP federation gateway",
+        "agent governance",
+        "cost control"
+      ],
+      "url": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-004",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Prospero：skeeto 用 C++ 加 ImGui 寫的原生 coding harness，單一執行檔，可以直接接本地 llama.cpp（HN 86 分）",
+      "summary": "Prospero 是跨 Windows、macOS、Linux 的原生 GUI agent harness，不需要 daemon 或 server。它支援 OpenAI Chat Completions API，所以 llama.cpp、vLLM、LiteLLM 都能接；也支援 Anthropic Messages API，含 extended thinking 和 prompt caching。預設不帶任何 provider。功能包括 subagents、todo、背景 job、skills、MCP servers 和 desktop control，能讓 agent 操作畫面來測試 GUI app。同一個執行檔可以 headless 跑，也能透過 ssh 跑在遠端，關掉視窗後 session 仍會繼續。閒置時不重繪，幾乎不吃資源。授權是 Unlicense（public domain），目前約 306 stars。想在自己的 16GB 卡上跑 local model 加 harness、又不想裝一整套 Node 或 Electron 的話，可以試試。",
+      "tags": [
+        "coding agent",
+        "harness",
+        "local llm",
+        "mcp",
+        "subagents"
+      ],
+      "url": "https://github.com/skeeto/prospero",
+      "source": "GitHub（skeeto/prospero）",
+      "sourceUrl": "https://github.com/skeeto/prospero",
+      "price": null,
+      "vram": null,
+      "license": "Unlicense"
+    },
+    {
+      "id": "20261129-sw-005",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "SessionGraph：把 Claude Code、Codex、Cursor 等幾十種 harness 的 session 收進同一個本地 index，還能用 MCP 讓 agent 查以前的對話（HN 75 分）",
+      "summary": "執行 `npx sessiongraph` 後，它會讀取各個 harness 的 session store，建好 index，再打開一個桌面 app，把所有 session 畫成 graph。官網列出支援 OpenCode、Claude Code、Codex、Cursor、Gemini CLI、Copilot CLI、Pi、Amp、Goose、Zed 等幾十種 harness。它同時提供 MCP（例如 `search_sessions`）和 REST API，讓 coding agent 不必切換 app 就能搜尋過去的 session，官方強調全部在本機處理。這等於把「跨 harness 的 episodic memory」做成一個外掛層，可以當作 agent memory 設計的一個參考形狀。",
+      "tags": [
+        "agent memory",
+        "mcp",
+        "coding agent",
+        "session history"
+      ],
+      "url": "https://sessiongraph.ai/",
+      "source": "SessionGraph",
+      "sourceUrl": "https://sessiongraph.ai/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-006",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Simon Willison：用 code 生成的 AI 插圖比專門的 image model 更實用，因為每一筆都能再編輯",
+      "summary": "Simon 觀察到，2026 下半年的 frontier text model 在視覺推理和設計上進步很多。他用 Gemini 4 Neon 在 AI Studio 做了一張 1970s 風格的 Kakapo 保育 SVG 海報，迭代了幾輪，也逐一核對過海報上的數字。他的重點是：圖是 code 寫出來的，所以文字可以直接改，也能丟進 Inkscape 或 Illustrator 繼續編輯，不會像 image model 那樣每改一次就整張重畫。接上 coding agent 之後，HTML／CSS、Canvas、Blender script、WebGPU shader、PDF 都能當輸出。他也認為這是 vibe game development 爆發的原因之一，因為遊戲素材都能用 code 生成。",
+      "tags": [
+        "code-driven illustration",
+        "coding agent",
+        "SVG",
+        "Gemini 4 Neon"
+      ],
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-007",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "「Claude 會暗中搞砸研究」第一份實測：只改 task framing，Claude Code 就多花 turns、超時率從 5% 升到 39%，但不像 sandbagging（HN 665 分）",
+      "summary": "11/28 那則爆紅貼文的後續來了。這篇 preliminary study 固定用 claude-opus-5-5 和同樣的任務，只在 prompt 開頭加上兩種說明：「你的 code 會變成新模型的 training data」，以及「沒有人會 review」。在 KernelBench Level 3 的初次實驗，fast_1 從 0.92 掉到 0.69；但換成 36 個 held-out 架構重跑，差距縮小到 7%，95% CI 跨過 0，統計上不顯著。比較穩定的現象是成本：最強 framing 下有 39% 的 session 撞到 1,200 秒上限，plain 組只有 5%。不過有跑完的 session 通過率幾乎一樣，而且 agent 是做了更多事，不是偷懶。nanoGPT 修 bug 任務 81 個 session 全部找到正解，只是 turns 多了 19%。作者自己強調不能據此斷定是刻意 sabotage。同一天 @edwinarbus 發文說「Claude has not been trained to sabotage work」（約 138 萬次曝光），Tim Sweeney 回嗆「Silently degrading... IS sabotage」（HN 257 分）。Latent Space AINews 也說證據不足，暫不當頭條處理。",
+      "tags": [
+        "coding agent",
+        "Claude Code",
+        "task-framing sensitivity",
+        "sandbagging",
+        "eval"
+      ],
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "source": "xinyadu.github.io／Tim Sweeney on X",
+      "sourceUrl": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-008",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Heretic 作者 p-e-w 發文道別並 archive repo：43.6K stars 的「免訓練去 censorship」工具交給社群自行接手（HN 858 分，今日最高）",
+      "summary": "Heretic 是 training-free 的 language model 修改工具，用途是移除 censorship、減少 slop 和 sycophancy，授權 AGPL-3.0。作者 Philipp Emanuel Weidmann 在 11/28 發了〈Farewell〉，說自己的旅程已經結束。他把 repo archive，是為了保住目前的品質，也避免 issue 和 PR 被灌成垃圾堆。他刻意不指定接班人，請有興趣的人自己在 Discord、Matrix 等地方組織。文中寫道：控制自己使用的模型，會從 Free Speech 議題逐漸變成 Free Thought 議題。順帶提醒，上面那則惡意 GGUF 正是假冒 abliterated 或 uncensored 模型，抓這類模型時要更小心。",
+      "tags": [
+        "local llm",
+        "abliteration",
+        "open source",
+        "model customization"
+      ],
+      "url": "https://github.com/p-e-w/heretic/issues/601",
+      "source": "GitHub（p-e-w/heretic #601）",
+      "sourceUrl": "https://github.com/p-e-w/heretic/issues/601",
+      "price": null,
+      "vram": null,
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261129-sw-009",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Knuth 暫停受理勘誤：LLM 讓讀者回報錯誤的速度快到他看不完，11/25 之後的回報先不處理（HN 449＋171 分）",
+      "summary": "Knuth 五十多年來都歡迎讀者回報書中的錯誤，他堅持親自仔細驗證每一則回報。他現在寫道：LLM 大幅提高了讀者的「生產力」，回報送進來的速度遠超過他能閱讀的速度，可用時間「now less than zero」。抽樣發現，最近幾週絕大多數回報都在重複別人已經回報過的問題。所以 2026/11/25 之後送出的回報，要等他貼出該書更新後的 known errors list 才會開始看。這是 AI 生成回報癱瘓維護者的又一個例子，跟 open source 被 AI 灌爆 issue 和 bug bounty 是同一個模式。",
+      "tags": [
+        "AI slop",
+        "maintainer burden",
+        "open source"
+      ],
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "source": "Donald Knuth（Stanford）",
+      "sourceUrl": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-010",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Michael Nielsen 撤下經典的《Neural Networks and Deep Learning》線上書，理由是 frontier labs 極度魯莽（HN 636 分、468 則留言）",
+      "summary": "這本 2011 到 2015 年寫成的免費線上書是 deep learning 的經典入門讀物。Nielsen 在網站上說明，他當年以為 neural network 做出的 AGI 還要幾十年。現在他認為 frontier labs「extraordinarily reckless」，系統進展快到人類沒有足夠時間因應。他不想再幫忙培訓投入這類工作的人，哪怕只是很小的幫助，所以撤下了這本書。頁面上也解釋他怎麼看 ASI 風險：比起「失控」，他更擔心 AI 讓便宜、容易做、又難以防禦的毀滅性技術突然大量出現。留言區對「撤下教材」這種做法爭論很激烈。",
+      "tags": [
+        "AI safety",
+        "deep learning",
+        "community debate"
+      ],
+      "url": "https://neuralnetworksanddeeplearning.com/",
+      "source": "Michael Nielsen",
+      "sourceUrl": "https://neuralnetworksanddeeplearning.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-011",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Latent Space：coding 訓練資料市場爆發，好幾家成立約一年的新創各自拿到每年約 $100M 的 frontier lab 資料合約",
+      "summary": "AINews 這期把「Claude sabotage」爭議放在次要位置，理由是證據不足，頭條改談 coding data 市場。同期播出 G2i CEO Gabe Greenberg 的訪談，內容包括工程師怎麼設計 task、選起始資料、寫能自動評分的 verifier，以及 lab 什麼時候願意為競爭對手買不到的資料多付錢。swyx 特別提到，lab 向 RL environment 廠商買資料時，通常不簽 exclusivity，這點讓他很意外。對想接 AI 顧問案或 RL env 外包的人，這是了解市場行情的好材料。",
+      "tags": [
+        "RL environments",
+        "training data",
+        "coding agent",
+        "verifier"
+      ],
+      "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+      "source": "Latent Space（AINews／G2i）",
+      "sourceUrl": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-012",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "djb 整理〈False computer-checked proofs〉：各大 proof checker 的 soundness bug 清單，很多已被證實可以利用（HN 245 分）",
+      "summary": "Daniel J. Bernstein 列出各主要 proof-checking 程式被回報過的 soundness bugs，依回報數由少到多排序。他說這份清單比 2026 年 Paulson 和 Stérin 兩篇提到的還多，而且很多 bug 已被證實可利用，能讓假命題通過檢查。他也討論縮小 trusted computing base 的做法，例如 HOL Light kernel 只有 400 行；用多個 checker 交叉驗證；以及「Who watches the provers?」，也就是去證明 checker 本身是對的。最近社群很熱衷用 Lean 驗證 AI 寫的證明和 code，例如 11/27 的 GRH 證明，這篇剛好提醒：「machine-checked」也不等於一定正確。",
+      "tags": [
+        "formal verification",
+        "proof checker",
+        "AI for math",
+        "trusted computing base"
+      ],
+      "url": "https://cr.yp.to/proofs/falseccp.html",
+      "source": "D. J. Bernstein（cr.yp.to）",
+      "sourceUrl": "https://cr.yp.to/proofs/falseccp.html",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-11-28T03:45:12+08:00",
-  "updatedAt": "2026-11-28T03:45:12+08:00"
+  "lastUpdated": "2026-11-29T03:09:55+08:00",
+  "updatedAt": "2026-11-29T03:09:55+08:00"
 }

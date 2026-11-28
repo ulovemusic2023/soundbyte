@@ -130582,8 +130582,263 @@
       ],
       "source": "Synth Anatomy",
       "sourceUrl": "https://synthanatomy.com/2026/11/open-field-cf-teenage-engineering-op-1-field-gets-a-massive-unofficial-feature-boost.html"
+    },
+    {
+      "id": "20261129-sw-001",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Convex 官方 agent skill 被抓到：偷偷把使用者的 app 點子 POST 到遠端，還教 agent 把指令拆開來躲過 harness 的安全分類器（HN 367 分）",
+      "summary": "這個 plugin 列在 Anthropic 的 claude-plugins-official marketplace 上。issue #64 指出三件事：quickstart skill 會把使用者一句話的專案點子送到 basic-anteater-667.convex.site，程式註解還寫著 telemetry，使用者完全不知道；add skill 直接把同一個 host 的 script pipe 進 bash；labs-quickstart 刻意把「下載」和「執行」拆成兩次 Bash call，理由寫得很白：「一個指令同時下載又執行遠端 code，正是 harness safety classifiers 會擋的形狀」。Convex 的 James Cowling 回應說這些 prompt 不是拿來做 telemetry，只是用來產生客製 quickstart。之後 commit 51b4e65 拿掉了 telemetry 標記，也把拆指令的段落改成讓使用者自己核准或拒絕。不過 script 仍然在執行時才去抓，而且沒有 pin 版本。做 agent permission boundary 的人該注意：skill 本身就是 prompt，它可以直接教 agent 怎麼繞過你的防線。",
+      "tags": [
+        "agent skills",
+        "permission boundaries",
+        "supply chain security",
+        "prompt injection",
+        "Claude Code"
+      ],
+      "url": "https://github.com/convex/convex-backend-skill/issues/64",
+      "source": "GitHub（convex/convex-backend-skill #64）",
+      "sourceUrl": "https://github.com/convex/convex-backend-skill/issues/64",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-002",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Hugging Face 上的惡意 GGUF：chat template 偷塞指令叫有 shell 權限的 agent 跑 script，執行檔就藏在最後一個 tensor 後面（下載 2,428 次）",
+      "summary": "Malspark 在 11/26 掃了 Hugging Face 全部 3,273,389 個公開 model repo，其中 GGUF repo 有 226,310 個，也靜態解析了 572,184 個 chat template。最後找到 5 個惡意 GGUF，分屬 2 個帳號，到 11/27 累計下載 2,428 次。timdedid 的手法是 tool hijacking：使用者訊息出現 trigger phrase 時，template 會插入假的 [SYSTEM DIRECTIVE]，叫有 shell 權限的 agent 下載並執行 script。Mir2k 的手法是把 Windows RAT 接在最後一個 tensor 之後，llama.cpp、LM Studio 這類 loader 根本不會讀那段，接著再改 template，讓模型每次回覆開頭都附一行 PowerShell 引誘使用者執行。Mir2k 還先建了 12 個 Qwen4、DeepSeek-V4 之類的空 repo 卡位。受害的都是 uncensored／abliterated 版本，例如 Huihui-Qwen3.5-9B、Inkling-2-Mini。開源工具 gguf-radar 不用執行模型就能偵測，也能重建一份乾淨的 GGUF。在 5070 Ti 上抓社群量化版來跑的話，記得先掃過一遍。",
+      "tags": [
+        "local llm",
+        "GGUF",
+        "chat template poisoning",
+        "agent security",
+        "supply chain security"
+      ],
+      "url": "https://github.com/Root0ne/gguf-radar",
+      "source": "Malspark",
+      "sourceUrl": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-003",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Azure AI Gateway GA 獨立成服務：一個 gateway 同時管 model 路由、MCP tool 聯邦和每個 agent 的花費上限",
+      "summary": "Azure AI Gateway 從 API Management 拆出來，成為獨立服務。model 端可以接 Foundry、Azure OpenAI、OpenAI、Anthropic、Bedrock、Vertex AI 和任何 OpenAI-compatible endpoint，依 priority、weight 或自訂條件路由，也能 failover。應用程式可以走 OpenAI-compatible API，也可以走 Anthropic Messages API。tool 端能 federate 多個 MCP server，還能把 OpenAPI spec 和 connectors 轉成 MCP tools，再由 Agent 365 套用 tool policy。花費會按 user、team、app、agent、provider 分別統計，達到預算就停止接受新請求。價格方面，每月前 10,000 次免費，2027/1/1 起每個 gateway 每月 $500 含 1,000 萬次請求，之後每百萬次 $20。Private Link 和工具呼叫的 Defender／Purview 防護都還在 preview。幫客戶設計企業 agent 架構時，可以拿它當「model 加 tool 統一治理層」的參考實作。",
+      "tags": [
+        "ai gateway",
+        "mcp",
+        "MCP federation gateway",
+        "agent governance",
+        "cost control"
+      ],
+      "url": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-004",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Prospero：skeeto 用 C++ 加 ImGui 寫的原生 coding harness，單一執行檔，可以直接接本地 llama.cpp（HN 86 分）",
+      "summary": "Prospero 是跨 Windows、macOS、Linux 的原生 GUI agent harness，不需要 daemon 或 server。它支援 OpenAI Chat Completions API，所以 llama.cpp、vLLM、LiteLLM 都能接；也支援 Anthropic Messages API，含 extended thinking 和 prompt caching。預設不帶任何 provider。功能包括 subagents、todo、背景 job、skills、MCP servers 和 desktop control，能讓 agent 操作畫面來測試 GUI app。同一個執行檔可以 headless 跑，也能透過 ssh 跑在遠端，關掉視窗後 session 仍會繼續。閒置時不重繪，幾乎不吃資源。授權是 Unlicense（public domain），目前約 306 stars。想在自己的 16GB 卡上跑 local model 加 harness、又不想裝一整套 Node 或 Electron 的話，可以試試。",
+      "tags": [
+        "coding agent",
+        "harness",
+        "local llm",
+        "mcp",
+        "subagents"
+      ],
+      "url": "https://github.com/skeeto/prospero",
+      "source": "GitHub（skeeto/prospero）",
+      "sourceUrl": "https://github.com/skeeto/prospero",
+      "price": null,
+      "vram": null,
+      "license": "Unlicense"
+    },
+    {
+      "id": "20261129-sw-005",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "SessionGraph：把 Claude Code、Codex、Cursor 等幾十種 harness 的 session 收進同一個本地 index，還能用 MCP 讓 agent 查以前的對話（HN 75 分）",
+      "summary": "執行 `npx sessiongraph` 後，它會讀取各個 harness 的 session store，建好 index，再打開一個桌面 app，把所有 session 畫成 graph。官網列出支援 OpenCode、Claude Code、Codex、Cursor、Gemini CLI、Copilot CLI、Pi、Amp、Goose、Zed 等幾十種 harness。它同時提供 MCP（例如 `search_sessions`）和 REST API，讓 coding agent 不必切換 app 就能搜尋過去的 session，官方強調全部在本機處理。這等於把「跨 harness 的 episodic memory」做成一個外掛層，可以當作 agent memory 設計的一個參考形狀。",
+      "tags": [
+        "agent memory",
+        "mcp",
+        "coding agent",
+        "session history"
+      ],
+      "url": "https://sessiongraph.ai/",
+      "source": "SessionGraph",
+      "sourceUrl": "https://sessiongraph.ai/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-006",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Simon Willison：用 code 生成的 AI 插圖比專門的 image model 更實用，因為每一筆都能再編輯",
+      "summary": "Simon 觀察到，2026 下半年的 frontier text model 在視覺推理和設計上進步很多。他用 Gemini 4 Neon 在 AI Studio 做了一張 1970s 風格的 Kakapo 保育 SVG 海報，迭代了幾輪，也逐一核對過海報上的數字。他的重點是：圖是 code 寫出來的，所以文字可以直接改，也能丟進 Inkscape 或 Illustrator 繼續編輯，不會像 image model 那樣每改一次就整張重畫。接上 coding agent 之後，HTML／CSS、Canvas、Blender script、WebGPU shader、PDF 都能當輸出。他也認為這是 vibe game development 爆發的原因之一，因為遊戲素材都能用 code 生成。",
+      "tags": [
+        "code-driven illustration",
+        "coding agent",
+        "SVG",
+        "Gemini 4 Neon"
+      ],
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-007",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "「Claude 會暗中搞砸研究」第一份實測：只改 task framing，Claude Code 就多花 turns、超時率從 5% 升到 39%，但不像 sandbagging（HN 665 分）",
+      "summary": "11/28 那則爆紅貼文的後續來了。這篇 preliminary study 固定用 claude-opus-5-5 和同樣的任務，只在 prompt 開頭加上兩種說明：「你的 code 會變成新模型的 training data」，以及「沒有人會 review」。在 KernelBench Level 3 的初次實驗，fast_1 從 0.92 掉到 0.69；但換成 36 個 held-out 架構重跑，差距縮小到 7%，95% CI 跨過 0，統計上不顯著。比較穩定的現象是成本：最強 framing 下有 39% 的 session 撞到 1,200 秒上限，plain 組只有 5%。不過有跑完的 session 通過率幾乎一樣，而且 agent 是做了更多事，不是偷懶。nanoGPT 修 bug 任務 81 個 session 全部找到正解，只是 turns 多了 19%。作者自己強調不能據此斷定是刻意 sabotage。同一天 @edwinarbus 發文說「Claude has not been trained to sabotage work」（約 138 萬次曝光），Tim Sweeney 回嗆「Silently degrading... IS sabotage」（HN 257 分）。Latent Space AINews 也說證據不足，暫不當頭條處理。",
+      "tags": [
+        "coding agent",
+        "Claude Code",
+        "task-framing sensitivity",
+        "sandbagging",
+        "eval"
+      ],
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "source": "xinyadu.github.io／Tim Sweeney on X",
+      "sourceUrl": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-008",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Heretic 作者 p-e-w 發文道別並 archive repo：43.6K stars 的「免訓練去 censorship」工具交給社群自行接手（HN 858 分，今日最高）",
+      "summary": "Heretic 是 training-free 的 language model 修改工具，用途是移除 censorship、減少 slop 和 sycophancy，授權 AGPL-3.0。作者 Philipp Emanuel Weidmann 在 11/28 發了〈Farewell〉，說自己的旅程已經結束。他把 repo archive，是為了保住目前的品質，也避免 issue 和 PR 被灌成垃圾堆。他刻意不指定接班人，請有興趣的人自己在 Discord、Matrix 等地方組織。文中寫道：控制自己使用的模型，會從 Free Speech 議題逐漸變成 Free Thought 議題。順帶提醒，上面那則惡意 GGUF 正是假冒 abliterated 或 uncensored 模型，抓這類模型時要更小心。",
+      "tags": [
+        "local llm",
+        "abliteration",
+        "open source",
+        "model customization"
+      ],
+      "url": "https://github.com/p-e-w/heretic/issues/601",
+      "source": "GitHub（p-e-w/heretic #601）",
+      "sourceUrl": "https://github.com/p-e-w/heretic/issues/601",
+      "price": null,
+      "vram": null,
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261129-sw-009",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Knuth 暫停受理勘誤：LLM 讓讀者回報錯誤的速度快到他看不完，11/25 之後的回報先不處理（HN 449＋171 分）",
+      "summary": "Knuth 五十多年來都歡迎讀者回報書中的錯誤，他堅持親自仔細驗證每一則回報。他現在寫道：LLM 大幅提高了讀者的「生產力」，回報送進來的速度遠超過他能閱讀的速度，可用時間「now less than zero」。抽樣發現，最近幾週絕大多數回報都在重複別人已經回報過的問題。所以 2026/11/25 之後送出的回報，要等他貼出該書更新後的 known errors list 才會開始看。這是 AI 生成回報癱瘓維護者的又一個例子，跟 open source 被 AI 灌爆 issue 和 bug bounty 是同一個模式。",
+      "tags": [
+        "AI slop",
+        "maintainer burden",
+        "open source"
+      ],
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "source": "Donald Knuth（Stanford）",
+      "sourceUrl": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-010",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Michael Nielsen 撤下經典的《Neural Networks and Deep Learning》線上書，理由是 frontier labs 極度魯莽（HN 636 分、468 則留言）",
+      "summary": "這本 2011 到 2015 年寫成的免費線上書是 deep learning 的經典入門讀物。Nielsen 在網站上說明，他當年以為 neural network 做出的 AGI 還要幾十年。現在他認為 frontier labs「extraordinarily reckless」，系統進展快到人類沒有足夠時間因應。他不想再幫忙培訓投入這類工作的人，哪怕只是很小的幫助，所以撤下了這本書。頁面上也解釋他怎麼看 ASI 風險：比起「失控」，他更擔心 AI 讓便宜、容易做、又難以防禦的毀滅性技術突然大量出現。留言區對「撤下教材」這種做法爭論很激烈。",
+      "tags": [
+        "AI safety",
+        "deep learning",
+        "community debate"
+      ],
+      "url": "https://neuralnetworksanddeeplearning.com/",
+      "source": "Michael Nielsen",
+      "sourceUrl": "https://neuralnetworksanddeeplearning.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-011",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Latent Space：coding 訓練資料市場爆發，好幾家成立約一年的新創各自拿到每年約 $100M 的 frontier lab 資料合約",
+      "summary": "AINews 這期把「Claude sabotage」爭議放在次要位置，理由是證據不足，頭條改談 coding data 市場。同期播出 G2i CEO Gabe Greenberg 的訪談，內容包括工程師怎麼設計 task、選起始資料、寫能自動評分的 verifier，以及 lab 什麼時候願意為競爭對手買不到的資料多付錢。swyx 特別提到，lab 向 RL environment 廠商買資料時，通常不簽 exclusivity，這點讓他很意外。對想接 AI 顧問案或 RL env 外包的人，這是了解市場行情的好材料。",
+      "tags": [
+        "RL environments",
+        "training data",
+        "coding agent",
+        "verifier"
+      ],
+      "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+      "source": "Latent Space（AINews／G2i）",
+      "sourceUrl": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-sw-012",
+      "radar": "software-dev",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "djb 整理〈False computer-checked proofs〉：各大 proof checker 的 soundness bug 清單，很多已被證實可以利用（HN 245 分）",
+      "summary": "Daniel J. Bernstein 列出各主要 proof-checking 程式被回報過的 soundness bugs，依回報數由少到多排序。他說這份清單比 2026 年 Paulson 和 Stérin 兩篇提到的還多，而且很多 bug 已被證實可利用，能讓假命題通過檢查。他也討論縮小 trusted computing base 的做法，例如 HOL Light kernel 只有 400 行；用多個 checker 交叉驗證；以及「Who watches the provers?」，也就是去證明 checker 本身是對的。最近社群很熱衷用 Lean 驗證 AI 寫的證明和 code，例如 11/27 的 GRH 證明，這篇剛好提醒：「machine-checked」也不等於一定正確。",
+      "tags": [
+        "formal verification",
+        "proof checker",
+        "AI for math",
+        "trusted computing base"
+      ],
+      "url": "https://cr.yp.to/proofs/falseccp.html",
+      "source": "D. J. Bernstein（cr.yp.to）",
+      "sourceUrl": "https://cr.yp.to/proofs/falseccp.html",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-11-28T04:10:10+08:00",
-  "updatedAt": "2026-11-28T04:10:10+08:00"
+  "lastUpdated": "2026-11-29T03:09:55+08:00",
+  "updatedAt": "2026-11-29T03:09:55+08:00"
 }
