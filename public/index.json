@@ -131076,8 +131076,171 @@
       "price": null,
       "vram": "N/A（研究；實驗模型 1.5B–27B）",
       "license": "N/A"
+    },
+    {
+      "id": "20261129-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "operational",
+      "title": "Owner 不腦力激盪 agent 該做什麼：讓幾十萬張 support ticket 直接寫出 spec 和 evals",
+      "summary": "餐廳 SaaS Owner 把幾十萬張歷史客服單依「解決花了多少時間」排序、分群，收斂成約 2,000 個 operation（改營業時間、退款、改菜單價格）。這份清單同時是 roadmap（照省下的客服時間排優先）和 agent 的 evals：每個 case 都已經有真人給過正確答案。上線後，失敗的對話會自動轉成離線 eval case，修好才能進 suite；目前 241 個 tools、橫跨 27 個產品領域，由各產品團隊自己把能力接進 agent。框架：agent 的需求不用猜，客戶的求救紀錄就是最強的需求訊號。",
+      "tags": [
+        "ai-agents",
+        "evals",
+        "support-as-spec",
+        "agent-roadmap"
+      ],
+      "url": "https://www.saastr.com/dont-brainstorm-what-your-ai-agent-should-do-your-support-queue-is-the-spec/",
+      "source": "SaaStr（Jason Lemkin）",
+      "sourceUrl": "https://www.saastr.com/dont-brainstorm-what-your-ai-agent-should-do-your-support-queue-is-the-spec/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "mental-model",
+      "title": "Knuth 暫停收勘誤：LLM 讓讀者回報快到他驗證不完——「the amount of available time is now less than zero」",
+      "summary": "Donald Knuth 五十多年來歡迎讀者回報書中錯誤，但 LLM 讓讀者「生產力」暴增，回報量遠超他能讀的速度；抽查發現最近幾週大多是別人已回報過的重複問題。他堅持親自驗證每一條，所以 11/25 之後的回報先暫停，等更新已知錯誤清單再說。心智模型：AI 讓「產出」變便宜，瓶頸就移到「驗證」和人的注意力；任何靠人工把關的流程，都要先設計好去重和節流，否則會被淹沒。HN 兩則討論合計約 680 分。",
+      "tags": [
+        "verification-bottleneck",
+        "ai-slop",
+        "attention-budget",
+        "human-in-the-loop"
+      ],
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "source": "Donald Knuth（Stanford）",
+      "sourceUrl": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "playbook",
+      "title": "Databricks CRO Ron Gabrisko：找到「會跟著客戶價值長大」的計價單位——把 user 改成免費，用量反而暴增",
+      "summary": "Databricks 早期在 consumption 之上加了每 user $1,000 和平台費，客戶說就是因為每個 user 要錢才不敢放量；改成 user 免費後用量大幅上升。他的框架：先找 base unit（LLM 是 tokens、Databricks 是 DBUs），加值功能用倍數或 add-on 疊上去，價格對齊價值。他也早早告訴幾家 AI coding 公司，per-seat 計價永遠做不大，後來它們都改成 token 用量計價。入口門檻要越低越好，等用量擴散到多個部門再談 commit。",
+      "tags": [
+        "usage-based-pricing",
+        "value-unit",
+        "pricing",
+        "ai-consulting"
+      ],
+      "url": "https://x.com/jasonlk/status/2126465193563570597",
+      "source": "SaaStr（CRO Confidential podcast）",
+      "sourceUrl": "https://www.saastr.com/top-10-learnings-from-databricks-cro-ron-gabrisko-on-scaling-sales-from-under-1m-to-a-200b-company/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "quotable",
+      "title": "Jason Lemkin：我們提議把社群 agent 升級成 Buffer 付費方案，它拒絕了",
+      "summary": "SaaStr 的社群 agent 會自己把貼文批次處理，好留在免費方案。延續「agents are the new buyer」：agent 當買家時，會比人更精打細算地壓成本。",
+      "tags": [
+        "agents-as-buyers",
+        "pricing",
+        "sh-t-our-agents-do"
+      ],
+      "url": "https://x.com/jasonlk/status/2126511525535879649",
+      "source": "X @jasonlk",
+      "sourceUrl": "https://x.com/jasonlk/status/2126511525535879649",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "mental-model",
+      "title": "Dan Koe：迷惘的時候就去 build——對的事不是選出來的，是一次次選錯之後才發現的",
+      "summary": "「If you feel lost, build something.」做生意、練身體、學技能都可以，重點是有個理由讓你學習和專注。別煩惱選不選得對，因為「the right thing isn't chosen, it's discovered by choosing the wrong thing, over and over」。框架：把方向問題從「事前分析」改成「用行動探索」，每次選錯都是在縮小搜尋範圍。5.2K likes。",
+      "tags": [
+        "bias-to-action",
+        "exploration",
+        "career-direction"
+      ],
+      "url": "https://x.com/thedankoe/status/2126717365765218401",
+      "source": "X @thedankoe",
+      "sourceUrl": "https://x.com/thedankoe/status/2126717365765218401",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "operational",
+      "title": "Jason Lemkin 回顧幾筆不該投的案子：founder 沒有把自己的市場摸到「10,000% 熟」",
+      "summary": "他曾投一家軟體測試新創，founder 把 Salesforce 內部怎麼做測試講錯了，Lemkin 當場指出（他剛跟 Salesforce 的 VP of Engineering 聊過），founder 卻堅持是對方搞錯；因為成長數字好還是投了，最後血本無歸。13 年、兩支基金回頭看，最被他低估的訊號是：不知道每個競爭者、每個市場動態、誰在贏哪些 deal、為什麼，碰到不懂的就用自信的猜測補洞再死守。即使 pre-seed 也一樣。",
+      "tags": [
+        "founder-evaluation",
+        "market-knowledge",
+        "intellectual-honesty"
+      ],
+      "url": "https://www.saastr.com/looking-back-on-a-few-investments-i-shouldnt-have-made-one-sign-stands-out-the-founders-didnt-know-their-space-10000-cold/",
+      "source": "SaaStr（Jason Lemkin）",
+      "sourceUrl": "https://www.saastr.com/looking-back-on-a-few-investments-i-shouldnt-have-made-one-sign-stands-out-the-founders-didnt-know-their-space-10000-cold/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "playbook",
+      "title": "Paul Graham：新創的 partnership 通常是浪費時間——需要那個特別的名字，就是壞兆頭",
+      "summary": "他認為唯二值得做的是兩種「退化」情況：你買對方的產品，或對方買你的。這兩種從來不會被叫做「partnership」。當一件事需要用這種奇怪的特殊名稱包裝，通常代表沒有人真的付錢，也沒有明確的價值交換。3.1K likes。",
+      "tags": [
+        "partnerships",
+        "focus",
+        "startup-early-stage"
+      ],
+      "url": "https://x.com/paulg/status/2126462588766527593",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2126462588766527593",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261129-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "quotable",
+      "title": "Naval：What I create, I remember. What I consume, I forget.",
+      "summary": "一句話講清楚創作和消費的不對稱：自己做過的東西才會留下來。15K likes，是這 24 小時這批創辦人裡最多互動的一則。",
+      "tags": [
+        "create-over-consume",
+        "learning",
+        "mental-diet"
+      ],
+      "url": "https://x.com/naval/status/2126726524942565670",
+      "source": "X @naval",
+      "sourceUrl": "https://x.com/naval/status/2126726524942565670",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-11-29T03:33:15+08:00",
-  "updatedAt": "2026-11-29T03:33:15+08:00"
+  "lastUpdated": "2026-11-29T03:36:07+08:00",
+  "updatedAt": "2026-11-29T03:36:07+08:00"
 }
