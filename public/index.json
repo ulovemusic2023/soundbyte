@@ -130837,8 +130837,247 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261129-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "FLYX v0.2.2：加入 EAGLE-4 drafter、fused CUDA LoRA，Windows 上少吃約 440 MiB VRAM，Linux 改支援 Ubuntu 22.04+",
+      "summary": "昨天報過 v0.2.1，11/28 晚上（Taipei）又出 v0.2.2。重點：speculative decoding 多了 EAGLE-4（含 EAGLE-2 draft tree）、DSpine，BF16 decode GEMM 約快 20%；可以用 --lora 或 dashboard 的 LoRA 分頁載入 PEFT adapter；Windows 載入時少吃約 440 MiB 可用 VRAM，8GB 卡會優先保留 context 的 K/V；新增 --chat-template-kwargs（例如關掉 thinking）和 LAN 一鍵開放。Linux 包縮到 52.99MB、glibc 需求降到 2.35。這版沒附新的 benchmark 表，5070 Ti 的速度請以 v0.2.1 的自測數字為準。",
+      "tags": [
+        "llm_inference",
+        "speculative decoding",
+        "EAGLE-4",
+        "LoRA",
+        "GGUF"
+      ],
+      "url": "https://github.com/enwove/flyx",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/enwove/flyx/releases/tag/v0.2.2",
+      "price": null,
+      "vram": "16GB 可跑（Windows VRAM overhead 再降約 440 MiB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261129-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Basalt v0.6.0：支援 Gemma 4 和 ERNIE-5.5-Flash，16GB 卡跑 Gemma 4 26B A4B 把部分 experts 丟 RAM 還有 144–218 tok/s",
+      "summary": "Blackwell 專用的本地推論引擎，11/28 晚上（Taipei）釋出。Gemma 4 26B A4B／31B／12B 都能跑，附 Google 的 assistant drafter。官方在單張 RTX 5060 Ti（180W，每層 128 個 experts 有 24 個放 RAM、由 CPU 算）測到 decode 144／218／128 tok/s、16K prompt 6,061 tok/s，KLD 0.0235 對比全上卡的 0.0236，品質幾乎沒差。16GB 卡跑 26B A4B 可開到 262K context；12B 整顆 11.5GiB 放卡上；31B 塞不進 16GB。另外 ERNIE-5.5-Flash 用兩張 RTX 5070 Ti 跑 struct decode 88 tok/s。",
+      "tags": [
+        "llm_inference",
+        "Gemma 4",
+        "MoE expert offload",
+        "ERNIE-5.5-Flash",
+        "Blackwell"
+      ],
+      "url": "https://github.com/jesdga95/basalt",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/jesdga95/basalt/releases/tag/v0.6.0",
+      "price": null,
+      "vram": "16GB：Gemma 4 26B A4B（部分 experts 放 RAM）、12B 全上卡；31B 不行",
+      "license": "MIT"
+    },
+    {
+      "id": "20261129-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 11/28 合併：K2 Horizon 在 thinking 裡發的 tool call 不再被吃掉（#32993）、Inkling 2 修回 CUDA 路徑（#33186）",
+      "summary": "#32993：K2 Horizon 有時沒關 thinking block 就直接發 tool call，之前 parser 只認結束標籤，tool call 會整個消失沒執行；現在看到 tool call 開頭就先結束 reasoning，跟之前 Gemma 4、Ministral-3 的修法一樣。做 agent 接本地模型的話這種 bug 很難查。#33186：#33060 之後 Inkling 2 每個 token 有 6 個 op 跑到 CPU thread pool，這次搬回 CUDA0：GB10 上 tg 快 22.9–26.1%，RTX 5090 只快約 1%，perplexity 與 master 一致。",
+      "tags": [
+        "llm_inference",
+        "tool calling",
+        "reasoning parser",
+        "Inkling 2",
+        "K2 Horizon"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33186",
+      "source": "GitHub PRs",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/32993",
+      "price": null,
+      "vram": "依模型而定",
+      "license": "MIT"
+    },
+    {
+      "id": "20261129-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Unsloth：LoRA base 可以邊載入邊量化成 NVFP4／MXFP4／FP8，Inkling 2 GGUF 也能直接保持 packed 拿來訓 LoRA",
+      "summary": "兩個 11/28（Taipei）合併的 PR。#19991：from_pretrained 新增 load_in_4bit=\"nvfp4\"／\"mxfp4\"、load_in_8bit=\"fp8\"，載入時每層 weight 一進來就量化，同一時間只有一層 16-bit weight 在記憶體，省掉先整顆載 16-bit 的峰值；原本的 load_in_4bit=True（bitsandbytes NF4）不變。#20080：gguf_packed=True 支援 Inkling 2（Small／Mini）GGUF，quantized Linear 和 MoE expert stack 保持 packed，LoRA 直接訓在檔案本身的 weight 上。目前是 main 上的功能，還沒包成新 release。",
+      "tags": [
+        "llm_training",
+        "LoRA",
+        "NVFP4",
+        "MXFP4",
+        "quantize-on-load",
+        "GGUF"
+      ],
+      "url": "https://github.com/unslothai/unsloth/pull/20080",
+      "source": "GitHub PRs",
+      "sourceUrl": "https://github.com/unslothai/unsloth/pull/19991",
+      "price": null,
+      "vram": "16GB 做 LoRA 更有餘裕（峰值只多一層 16-bit weight）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261129-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "HoMe（arXiv）：把 AI assistant 記憶系統的 harness 當成可自動優化的對象，在 ReMe 上用更少 token 拿到更好成績",
+      "summary": "論文主張：長期 assistant 的記憶表現是被 harness 決定的，也就是記憶建立、維護、檢索、回答用的 code、prompt 和設定。HoMe 反覆評估候選 harness，再從任何評估過的版本改出下一個；結合 session 級 memory versioning 和 execution trace，找出共同失敗原因並定位到負責的 session 和元件，再用 smoke test、adaptive sampling、重用已建記憶壓低評估成本。在開源記憶系統 ReMe 上跑 LongMemEval-S 和 BEAM，每個 benchmark 只做 6 次正式評估，就找到比原本更好、query 時 token 更少的 harness。跟你在研究的 memory management 很相關。",
+      "tags": [
+        "rag_knowledge",
+        "agent memory",
+        "harness optimization",
+        "LongMemEval",
+        "ReMe"
+      ],
+      "url": "https://github.com/agentscope-ai/ReMe",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.34624",
+      "price": null,
+      "vram": "N/A（框架／方法，ReMe 可接本地模型）",
+      "license": "Apache-2.0（ReMe）"
+    },
+    {
+      "id": "20261129-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "gguf-radar v0.1.1 → v0.1.2：修掉把乾淨 Q4_K 模型誤判成 MALICIOUS，改成掃完所有 tensor",
+      "summary": "今天稍早 Software Dev radar 報了 HF 上藏 malware 的 GGUF 事件，社群建議拿 gguf-radar 來掃；它在 11/28 晚上到 11/29 凌晨（Taipei）連出兩版。v0.1.1：量化器自己留下的 zero-scale bytes 不再算 MALICIOUS，只有含已知檔案簽章或可讀文字才算。v0.1.2：以前掃到第 128 個 tensor 就停（後面藏的東西看不到），現在全部掃；zero-scale 檢查擴到 Q4_0／Q5_0／Q2_K／Q3_K／Q5_K／Q6_K；tensor 分 64 MiB 讀，大檔不用整顆進記憶體。從 HF 下載社群量化檔的話可以先過一次。",
+      "tags": [
+        "ai_devtools",
+        "GGUF security",
+        "model scanning",
+        "zero-scale blocks"
+      ],
+      "url": "https://github.com/Root0ne/gguf-radar",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/Root0ne/gguf-radar/releases/tag/v0.1.2",
+      "price": null,
+      "vram": "N/A（不需 GPU）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261129-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "SGLang 修補 SSRF（#51738）：未驗證的 client 可以透過 media URL 讓 server 去打 localhost、內網和雲端 metadata",
+      "summary": "11/28 中午（Taipei）合併。POST /v1/videos 的 video_path、可額外塞進來的 control_path、以及 input_reference／image_path 都能讓 server 對 loopback、RFC 1918 內網、169.254.169.254 發請求；影片下載還沒有大小限制。修法是所有 http(s) media URL 先解析 host，只放行可公開路由的位址（連 0x7f.0.0.1 這類寫法也擋）。有對外開 SGLang（尤其 diffusion server）的話，記得更新到含這個 commit 的版本。",
+      "tags": [
+        "infra_runtime",
+        "security",
+        "SSRF",
+        "SGLang"
+      ],
+      "url": "https://github.com/sgl-project/sglang",
+      "source": "GitHub PRs",
+      "sourceUrl": "https://github.com/sgl-project/sglang/pull/51738",
+      "price": null,
+      "vram": "N/A",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261129-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "〈Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10〉：單請求 101 tok/s、四路併發 195.7 tok/s（HN 62 分）",
+      "summary": "作者在 MSI EdgeXpert（GB10、128GB 統一記憶體）上只用 vLLM 調校 Inkling 2 Mini：131K context、FP8 KV cache、DFlash2 drafter 一次猜 7 個 token，Inkling 只用 36% 記憶體，旁邊還掛著 Qwen3.8-27B。結果單請求 101 tok/s、四路 195.7 tok/s、32K prompt 首 token 9.7 秒。文章把 routed experts 佔 decode 53% 時間的 profile、INT8 draft copy、adaptive verify width 等手法都寫出來，完整 launch script 放在 home-ai-lab repo。硬體不同，但調 speculative decoding 的思路可以搬到你的 5070 Ti。",
+      "tags": [
+        "llm_inference",
+        "vLLM",
+        "DFlash2",
+        "speculative decoding",
+        "GB10"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50670443",
+      "source": "Hacker News / runtimenotes.com",
+      "sourceUrl": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/",
+      "price": null,
+      "vram": "GB10 128GB 統一記憶體（Inkling 佔 36%）；16GB 卡不適用此設定",
+      "license": "N/A"
+    },
+    {
+      "id": "20261129-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Google Research：DeepCrossAttention 改造 residual connection，同品質最多快 3 倍，Inkling 2 也用了它的設計（HN 556 分）",
+      "summary": "Google 11/23 的部落格文章（論文是 ICML 2025），這兩天在 HN 衝到 556 分。DCA 不再把每層輸出直接加總，而是對每個 token 學一組權重，再在「深度方向」做 cross-attention，從前面各層挑需要的表示。LM1B 上要 perplexity <14，標準 transformer 要 42 層，DCA 30 層就夠；C4／LM1B 最多少 5 倍訓練步數，參數只多不到 0.2%，還能接到已訓練好的模型上繼續訓。文章說 Inkling 2 同時用了 Moonshot 的 attention residuals 和 DCA 的 Q/K/V split。",
+      "tags": [
+        "llm_training",
+        "DeepCrossAttention",
+        "residual connections",
+        "architecture"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50672565",
+      "source": "Google Research Blog / Hacker News",
+      "sourceUrl": "https://research.google/blog/supercharging-transformer-residual-connections/",
+      "price": null,
+      "vram": "N/A（架構研究）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261129-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "White Circle 的 Halo post-training 競賽：12/1–10 線上、$200k 獎金＋$1.5M 算力額度，報名到 11/30",
+      "summary": "Hugging Face 11/27 宣布加入，官網列出 OpenAI、Google DeepMind、Mistral、Thinking Machines、NVIDIA 等合作夥伴，有 gpt-oss、Gemma、Inkling、Nemotron 的優化／post-training track。1–4 人一隊，全球線上，總冠軍前三名 $30k／$15k／$10k，錄取者都有免費算力和 API credits。比賽要用他們開源的 Halo（SFT、preference optimization、非同步多輪 RL，單 GPU 到多節點都能跑）。報名截止就是明天（11/30），有興趣要今天決定。",
+      "tags": [
+        "llm_training",
+        "post-training",
+        "RL",
+        "Halo",
+        "competition"
+      ],
+      "url": "https://github.com/whitecircle/halo",
+      "source": "White Circle / X",
+      "sourceUrl": "https://whitecircle.com/halo/competition",
+      "price": null,
+      "vram": "主辦方提供雲端算力；Halo 單 GPU 也可跑",
+      "license": "Apache-2.0（另附 Supplemental Terms）"
+    },
+    {
+      "id": "20261129-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-11-29",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Stanford Hazy Research〈Plato's Key〉：一個 rotation 加一個 scale，就能讓一個 LLM 讀懂另一個 LLM 的 hidden state",
+      "summary": "11/25 的研究部落格，在 X 上討論很熱。用 orthogonal Procrustes 算出一個 rotation 加一個全域 scale（不需梯度訓練、閉式解），把 donor 模型在主詞 token 上的 hidden state 換進 recipient 模型，就能改變它的事實回答。12 個 base LLM（8 個家族、1.5B–27B）、20 組配對，transfer 準確率中位數 41%，約為「自己換自己」的 73%；跨家族和同家族差不多（75% vs 69%）。另一個發現：用 PRH 常用的 mKNN 去挑「最像」的層，transfer 反而只有 4.5%。社群已有人用 Qwen2.5、SmolLM2 等小模型重跑（P0rt/platos-key-small-models）。",
+      "tags": [
+        "llm_training",
+        "representation alignment",
+        "Platonic Representation Hypothesis",
+        "interpretability"
+      ],
+      "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "source": "Hazy Research Blog / X",
+      "sourceUrl": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "price": null,
+      "vram": "N/A（研究；實驗模型 1.5B–27B）",
+      "license": "N/A"
     }
   ],
-  "lastUpdated": "2026-11-29T03:09:55+08:00",
-  "updatedAt": "2026-11-29T03:09:55+08:00"
+  "lastUpdated": "2026-11-29T03:33:15+08:00",
+  "updatedAt": "2026-11-29T03:33:15+08:00"
 }
