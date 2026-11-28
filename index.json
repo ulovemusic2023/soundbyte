@@ -131239,8 +131239,308 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261129-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "sol1560/Captae",
+      "summary": "跨 macOS／Windows／Linux 的本地媒體下載與素材庫（網頁下載交給 yt-dlp），另附瀏覽器擴充和 MCP server，Claude、Cursor 可以直接叫它下載、找素材、轉文字。沒字幕的影片會在本機用 faster-whisper 轉成字幕，也能錄直播、轉檔（含 ProRes、FLAC）、剪輯；介面支援繁中。對做音樂和內容的人來說，就是一個能接 agent 的素材工具。",
+      "tags": [
+        "mcp",
+        "creator tools",
+        "faster-whisper",
+        "media library"
+      ],
+      "url": "https://github.com/sol1560/Captae",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/mcp",
+      "stars": 569,
+      "createdDate": "2026-11-26",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261129-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "clipy-recorder/clipy",
+      "summary": "開源、AI-native 的螢幕錄影工具，主打「讓 AI agent 看得懂影片和你的螢幕」。Claude Code 裝上 watch plugin（/plugin marketplace add clipy-recorder/clipy）後，就能 /watch 一個 YouTube、Loom 連結或本機影片檔，請它列步驟、找 bug；字幕和轉錄都在本機處理、不用登入，回答會附上時間戳方便你核對。",
+      "tags": [
+        "claude-code",
+        "agent plugin",
+        "video understanding",
+        "screen recording"
+      ],
+      "url": "https://github.com/clipy-recorder/clipy",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/claude-code",
+      "stars": 550,
+      "createdDate": "2026-11-22",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261129-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "worth-trying",
+      "title": "EricTechPro/jarvis",
+      "summary": "按住 ⌃+⌥ 就能用說的操作電腦的桌面 agent（Tauri + Node sidecar）：它看得到螢幕，能在畫面上指位置、畫圖、點擊、呼叫工具，記憶就是你的筆記資料夾（second brain）。作者在 DevFest Vancouver 2026 講過 Gemini Live Agents。拿「筆記資料夾當 agent memory」當設計參考很直接。",
+      "tags": [
+        "computer use",
+        "voice agent",
+        "agent memory",
+        "second brain"
+      ],
+      "url": "https://github.com/EricTechPro/jarvis",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/local-llm",
+      "stars": 88,
+      "createdDate": "2026-11-22",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261129-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "worth-trying",
+      "title": "heurica-labs/anvil",
+      "summary": "SwiftUI 寫的原生 macOS coding agent。重點設計是不用模型的 native tool calling，改用純文字協定，讓模型一次回覆就能批次執行多個動作（唯讀動作平行跑），也不用每次重送 JSON tool schema。作者在 README 的實測（同一任務、GLM 5.3 Flash）比 opencode 快 5 倍、便宜 12 倍。另有 Ask／Auto-accept edits／Plan only／Bypass 四種權限模式，rm -r、sudo、git push 這類指令一律先問；也能把子任務拆到各自的 git worktree 平行跑。",
+      "tags": [
+        "coding agent",
+        "permission modes",
+        "tool protocol",
+        "git worktree"
+      ],
+      "url": "https://github.com/heurica-labs/anvil",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/coding-agent",
+      "stars": 50,
+      "createdDate": "2026-11-21",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261129-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "OthmanAdi/planning-with-files",
+      "summary": "Manus 風格的 planning skill：強制 agent 把計畫、發現、進度寫進 task_plan.md／findings.md／progress.md，每輪重新注入；遇到 /clear、compaction 或 crash 後可以從檔案接著做（「Context Window = RAM，Filesystem = Disk」）。透過 Agent Skills 標準支援 60+ 種 agent（Claude Code、Codex、OpenCode、Pi 等）。本週 7 天內有 push，以前沒進過雷達。",
+      "tags": [
+        "context compaction",
+        "agent memory",
+        "agent skills",
+        "claude-code"
+      ],
+      "url": "https://github.com/OthmanAdi/planning-with-files",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://github.com/topics/coding-agent",
+      "stars": 28269,
+      "createdDate": "2026-01-03",
+      "license": "MIT"
+    },
+    {
+      "id": "20261129-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "open-multi-agent/open-multi-agent",
+      "summary": "OMA：self-hosted 的 TypeScript multi-agent runtime，主打 durable 的人工審批關卡（human approval gates），每次執行都留下可離線檢查、可驗證的 run record。coordinator 會在執行時自己規劃 task graph，跑完的結果可以當資料讀回來；沒有 telemetry，模型可接雲端或本地（Ollama、vLLM、llama-server）。跟你在研究的 permission boundaries、multi-agent patterns 直接相關。",
+      "tags": [
+        "multi-agent",
+        "approval gates",
+        "audit log",
+        "self-hosted"
+      ],
+      "url": "https://github.com/open-multi-agent/open-multi-agent",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://github.com/topics/local-llm",
+      "stars": 7086,
+      "createdDate": "2026-03-31",
+      "license": "MIT"
+    },
+    {
+      "id": "20261129-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "AtomicBot-ai/atomic-agent",
+      "summary": "local-first 的 AI agent，控制迴圈和所有狀態都在你的機器上：能操作瀏覽器、讀寫檔案、執行經過核准的 shell 指令，並跨 session 記住 context。底層用他們自己的 TurboQuant 版 llama.cpp，讓小型本地模型也能跑長 session。release 有簽章和 build provenance attestation。可以用你的 16GB 5070 Ti 試試看。",
+      "tags": [
+        "local-llm",
+        "llama.cpp",
+        "local agent",
+        "approved commands"
+      ],
+      "url": "https://github.com/AtomicBot-ai/atomic-agent",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://github.com/topics/local-llm",
+      "stars": 3599,
+      "createdDate": "2026-04-21",
+      "license": "MIT"
+    },
+    {
+      "id": "20261129-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "joshwcomeau/button-sounds",
+      "summary": "Josh Comeau 免費釋出的 50+ 種按鍵／開關音效：在隔音房用 Zoom H4 錄製，每個音效至少 8 個 sample（4 按 4 放），每次觸發隨機挑一個，聽起來比 one-shot 自然；synth-on／off 是用 Current VST 合成的。提供 MP3 和 48kHz WAV，npm 套件（~3kB gzip）附 React hooks，可加 pitch variation 和 lofi bitcrusher。HN 905 points。",
+      "tags": [
+        "audio",
+        "sfx",
+        "multi-sampling",
+        "react"
+      ],
+      "url": "https://github.com/joshwcomeau/button-sounds",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50638032",
+      "stars": 503,
+      "createdDate": "2026-09-21",
+      "license": "MIT"
+    },
+    {
+      "id": "20261129-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "aether-aiagent/aether",
+      "summary": "跑在 Android 手機上的 coding agent（Kotlin／Jetpack Compose），不用電腦也不用 root：有檔案、shell、git、tests、browser tools、subagents、MCP 和 plugins。權限設計值得看：agent 只能在 workspace 裡活動，敏感動作要審批，操作手機每個 chat 核准一次，破壞性變更則每次都問；另外有 shell policy 和 secret redactor。/goal 會一直跑，直到另一個 check agent 判定完成為止。",
+      "tags": [
+        "mobile agent",
+        "permission boundaries",
+        "subagent",
+        "mcp"
+      ],
+      "url": "https://github.com/aether-aiagent/aether",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/local-llm",
+      "stars": 42,
+      "createdDate": "2026-11-19",
+      "license": "MIT"
+    },
+    {
+      "id": "20261129-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "invertibleMatrix/filament",
+      "summary": "開發者用的 agent harness（桌面 app + Linux server），口號是「Any model. Any agent. One memory.」：自家 agent 能跑任何模型，Claude Code、Codex、Cursor 等也能用你原本的訂閱方案在裡面跑，大家共用同一份 memory 和工作計畫。大任務會拆成 task graph，互不相干的部分分給各自 worktree 的 helper 平行做，check 通過才合併。作者自述快約 2 倍、省約 40% tokens（他自己的使用經驗，非公開 benchmark）。",
+      "tags": [
+        "multi-agent",
+        "shared memory",
+        "agent harness",
+        "git worktree"
+      ],
+      "url": "https://github.com/invertibleMatrix/filament",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/coding-agent",
+      "stars": 35,
+      "createdDate": "2026-11-21",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261129-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "GrayPass",
+      "summary": "在 agent 或使用者執行電匯、改收款、給 admin 權限這類敏感動作之前，用行為和 session 證據（打字節奏、滑鼠移動、捲動模式，不記錄打了什麼）確認「還是原本那個人在操作」，回傳 allow／re-verify／hold／deny 讓 app 照著執行。概念是「登入證明誰進來，動作當下要再確認誰在控制」。11/28 PH 日榜 #3。",
+      "tags": [
+        "agent permissions",
+        "step-up auth",
+        "security"
+      ],
+      "url": "https://graypass.com/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/28"
+    },
+    {
+      "id": "20261129-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "airoom",
+      "summary": "開源、免費、純本機的 Claude Code「控制室」（macOS／Windows）：每個專案是一個房間，每個 Claude Code session 是一張桌子，用顏色標示誰在做事、誰在等你、誰卡住了。點進去就能對話，對 agent 要執行的指令按 Allow／Deny，超過 10 分鐘沒決定就自動 deny。11/28 PH 日榜 #9；GitHub 在 petritavd/airoom。",
+      "tags": [
+        "claude-code",
+        "multi-session",
+        "approvals"
+      ],
+      "url": "https://airoom.dev",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/28"
+    },
+    {
+      "id": "20261129-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "composiohq/awesome-claude-skills",
+      "summary": "收錄 1000+ 個 Claude Skills 和 plugins 的清單，分類涵蓋文件處理、開發工具、資料分析、創意媒體、安全等，適用 Claude.ai、Claude Code 和其他 agent。本週 Python trending +558 stars。注意：README 有大量 Composio 自家 MCP Gateway／connect-apps 的推廣內容。",
+      "tags": [
+        "agent skills",
+        "claude-code",
+        "awesome-list"
+      ],
+      "url": "https://github.com/composiohq/awesome-claude-skills",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/python?since=weekly",
+      "stars": 80511,
+      "createdDate": "2025-10-17"
+    },
+    {
+      "id": "20261129-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "stalwartlabs/stalwart",
+      "summary": "Rust 寫的開源 mail & collaboration server 在 11/23 推出 1.2.0，實作了 MAPI over HTTP、EWS、Exchange ActiveSync 和 Autodiscover，Outlook 和手機 mail app 可以把它當 Exchange 直接連（mail、行事曆、聯絡人、tasks、notes）。Exchange 支援放在 AGPL 的 Community 版。同時推出 stalwart-cli 2.0（Ratatui 全螢幕 console）。HN 719 points。",
+      "tags": [
+        "self-hosted",
+        "email",
+        "exchange",
+        "rust"
+      ],
+      "url": "https://github.com/stalwartlabs/stalwart",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50620349",
+      "stars": 16518,
+      "createdDate": "2023-03-06"
+    },
+    {
+      "id": "20261129-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-11-29",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "Dex Telemetry",
+      "summary": "開源的 agent-native analytics CLI（exmergo/dex，Apache-2.0）。裝進 Claude Code、Codex、Gemini CLI、Cursor 後指向你的資料，它會走 Explore → Transform（建模型和 metrics）→ Maintain（drift 進 production 前先修）的流程，內建 skills。官網寫在 dbt Labs 的 ADE-bench 拿到 80%。11/28 PH 日榜 #5。",
+      "tags": [
+        "agent skills",
+        "analytics",
+        "cli"
+      ],
+      "url": "https://trydex.ai",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/28"
     }
   ],
-  "lastUpdated": "2026-11-29T03:36:07+08:00",
-  "updatedAt": "2026-11-29T03:36:07+08:00"
+  "lastUpdated": "2026-11-29T04:01:39+08:00",
+  "updatedAt": "2026-11-29T04:01:39+08:00"
 }
