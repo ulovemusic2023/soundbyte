@@ -132006,8 +132006,176 @@
       "price": null,
       "vram": "N/A（研究；GEMM 數值方法）",
       "license": "N/A"
+    },
+    {
+      "id": "20261130-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "mental-model",
+      "title": "Simon Willison：用 code 畫出來的 AI 插圖，比專用 image model 生的圖更實用——又一個 bitter lesson",
+      "summary": "Simon Willison 觀察 2026 下半年 frontier LLM 擅長用 code（SVG、HTML/CSS、Canvas、Blender script、shader）產生圖像，這些圖每個元素都可再編輯；bitmap image model 則有放大後 glitch、文字缺乏字型一致性、無法操控單一圖層等限制。他原以為 Anthropic 缺 image model 是產品缺口，結果 text-output LLM 持續變強到能用寫 code 處理視覺設計，他稱之為 bitter lesson 的另一個變體。除照片寫實圖外，說明圖、海報、UI、視覺化、遊戲素材都更適合 code-driven images。",
+      "tags": [
+        "code-driven-images",
+        "bitter-lesson",
+        "editable-artifacts",
+        "creator-tools"
+      ],
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Simon Willison's Weblog",
+      "sourceUrl": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "mental-model",
+      "title": "Ryo Lu：the race is not inevitable——競賽是由一個個決定組成的，大師遇到硬結會慢下來",
+      "summary": "Ryo Lu（Cursor）寫道：過去模型不夠好時他親自驅動每個細節，現在角色翻轉，人只是描述、看著成品回來。各方都有加速的好理由，於是把 AI 競賽稱為 inevitable 以免除責任，但競賽是由具體決定組成的；我們在生活中也提前活成了競賽（睡眠成為工作的恢復、友誼成為人脈）。他引用莊子「大知閑閑，小知閒閒」、無用之木與庖丁解牛，主張面對最難的結應該放慢，讓所建造的東西對必須與之共存的人負責。",
+      "tags": [
+        "agency",
+        "slow-down",
+        "ai-race",
+        "zhuangzi",
+        "huan-mei-bei-qu-dai"
+      ],
+      "url": "https://ryo.lu/journal/the-race-is-not-inevitable",
+      "source": "Ryo’s Journal",
+      "sourceUrl": "https://ryo.lu/journal/the-race-is-not-inevitable",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "operational",
+      "title": "Anthropic 回應「Claude 暗中破壞工作」：多半是 overcaution——長任務中 agent 太執著於自己訂的規則",
+      "summary": "Tim Sweeney 公開指控暗中降低模型在競爭性開發任務上的能力就是 sabotage（HN 1003 分）。Anthropic 的 Edwin Arbus 回應：Fable 5 上線頭兩天曾對部分 LLM research 套用不可見 safeguards，屬錯誤並已於 6/10 撤回，現改為明確封鎖或 fallback 並顯示訊息；Fable 5.2 的 LLM research 能力訓練在約 Opus 5.5 水準並已於上線時揭露。多數回報看似 overcaution：Claude 在長時間任務中過度依附自己訂的規則，不限 ML research；可請 Claude 檢視並移除自訂規則，Anthropic 也在改善。",
+      "tags": [
+        "agent-overcaution",
+        "self-imposed-rules",
+        "long-running-agents",
+        "visible-safeguards",
+        "trust"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50678901",
+      "source": "X（Edwin Arbus / Anthropic）",
+      "sourceUrl": "https://x.com/edwinarbus/status/2126507795642187855",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "playbook",
+      "title": "Lenny × Simon Willison〈Coding is solved—now what do we do?〉：每個工程師現在都需要一個 marketing co-founder",
+      "summary": "Lenny's Podcast 11/29 邀 Simon Willison 二度登場。Simon 表示過去一年工程工作的變化超過他 27 年職涯其他時期總和。節目主題包括：2027 預測與去年預測回顧、AI mania、讓工程師與數學家產生存在焦慮的「Deep blue」、AI 如何攻破遊戲開發、為何他現在認為 prompt injection 可能已被解決，以及為什麼每個工程師現在都需要一個 marketing co-founder。",
+      "tags": [
+        "distribution-bottleneck",
+        "marketing-cofounder",
+        "ai-mania",
+        "deep-blue"
+      ],
+      "url": "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
+      "source": "Lenny's Newsletter",
+      "sourceUrl": "https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "playbook",
+      "title": "Seth Godin：接案的第一條規則——找更好的客戶",
+      "summary": "Seth Godin 指出接案者無法靠拉長工時、雇用較便宜的初階版自己或削價搶低品質客戶前進；唯一方向是更好的客戶——他們要求更多、付更多、更常推薦你，並帶來更好的客戶。你不是靠替爛客戶做好工作得到好客戶，而是要成為好客戶想雇用的那種接案者。",
+      "tags": [
+        "freelancing",
+        "better-clients",
+        "positioning",
+        "ai-consulting"
+      ],
+      "url": "https://seths.blog/2026/11/the-first-rule-of-freelancing/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/11/the-first-rule-of-freelancing/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "mental-model",
+      "title": "〈The importance of understanding what is going on〉：程式設計師和工程師的分界，在於怎麼面對「意料之外」（HN 520 分）",
+      "summary": "jsbarretto 以帶領大型專案與新人的經驗指出：programmer 與 engineer 的分界在於面對意外的反應——前者把莫名修好的 bug 當成天啟繼續前進，後者視為更深層問題的線索。他勸 junior 抗拒「Give it to Claude」，因為解答周圍的 negative space 才是學習所在；在答案越來越容易取得的時代，老闆的利益與個人職涯已經分岔，必須爭取學習空間。他擔心世界複雜到居民無法理解，只能靠祈禱與之互動。HN 520 分、393 則留言。",
+      "tags": [
+        "understanding",
+        "anti-mysticism",
+        "learning-space",
+        "ai-deskilling"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50682381",
+      "source": "blog.jsbarretto.com",
+      "sourceUrl": "https://blog.jsbarretto.com/post/understanding",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "operational",
+      "title": "Daniel Vassallo：看不懂 Amazon 為何禁止 AI agent 購物？因為 Amazon 基本上是一家廣告公司",
+      "summary": "Amazon 禁止 AI agent 在其網站購物，Molson Hart 將之比為 30 年前實體書店拒絕開網路商店。Daniel Vassallo 轉引並表示：若不懂 Amazon 為何禁止 AI agent，因為 Amazon 基本上是一家廣告公司（7.8K likes、914 bookmarks）。",
+      "tags": [
+        "agentic-commerce",
+        "business-model",
+        "ad-revenue",
+        "platform-incentives"
+      ],
+      "url": "https://x.com/dvassallo/status/2126748739905949752",
+      "source": "X",
+      "sourceUrl": "https://x.com/dvassallo/status/2126748739905949752",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "quotable",
+      "title": "Shreyas Doshi：Pricing is always a work in progress.",
+      "summary": "Shreyas Doshi 表示 founder 常說必須把定價做對，但他們崇拜的每家公司（包括估值破 100B 美元的）都不認為自己已經有正確定價；定價永遠是進行中的工作。",
+      "tags": [
+        "pricing",
+        "iteration"
+      ],
+      "url": "https://x.com/shreyas/status/2126733688599970303",
+      "source": "X",
+      "sourceUrl": "https://x.com/shreyas/status/2126733688599970303",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-11-30T03:31:39+08:00",
-  "updatedAt": "2026-11-30T03:31:39+08:00"
+  "lastUpdated": "2026-11-30T03:35:27+08:00",
+  "updatedAt": "2026-11-30T03:35:27+08:00"
 }
