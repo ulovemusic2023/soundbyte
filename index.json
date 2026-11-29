@@ -132174,6 +132174,250 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261130-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "rising-fast",
+      "title": "hovocope135-tech/DSH-projects",
+      "summary": "建在 DeepSeek Harness（dsh）上的個人助理／多專案工作台，核心主張很鮮明：「管理多 agent 是偽命題，真正要管的只有 context」——只有任務可拆且子任務無順序依賴時才值得平行開 agent，否則協調成本和錯誤放大會吃掉收益；每次執行都維護一份 Goal/Loop 文件（目標、完成標準、進度）來防長任務目標漂移；coordinator 依任務決定用哪個 model、載哪些 Skills、開哪些權限，runtime 與 context 解耦。另接 screenpipe 收集本機各管道資訊。介面目前只有中文，需 Node 24+。",
+      "tags": [
+        "context management",
+        "multi-agent",
+        "agent permissions",
+        "deepseek harness"
+      ],
+      "url": "https://github.com/hovocope135-tech/DSH-projects",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/claude-code",
+      "stars": 566,
+      "createdDate": "2026-11-17",
+      "license": "MIT"
+    },
+    {
+      "id": "20261130-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "rising-fast",
+      "title": "fahniazz/claude-shorts-skills",
+      "summary": "四個 Claude Code skills，在自己電腦上做直式短影音（Shorts／TikTok／Reels）：3D 卡通故事短片（cartoon-3d-short：腳本公式、旁白、分鏡、運鏡、混音到 QA review agents 一條龍）、逐字對齊字幕（綠幕或 ProRes 4444 alpha 給 After Effects）、Minecraft 腳本與故事影片。畫面全由 three.js 在 Remotion 裡 render，不用 AI 影片生成；minecraft-story 還用 PreToolUse hook 強制 per-agent 檔案所有權。目前只在 macOS（Apple Silicon）測過——和你的 claude-reels 路線很近，可以參考它的 skill 拆法。",
+      "tags": [
+        "claude code",
+        "agent skills",
+        "remotion",
+        "video",
+        "creator tools"
+      ],
+      "url": "https://github.com/fahniazz/claude-shorts-skills",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/claude-code",
+      "stars": 412,
+      "createdDate": "2026-11-18",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "20261130-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "worth-trying",
+      "title": "op7418/guizang-magi2-skill",
+      "summary": "歸藏的新 Agent Skill（支援 Antigravity／Claude Code／Codex），把 LibTV 上的 MAGI-2 影片模型和 coding agent 雙向串起來：Video to Code——先花幾毛錢生成轉場參考影片和透明底貼紙，讓 agent 照著寫一鏡到底的滾動互動官網；Code to Video——先用程式做靜音 2D 動作灰盒鎖定走位與頓點，再交 MAGI-2 重繪成片，解決文字抽卡改不準動作的問題。內建 MAGI-2 提示詞優化與 LibTV MCP 修復。",
+      "tags": [
+        "agent skills",
+        "ai video",
+        "claude code",
+        "mcp"
+      ],
+      "url": "https://github.com/op7418/guizang-magi2-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/ai-agent",
+      "stars": 93,
+      "createdDate": "2026-11-25",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261130-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "worth-trying",
+      "title": "SashaMIT/24-7-ai-orchestrator",
+      "summary": "一份「24/7 混合 AI lab」藍圖：一個 Claude Code session 全天當 lead engineer，把 build、第一輪 review、另一家族 AI 的第二輪 review、設計等工作分派成 slot，由雲端前沿模型或你自己機器上的本地模型（ssh 或 OpenAI-compatible API）填；完整 test suite 一律在本地跑，兩輪 review 加本地測試都過才 merge，重要決定從手機核准。作者範例是 Mac Studio＋DGX Spark，但 README 明說一台 NVIDIA 遊戲 PC 也適用——對照你的 5070 Ti 和 Sub／Gain／Luv 分工很有參考價值。附 7 頁簡易版和進階版 PDF。",
+      "tags": [
+        "claude code",
+        "multi-agent",
+        "local llm",
+        "orchestration",
+        "human approval"
+      ],
+      "url": "https://github.com/SashaMIT/24-7-ai-orchestrator",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/local-llm",
+      "stars": 71,
+      "createdDate": "2026-11-28",
+      "license": "MIT"
+    },
+    {
+      "id": "20261130-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "on-the-radar",
+      "title": "openinterpreter/openinterpreter",
+      "summary": "老牌 Open Interpreter 已整個改版成 OpenAI Codex 的 fork，主打「為低成本模型模擬最適合的 agent harness」：`/harness` 可切換 native、claude-code、kimi-code、qwen-code、deepseek-tui、swe-agent 等 harness；支援 ACP 編輯器、相容 Codex SDK，README 寫已用 Rust 重做 Kimi Code harness 對應 Kimi K3。本週出現在 coding-agent star-surge 查詢（7 天內有 push）；「同一個模型換 harness 表現差多少」正是 agent 系統設計的好實驗場。",
+      "tags": [
+        "coding agent",
+        "agent harness",
+        "acp",
+        "open models"
+      ],
+      "url": "https://github.com/openinterpreter/openinterpreter",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://github.com/topics/coding-agent",
+      "stars": 68998,
+      "createdDate": "2023-07-14",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261130-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "on-the-radar",
+      "title": "bojieli/ai-agent-book",
+      "summary": "李博杰《深入理解 AI Agent：設計原理與工程實踐》開源主倉庫：圍繞「Agent = LLM + 上下文 + 工具」用 10 章從原理講到工程實戰，全書正文、配圖和 111 個配套實驗全部開源，提供 PDF／EPUB 和線上閱讀，有含繁體中文（台灣）在內的多語翻譯。同作者的 ai-infra-book 之前上過 AI Infra radar；這本正對你研究的 context、記憶、工具整合主題，可當系統性參考。",
+      "tags": [
+        "ai agent",
+        "context engineering",
+        "agent design",
+        "book"
+      ],
+      "url": "https://github.com/bojieli/ai-agent-book",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://github.com/topics/ai-agent",
+      "stars": 60236,
+      "createdDate": "2025-09-09",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261130-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "on-the-radar",
+      "title": "zhayujie/CowAgent",
+      "summary": "開源個人 AI 助理兼 Agent Harness（多模型、多通道、multi-agent），本週持續更新。值得看的是記憶設計：三層架構（context → daily → core）、自動「Deep Dream」蒸餾、keyword + vector 混合檢索；還會把知識整理成 Markdown wiki 和知識圖譜，並以 Self-Evolution 自動回顧對話來改進 skills、追蹤未完成任務。可 24/7 跑在自己電腦或伺服器，從 web 和各大 IM 存取。",
+      "tags": [
+        "agent memory",
+        "multi-agent",
+        "agent harness",
+        "self-evolution"
+      ],
+      "url": "https://github.com/zhayujie/CowAgent",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://github.com/topics/ai-agent",
+      "stars": 48134,
+      "createdDate": "2022-08-07",
+      "license": "MIT"
+    },
+    {
+      "id": "20261130-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "on-the-radar",
+      "title": "Pippin",
+      "summary": "Show HN（47 points）：讓 agent 用手機找你的「共享房間」。在專案資料夾跑 `npx -y pippin-chat` 開房、掃 QR code，agent 就能在長任務完成或需要你核准時傳訊息到手機，你直接回覆；端對端加密，relay 只看得到密文，免費、不用帳號。網站本身就是寫給 agent 讀的協定說明（何時主動提議、未經同意不連線）——human-in-the-loop 核准設計的輕量範例。",
+      "tags": [
+        "human in the loop",
+        "agent notifications",
+        "e2e encryption",
+        "show hn"
+      ],
+      "url": "https://pippin.chat",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50680411"
+    },
+    {
+      "id": "20261130-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "product-hunt",
+      "title": "Skillland",
+      "summary": "替 Claude Code／Codex／Cursor 最常被安裝的 4,462 個 agent skills（SKILL.md）打分數：每個 skill 有等級和四面向報告（specification、description、structure、security）。也能免費貼上自己的 SKILL.md 跑 58 條規則（每條引用 Agent Skills spec 或官方文件），並有 GitHub Action 和開源 npm CLI 放進 CI，另有 description checker、context budget 和安全掃描。11/29 PH 日榜 #3。",
+      "tags": [
+        "agent skills",
+        "skill.md",
+        "linting",
+        "security"
+      ],
+      "url": "https://skillland.io",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/29"
+    },
+    {
+      "id": "20261130-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "rising-fast",
+      "title": "alesha-pro/llm.asm",
+      "summary": "過去 14 天新 repo 裡排除遊戲移植和灌星工具後的最熱專案（建立 5 天 3.6k⭐、550 forks）。純 x86-64 NASM、零 libc：15 KB 的 Qwen3-0.6B 推論 static ELF（README 測 CPU decode 比 llama.cpp 快 18–36%、PyTorch parity 64/64）、25 KB 可開機 bare-metal OS、34 KB Mini-GPT trainer＋Braille TUI，還有 Ring -1 hypervisor 和 eBPF LSM 版本。實用性有限，但對理解 LLM 推論的最小必要元件很有教育意義。",
+      "tags": [
+        "llm inference",
+        "assembly",
+        "bare metal",
+        "qwen3"
+      ],
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/search?q=created%3A%3E2026-11-16+stars%3A%3E50&type=repositories&s=stars",
+      "stars": 3601,
+      "createdDate": "2026-11-25",
+      "license": "MIT"
+    },
+    {
+      "id": "20261130-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "on-the-radar",
+      "title": "hieunc229/mailflare",
+      "summary": "本週 GitHub TypeScript trending（+462⭐）：自架版 Google Workspace——custom domain 信箱、Calendar、Booking、Drive，加上內建 AI agents（搜信、擬回覆、管行程），也能透過 MCP 接其他 AI 工具。可部署在 Cloudflare Workers、單一 Docker container 或 Vercel，DB 支援 D1／Postgres／SQLite 等，能從 Gmail Takeout 匯入。",
+      "tags": [
+        "self-hosted",
+        "email",
+        "mcp",
+        "cloudflare workers"
+      ],
+      "url": "https://github.com/hieunc229/mailflare",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "stars": 8004,
+      "createdDate": "2026-05-26",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261130-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-11-30",
+      "cycle": "monday",
+      "priority": "product-hunt",
+      "title": "Voice Cursor",
+      "summary": "11/29 PH 日榜 #1：電腦語音介面，把口語轉成排版好的文字、可用語音編輯（選字後叫它改寫、縮短、翻譯），會學你的拼字修正；Action Mode（Beta）則是說出要做的事，它拆步驟在已連接的 app 裡執行並回報結果。官網列出支援 macOS／iOS／Android，可用在 Cursor、Claude Code、Slack、Gmail 等。",
+      "tags": [
+        "voice",
+        "dictation",
+        "computer use"
+      ],
+      "url": "https://voicecursor.ai",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/29"
     }
   ],
   "lastUpdated": "2026-11-30T03:35:27+08:00",
