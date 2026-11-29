@@ -131539,8 +131539,239 @@
       "url": "https://trydex.ai",
       "source": "Product Hunt",
       "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/28"
+    },
+    {
+      "id": "20261130-sw-001",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "微軟亞洲研究院 AGL-SKILL：沒給任何指引的 coding agent 直接拿去優化別的 agent，結果贏過所有已發表的 skill optimizer",
+      "summary": "論文 11/24 上 arXiv。作者讓 Claude Code（claude-opus-5）、Codex 和 GitHub Copilot CLI（gpt-5.6-sol）當 optimizer，只給 train split 和 $5–$25 預算，讓它們自己去改目標 agent（gpt-5.4-mini）的 prompt、code、tools 和 skills。五個 benchmark 全都進步：LiveMath 拿到 0.649（SkillOpt 是 0.328），ALFWorld 拿到 0.998。另外試了加 Agent Lightning skill、subagents、Git worktrees 等變體，沒有一個穩定贏過什麼都不加的版本。不過要注意，ALFWorld 幾乎每一輪都把 model 換成寫死的 deterministic controller，LiveMath 也有部分題目直接作答、不呼叫 model，所以分數高不代表 agent 本身變聰明了。重點是：給 agent 一個 metric，它就能自己調 skill；但 eval 要擋住它「把 model 拿掉」這條捷徑。",
+      "tags": [
+        "paradigm-shift",
+        "agent skills",
+        "multi-agent",
+        "eval",
+        "Claude Code",
+        "Codex"
+      ],
+      "url": "https://arxiv.org/abs/2611.31794",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.31794",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-002",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Google Antigravity 劃出 multi-agent 的計費和授權邊界：custom agent 每個 token 吃 4 倍 quota；個人方案不准讓 Claude Code／Codex 呼叫 agy（HN 505 分）",
+      "summary": "Issue #1890 回報：從 agy 1.5.17 開始，`agy acp --agent <custom-agent>` 每個 token 消耗的 Gemini weekly 和 5 小時 quota，剛好是 1.5.16 的 4.00 倍，預設 agent 則不變。協作者 yaoshengzhe 回覆這是刻意設計，不是 regression：`.agents/agents/*`、plugin agent 和它們的 subagent 都按 custom-agent 請求計費，費率比較高；想用標準費率就別加 `--agent`，把指示寫進 AGENTS.md／GEMINI.md 或 skills。另外，Google AI 論壇 11/16 有一則回覆（社群普遍當成官方說法引用）寫明：consumer 方案（Free/Plus/Pro/Ultra）上，把 agy（包括 `agy acp` 和 `agy -p`）包進 Codex 或 Claude Code，讓外部 agent 委派子任務，就算每一步都有人核准也不支援，可能觸發自動停權；其他 agent 要用 Gemini，請改用 AI Studio 或 Vertex AI 的 API key。到 11/29 還有人在追問 T3 Code 這類多 harness orchestrator 算不算。如果你在設計跨 harness 的委派：vendor 的訂閱 OAuth 越來越只限自家 harness 使用，跨 harness 要走 API key。",
+      "tags": [
+        "multi-agent",
+        "ACP",
+        "permission boundaries",
+        "subagents",
+        "Antigravity",
+        "quota"
+      ],
+      "url": "https://discuss.ai.google.dev/t/tos-clarification-is-human-supervised-codex-to-antigravity-acp-delegation-permitted/200697",
+      "source": "GitHub（google-antigravity/antigravity-cli #1890）",
+      "sourceUrl": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-003",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Gemini CLI 的 A2A server 原本用寫死的 valid-token／admin:password 驗證，有幾個 route 甚至完全沒驗證；已 merge 修正",
+      "summary": "PR #30420（11/23 merge，nightly 0.71.0-nightly.20261124 已包含）把 `@google/gemini-cli-a2a-server` 原本的 placeholder 驗證，換成從 `GEMINI_IPC_SECRET` 或 `CODER_AGENT_AUTH_TOKEN` 讀取的 bearer token（用 timingSafeEqual 比對），沒設 token 的話所有請求都回 500。另外要求 Host／Origin 必須是 loopback，用來擋 DNS rebinding；`createTask()` 不再相信 client 傳來的 `isTrusted`；restore 指令也擋掉 path traversal。驗證 middleware 掛在所有 route 前面。同期的 issue #30447 指出 `/tasks`、`/executeCommand`、`/listCommands` 是在 auth 之後才掛上去的，根本不經過驗證，本機任何程序（或瀏覽器透過 DNS rebinding）都能叫它跑 LLM 指令、寫檔案。這是 behavior change：升級後 client 每個請求都要帶 token。",
+      "tags": [
+        "A2A",
+        "permission boundaries",
+        "agent security",
+        "Gemini CLI",
+        "DNS rebinding"
+      ],
+      "url": "https://github.com/google-gemini/gemini-cli/issues/30447",
+      "source": "GitHub（google-gemini/gemini-cli #30420）",
+      "sourceUrl": "https://github.com/google-gemini/gemini-cli/pull/30420",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-004",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Character.AI 破產拍賣：2,100 萬個帳號的私人對話，連同用使用者資料訓練的模型都是拍賣標的，12/1 開拍（HN 73 分）",
+      "summary": "朝鮮日報引述 Bloomberg 和 TechCrunch：Delaware 破產法院 11/24 核准了 Octave Advisors 以 $10M 標購 Character.AI 業務資產（包含使用者資料）的出價，拍賣在 12/1 舉行。標的有超過 2,100 萬個美國帳號的對話紀錄（其中 210 萬個以上是未成年人），還有用使用者資料訓練的模型和 IP 位址。Character.AI 以前說過不賣個資，但 ToS 裡有「公司出售時可以轉移資產」的例外條款。42 位州檢察長反對這次出售。做 agent memory 的人要注意：長期記憶也是負債，保留期限、刪除機制、公司被收購或破產時資料怎麼處理，都應該是設計的一部分。",
+      "tags": [
+        "agent memory",
+        "data retention",
+        "privacy"
+      ],
+      "url": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
+      "source": "The Chosun Ilbo",
+      "sourceUrl": "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-005",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Pinecone 開源 pg_pinecone：在現有的 pgvector 欄位上直接建索引，搜尋過程中就套用 filter",
+      "summary": "InfoQ 11/29 報導（Pinecone 在 10/27 發布）。Apache 2.0 授權，不需要 Pinecone 帳號；索引用 IVF 加 RaBitQ，壓縮到大約每維 1 bit。filter 在搜尋過程中就套用，不像 pgvector 的 HNSW 先抓近鄰再過濾，遇到篩選很窄的 query 會漏結果。根據 Pinecone 自己的 benchmark：符合條件的資料佔 10% 時，recall 1.000、12.3 ms；HNSW 加 iterative scan 最好只到 0.920、5.9 ms。100 萬筆 768 維向量，index 是 136 MB，pgvector HNSW（half-precision）則是 2 GB。這些數字還沒有獨立驗證。做 multi-tenant agent memory 或 RAG 的人可以試試。",
+      "tags": [
+        "pgvector",
+        "vector database",
+        "postgresql",
+        "RAG"
+      ],
+      "url": "https://github.com/pinecone-io/pg_pinecone",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-006",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "「用 Gemini 會被封整個 Google 帳號？」週末最大風暴：Gergely Orosz、Steve Yegge 公開說不敢再用 Antigravity 和 Google model，Logan Kilpatrick 出面滅火（HN 530 分）",
+      "summary": "起點是 @itsnoahd 11/28 貼出 Google 帳號被停用的截圖。畫面上的理由是「這個帳號被用來和多個其他帳號一起違反 Google 政策，可能是程式或 bot 建立的」。那則推文約 324 萬次觀看，HN 討論串 530 分、333 則留言。Gergely 說看到別人被封之後，他絕對不會用 Antigravity 或 T3 Code 接 Google model（約 4.5K 讚）；Yegge 說至少四到六個月不會考慮 Google model。Logan 的回應是：用 Antigravity 不會讓 Google 帳號被封，Noah 的帳號問題「和測試 model 無關」，也說會把規則講得更清楚。Google 沒有公開說明停權的確切原因。實際建議：重要的 Gmail／Workspace 帳號和拿來實驗的 AI 訂閱帳號分開。",
+      "tags": [
+        "Gemini",
+        "Antigravity",
+        "account risk",
+        "vendor lock-in"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50687973",
+      "source": "X",
+      "sourceUrl": "https://x.com/itsnoahd/status/2126815531189596363",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-007",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "〈The importance of understanding what the fuck is going on〉：寫給工程師，別把看不懂的 bug 直接丟給 Claude（HN 519 分、391 則留言）",
+      "summary": "Joshua Barretto 11/28 的文章。他帶 junior 工程師一起啃一個缺文件的大型舊 codebase，心得是：programmer 和 engineer 的差別，在於遇到意料之外的狀況時怎麼反應。「Give it to Claude」是 siren call，他勸 junior 替自己爭取學習的空間，因為「你老闆的利益和你的職涯已經分道揚鑣了」。文章最後講一位資深同事只靠一行 kernel log，就追到 dynamic linker 的 bug。作者在留言區抱怨，HN 上最高票的留言大多誤解了他的意思。",
+      "tags": [
+        "AI-assisted coding",
+        "engineering culture",
+        "debugging"
+      ],
+      "url": "https://blog.jsbarretto.com/post/understanding",
+      "source": "Joshua Barretto's blog",
+      "sourceUrl": "https://blog.jsbarretto.com/post/understanding",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-008",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "TrojanMaxxing：叫 agent 直接改 VLM 的權重就能植入 backdoor，完全不用訓練（HN 112 分）",
+      "summary": "11/20 的 arXiv 論文。作者用 Claude Opus 5.5 和 Mythos 5.2 agent，把植入 backdoor 當成 weight-space programming 任務：agent 檢查權重、做精準修改，並一起設計出肉眼很難察覺的視覺 trigger。攻擊成功率在 content moderation 是 93%–100%，OCR 是 78%–100%，正常輸入的準確度維持不變。作者的結論是：不用訓練也能植入 backdoor，只要「叫 agent 去做」就行。如果你會用社群 fine-tune 或 open-weight 模型，驗證模型來源變得更重要。",
+      "tags": [
+        "weight-space programming",
+        "model supply chain",
+        "backdoor",
+        "agent capability"
+      ],
+      "url": "https://arxiv.org/abs/2611.27425",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.27425",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-009",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Gmail 2027 年 1 月起取消第三方地址的「Send as」，Gmailify 和 POP 收信也一起停（HN 558 分）",
+      "summary": "Google 說明頁寫得很清楚：2027 年 1 月起，Gmail 網頁版和 App 都不能再用第三方 email 地址寄信；Gmail 之間的 alias 和 Google Workspace 的 Send as 不受影響。Gmailify 和用 POP 收其他信箱的功能也會一起停掉。EmailFast 11/27 的文章指出，用 Cloudflare Email Routing 把自有網域轉進 Gmail、再用 Send as 回信的人會直接受影響；轉寄進 Gmail 本身還是能用。替代方案包括改用 Cloudflare Email Sending 的 SMTP（需要 Workers Paid，$5/月），或把網域搬到有提供信箱的服務。用自有網域收發信的人，該盤點一下設定了。",
+      "tags": [
+        "Gmail",
+        "email",
+        "Cloudflare"
+      ],
+      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+      "source": "Google Gmail Help",
+      "sourceUrl": "https://support.google.com/mail/answer/17101213",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-010",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "HN 開始自動 kill AI 生成的留言：dang 提醒「連潤稿都不要用 LLM」",
+      "summary": "一則 Tell HN（37 分、46 則留言）。作者 nathan_f77 發了 Show HN 之後，用 AI 幫忙擬回覆，結果留言被判定是 genai，立刻被 kill，別人完全看不到。他轉述 dang 寄給使用者的提醒：發到 HN 的文字全部要自己寫，「not even a tiny bit, including to edit or spruce it up」。HN guidelines 本來就寫著「Please don't put generated text in HN posts」。如果要在 HN 推自己的作品，這點要特別注意。",
+      "tags": [
+        "Hacker News",
+        "community norms",
+        "genai"
+      ],
+      "url": "https://news.ycombinator.com/newsguidelines.html",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50685061",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261130-sw-011",
+      "radar": "software-dev",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Peat：fork 出 Neon 的 serverless Postgres，跟上 Postgres 18／19，再加上 Kubernetes operator（Show HN 86 分）",
+      "summary": "README 說 Neon 的開源 repo 從 2025 年起就沒再跟進新版 Postgres，所以 Peat 接手維護。保留 scale-to-zero、copy-on-write 的即時 branch、7 天內任意時間點還原和 read replica，另外加上 control plane 和 Kubernetes operator，宣告一個 Platform 物件就能裝好整套。他們實測過 CloudNativePG 加 ZFS 的做法，開一個 branch 要 16 秒，Neon 架構不到 3 秒。目前是 Alpha，已經跑在 Zabaca 自己的 production 資料庫上，授權是 Apache 2.0。",
+      "tags": [
+        "postgresql",
+        "serverless",
+        "kubernetes"
+      ],
+      "url": "https://github.com/Zabaca/peat",
+      "source": "GitHub（Zabaca/peat）",
+      "sourceUrl": "https://github.com/Zabaca/peat",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-11-29T04:01:39+08:00",
-  "updatedAt": "2026-11-29T04:01:39+08:00"
+  "lastUpdated": "2026-11-30T03:16:25+08:00",
+  "updatedAt": "2026-11-30T03:16:25+08:00"
 }
