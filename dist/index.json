@@ -131770,8 +131770,244 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261130-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Sophon-Realtime 接上 LiveKit／Pipecat：自架 full-duplex 語音模型當 agent 的聲音，4B 也能單卡 fine-tune",
+      "summary": "11/29 晚間（Taipei）加入 LiveKit Agents 和 Pipecat 整合：自架的 Sophon-Realtime 可走 OpenAI Realtime protocol（支援 function calling）或 GPT-Live protocol（client delegation：語音負責講、後端負責做事），新的 `livekit-plugins-sophon`，官方量測框架只多約 0.05 s。另外公布 4B 用 ms-swift 單卡（約 12GB）fine-tune 再 CPU merge 的流程。注意：4B builds 不支援 tool calling，要 tool／Live delegation 得用 32B。1.6.3 重測（H100）：Flash 首段音訊約 0.22 s。",
+      "tags": [
+        "tts_speech",
+        "full-duplex voice",
+        "voice cloning",
+        "tool integrations",
+        "OpenAI Realtime protocol"
+      ],
+      "url": "https://github.com/adventists-ai/sophon-realtime",
+      "source": "X (@BKJinAI) / GitHub",
+      "sourceUrl": "https://github.com/adventists-ai/sophon-realtime/blob/main/docs/frameworks.md",
+      "price": null,
+      "vram": "16GB 跑不動推論：4B 最小官方配置是 24GB 卡（約用 21GB），32B 要 80GB；fine-tune 4B 約 12GB",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261130-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "LocalAI v5.1.0：llama.cpp 多 slot 共用 KV cache、web chat 加 incognito（memory-off／zero-retention）、P2P 改成一機一 invite 可單獨 revoke",
+      "summary": "多 slot 時 llama.cpp backend 預設共用 KV cache，放不下的 request 排隊，長 prompt 分塊處理，不會卡住正在生成的 chat。Incognito：memory-off 不讀寫長期記憶，zero-retention 連對話都不保存（仍記 usage counters）；admin 可關掉或限制等級，但只管 web session，不涵蓋 API-key 請求、worker logs 和暫存檔。P2P 換成 libp2p，每台機器各自配對、可單獨撤銷。升級注意：舊 shared-token P2P 設定要移除重配，`POST /api/models/config/{id}` 改回 410 Gone。另有實驗性 Colibri backend（dense weights 放 RAM、experts 從磁碟讀，速度可能只有每秒幾 token）。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "kv-cache",
+        "agent memory",
+        "permission boundaries"
+      ],
+      "url": "https://github.com/mudler/LocalAI",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/mudler/LocalAI/releases/tag/v5.1.0",
+      "price": null,
+      "vram": "16GB 可跑（runtime 本身；看搭配的模型）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261130-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "MiniCPM5-15B-A2.5B MoE：llama.cpp（b12847）和 vLLM 同一天合併支援，但權重還沒公開",
+      "summary": "llama.cpp #32644 加入 GGUF 推論（gated GQA、routed／shared experts，可接既有的 DSpark speculative decoding），PR 作者在 H800 測過 BF16／Q8_0／Q4_K_M；vLLM #69127 支援 BF16 和 GPTQ INT4（W4A16）。vLLM PR 寫明測試時 checkpoint 尚未公開，Hugging Face 的 openbmb 底下目前也查不到 15B-A2.5B 權重，算是先鋪好路。15B 總參數、每 token 只開 2.5B，量化後很適合 16GB 卡。",
+      "tags": [
+        "llm_inference",
+        "MiniCPM5",
+        "MoE",
+        "GGUF",
+        "speculative decoding"
+      ],
+      "url": "https://github.com/vllm-project/vllm/pull/69127",
+      "source": "GitHub merged PRs",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/32644",
+      "price": null,
+      "vram": "BF16 估約 30GB；Q4_K_M 估約 9–10GB（依參數量推估，非官方數字）",
+      "license": "未公布（權重尚未釋出）"
+    },
+    {
+      "id": "20261130-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Letting Models Manage Their Own Context（arXiv，NVIDIA）：讓模型自己決定何時 compact，32K budget 下 GPT 6.1 分數幾乎變 3 倍",
+      "summary": "比較兩種 context 管理：harness 在 window 滿時自動 summarize，或給模型一個 context API 讓它自己決定何時、壓什麼。在 NVIDIA 開源 agent harness 上測文件研究和 ML engineering，budget 從 8K 到 512K。用得好的模型分數更高、input token 常常更少：GPT 6.1 在 32K 下 OfficeQA Pro v2 從 21% 到 56%，Kimi 最多少用 41% input token。但各模型 compact 的頻率和時機差很多，prompt 一改就會變。inference engine 若在編輯後重用沒變的 suffix KV cache，每個 request 的 prefill 運算最多省 15%，準確率沒有可量測的差異。",
+      "tags": [
+        "context compression",
+        "kv-cache",
+        "context length",
+        "agent harness"
+      ],
+      "url": "https://arxiv.org/abs/2611.34147",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.34147",
+      "price": null,
+      "vram": "N/A（研究）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261130-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Latent-in-the-Middle（arXiv）：multi-agent 之間直接傳 KV cache，prompt injection 遵從率從 0.4% 拉到 44.2%",
+      "summary": "Cross-model KV cache transfer 讓 agent 共享內部表示、省掉重複 prefill，但目標模型吃進的是別人編碼的 context。作者提出 Chasm 框架，針對 source model、mapper、handoff 機制三個攻擊面：原本只遵從 0.4% prompt injection 的目標模型，經 mapper 轉過來後最高到 44.2%；jailbreak 光靠轉移，同家族成功率最多 +24.6 pp、zero-shot 攻擊最多 +69.2 pp，透過 mapper 做 white-box 優化可到 92.5%（同目標的一般 GCG 是 37.5%）。另提出輕量的 target-side cache guard 來修正轉入的 cache。跟 11/29 的 Plato's Key 是同一條線：latent 溝通等於繞過文字層的 permission boundary。",
+      "tags": [
+        "multi-agent",
+        "kv-cache",
+        "prompt injection",
+        "permission boundaries"
+      ],
+      "url": "https://arxiv.org/abs/2611.34278",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.34278",
+      "price": null,
+      "vram": "N/A（研究）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261130-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Norn（arXiv）：單張小 VRAM GPU 跑 offload 推論，依 context 長度切換 weight／KV cache 擺放，最快 16.8 倍",
+      "summary": "Offload 把 weights 和 KV cache 放到 host memory，能讓單張 GPU 跑放不下的模型，但現有方法擺放是固定的，KV cache 隨 decode 變大後就不再合適。Norn 先 offline profiling，在 sublayer 層級預算好多組執行計畫和切換點，decode 時隨 context 長度切換，不需要事先知道輸出長度；prefill 用 operator-major chunked prefill，避免重複搬 weights。Qwen3-14B 和 Qwen3-32B 在兩套單 GPU 系統上，端到端延遲比 Pipelined Sharding 最多快 16.8 倍，比知道輸入輸出長度的 oracle 版本也快 4.2 倍。摘要沒提到開源 code。",
+      "tags": [
+        "llm_inference",
+        "offloading",
+        "kv-cache",
+        "local inference"
+      ],
+      "url": "https://arxiv.org/abs/2611.32295",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.32295",
+      "price": null,
+      "vram": "方法本身針對單張記憶體受限 GPU（論文沒有列 16GB 的數字）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261130-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "DMC-5（arXiv）：大模型負責壓縮完整歷史、小 agent 模型只看精簡視圖，agent input 少 38.5–57%",
+      "summary": "Long-horizon agent 每一步都要重餵越來越長的 trajectory。DMC-5 把工作拆給兩個模型：通用壓縮模型維護 append-only 的完整歷史（Canonical View），可以重用穩定的 prefix 而不是反覆重寫摘要；專門的 agent 模型只看最近互動加精簡的 Decision View。另用 YAMATO 在有損壓縮時保留 tool 執行需要的關鍵資訊。AppWorld、OfficeBench、8-objective QA 上，agent 模型 input 減少 38.5–57.0%、端到端成本降 14.5–28.0%，壓縮模型 cache 命中率 78–85%，任務表現還比不壓縮高 1.0–5.8%。",
+      "tags": [
+        "context compression",
+        "multi-agent",
+        "prefix caching",
+        "tool integrations"
+      ],
+      "url": "https://arxiv.org/abs/2611.30412",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.30412",
+      "price": null,
+      "vram": "N/A（研究）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261130-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Leto（arXiv）：agent memory 該看「對下一個回答有沒有用」而不是「記得準不準」，PrefEval 高出 16.3 pp",
+      "summary": "作者主張現有 memory 系統用「對過去對話的保真度」來評估是錯的目標，改把 memory 當成預測問題。做法：memory indexing 保留回到原始對話細節的路徑；request 進來時用 memory replay 預先補上 request 沒明說但需要的 context；再用回答結果形成 utility loop 修正之後的選擇。和 6 個 memory 系統在 5 個 benchmark 比：PrefEval 準確率比最強對手高 16.3 pp、PERMA 任務完成率高 3.1 點，MemoryArena 整體最好且 chain 越深差距越大；long-context 理解和直接檢索原始歷史差不多，但提供的 context token 更少。",
+      "tags": [
+        "agent memory",
+        "rag",
+        "retrieval",
+        "memory management"
+      ],
+      "url": "https://arxiv.org/abs/2611.33005",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.33005",
+      "price": null,
+      "vram": "N/A（研究）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261130-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "FORGETMENOT（arXiv）：稽核 5 個商用 AI agent 的長期記憶，刪除後 5 個都還會洩漏",
+      "summary": "約 3,800 個 multi-turn session、約 6M token，測 5 個熱門 AI agent 的 memory 儲存、揭露、透明度和刪除控制。發現 agent 會存人口統計、健康等敏感屬性，而使用者看得到的 memory 和實際儲存的落差平均約 20%；作者的 stealth memory injection 讓 Copilot 和 Claude 存下的個人屬性分別多 25% 和 15%；5 個 agent 刪除後都有非零的殘留洩漏（包含健康、自傷相關）；把 memory 洩漏給第三方 email 收件人的 PoC 中，Gemini 洩漏率 31.9%。做 memory 系統時，刪除與權限要當成一等公民設計。",
+      "tags": [
+        "agent memory",
+        "privacy",
+        "permission boundaries",
+        "memory deletion"
+      ],
+      "url": "https://arxiv.org/abs/2611.29804",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.29804",
+      "price": null,
+      "vram": "N/A（研究）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261130-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "vLLM 合併 Octave KV 的 RDNA4 支援：同樣的 KV 記憶體預算，KV 容量是 FP8 的 2.0–2.49 倍（PR 42 則討論）",
+      "summary": "#67844 把 Octave KV cache 格式帶到 Radeon RDNA4（gfx1200／gfx1201），提供 dense attention 和 Qwen sparse attention 的原生 HIP kernel，用 `--attention-backend ROCM_OCTAVE --kv-cache-dtype octave_k3v4` 開啟。K3V4 每 token、每個 KV head 只要 248 bytes（BF16 1,024、FP8 512）。兩張 Radeon AI PRO R9700 跑 Qwen3.8-27B-FP8、每卡 10 GiB KV：KV 容量是 segmented FP8 的 2.0–2.49 倍，throughput 高 3.3–3.9%，平均 TTFT 低 6.0–8.5%。PR 也寫明兩題 GSM8K 的差距不代表準確率提升。目前只有 ROCm 路徑，NVIDIA 卡用不到。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "vLLM",
+        "ROCm",
+        "quantization"
+      ],
+      "url": "https://github.com/vllm-project/vllm",
+      "source": "GitHub merged PRs",
+      "sourceUrl": "https://github.com/vllm-project/vllm/pull/67844",
+      "price": null,
+      "vram": "N/A（AMD RDNA4 專用；RTX 5070 Ti 不適用）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261130-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-11-30",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "〈FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have〉：用低精度 GEMM 模擬 FP64，B300 上最快 83 倍（HN 198 分）",
+      "summary": "Pratyai Mazumder、Alexandru Calotoiu、Torsten Hoefler 把 Ozaki scheme II 一類「用 INT8／FP8／FP4 GEMM 加上模數運算模擬 FP64 矩陣乘法」的方法統一成組合最佳化問題，找出需要最少低精度 GEMM 的組合，並推導 GEMM 數量的下界。結果包括第一個 FP6 方案、比既有方案更少 GEMM 的 FP8 方案，以及在特定模數範圍內 GEMM 數最少的 FP4 方案。在三款 Blackwell GPU 上，INT8／FP8／FP4 方案都比原生 FP64 快，B300 最高 83 倍。論文 9/29 上 arXiv，這兩天才衝上 HN。對 FP64 很弱的消費級卡來說，這是值得追的方向。",
+      "tags": [
+        "infra_runtime",
+        "cuda",
+        "FP8",
+        "FP4",
+        "INT8"
+      ],
+      "url": "https://arxiv.org/abs/2609.37693",
+      "source": "Hacker News / arXiv",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50685643",
+      "price": null,
+      "vram": "N/A（研究；GEMM 數值方法）",
+      "license": "N/A"
     }
   ],
-  "lastUpdated": "2026-11-30T03:16:25+08:00",
-  "updatedAt": "2026-11-30T03:16:25+08:00"
+  "lastUpdated": "2026-11-30T03:31:39+08:00",
+  "updatedAt": "2026-11-30T03:31:39+08:00"
 }
