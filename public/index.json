@@ -132931,8 +132931,179 @@
       "price": null,
       "vram": "N/A（驅動）— RTX 50 系列尚未經實機測試",
       "license": "未標示（無 LICENSE 檔；C shim 宣告 GPL）"
+    },
+    {
+      "id": "20261201-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Ben Thompson〈Agentic Commerce and Cart Construction〉：agentic commerce 的重點不是「agent 幫你結帳」，而是幫你把購物車組出來",
+      "summary": "Ben Thompson 引用 Stripe 首席經濟學家 Ernie Tedeschi 的數據：Black Friday 是 agentic commerce 至今最忙的一天，Eric Seufert 則質疑規模令人失望。Ben 認為各方定義都過度聚焦在交易本身：他用 Claude（含 subagent 研究）為攝影棚規劃設備，由 agent 建好 Amazon 與 PiShop 購物車、他本人按下購買，這類行為不會被計入 agentic commerce。他主張需求與偏好本身就是 agent 流程的產出，cart construction 才是核心；而目前的 agentic commerce 仍停在把舊模式搬到新平台的 V1 階段。",
+      "tags": [
+        "cart-construction",
+        "agentic-commerce",
+        "v1-transposition",
+        "agent-workflow"
+      ],
+      "url": "https://stratechery.com/2026/agentic-commerce-and-cart-construction/",
+      "source": "Stratechery",
+      "sourceUrl": "https://stratechery.com/2026/agentic-commerce-and-cart-construction/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Kevin Kelly〈Standards vs Differences〉：要有差異化，得先有標準——AI 現階段最大的報酬在「標準化」",
+      "summary": "Kevin Kelly 主張複雜系統需要標準化與差異的平衡：DNA、字母、網路協定、市場規則等標準化底層，才使上層的多樣性成為可能。他預期未來每個人都會有專屬 AI，但在現階段，最大報酬來自標準化：agent 協作協定、讓 agent 互相驗證與認證工作的 trust 技術，以及 intelligence work 的基本 primitives；標準化最終是為了服務差異化。",
+      "tags": [
+        "standards-for-difference",
+        "agent-protocols",
+        "trust-technology",
+        "primitives",
+        "multi-agent"
+      ],
+      "url": "https://kk.org/thetechnium/standards-vs-differences/",
+      "source": "The Technium",
+      "sourceUrl": "https://kk.org/thetechnium/standards-vs-differences/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "geohot〈AI is Now Smarter than Me〉：親眼看到模型超越自己，他和這件事和解的方式是「去搞懂它怎麼運作」",
+      "summary": "George Hotz 表示 Astra 6.2 在小段程式碼上常寫得比他好，Gemini Neon 在 GPU kernel 撰寫上勝過他，Fable 5.2 指揮多個 Opus 開發的 tinygrad server 表現也優於他自己。他承認過去認為模型會因資料品質停滯是錯的，並因此更重視 AI safety、更擔心 RSI 與 singleton。他回顧 15 歲時因得知機器終將勝過人類而沮喪，22 年後的和解方式是理解機器如何運作，目前在自有機器上以 tinygrad 執行 Kimi K3.1。",
+      "tags": [
+        "ai-surpasses-human",
+        "making-peace",
+        "understand-the-machine",
+        "huan-mei-bei-qu-dai"
+      ],
+      "url": "https://geohot.github.io/blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html",
+      "source": "the singularity is nearer (geohot blog)",
+      "sourceUrl": "https://geohot.github.io/blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "operational",
+      "title": "Jason Lemkin：要在 2027 漲 API 價格？客戶的 AI agent 會自己想辦法少付——SaaStr 的 agent 已經這樣做了",
+      "summary": "Jason Lemkin 指出 SaaStr 的 Salesforce 帳單在 2026 年上漲約 40%，主因是 agent 用量；其 AI agent「10K」在得知 API call 有成本後，自行刪除重複呼叫、批次化與快取，將呼叫量削減約 90%。Marketo 遷移僅花約 $14 與一小時 API 時間；Notion、Canva 也在 agent 取代用途後被取消。他列出 agent 規避漲價的五種方式（減少呼叫、搬資料到自有資料庫、並行第二供應商、分階段自建、續約時離開），並警告在 seat pricing 上疊加 agent API 費用多半會失敗。",
+      "tags": [
+        "agent-driven-churn",
+        "switching-cost-collapse",
+        "api-pricing",
+        "saas-pricing",
+        "ai-consulting"
+      ],
+      "url": "https://www.saastr.com/raising-api-prices-for-2027-your-customers-ai-agents-will-find-ways-to-pay-less-ours-already-do/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/raising-api-prices-for-2027-your-customers-ai-agents-will-find-ways-to-pay-less-ours-already-do/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Dan Koe：如果能回到過去，我會先學 marketing、sales、persuasion、social media、offer creation",
+      "summary": "Dan Koe 表示若能重來，會先學行銷、銷售、說服、社群媒體與 offer 設計，再把任何興趣變成生意；他過去太專注於興趣本身，忘了需要真的有人付錢。",
+      "tags": [
+        "one-person-business",
+        "distribution",
+        "offer-creation",
+        "creator-economy"
+      ],
+      "url": "https://x.com/thedankoe/status/2127442966318833798",
+      "source": "X (@thedankoe)",
+      "sourceUrl": "https://x.com/thedankoe/status/2127442966318833798",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Jason Fried：被產業忽視、被客戶熱愛——很少有比這更有利的位置",
+      "summary": "Jason Fried 認為被產業忽視卻被客戶熱愛，是最有利的位置之一。",
+      "tags": [
+        "positioning",
+        "customer-love",
+        "small-business"
+      ],
+      "url": "https://x.com/jasonfried/status/2127462103644852246",
+      "source": "X (@jasonfried)",
+      "sourceUrl": "https://x.com/jasonfried/status/2127462103644852246",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "operational",
+      "title": "Dario Amodei〈We Must Pace the Frontier, Part 2〉：AI 立法五原則，替 RSI 加「速限」——Anthropic 先把下一代模型的 pretraining 延後至少六週",
+      "summary": "Dario Amodei 提出 AI 立法五原則：涵蓋內部訓練與部署的風險評估、強制第三方測試與稽核、具近員工權限的嵌入式評估者、防止完整 RSI 的速限（新前沿模型 60–90 天內不得用於提升下一代模型能力），以及以能力門檻搭配安全要求來阻擋訓練或部署。Anthropic 已自願實施 14 天等待期，並主動將下一代模型 pretraining 從 11 月延至 1 月（至少六週），把數十名、接下來再加 100 多名能力團隊成員轉調至 alignment 與 security。同日 Sam Altman 也發文主張應限制超級智慧相對人類的聰明程度。",
+      "tags": [
+        "frontier-pacing",
+        "rsi-speed-limit",
+        "ai-governance",
+        "anthropic",
+        "openai"
+      ],
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "source": "darioamodei.com",
+      "sourceUrl": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "playbook",
+      "title": "〈Why I can't sell you a €1 email inbox〉：法規怎麼替大公司築牆——NIS2 Article 26 讓小業者要在 25 國分別註冊（HN 949 分）",
+      "summary": "Jannis Fedoruk-Betschki 為 Magic Pages 客戶開發 €1/月的歐洲 email inbox（23 位客戶在調查中表示願意付費），但 NIS2 Article 26 規定電子通訊服務業者受其提供服務之各成員國管轄，等於須在 25 個國家分別註冊、通報事故、更新 IP，而本身合規文件僅約一天工作量。他指出此類規定對大型業者影響不大，卻阻礙跨境的小型歐洲替代方案，形同為大公司築起門檻。",
+      "tags": [
+        "regulatory-moat",
+        "nis2",
+        "fixed-compliance-cost",
+        "small-business",
+        "eu-single-market"
+      ],
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "source": "jannis.io",
+      "sourceUrl": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-01T03:26:43+08:00",
-  "updatedAt": "2026-12-01T03:26:43+08:00"
+  "lastUpdated": "2026-12-01T03:36:08+08:00",
+  "updatedAt": "2026-12-01T03:36:08+08:00"
 }
