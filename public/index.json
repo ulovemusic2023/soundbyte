@@ -132670,8 +132670,269 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261201-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Qwen-Audio-3.1-Live：全雙工語音當前台、可換的推理模型或自家 agent 當後台，邊講話邊跑 tool call（X 2,258 讚）",
+      "summary": "Qwen 11/30 傍晚（Taipei）發布的即時全雙工語音服務，採前後台分工：前台語音模型負責聽懂意圖、對話和 turn-taking，會即時修正插話和誤判停頓；後台可設定的 reasoning model 負責規劃和 tool invocation，任務在背景跑時前台繼續聊，再把進度和結果講出來。兩種協作模式：Client mode 由你的 app 管 context、叫自家 agent／workflow 再把結果回給前台；Responses mode 由服務自己叫後台模型。兩種都支援 function calling。只有 QwenCloud API（$0.00071／秒，約每小時 2.6 美元），沒有開放權重。對 agent 設計來說，「語音層和執行層分開」這種切法值得參考。",
+      "tags": [
+        "tts_speech",
+        "full-duplex voice",
+        "multi-agent",
+        "tool integrations",
+        "function calling"
+      ],
+      "url": "https://www.qwencloud.com/models/qwen-audio-3.1-live",
+      "source": "X (@Alibaba_Qwen) / QwenCloud",
+      "sourceUrl": "https://x.com/Alibaba_Qwen/status/2127335657353969688",
+      "price": null,
+      "vram": "cloud-only — 只有 API，沒有開放權重",
+      "license": "Proprietary（API）"
+    },
+    {
+      "id": "20261201-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "RightNow Duplex v0：把 Step-Audio R1.1 包成開源全雙工語音 agent，停話後中位數 1.0 秒出聲（Apache-2.0）",
+      "summary": "YC 的 RightNow AI 11/30 開源的全雙工外殼，底下用 StepFun 的 Step-Audio R1.1，模型本身不改。做法：靜音 240 ms 後直接問語音模型「講完了嗎」，只回一個 token，不另外加模型；回覆先靜音生成，使用者繼續講就撤回；推理時先講一句過場話填補沉默；使用者講 240 ms 就能打斷。官方 11/30 在 Big Bench Audio 100 題實測：首段音訊中位數 1.0 s、P90 1.3 s，文字答對 96／100（用 Whisper 轉錄回覆音訊算是 86／100），評分用自家 parser，不能直接和排行榜比。限制：這個延遲下一張 GPU 只能服務一通電話，兩路就有斷音。",
+      "tags": [
+        "tts_speech",
+        "full-duplex voice",
+        "turn-taking",
+        "voice agent",
+        "vLLM"
+      ],
+      "url": "https://huggingface.co/RightNowAI/duplex-v0",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/RightNowAI/duplex-v0",
+      "price": null,
+      "vram": "cloud-only — Step-Audio R1.1 約 33.5B 參數（BF16 約 67GB），官方是一通電話一張 GPU",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261201-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Hugging Face 的 Inkling-2-Mini-pi-adapted：在 pi harness 裡用 RL 訓的 LoRA，1 小時預算下 Terminal-Bench 2.1 從 44.2% 到 56.9%（X 1,421 讚）",
+      "summary": "接續 11/20 的 harness adapter 系列，這次是 Inkling-2-Mini 專給 pi coding agent（reasoning effort high）的 LoRA，用 TRL AsyncGRPO＋OpenEnv 在 harness 裡直接訓，獎勵解題成功，同時鼓勵少用 tool、少吐 token。每題 1 小時：Terminal-Bench 2.1 avg@3 從 44.2% 到 56.9%、pass@3 從 56.2% 到 70.8%，agent timeout 從 124 次降到 67 次（共 267 次）。兩邊都解得出來的題目，tool call 少 22–33%、輸出 token 少約 40%。但每題給 4 小時差距就不顯著（+3.0 ± 4.7）：它是讓模型更省，不是更強。另外釋出 UltraTerminals（2,597 個 RL 環境）。",
+      "tags": [
+        "llm_training",
+        "LoRA",
+        "harness adapter",
+        "agent harness",
+        "GGUF",
+        "tool integrations"
+      ],
+      "url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-GGUF",
+      "source": "X (@ClementDelangue) / Hugging Face",
+      "sourceUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+      "price": null,
+      "vram": "quantize-ok — LoRA GGUF 只有約 30MB，可以掛在 16GB 放得下的 Inkling 2 Mini 低 bit GGUF 上（例如 11/28 提到的 IQ3_S 11.43GB）；官方 Q8_0 合併版 27.8GB 放不下",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261201-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 11/30 合併：server 的 tool 指令改用 job 執行（timeout 會清掉子行程）、GGUF 拒收含 NUL 的 key、AMD HRX backend 實驗版",
+      "summary": "#33367：llama-server 內建的 exec_shell_command 以前只砍 shell，留下來的子行程會讓呼叫卡住（`sleep 30; echo done` 設 2 秒 timeout 還是等 30 秒，`npm run dev &` 永遠不返回）。現在 POSIX 用獨立 process group、Windows 用 Job Object，指令結束、逾時或 client 中止時整組砍掉；client 斷掉 /tools request 也能停止指令，agent loop 照樣繼續。#33355：拒收含 NUL byte 的 GGUF key 和 tensor 名稱，避免檔案藏 metadata 讓 model scanner 看到的值和 llama.cpp 實際讀到的不同，接續上週的惡意 GGUF 事件。#32700：新增 AMD HRX 實驗 backend（目前只跑 TinyStories-15M）。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "tool integrations",
+        "permission boundaries",
+        "GGUF security"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33355",
+      "source": "GitHub merged PRs",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/33367",
+      "price": null,
+      "vram": "local-ready — runtime 修正，跟模型大小無關",
+      "license": "MIT"
+    },
+    {
+      "id": "20261201-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "vLLM × Reflection Project Iris：用 350K 參數的 probe 讀 hidden states，在第一個 token 出來前擋下 cyber misuse（引擎 PR 還沒合併）",
+      "summary": "Reflection 11/30 開源 Iris：Iris Cyber Probe（ICP）只有 350K 參數，直接讀模型第 26 層 residual stream，逐 token 輸出風險分數，可以導向安全回答或直接停止生成；內部測試在 5% FPR 下抓到 93.1% 有害 agent session，誤擋良性 coding session 0.56%，全程監控只掉 0.8% throughput。另有 Iris Content Guard（28.7B／3.2B active 的對話分類器）和 Iris Safety Evaluations（15 個傷害類別）。vLLM 目前合併的是 Beam 1.0 recipe（#70814）；activation monitor 和 sidecar scorer 的引擎 PR（#70804–#70812）還沒合併，啟用 probe 時要固定寬度的 DFlash2，KV cache 也會改回 BF16。這等於把 guardrail 放進推論引擎，不再只靠文字層過濾。",
+      "tags": [
+        "llm_inference",
+        "vLLM",
+        "activation monitor",
+        "guardrails",
+        "permission boundaries"
+      ],
+      "url": "https://github.com/vllm-project/vllm/pull/70814",
+      "source": "X (@vllm_project) / Reflection Blog",
+      "sourceUrl": "https://reflection.ai/blog/iris-safety-release",
+      "price": null,
+      "vram": "cloud-only — 目前只針對 Beam 1.0 501B 驗證（GB200）；ICP 本身極小，ICG 官方建議 80GB H100",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261201-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Unsloth v0.1.926-beta「Memory + Personalization」：Studio 加入分 personal／project 的長期記憶，Inkling-2 MoE offload 在 16GB 以下的卡快 2 倍",
+      "summary": "11/30 晚間（Taipei）釋出。Unsloth Studio 可以在 chat composer 開關 Memory，分成個人和專案兩種記憶；新增 global system prompt，新對話會沿用模型設定。自動 compaction 會保留最後一個 tool 輔助產生的回答，壓縮後附件仍可用，trimmed 的雲端對話也能找回摘要過的細節。新的 Command Palette 可以直接叫出 models、MCP、skills、permissions 和 scheduled tasks。效能：改良 LRU MoE offloading，Inkling-2 在 16GB 以下 GPU 約快 2 倍；不用 vLLM 的 GRPO decoding 在 A100 最快 7 倍。",
+      "tags": [
+        "llm_training",
+        "unsloth",
+        "agent memory",
+        "context compression",
+        "MoE offloading"
+      ],
+      "url": "https://github.com/unslothai/unsloth",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta",
+      "price": null,
+      "vram": "local-ready — 官方點名 16GB 以下卡的 MoE offload 改善",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261201-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "MMPact（arXiv）：multimodal agent 壓縮 context 時讓模型自己決定留哪些圖、縮多小，follow-up QA 最多比純文字摘要高 7.69%",
+      "summary": "純文字摘要會丟掉難以描述、或當下還不知道之後會用到的視覺細節。MMPact 讓 LLM 在 token budget 內自己決定保留什麼、用什麼形式表示：預算緊時選純文字，預算寬時保留更多圖、縮圖幅度也更小。作者另做 TraVQA benchmark，壓縮時看不到評估題目，專測「之後的任務」還記不記得。最寬的 budget 下，follow-up QA 準確率比純文字摘要高：Qwen3.8-Flash-Next 最多 +7.69%、Qwen3.8-27B 最多 +5.53%，multimodal 摘要 token 還更少。code 已開源。",
+      "tags": [
+        "context compression",
+        "multimodal agent",
+        "agent memory",
+        "rag"
+      ],
+      "url": "https://github.com/UCSB-NLP-Chang/MMPact",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.36644",
+      "price": null,
+      "vram": "N/A（研究）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261201-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "MultiVerse（arXiv）：35 個模擬服務、809 個 tool 的委派 benchmark，換了 Hermes／OpenClaw 等 end-user harness 平均幾乎沒差",
+      "summary": "評估使用者透過 harness 委派跨服務任務：需求常常不完整，agent 要主動問、要照行為指示改變用 tool 的方式。用 9 個閉源和 3 個開放權重模型，在一個裸 loop 和四個 end-user harness 下跑同樣任務。最強組合平均成功率 70.0%，最好的開放權重模型 52.4%；multi-turn 設定中 29.5% 的嘗試沒去問使用者就結束，即使題目缺的資訊只有使用者知道。沒有一個 harness 始終最好，end-user harness 平均表現幾乎等於裸 loop，只是特定模型×harness 組合會大好或大壞。作者也強調要把 agent 失敗和 infra、harness 整合、user simulator、verifier 造成的錯誤分開算。",
+      "tags": [
+        "agent harness",
+        "tool integrations",
+        "multi-turn",
+        "benchmark"
+      ],
+      "url": "https://arxiv.org/abs/2611.37957",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.37957",
+      "price": null,
+      "vram": "N/A（研究）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261201-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "PocketRL（arXiv）：單張 RTX 5090 不靠 CPU offload 跑 7B RLVR，8 小時、4.71 美元訓出有競爭力的模型",
+      "summary": "RLVR 最貴的是記憶體。PocketRL 有兩個做法：一是 ActGRA，用 QR 分解把每層的 gradient 和 optimizer state 投影到依 input activation 擬合的小 basis，保留的 gradient 遠多於過去的隨機投影；二是用 16-bit 權重訓練，每個權重多半個 byte 記住 rounding error，避免小更新被吃掉，同一份 16-bit 權重也直接拿來推論。合起來訓練 7B 的記憶體少 84%，單張 RTX 5090 不到 8 小時、4.71 美元；27B 用四張卡，每步成本比同類 code base 少 77% 以上。作者說會開源，但摘要頁沒附連結。",
+      "tags": [
+        "llm_training",
+        "RLVR",
+        "GRPO",
+        "memory-efficient training"
+      ],
+      "url": "https://arxiv.org/abs/2611.37942",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.37942",
+      "price": null,
+      "vram": "quantize-ok — 官方是 32GB 的 RTX 5090 跑 7B；16GB 卡跑 7B 論文沒給數字，較小模型可能可以（推估）",
+      "license": "N/A（code 尚未看到）"
+    },
+    {
+      "id": "20261201-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Looped Qwen3.8-27B：240MB adapter 幫凍結的 Qwen3.8-27B 加上 recurrent depth，<think> token 少 53–69%（r/LocalLLaMA 442 分）",
+      "summary": "把 Inkling-2-Mini 的 looping＋MTP 思路套到已訓好的 dense 模型：第 24–39 層外包 62.8M 參數的 gated workspace adapter，底模完全不動；執行時可切 T=1／2／3（T=1 跟原版逐位元相同，T=2／3 等於 80／96 層）。校準 Qwen3.8 原生的 MTP head 後，每輪平均接受 3.57 個 draft token，單流速度跟原版幾乎一樣（M5 Max 上 36.7 vs 37.1 tok/s）。作者自測 LiveCodeBench v6 從 72.6% 到 78.9%（T=3），token 少 52%；但部分 suite 掉分（GPQA Diamond 80k 從 86.9% 掉到 80.8–82.3%），而且全是作者自己的數字。Mac 用 mlx-serve plugin，CUDA 用 stock vLLM（v0.34+）plugin，不用 fork 引擎。",
+      "tags": [
+        "llm_inference",
+        "looped transformer",
+        "speculative decoding",
+        "MTP",
+        "vLLM"
+      ],
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y8t2wh/",
+      "source": "r/LocalLLaMA / Hugging Face",
+      "sourceUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
+      "price": null,
+      "vram": "cloud-only（在 RTX 5070 Ti 上）— CUDA 路徑是 vLLM 跑 BF16／FP8 的 27B；1.76-bit Bonsai 約 12–14GB 的組合目前走 Mac 的 dylib",
+      "license": "MIT（adapter）"
+    },
+    {
+      "id": "20261201-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Mistral Clipstral：1.24B 開放權重 multimodal embedding，圖片、影片、多語文字放進同一個空間（X 1,775 讚）",
+      "summary": "Mistral 11/30 晚間（Taipei）發布 Mistral Multimodal Embed（Clipstral）：dual encoder，vision 409M＋video 50M＋text 783M，embedding 維度 1024。圖片吃原生解析度和比例，影片一次 16 frames，文字不限長度、原生多語（多數開源 encoder 只吃 32–77 token 的英文）。官方說在 4B 以下的開放權重 multimodal 模型中，圖片和影片檢索最強（14 個 encoder、37 個 benchmark，統一測法）。搜尋、分類、去重都變成 nearest-neighbour lookup，適合做本地媒體庫的 RAG 和素材檢索。",
+      "tags": [
+        "rag_knowledge",
+        "embedding",
+        "multimodal retrieval",
+        "semantic search"
+      ],
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "source": "X (@MistralAI) / Mistral News",
+      "sourceUrl": "https://mistral.ai/news/mistral-multimodal-embed",
+      "price": null,
+      "vram": "local-ready — 1.24B，BF16 約 2.5GB（推估）；官方寫單張 H100／H200 是指正式部署",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261201-ai-012",
+      "radar": "ai-infra",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "nvdriver：用 Rust 寫的 clean-room NVIDIA Linux kernel driver，可直接替換官方驅動，解鎖 P2P、NVENC 等限制（HN 580 分、323 則留言）",
+      "summary": "`nvidia_rs.ko` 是 `#![no_std]` Rust 寫的 drop-in 驅動，官方 userspace（CUDA、PyTorch、cuDNN、NCCL、llama.cpp、nvidia-smi）不用改。宣稱拿掉官方閉源驅動的人為限制：消費級卡 PCIe／BAR1 P2P、預設開 Resizable BAR、GPUDirect RDMA、不限 NVENC session，非 root 也能 profiling。實測都在 8 張 Tesla V100：77／77 CUDA parity，HBM2 拉到 V100S 規格後頻寬 +26.2%，llama.cpp pp512 +12.3%。注意：RTX 20／30／40／50 和 Blackwell 寫的是「offline 驗證、還沒在實體晶片上測過」，5070 Ti 先別裝在主力機上。repo 沒有 LICENSE 檔，NOTICE 說 kernel C shim 宣告 GPL。",
+      "tags": [
+        "infra_runtime",
+        "cuda",
+        "nvidia driver",
+        "rust",
+        "gpu p2p"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50698903",
+      "source": "Hacker News / GitHub",
+      "sourceUrl": "https://github.com/QuixiAI/nvdriver",
+      "price": null,
+      "vram": "N/A（驅動）— RTX 50 系列尚未經實機測試",
+      "license": "未標示（無 LICENSE 檔；C shim 宣告 GPL）"
     }
   ],
-  "lastUpdated": "2026-12-01T03:14:10+08:00",
-  "updatedAt": "2026-12-01T03:14:10+08:00"
+  "lastUpdated": "2026-12-01T03:26:43+08:00",
+  "updatedAt": "2026-12-01T03:26:43+08:00"
 }
