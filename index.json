@@ -132418,8 +132418,260 @@
       "url": "https://voicecursor.ai",
       "source": "Product Hunt",
       "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/29"
+    },
+    {
+      "id": "20261201-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Cursor 改名 Grok Build：Agents Window 整個重寫、脫離 VS Code 內核；TUI 加入 agent-to-agent messaging 與 dynamic memory",
+      "summary": "11/30 官方公告，Cursor 桌面 app 改名 Grok Build，IDE、agent sessions、第三方 model 都照舊。新的 Agents Window 不再建在 VS Code internals 上，專為同時管幾十到上百個 agent 設計，官方說反應快 3 倍，目前 open beta。TUI 換上 Cursor 的 agent harness：subagent 之間可以直接傳訊協調、dynamic memory 讓下個 session 接著上次的進度、code mode／workflows 能把大任務拆給上百個 agent 平行跑再驗證。`/import-claude` 一鍵搬 Claude Code 的 permissions、env、MCP servers、hooks，`/resume-claude`、`/resume-codex` 能接續舊 session。12/7 起 Slack／GitHub／Linear 裡的 @Cursor 要改成 @Build，CLI 的 `agent` 指令不受影響。",
+      "tags": [
+        "coding-agent",
+        "multi-agent",
+        "memory",
+        "Cursor",
+        "Claude Code"
+      ],
+      "url": "https://cursor.com/blog",
+      "source": "Grok Build News",
+      "sourceUrl": "https://grok.com/news/cursor-is-now-grok-build",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "GitHub 重做 Copilot code review：同樣預算下，多個小 reviewer 加聚合常贏過單一強 model",
+      "summary": "GitHub Blog 11/30。團隊發現在固定成本下，幾個彼此獨立、用互補 model 的小 reviewer，常常比一個用強 model 的 reviewer 好。各 reviewer 的 findings 有兩種合併法：voting（去重後看幾個 reviewer 同意），或 agentic aggregation（由一個 agent 整合、解決分歧、再逐條複查，比較慢也比較貴）。新 tier：Lite＝4× GPT-5.6 Luna＋voting；Balanced＝3× GPT-6.1 Sol＋GPT-6 Astra 聚合；新的 Max 混用 GPT-6.1 Sol、Claude Opus 5.5、GPT-6 Astra 共 8 個 reviewer。配置先在 ReviewBench 上調，再做多輪線上實驗。",
+      "tags": [
+        "multi-agent",
+        "code review",
+        "evals",
+        "ai coding"
+      ],
+      "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "source": "GitHub Blog",
+      "sourceUrl": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "自架「軟體開發工廠」：一台二手 mini PC 跑 Claude Code，排程 job 降權執行、只能透過 safe-outputs 提 PR（HN 305 分）",
+      "summary": "作者在家用 Proxmox 跑「一個專案一台 VM」，dev VM 和 git／CI 服務分在不同 VLAN，失控的 agent 掃不到管理埠。自寫的 harness tipoca 聽 Forgejo webhook：issue 貼上 status/ready 就開一個 tmux＋worktree 的 Claude 去做，VM 重開就用 issue ID `claude --resume` 接回完整 context。排程 job（.agents/jobs/*.md，參考 GitHub Agentic Workflows）因為會吃外部輸入，改用另一個沒有 sudo、碰不到 Forgejo 的 Linux user 跑，只能把「想開的 issue／PR」交回 tipoca 檢查後代為執行。記憶寫進專案的 AGENTS.md 和 docs/，VM 砸掉重建也不會丟。",
+      "tags": [
+        "permission boundaries",
+        "coding-agent",
+        "memory",
+        "Claude Code",
+        "self-hosting"
+      ],
+      "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
+      "source": "kudmitry.com",
+      "sourceUrl": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Symphony：把 coding agent 當 ticket 管，每一輪都關在 bubblewrap sandbox 裡跑（Show HN）",
+      "summary": "單一 Python daemon（`uvx symphony-agent`），ticket 內容就是 prompt。Symphony clone repo、在 bubblewrap 裡跑 OpenCode、OMP 或 pi，回覆貼回 ticket；agent 的提問變成可點的卡片，你回覆後接續同一個 session 和完整 context。sandbox 只能寫自己的 checkout 和 tool cache，其他地方唯讀，SSH key、常見雲端 credential 目錄和其他 ticket 都看不到。也能直接接 Linear 或 GitHub Projects，不用資料庫或雲端服務，AGPL-3.0。",
+      "tags": [
+        "ai agent",
+        "sandbox",
+        "permission boundaries",
+        "coding-agent"
+      ],
+      "url": "https://symphony.stavros.io",
+      "source": "Show HN",
+      "sourceUrl": "https://symphony.stavros.io",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "DoorDash 把 search grounding 從 model 拆出來：MCP 相容 gateway 讓搜尋成本降 98%，準確度持平",
+      "summary": "DoorDash 的 Decoupled Search Grounding（DSG）是 MCP 相容的 gateway，把「找證據」跟「model 推理」分開，可以自由換 Serper、Exa、Tavily、Firecrawl 等 provider，也能接 OpenAI／Anthropic 原生搜尋。請求先過 exact 和 semantic cache，miss 才真的去搜，provider 掛了就自動換下一家。7,988 筆零售 query 上，DSG（Gemini Flash＋Serper）準確率 93.90%、原生 Google grounding 93.40%；搜尋成本從每千筆 $7.90 降到 $0.11（不含 inference）。弱點是重視時效的 FreshQA 仍是原生搜尋較好，multi-hop 也還沒解。",
+      "tags": [
+        "rag",
+        "mcp",
+        "tool integration",
+        "cost"
+      ],
+      "url": "https://www.infoq.com/news/2026/11/doordash-decoupled-search/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/11/doordash-decoupled-search/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Microsoft Foundry 的 agent optimizer：負責讀失敗 trace 的 reflector，比 agent 本身用哪個 model 更重要",
+      "summary": "InfoQ 11/30 整理 Ignite 發表。Foundry 把 production trace、專家標註和 eval 分數接進 agent optimizer，自動產生候選設定（system instructions、skills、tool descriptions、model 選擇）並排名，由開發者核准；production insights 已 GA，optimizer 仍在 preview。團隊工程文提到：讀失敗 trace、診斷原因的 reflector model 影響最大，換更強的 reflector 比把 agent 在 gpt-4o 和 gpt-4.1-mini 之間切換更有用。整個流程用 `azd ai agent eval`／`optimize` 跑；社群提醒 self-modifying agent 一定要留人工 review gate。",
+      "tags": [
+        "ai agent",
+        "evals",
+        "agent optimization",
+        "human-in-the-loop"
+      ],
+      "url": "https://www.infoq.com/news/2026/11/foundry-agent-optimizer-loop/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/11/foundry-agent-optimizer-loop/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Vercel CLI 讓 agent 查和改 Firewall，但所有變更先存 draft、看過 diff、人核准才 publish",
+      "summary": "11/30 changelog。`vercel firewall status`、`traffic list`、`alerts list`、`bot-management` 都支援 `--json`，可以直接問 agent「為什麼過去一小時被擋的請求暴增」。`managed-rulesets` 能開關 OWASP Core Ruleset、Bot Protection、AI Bots。關鍵設計是變更先 stage 成 draft，用 `vercel firewall diff` 檢查，`vercel firewall publish` 要你核准才上線。另提供 vercel-firewall skill 給 coding agent 安裝。",
+      "tags": [
+        "tool integration",
+        "permission boundaries",
+        "agent skills",
+        "devops"
+      ],
+      "url": "https://vercel.com/changelog/agents-can-now-investigate-and-manage-vercel-firewall-from-the-cli",
+      "source": "Vercel Changelog",
+      "sourceUrl": "https://vercel.com/changelog/agents-can-now-investigate-and-manage-vercel-firewall-from-the-cli",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Boris Tane〈Self-improving software is inevitable〉：別再當「meat proxy」，人的工作變成定義 fitness function（HN 71 分）",
+      "summary": "作者把軟體比成神經網路：coding agent 已經自動化 forward pass（意圖→code），但 backprop（從 production 的 trace、session replay、ticket 找出該改什麼）還是人工、每週一次。截圖 dashboard 貼給 Claude Code 叫它修，你就是 meat proxy；用 cron／webhook 觸發 agent 的 automation 也只處理已知問題。他主張讓 agent 直接讀所有 signal，工程、產品、設計各自定義要最佳化的 fitness function；難處在這些指標會互相拉扯。",
+      "tags": [
+        "ai agent",
+        "observability",
+        "self-improving software",
+        "feedback loop"
+      ],
+      "url": "https://boristane.com/blog/self-improving-software-is-inevitable/",
+      "source": "boristane.com",
+      "sourceUrl": "https://boristane.com/blog/self-improving-software-is-inevitable/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Anthropic 的密碼分析成果即將公開：疑似讓 ML-KEM 背後的 Module-LWE 不再算「抗量子」（HN 623＋291 分）",
+      "summary": "論文還沒正式發表，以下只講已知的。Andrew Curran 在 X 指出成果 11/17 在 MIT CSAIL 閉門的 Lattice Frontier Workshop 發表，議程上「Understanding the Anthropic results」場次後來被改成「Discussion」（GitHub commit 可查）。Charles Hoskinson 先貼了標題的雜湊，結果被人猜出標題〈Quasi-Polynomial Quantum Algorithms for Integral Lattices and Module Lattices of Small Rank Over Power-of-Two Cyclotomic Rings〉。Scott Aaronson 解讀：若成立，Ring-LWE、Module-LWE 不能再視為量子困難，後量子密碼可能要退回 generic LWE、接受更大的 key；但攻擊需要量子電腦、常數很差，不是立即威脅。Guardian 報導這會影響 ML-KEM。",
+      "tags": [
+        "post-quantum",
+        "cryptography",
+        "security",
+        "AI for science"
+      ],
+      "url": "https://scottaaronson.blog/?p=10405",
+      "source": "Scott Aaronson（Shtetl-Optimized）",
+      "sourceUrl": "https://scottaaronson.blog/?p=10405",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Roc 0.1.0：Richard Feldman 做了八年的 functional language 出第一個正式版本（HN 351 分）",
+      "summary": "標語是 fast, friendly, functional，目標是 build 比 Go 快、執行接近 Rust。0.1.0 可編譯成獨立執行檔（內建 hot reload）或 WebAssembly，結合 Hindley-Milner 型別推論、purity inference 和 static dispatch，用 platform／application 架構接底層語言，不必靠 FFI。編譯器 2025 年整個重寫、2026 年完成。roc-deflate 對上 C 的 libdeflate，144 項壓縮 benchmark 中位數只慢 2.6%（M1）／8.9%（Ryzen 3900X）。0.1 代表還不保證穩定。",
+      "tags": [
+        "new language",
+        "wasm",
+        "functional programming"
+      ],
+      "url": "https://github.com/roc-lang/roc/releases/tag/0.1.0",
+      "source": "rtfeldman.com",
+      "sourceUrl": "https://rtfeldman.com/roc-0.1.0",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "讓 Gemini 4 寫 compiler 產生 LLM 97% 的初始權重，完全不跑 gradient step（HN 398 分）",
+      "summary": "Youngseong Kim 的 preprint 把 weight-space programming 推到從零建模型：LLM 寫的程式把 31.8B token 的語料統計編譯成 7.96 GiB 稀疏表（佔模型儲存量 97% 以上），gradient descent 只訓練上面 103M 參數的網路。單 GPU 訓練 10B token，word-level perplexity 46.4，比同參數、沒有表的模型（52.1）低 11%。外掛的 edit layer 每個事實 12 ms、不用訓練就能加知識：連續 10,000 筆 WikiBigEdit 編輯答對 99.9%，fine-tuning 和 LoRA 最多只記住 36.3%。昨天收錄的 TrojanMaxxing 是同一條路線的攻擊面。",
+      "tags": [
+        "weight-space programming",
+        "continual learning",
+        "knowledge editing",
+        "LLM engineering"
+      ],
+      "url": "https://github.com/Kim-Ai-gpu/wtable-lm",
+      "source": "weights-as-code.pages.dev",
+      "sourceUrl": "https://weights-as-code.pages.dev/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261201-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Google 帳號封鎖風暴後續：官方說是誤判、跟 Antigravity 無關，Sundar 宣布擴大 SMS 驗證（HN 908 分）",
+      "summary": "昨天收錄的事件有了官方說法。Google 說明當事人帳號是自動防盜偵測的 false positive，跟 Gemini 或 Antigravity 使用無關；違反使用政策只會停用該服務並先警告，不會連帶封整個帳號。Sundar Pichai 轉發確認，並說隔天起擴大用 SMS 驗證，讓使用者幾秒內自己解鎖。Gergely Orosz 回應：Google 自比銀行，但銀行不會只憑自動訊號停帳號，而且有 due process。同時教人搬離 Google 依賴的 bannedfromgoogle.com 衝上 HN 908 分。",
+      "tags": [
+        "platform risk",
+        "Antigravity",
+        "account security"
+      ],
+      "url": "https://x.com/NewsFromGoogle/status/2127222026578563134",
+      "source": "X（@sundarpichai）",
+      "sourceUrl": "https://x.com/sundarpichai/status/2127253022636130380",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-11-30T03:35:27+08:00",
-  "updatedAt": "2026-11-30T03:35:27+08:00"
+  "lastUpdated": "2026-12-01T03:14:10+08:00",
+  "updatedAt": "2026-12-01T03:14:10+08:00"
 }
