@@ -133102,8 +133102,288 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261201-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "nihui/h3-ncnn-vulkan",
+      "summary": "nihui 把 MiniMax-H3 移植到 ncnn + Vulkan：一個 portable 執行檔就能從文字、首尾幀或多模態參考生成「影片 + 立體聲音訊」，推論不需要 CUDA、PyTorch、Python 或 FFmpeg。支援 weight streaming、tiled VAE、LoRA，README 的 benchmark 在 RTX3060 上 DiT 每步 138.93 s（stable-diffusion.cpp Vulkan 為 375.59 s）。16GB 的 5070 Ti 可以直接試。",
+      "tags": [
+        "local inference",
+        "video generation",
+        "audio",
+        "vulkan"
+      ],
+      "url": "https://github.com/nihui/h3-ncnn-vulkan",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=audio+created:>2026-11-17",
+      "stars": 738,
+      "createdDate": "2026-11-19",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261201-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "SamuelZ12/research-sources",
+      "summary": "`rsrc` CLI + agent skill，讓 agent 讀 web search 抓不到的來源：X、Reddit、HN、YouTube（含逐字稿）、LinkedIn、Instagram、App Store，每個指令輸出一個 JSON（文字、作者、日期、互動數）。不需 API key，只有 X search／Reddit search 要用你自己的 session；login wall 或 CAPTCHA 一律回報錯誤而不是假結果。可用 Claude Code／Codex plugin 安裝——很適合拿來補 radar 的社群來源。",
+      "tags": [
+        "agent skill",
+        "scraping",
+        "research",
+        "claude-code"
+      ],
+      "url": "https://github.com/SamuelZ12/research-sources",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=agent+created:>2026-11-17",
+      "stars": 637,
+      "createdDate": "2026-11-20",
+      "license": "MIT"
+    },
+    {
+      "id": "20261201-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "agentnativeinc/v2",
+      "summary": "專為「用 coding agent 剪影片」設計的版本控制：程式與文字走 git，素材、音樂、render 進 v2 自己的 store，任何版本都能完整還原。`v2 init` 會教 agent 每次編輯後存一版並記下觸發它的 prompt；`v2 diff` 在瀏覽器並排看兩版、留帶時間碼的評論給 agent 修。Go 寫的、需要 git + ffmpeg，MIT。",
+      "tags": [
+        "video editing",
+        "claude-code",
+        "version control",
+        "creator tools"
+      ],
+      "url": "https://github.com/agentnativeinc/v2",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=agent+created:>2026-11-17",
+      "stars": 583,
+      "createdDate": "2026-11-23",
+      "license": "MIT"
+    },
+    {
+      "id": "20261201-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "mocasus/unprompted",
+      "summary": "給 AI coding agent 的 anti-slop 網頁設計套件：40 條 craft rules（7 個漸進式 skills，涵蓋 UI、文案、a11y、mobile、程式碼），搭配 `DESIGN.md` 或 6 種內建產業 archetype 提供視覺方向，再用零依賴的 `slop-audit`（22 條規則）、WCAG contrast 檢查、pre-commit hook、GitHub Action 與 4-tool MCP server 做確定性把關。",
+      "tags": [
+        "agent skill",
+        "mcp",
+        "linter",
+        "ui-design"
+      ],
+      "url": "https://github.com/mocasus/unprompted",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/claude-code",
+      "stars": 464,
+      "createdDate": "2026-11-29",
+      "license": "MIT"
+    },
+    {
+      "id": "20261201-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "blotato/contentskills",
+      "summary": "一整套內容創作 agent skills：寫腳本、做 faceless 影片、依參考風格剪片、加特效、規劃一週貼文與輪播圖、發佈到 IG／TikTok、設定 DM 自動化。支援 Claude Code（plugin marketplace）、Codex、Cursor、Gemini CLI 等，在 `~/contentskills` 開 Claude Code 直接下指令。AGPL-3.0，跟你的短影音工作流直接相關。",
+      "tags": [
+        "agent skill",
+        "video editing",
+        "claude-code",
+        "creator tools"
+      ],
+      "url": "https://github.com/blotato/contentskills",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/claude-code",
+      "stars": 346,
+      "createdDate": "2026-11-21",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261201-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "animede/h3-creator-studio",
+      "summary": "YUZU Creator Studio：一個瀏覽器頁面就能本機做圖、帶聲音的影片（MiniMax-H3）、歌曲（ACE-Step，含 LLM 作詞）、TTS（AivisSpeech）、lip-sync MV 和故事短片，再加非破壞式剪輯，不必接 ComfyUI 節點。主打低 VRAM（README 寫 6GB 可跑、建議 12GB+），會自動輪替載入引擎；v1.5.0 新增 lite 版。Apache-2.0，介面日／英。",
+      "tags": [
+        "music generation",
+        "local-llm",
+        "music video",
+        "creator tools"
+      ],
+      "url": "https://github.com/animede/h3-creator-studio",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=music+created:>2026-11-17",
+      "stars": 254,
+      "createdDate": "2026-11-22",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261201-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "CodeGeek04/agent-desktop-fleet",
+      "summary": "`adf`：在自己電腦上跑一整隊 sandboxed Linux 桌面給 AI agent 用，每台是 smolvm microVM（Xvfb + openbox + Firefox，1280x800），從執行中的 template 複製，約 1 秒啟動並共享記憶體。透過 MCP 提供 computer-use 工具，附即時 console 看每台在做什麼；只做基礎設施，agent 自備。支援 Apple silicon 與 Linux KVM，仍屬早期開發。",
+      "tags": [
+        "computer use",
+        "mcp",
+        "agent sandbox",
+        "microvm"
+      ],
+      "url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=mcp+created:>2026-11-17",
+      "stars": 226,
+      "createdDate": "2026-11-27",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261201-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "itsthecsguy/ratchet",
+      "summary": "「Typecheck your skills」：把 `CLAUDE.md`／`AGENTS.md`／`SKILL.md` 裡的規矩編譯成確定性規則。`ratchet lint` 抓過期路徑、斷鏈、跨檔矛盾；執行期掛進 agent 原生 hooks（PreToolUse／PostToolUse／Stop），在工具呼叫前擋下禁止的指令並回傳 `fix:`，全程不經 LLM。單一約 5 MB Rust binary、離線、支援 9 種 harness + pre-commit + CI——正好對上你研究的 permission boundary 設計。",
+      "tags": [
+        "agent permissions",
+        "claude-code",
+        "linter",
+        "hooks"
+      ],
+      "url": "https://github.com/itsthecsguy/ratchet",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=claude+created:>2026-11-17",
+      "stars": 202,
+      "createdDate": "2026-11-28",
+      "license": "MIT"
+    },
+    {
+      "id": "20261201-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "worth-trying",
+      "title": "shifulegend/claude-ready",
+      "summary": "一個手動觸發的 Claude Code skill `/claude-ready`：稽核 repo 後產出精簡的 `CLAUDE.md`、按路徑分範圍的 `.claude/rules/`，以及 `.claude/settings.json` 的 permissions 與 hooks。只處理每個新專案都要重複做的初始設定與 config 稽核；可裝在 global、per-repo 或用 symlink，支援 `--dry-run`。",
+      "tags": [
+        "claude-code",
+        "agent skill",
+        "agent permissions"
+      ],
+      "url": "https://github.com/shifulegend/claude-ready",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/ai-agent",
+      "stars": 114,
+      "createdDate": "2026-11-28",
+      "license": "MIT"
+    },
+    {
+      "id": "20261201-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "worth-trying",
+      "title": "nagisanzenin/nonhuman",
+      "summary": "「Agent-first coding mode」：一個約 700 token 的 skill，主張 agent 寫的 code 主要是給下一個 agent 讀，所以砍掉註解、敘述和多餘的 round-trip，用「每個正確且安全的結果所花的計費 token 最少」當目標。作者宣稱 Claude Opus 5.5 省 18%、Gemini 4 Neon XHigh 省 23% billed tokens（16/16 SWE-Bench Pro）。可裝成 Claude Code、Codex、Gemini CLI plugin，Cursor／Cline 用 rules 檔。",
+      "tags": [
+        "coding agent",
+        "token optimization",
+        "agent skill"
+      ],
+      "url": "https://github.com/nagisanzenin/nonhuman",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/topics/coding-agent",
+      "stars": 109,
+      "createdDate": "2026-11-24",
+      "license": "MIT"
+    },
+    {
+      "id": "20261201-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "webbrain-one/webbrain",
+      "summary": "開源瀏覽器 agent extension（Chrome／Firefox／Edge），在側邊欄和頁面對話、代你點擊／填表／跨頁執行多步驟流程。模型可接本機 llama.cpp 或 Ollama、雲端 API，或免設定的預設服務。11/29 以「browser agent for local LLMs」上 Show HN（31 分）。GPL-3.0。",
+      "tags": [
+        "browser agent",
+        "local-llm",
+        "ollama"
+      ],
+      "url": "https://github.com/webbrain-one/webbrain",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50684551",
+      "stars": 1804,
+      "createdDate": "2026-04-06",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "20261201-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "Moat",
+      "summary": "以「OpenRouter replacement」上 HN 的模型存取會員方案：$5/月 會員按批發價使用模型、官網寫沒有 5 小時／週用量上限；另有 $10/月 的 goat 方案（含 $100 用量，超過按定價）。頁面列出的多是 GLM、Kimi、DeepSeek 等開源權重模型。可作 agent 的低成本 API 路由參考，但定價模式還很新，先觀望。",
+      "tags": [
+        "llm gateway",
+        "pricing",
+        "coding agent"
+      ],
+      "url": "https://commandcode.ai/moat",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50652184"
+    },
+    {
+      "id": "20261201-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "Superserve",
+      "summary": "給長時間執行 agent 用的雲端 VM：每個 agent 一台隔離機器，有持久儲存與可程式化網路，兩輪之間可以 pause、回來 resume，也能從 snapshot fork。官網列出可搭 Claude Code、Codex、OpenCode、Hermes、OpenClaw 等 harness，可免費開始。",
+      "tags": [
+        "agent sandbox",
+        "vm",
+        "long-running agents"
+      ],
+      "url": "https://www.superserve.ai/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/30"
+    },
+    {
+      "id": "20261201-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-01",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "CadYam",
+      "summary": "你和 AI agent 共編同一份檔案的免費設計 app：2D／3D CAD、居家改造規劃與走查、依身形打版，也能叫 agent 剪影片；agent 先提案、你批准，可在任何地方釘 pin 要求修改。支援 macOS、Windows、Linux。",
+      "tags": [
+        "cad",
+        "design",
+        "agent co-editing",
+        "video editing"
+      ],
+      "url": "https://codeyam.com/apps/cadyam",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/30"
     }
   ],
-  "lastUpdated": "2026-12-01T03:36:08+08:00",
-  "updatedAt": "2026-12-01T03:36:08+08:00"
+  "lastUpdated": "2026-12-01T04:02:16+08:00",
+  "updatedAt": "2026-12-01T04:02:16+08:00"
 }
