@@ -133382,8 +133382,174 @@
       "url": "https://codeyam.com/apps/cadyam",
       "source": "Product Hunt",
       "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/11/30"
+    },
+    {
+      "id": "20261201-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "Audulus 4.8 推出開源 audio DSP 語言 Lyte，並支援 MIDI 2.0",
+      "summary": "Audulus 4.8 加入 Lyte（開源的 audio DSP 語言）、MIDI 2.0 支援，並重做 Pro Modules 模組庫，新增 synth 與 effects 等模組。",
+      "priority": "high",
+      "tags": [
+        "audulus",
+        "dsp",
+        "midi 2.0",
+        "open source audio"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/11/30/audulus-4-8-lyte-midi-2-pro-modules/"
+    },
+    {
+      "id": "20261201-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "SongSculpt：以結構化 plan 取代自由 prompt 的長篇歌曲生成（arXiv）",
+      "summary": "論文指出現有 prompt-conditioned 的 song generation 難以檢視與修改細部音樂決策；SongSculpt 先把使用者指令轉成結構化 plan，再以 plan 作為條件來控制長篇歌曲生成。",
+      "priority": "high",
+      "tags": [
+        "song generation",
+        "LLM",
+        "controllable generation",
+        "arxiv"
+      ],
+      "source": "arXiv cs.SD",
+      "sourceUrl": "https://arxiv.org/abs/2611.37668"
+    },
+    {
+      "id": "20261201-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "MusicSTAR：用 temporal attention routing 從單一長 caption 控制歌曲結構（arXiv）",
+      "summary": "針對自回歸生成時「條件被送到錯誤段落」的 temporal condition misrouting 問題，MusicSTAR 把段落條件拆開、動態把 attention 導向對應段落，並保留對聲學歷史的存取，以更可靠地依 caption 控制歌曲走向。",
+      "priority": "high",
+      "tags": [
+        "song generation",
+        "attention routing",
+        "controllable generation",
+        "arxiv"
+      ],
+      "source": "arXiv cs.SD",
+      "sourceUrl": "https://arxiv.org/abs/2611.37719"
+    },
+    {
+      "id": "20261201-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "MuQ-LC：以長上下文的 MuQ 表徵偵測古箏演奏技法（arXiv）",
+      "summary": "MuQ-LC 調整預訓練的 MuQ music encoder，做連續多標籤的古箏演奏技法辨識，以串接短片段表徵延伸 context，並用獨立的 onset head 定位技法起點，探討 context 長度對事件定位的影響。",
+      "priority": "high",
+      "tags": [
+        "music understanding",
+        "MuQ",
+        "playing technique detection",
+        "MIR"
+      ],
+      "source": "arXiv cs.SD",
+      "sourceUrl": "https://arxiv.org/abs/2611.37483"
+    },
+    {
+      "id": "20261201-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "Universal Audio Paradise Guitar Studio 2：新增金屬 amp 模型與更快找 tone 的流程",
+      "summary": "UA 的 Paradise Guitar Studio 2 加入新的 amp、cab 與 effects 模型（含三款高增益金屬 amp），並提供更快找到所需音色的新系統。",
+      "priority": "high",
+      "tags": [
+        "guitar plugin",
+        "guitar amp",
+        "universal audio",
+        "amp modeling"
+      ],
+      "source": "Gearnews",
+      "sourceUrl": "https://www.gearnews.com/universal-audio-paradise-guitar-studio-2/"
+    },
+    {
+      "id": "20261201-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "Behringer 據報關閉德國研發中心，並裁員",
+      "summary": "MusicRadar 引述報導指出，Behringer 位於創辦地 Willich、已營運 37 年的德國研發據點將關閉並裁員。屬「據報」消息，尚未見官方說明。",
+      "priority": "medium",
+      "tags": [
+        "music industry",
+        "behringer",
+        "audio hardware"
+      ],
+      "source": "MusicRadar",
+      "sourceUrl": "https://www.musicradar.com/music-tech/behringer-reportedly-shuts-down-its-german-development-centre-lays-off-employees"
+    },
+    {
+      "id": "20261201-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "Crow Hill Company 推出 G.U.M：單一 plugin 內含 128 種虛擬樂器",
+      "summary": "G.U.M（Gorgeous Universal MIDI）把 128 種由真人演奏與製作的樂器收進單一 plugin，定位同時適合 songwriter、表演者與專業製作人／作曲家。",
+      "priority": "medium",
+      "tags": [
+        "virtual instrument",
+        "plugin",
+        "music software"
+      ],
+      "source": "DAWCrash",
+      "sourceUrl": "https://www.dawcrash.com/2026/11/30/the-crow-hill-company-launches-g-u-m-128-virtual-instruments-in-one-plugin/"
+    },
+    {
+      "id": "20261201-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "Yum Audio 推出 Candor：去除刺耳與低中頻混濁的 clarity plugin",
+      "summary": "Candor 是專為 mixing 與 mastering 設計的 clarity plugin，主打消除 harshness 與 low-mid mud，同時把被掩蓋的細節帶出來。",
+      "priority": "medium",
+      "tags": [
+        "plugin",
+        "mixing",
+        "mastering",
+        "audio effect"
+      ],
+      "source": "DAWCrash",
+      "sourceUrl": "https://www.dawcrash.com/2026/11/30/yum-audio-releases-candor-clarity-plugin-for-mixing-mastering/"
+    },
+    {
+      "id": "20261201-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "MIDI Room：不用 DAW、以視覺化畫布連接硬體 synth 的 MIDI router",
+      "summary": "MIDI Room 是 Mac／iPad 上的視覺化 MIDI router，可不經 DAW 連接硬體 synth、sampler 與鍵盤；v1.2.4 新增可儲存的 routing preset。",
+      "priority": "medium",
+      "tags": [
+        "midi",
+        "music software",
+        "hardware synth"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/11/30/midi-room-connects-hardware-synths-on-a-visual-canvas-without-a-daw/"
+    },
+    {
+      "id": "20261201-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-01",
+      "cycle": "morning",
+      "title": "Corenular：具 key-aware 處理的 granular 效果器",
+      "summary": "Corenular 是 Windows／macOS 的 granular effect，另有三條額外 grain stream、key-aware 處理、tempo-synced 節奏 gating，並採 preset 為基礎的工作流程。",
+      "priority": "medium",
+      "tags": [
+        "granular",
+        "audio effect",
+        "plugin"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/11/30/corenular-is-a-granular-effect-plugin-that-turns-audio-into-evolving-textures/"
     }
   ],
-  "lastUpdated": "2026-12-01T04:02:16+08:00",
-  "updatedAt": "2026-12-01T04:02:16+08:00"
+  "lastUpdated": "2026-12-01T04:20:00+08:00",
+  "updatedAt": "2026-12-01T04:20:00+08:00"
 }
