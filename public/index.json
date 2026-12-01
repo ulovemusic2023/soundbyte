@@ -134061,8 +134061,175 @@
       "price": null,
       "vram": "cloud-only — 8×B200",
       "license": "Proprietary（research preview）"
+    },
+    {
+      "id": "20261202-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Armin Ronacher〈Bob's Company〉：讓你能裁掉工程師的工具，也讓別人能直接取代你的生意（HN 461 分）",
+      "summary": "Flask 作者 Armin Ronacher 寫了一個虛構但很真實的老闆 Bob：經營 27 年、16 名工程師的汽車利基軟體公司，迷上 Claude 和 Codex 後只留下三個最好的工程師，整天 review 他週末口述給 agent 的 PR。問題是這個利基之所以沒人搶，靠的是特殊知識、逆向工程的動機和接觸對的車；如今模型已經知道多數花了好幾年才摸清的東西，同樣的工具也讓 Bob 的生意能被別人整個取代。框架：AI 降低的是「你的成本」，也同時降低了「別人進入你市場的門檻」，留下來的人也知道這點，士氣自然低落。",
+      "tags": [
+        "replaceable-moat",
+        "ai-layoffs",
+        "niche-business",
+        "vibe-coding"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50712373",
+      "source": "lucumr.pocoo.org（HN 461 分）",
+      "sourceUrl": "https://lucumr.pocoo.org/2026/11/28/bob/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Daniel Lemire〈Writing a paper is no longer a signal〉：當 AI agents 能寫出整篇論文，「寫得出來」就不再代表能力（HN 369 分）",
+      "summary": "期刊編輯 Daniel Lemire 說，以前很有產能的教授一年大概寫 5 篇扎實論文；現在他做難題時會讓 AI agents 寫出整篇含圖表與討論的 PDF，幾乎每兩天就能產一篇。關鍵在於「寫一篇看起來很嚴肅的文章」已經不難，所以不再是高能力的訊號，它帶來的聲望終將消失，PhD 論文也一樣；社會規範會慢一拍，但結果無可避免。他的答案是回到解決真正的問題：寫一篇癌症論文已經沒什麼訊號價值，但治癒癌症仍然很難。",
+      "tags": [
+        "signal-collapse",
+        "proof-of-work",
+        "academic-publishing",
+        "ai-agents"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50706635",
+      "source": "Daniel Lemire's blog（HN 369 分）",
+      "sourceUrl": "https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "operational",
+      "title": "Konvo AI：eval 流量被當成 distillation，Black Friday 後一週 Claude Opus 5.5 遭停權，靠跨 model family fallback 撐住（HN 320 分）",
+      "summary": "做電商 AI 客服 agent 的團隊說，他們上線前會把固定的腳本對話對新舊版本各跑好幾次、再用模型評分，這種大量相似 prompt 的 test suite 被推論供應商的 Trust & Safety 標成疑似 distillation；他們幾小時內回覆、提供程式碼與 logs，一週沒有任何回音後就收到 suspended。商家沒有察覺，因為每個呼叫都有不同 model family 的 fallback，自動切到 OpenAI GPT，之後再把受影響部分釘在仍可用的舊版 Claude。教訓：建在別人的模型上，單一模型／供應商不能成為 single point of failure；他們一天約花 $1,300，其中近千元在 Opus 5.5。",
+      "tags": [
+        "provider-failover",
+        "single-point-of-failure",
+        "eval-pipeline",
+        "platform-risk"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50716345",
+      "source": "weli.dev（HN 320 分）",
+      "sourceUrl": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "quotable",
+      "title": "Amjad Masad：真正接受「沒有任何技能是安全的」，盡早開始哀悼",
+      "summary": "\"Truly accept that no skill is “safe” from automation. Start griefing as soon as possible and then after you’ve made peace with it you’ll look back and think how silly it was to define your self-worth by what you happen to be good at.\" — Amjad Masad。Replit CEO 引用 geohot〈AI is Now Smarter than Me〉時說這是「singularity 裡的快樂關鍵」——把自我價值從「你剛好擅長什麼」裡拿出來，很適合《還沒被取代》接著聊。",
+      "tags": [
+        "self-worth",
+        "automation",
+        "grief",
+        "still-not-replaced"
+      ],
+      "url": "https://x.com/amasad/status/2127675329766670660",
+      "source": "X @amasad",
+      "sourceUrl": "https://x.com/amasad/status/2127675329766670660",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "OpenAI〈People must remain in control of the future〉：Sam Altman 提議替 superintelligence 設「相對於人類」的智力上限",
+      "summary": "ChatGPT 四週年當天，Sam Altman、Greg Brockman 與 OpenAI 提出兩個原則：superintelligence 相對於人的聰明程度要有會隨安全信心與人類能力提高而調整的上限；跨過每個 capability threshold 前要先證明 safeguards 足夠。OpenAI 認為 perplexity 搭配其他評測是目前建立共同標準最有希望的基礎，第一道門檻要看 monitorability，並說 9 月曾付出競爭代價暫停最強模型的訓練與評測。Sam 在 X 上說這不是他天生會興奮的立場，「I love technological acceleration, but I love people more」；和昨天 Dario 的〈Pace the Frontier, Part 2〉放在一起看，兩大 lab 都在替「速度」定規則。",
+      "tags": [
+        "superintelligence-limits",
+        "capability-thresholds",
+        "monitorability",
+        "ai-governance"
+      ],
+      "url": "https://x.com/sama/status/2127475421830852976",
+      "source": "OpenAI（HN 306 分）",
+      "sourceUrl": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Seth Godin〈Headline news〉：最重要的事件根本不是事件，而是 system changes",
+      "summary": "Seth 引用 The New York Times 回顧 175 年來最改變世界的事件：大多數發生當下沒上頭版，有些甚至好幾個月後才見報。重要性來自後續效應和長期漣漪，而過去三十年頭條數量和看頭條的人都爆炸成長，但更多的頭條意識幾乎沒用，不會讓我們準備好或得到洞見。框架：少追 headline，把注意力放在你能影響、能槓桿的新興系統上——對每天被 AI 新聞淹沒的人特別適用。",
+      "tags": [
+        "systems-thinking",
+        "attention",
+        "news-diet",
+        "leverage"
+      ],
+      "url": "https://seths.blog/2026/12/headline-news/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/headline-news/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "playbook",
+      "title": "Jason Lemkin：VC 的數學很亂——11.6x 出場可能讓 VC 失望，$400M 出場可能只回本基金 0.1x",
+      "summary": "Founder 看的是出場價，VC 看的是這筆出場回了基金幾成。一檔 40 家公司的 $50M pre-seed 基金，要一家 50x 才剛好還給 LP 1x；集中投資、把 10% 基金放進贏家的話 10x 就能回本；$400M 基金投 $5M＋跟投 $5M，公司以 $400M 出場拿回約 $41M，只是 0.1x。實用清單：談 M&A 前先算出基金規模、他們在你身上的總金額與持股、這筆出場佔基金的比例（低於 10% 就別期待太興奮）、基金目前表現、剩下的 reserves。",
+      "tags": [
+        "fund-math",
+        "vc-incentives",
+        "m-and-a",
+        "board-alignment"
+      ],
+      "url": "https://www.saastr.com/vc-math-is-all-over-the-place-an-11-6x-exit-can-disappoint-and-a-400m-exit-can-return-0-1x-of-the-fund/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/vc-math-is-all-over-the-place-an-11-6x-exit-can-disappoint-and-a-400m-exit-can-return-0-1x-of-the-fund/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "quotable",
+      "title": "Paul Graham：抄襲者不知道哪些特徵才是關鍵，所以會連沒用的東西一起抄",
+      "summary": "\"When people copy something, they don't know which of its features are essential, so they always also copy a bunch of things that don't matter. In fact that's one way to identify a copy — when it reproduces completely random features of the original.\" — Paul Graham。PG 跟 14 歲孩子說的話（4.8K likes）：會照抄隨機細節，正是辨認 copy 的方法——也是提醒自己，模仿別人的產品或內容時先搞懂「為什麼」。",
+      "tags": [
+        "originality",
+        "first-principles",
+        "copycat"
+      ],
+      "url": "https://x.com/paulg/status/2127529461818040792",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2127529461818040792",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-02T03:33:25+08:00",
-  "updatedAt": "2026-12-02T03:33:25+08:00"
+  "lastUpdated": "2026-12-02T03:36:23+08:00",
+  "updatedAt": "2026-12-02T03:36:23+08:00"
 }
