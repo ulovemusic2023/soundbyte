@@ -134061,8 +134061,502 @@
       "price": null,
       "vram": "cloud-only — 8×B200",
       "license": "Proprietary（research preview）"
+    },
+    {
+      "id": "20261202-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Armin Ronacher〈Bob's Company〉：讓你能裁掉工程師的工具，也讓別人能直接取代你的生意（HN 461 分）",
+      "summary": "Flask 作者 Armin Ronacher 寫了一個虛構但很真實的老闆 Bob：經營 27 年、16 名工程師的汽車利基軟體公司，迷上 Claude 和 Codex 後只留下三個最好的工程師，整天 review 他週末口述給 agent 的 PR。問題是這個利基之所以沒人搶，靠的是特殊知識、逆向工程的動機和接觸對的車；如今模型已經知道多數花了好幾年才摸清的東西，同樣的工具也讓 Bob 的生意能被別人整個取代。框架：AI 降低的是「你的成本」，也同時降低了「別人進入你市場的門檻」，留下來的人也知道這點，士氣自然低落。",
+      "tags": [
+        "replaceable-moat",
+        "ai-layoffs",
+        "niche-business",
+        "vibe-coding"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50712373",
+      "source": "lucumr.pocoo.org（HN 461 分）",
+      "sourceUrl": "https://lucumr.pocoo.org/2026/11/28/bob/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Daniel Lemire〈Writing a paper is no longer a signal〉：當 AI agents 能寫出整篇論文，「寫得出來」就不再代表能力（HN 369 分）",
+      "summary": "期刊編輯 Daniel Lemire 說，以前很有產能的教授一年大概寫 5 篇扎實論文；現在他做難題時會讓 AI agents 寫出整篇含圖表與討論的 PDF，幾乎每兩天就能產一篇。關鍵在於「寫一篇看起來很嚴肅的文章」已經不難，所以不再是高能力的訊號，它帶來的聲望終將消失，PhD 論文也一樣；社會規範會慢一拍，但結果無可避免。他的答案是回到解決真正的問題：寫一篇癌症論文已經沒什麼訊號價值，但治癒癌症仍然很難。",
+      "tags": [
+        "signal-collapse",
+        "proof-of-work",
+        "academic-publishing",
+        "ai-agents"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50706635",
+      "source": "Daniel Lemire's blog（HN 369 分）",
+      "sourceUrl": "https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "operational",
+      "title": "Konvo AI：eval 流量被當成 distillation，Black Friday 後一週 Claude Opus 5.5 遭停權，靠跨 model family fallback 撐住（HN 320 分）",
+      "summary": "做電商 AI 客服 agent 的團隊說，他們上線前會把固定的腳本對話對新舊版本各跑好幾次、再用模型評分，這種大量相似 prompt 的 test suite 被推論供應商的 Trust & Safety 標成疑似 distillation；他們幾小時內回覆、提供程式碼與 logs，一週沒有任何回音後就收到 suspended。商家沒有察覺，因為每個呼叫都有不同 model family 的 fallback，自動切到 OpenAI GPT，之後再把受影響部分釘在仍可用的舊版 Claude。教訓：建在別人的模型上，單一模型／供應商不能成為 single point of failure；他們一天約花 $1,300，其中近千元在 Opus 5.5。",
+      "tags": [
+        "provider-failover",
+        "single-point-of-failure",
+        "eval-pipeline",
+        "platform-risk"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50716345",
+      "source": "weli.dev（HN 320 分）",
+      "sourceUrl": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "quotable",
+      "title": "Amjad Masad：真正接受「沒有任何技能是安全的」，盡早開始哀悼",
+      "summary": "\"Truly accept that no skill is “safe” from automation. Start griefing as soon as possible and then after you’ve made peace with it you’ll look back and think how silly it was to define your self-worth by what you happen to be good at.\" — Amjad Masad。Replit CEO 引用 geohot〈AI is Now Smarter than Me〉時說這是「singularity 裡的快樂關鍵」——把自我價值從「你剛好擅長什麼」裡拿出來，很適合《還沒被取代》接著聊。",
+      "tags": [
+        "self-worth",
+        "automation",
+        "grief",
+        "still-not-replaced"
+      ],
+      "url": "https://x.com/amasad/status/2127675329766670660",
+      "source": "X @amasad",
+      "sourceUrl": "https://x.com/amasad/status/2127675329766670660",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "OpenAI〈People must remain in control of the future〉：Sam Altman 提議替 superintelligence 設「相對於人類」的智力上限",
+      "summary": "ChatGPT 四週年當天，Sam Altman、Greg Brockman 與 OpenAI 提出兩個原則：superintelligence 相對於人的聰明程度要有會隨安全信心與人類能力提高而調整的上限；跨過每個 capability threshold 前要先證明 safeguards 足夠。OpenAI 認為 perplexity 搭配其他評測是目前建立共同標準最有希望的基礎，第一道門檻要看 monitorability，並說 9 月曾付出競爭代價暫停最強模型的訓練與評測。Sam 在 X 上說這不是他天生會興奮的立場，「I love technological acceleration, but I love people more」；和昨天 Dario 的〈Pace the Frontier, Part 2〉放在一起看，兩大 lab 都在替「速度」定規則。",
+      "tags": [
+        "superintelligence-limits",
+        "capability-thresholds",
+        "monitorability",
+        "ai-governance"
+      ],
+      "url": "https://x.com/sama/status/2127475421830852976",
+      "source": "OpenAI（HN 306 分）",
+      "sourceUrl": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Seth Godin〈Headline news〉：最重要的事件根本不是事件，而是 system changes",
+      "summary": "Seth 引用 The New York Times 回顧 175 年來最改變世界的事件：大多數發生當下沒上頭版，有些甚至好幾個月後才見報。重要性來自後續效應和長期漣漪，而過去三十年頭條數量和看頭條的人都爆炸成長，但更多的頭條意識幾乎沒用，不會讓我們準備好或得到洞見。框架：少追 headline，把注意力放在你能影響、能槓桿的新興系統上——對每天被 AI 新聞淹沒的人特別適用。",
+      "tags": [
+        "systems-thinking",
+        "attention",
+        "news-diet",
+        "leverage"
+      ],
+      "url": "https://seths.blog/2026/12/headline-news/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/headline-news/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "playbook",
+      "title": "Jason Lemkin：VC 的數學很亂——11.6x 出場可能讓 VC 失望，$400M 出場可能只回本基金 0.1x",
+      "summary": "Founder 看的是出場價，VC 看的是這筆出場回了基金幾成。一檔 40 家公司的 $50M pre-seed 基金，要一家 50x 才剛好還給 LP 1x；集中投資、把 10% 基金放進贏家的話 10x 就能回本；$400M 基金投 $5M＋跟投 $5M，公司以 $400M 出場拿回約 $41M，只是 0.1x。實用清單：談 M&A 前先算出基金規模、他們在你身上的總金額與持股、這筆出場佔基金的比例（低於 10% 就別期待太興奮）、基金目前表現、剩下的 reserves。",
+      "tags": [
+        "fund-math",
+        "vc-incentives",
+        "m-and-a",
+        "board-alignment"
+      ],
+      "url": "https://www.saastr.com/vc-math-is-all-over-the-place-an-11-6x-exit-can-disappoint-and-a-400m-exit-can-return-0-1x-of-the-fund/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/vc-math-is-all-over-the-place-an-11-6x-exit-can-disappoint-and-a-400m-exit-can-return-0-1x-of-the-fund/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "quotable",
+      "title": "Paul Graham：抄襲者不知道哪些特徵才是關鍵，所以會連沒用的東西一起抄",
+      "summary": "\"When people copy something, they don't know which of its features are essential, so they always also copy a bunch of things that don't matter. In fact that's one way to identify a copy — when it reproduces completely random features of the original.\" — Paul Graham。PG 跟 14 歲孩子說的話（4.8K likes）：會照抄隨機細節，正是辨認 copy 的方法——也是提醒自己，模仿別人的產品或內容時先搞懂「為什麼」。",
+      "tags": [
+        "originality",
+        "first-principles",
+        "copycat"
+      ],
+      "url": "https://x.com/paulg/status/2127529461818040792",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2127529461818040792",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "sherwinvishesh/clara",
+      "summary": "「Jira tracks work. Clara ships it.」給和 coding agent 一起工作的團隊用的專案管理：整個看板就是 repo 裡的 `.clara/` Markdown 資料夾，沒有 server、資料庫或帳號。人用 CLI 或本機 web board，agent 透過 19 個 MCP tools 領 ticket、在自己的 git worktree 裡做、做完交回 review；旁邊還有 agent 自己維護的專案 wiki（second brain），會寫 hand-in 摘要、sprint retro、每日 standup。可匯入 Jira、Linear、GitHub issues 等 7 種來源。",
+      "tags": [
+        "coding agent",
+        "mcp",
+        "project management",
+        "agent memory"
+      ],
+      "url": "https://github.com/sherwinvishesh/clara",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 524,
+      "createdDate": "2026-11-26",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261202-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "forguse/ref-to-pptx-skill",
+      "summary": "給 Codex 等 agent 用的簡報 skill：依你上傳的視覺參考和內容素材設計頁面，先出 HTML 預覽，再匯出成「可編輯」的 PPTX 並核對。放進 `~/.agents/skills/` 即可，需要 Python 3.12+、Node 20+，匯出依賴 PPT Master 6.9.0+。做講座投影片時可以試試。",
+      "tags": [
+        "agent skill",
+        "codex",
+        "pptx",
+        "slides"
+      ],
+      "url": "https://github.com/forguse/ref-to-pptx-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 513,
+      "createdDate": "2026-11-28",
+      "license": "MIT"
+    },
+    {
+      "id": "20261202-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "firecrawl/yoji",
+      "summary": "Firecrawl 開源的桌面 agentic workspace：把待辦、行事曆、Slack／Asana inbox 和你的 AI agents 聊天放在同一個 app，鍵盤操作、menu bar 顯示現在與下一件事，agent 要做事前會在聊天裡請你批准。資料放在你自己的 Convex deployment（免費 cloud 或 self-host）。目前 macOS 需 Apple Silicon，Windows／Linux 仍是 preview，官方也說還很早期。",
+      "tags": [
+        "ai-agent",
+        "productivity",
+        "desktop app"
+      ],
+      "url": "https://github.com/firecrawl/yoji",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 406,
+      "createdDate": "2026-11-27",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261202-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "finiteloop/truss",
+      "summary": "Bret Taylor 發起、「為 agent 寫的軟體設計」的程式語言原型：不再優化人類撰寫的便利，而是優化「人類驗證」與正確性——寧可在寫的時候多花 token，換來可形式化驗證的行為。核心單位是 contract（規範資料結構、函式回傳、可存取的記憶體與狀態），provider 實作時要附 proof。作者自己說只是 prototype，想開啟討論。",
+      "tags": [
+        "programming language",
+        "formal verification",
+        "coding agent"
+      ],
+      "url": "https://github.com/finiteloop/truss",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 401,
+      "createdDate": "2026-11-30",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261202-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "LuminaBench/lumina-sfx",
+      "summary": "給 coding agent 的離線音效工作室：`npx skills add LuminaBench/lumina-sfx -g` 裝好後，直接用文字描述想聽的聲音，agent 會調整、疊加 2,882 個可編輯音效，匯出 WAV 或接進遊戲，也有 spatial audio 和替影片配音效的指南。音效可免版稅商用、不需標示，但禁止當成音色包／資料集／skill 再散布——跟你的音訊工作流直接相關。",
+      "tags": [
+        "audio",
+        "sound design",
+        "agent skill",
+        "spatial audio"
+      ],
+      "url": "https://github.com/LuminaBench/lumina-sfx",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 318,
+      "createdDate": "2026-11-21",
+      "license": "Custom (royalty-free use; no redistribution as pack/dataset)"
+    },
+    {
+      "id": "20261202-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "scrolltide/ai-studio-skill",
+      "summary": "免費 Claude skill，專做「滾動時會演出」的網頁（scroll film、多層 parallax、自己畫出來的路徑）。不是靠描述生成，而是從 9 個真實上線作品的完整原始碼起手，換成你的文案與配色，再在 0／25／50／75／100% 滾動位置截圖、檢查錯誤並修正；也能產出給 Lovable、v0、Cursor 用的 prompt。",
+      "tags": [
+        "claude skill",
+        "frontend",
+        "scroll animation"
+      ],
+      "url": "https://github.com/scrolltide/ai-studio-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 408,
+      "createdDate": "2026-11-23"
+    },
+    {
+      "id": "20261202-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "tarqmamdouh/agent-theater",
+      "summary": "把 Claude Code 寫到磁碟的紀錄即時變成像素風舞台：每個 workflow run 一條跑道、每個 phase 一個工作站，每個 agent 有角色和對話泡泡，看一眼就知道誰在寫 code、誰在 review、測試還在不在跑；還能輸出 time-lapse 影片。放第二螢幕當 multi-agent 監控，也是短影音素材。",
+      "tags": [
+        "claude-code",
+        "multi-agent",
+        "visualization"
+      ],
+      "url": "https://github.com/tarqmamdouh/agent-theater",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 317,
+      "createdDate": "2026-11-20"
+    },
+    {
+      "id": "20261202-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "lumtekvn/lumreels",
+      "summary": "把一段文字變成 1080×1920 直式影片，100+ 種風格：不用素材庫，而是讓 Claude 依風格描述現寫一個 HTML/SVG/WebGL 場景，看預覽幀自我修正後輸出 MP4。配樂與音效是合成並對齊動態的，英文旁白用本機 Kokoro（越南語用 VieNeu），混到 −14 LUFS，換音樂或配音不必重算畫面。",
+      "tags": [
+        "video generation",
+        "short-form video",
+        "creator tools",
+        "tts"
+      ],
+      "url": "https://github.com/lumtekvn/lumreels",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 217,
+      "createdDate": "2026-11-27"
+    },
+    {
+      "id": "20261202-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "ENTERPILOT/GoModel",
+      "summary": "用 Go 寫的開源、self-hosted AI gateway（定位是 LiteLLM 替代品）：一個 OpenAI／Anthropic 相容 API 接 OpenAI、Anthropic、Gemini、xAI、Ollama、vLLM 等，有 exact-match cache、per-request 成本追蹤、audit log、failover，docker 一行起；官網宣稱延遲比 LiteLLM 低 34 倍（廠商自測）。",
+      "tags": [
+        "llm gateway",
+        "litellm alternative",
+        "self-hosted"
+      ],
+      "url": "https://github.com/ENTERPILOT/GoModel",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50715415",
+      "stars": 1373,
+      "createdDate": "2025-12-05",
+      "license": "MIT",
+      "extra": {
+        "hnPoints": 40,
+        "hnComments": 15,
+        "website": "https://gomodel.enterpilot.io/"
+      }
+    },
+    {
+      "id": "20261202-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "devicedaw/device",
+      "summary": "免費開源 DAW，Mac／Windows／Linux 都能跑：real-time C++ 音訊引擎 + GPU 繪製的 Rust 介面。piano roll、take comping、自動化、延遲補償、stem／loop 匯出都有，內建 44 種樂器與效果器，也能掛 AU（Mac）、VST3、CLAP。目前 v0.5，Show HN 191 分。",
+      "tags": [
+        "daw",
+        "music production",
+        "open source"
+      ],
+      "url": "https://github.com/devicedaw/device",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50704595",
+      "stars": 230,
+      "createdDate": "2026-11-11",
+      "license": "AGPL-3.0",
+      "extra": {
+        "hnPoints": 191,
+        "hnComments": 88,
+        "website": "https://devicedaw.github.io/"
+      }
+    },
+    {
+      "id": "20261202-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "raine/draftmux",
+      "summary": "在 Claude Code／pi 裡打 `/draftmux Slack update for the team`，會 fork 目前 session 寫初稿，然後在旁邊開編輯器，即時預覽它貼到 GitHub、Slack、rich text 的樣子；可選取文字要替代版本、縮短，或用聊天只改那一段，最後複製或叫 agent 直接送出。Show HN 177 分。",
+      "tags": [
+        "claude-code",
+        "writing",
+        "agent ux"
+      ],
+      "url": "https://github.com/raine/draftmux",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50713581",
+      "stars": 117,
+      "createdDate": "2026-11-10",
+      "license": "MIT",
+      "extra": {
+        "hnPoints": 177,
+        "hnComments": 82,
+        "website": "https://draftmux.raine.dev/"
+      }
+    },
+    {
+      "id": "20261202-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "Obvious",
+      "summary": "「打造你自己的 software factory」：團隊設定標準、核准計畫、一起看原型，agent 負責 QA 每個變更，而且每次改 code 都附證據（錄影、測試結果、risk matrix），讓你有把握 review agent 的工作；回饋會回訓整個流程。",
+      "tags": [
+        "coding agent",
+        "agent qa",
+        "software factory"
+      ],
+      "url": "https://www.obvious.ai/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/1",
+      "extra": {
+        "phScore": 279,
+        "phRank": 1,
+        "productHuntUrl": "https://www.producthunt.com/products/obvious"
+      }
+    },
+    {
+      "id": "20261202-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "RELAI Agent Eval Loop",
+      "summary": "開源 plugin，把你 repo 已 merge 的 PR 轉成 evals（先確認正解會過、錯解會掛，再凍結），用 reviewer 的標準給 Claude Code、Codex 等打分：能不能動、能不能 merge、可不可信、花多少錢；接著改進 `CLAUDE.md`／`AGENTS.md`／skills，只保留量得出效果的。在 Harbor 裡跑，需要 Docker 或 Podman。",
+      "tags": [
+        "coding agent",
+        "evals",
+        "claude-code"
+      ],
+      "url": "https://github.com/relai-ai/agent-eval-loop",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/1",
+      "stars": 89,
+      "createdDate": "2026-11-11",
+      "license": "Apache-2.0",
+      "extra": {
+        "phScore": 152,
+        "phRank": 4,
+        "productHuntUrl": "https://www.producthunt.com/products/relai-agent-eval-loop"
+      }
+    },
+    {
+      "id": "20261202-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "RecPix",
+      "summary": "在 Claude Code、Codex 或 Cursor 打 `/recpix-demo`，agent 會自己點過你的 app 並寫旁白，RecPix 錄下來，配上跟著講到的地方 zoom、逐字字幕和 presenter；之後語音、字幕、版面都能再改。Mac，一次買斷 $49。",
+      "tags": [
+        "screen recording",
+        "video editing",
+        "claude-code"
+      ],
+      "url": "https://recpix.app",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/1",
+      "extra": {
+        "phScore": 86,
+        "phRank": 9,
+        "productHuntUrl": "https://www.producthunt.com/products/recpix"
+      }
+    },
+    {
+      "id": "20261202-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "Excellent",
+      "summary": "讀 Claude Code、Codex、Cursor 等 agent 本來就會留的 log，找出你的 email、keys、規則在哪裡出錯。免費版可看問題並保留一年 log；Pro 版能在動作執行前擋下、強制 agent 遵守你的 `CLAUDE.md`，並把資料夾 sandbox 起來——跟你研究的 permission boundary 相關。",
+      "tags": [
+        "agent security",
+        "observability",
+        "agent permissions"
+      ],
+      "url": "https://www.excellent.so/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/1",
+      "extra": {
+        "phScore": 85,
+        "phRank": 10,
+        "productHuntUrl": "https://www.producthunt.com/products/excellent-for-mac"
+      }
     }
   ],
-  "lastUpdated": "2026-12-02T03:33:25+08:00",
-  "updatedAt": "2026-12-02T03:33:25+08:00"
+  "lastUpdated": "2026-12-01T19:59:13Z",
+  "updatedAt": "2026-12-01T19:59:13Z"
 }

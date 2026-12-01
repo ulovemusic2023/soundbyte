@@ -134228,8 +134228,335 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261202-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "sherwinvishesh/clara",
+      "summary": "「Jira tracks work. Clara ships it.」給和 coding agent 一起工作的團隊用的專案管理：整個看板就是 repo 裡的 `.clara/` Markdown 資料夾，沒有 server、資料庫或帳號。人用 CLI 或本機 web board，agent 透過 19 個 MCP tools 領 ticket、在自己的 git worktree 裡做、做完交回 review；旁邊還有 agent 自己維護的專案 wiki（second brain），會寫 hand-in 摘要、sprint retro、每日 standup。可匯入 Jira、Linear、GitHub issues 等 7 種來源。",
+      "tags": [
+        "coding agent",
+        "mcp",
+        "project management",
+        "agent memory"
+      ],
+      "url": "https://github.com/sherwinvishesh/clara",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 524,
+      "createdDate": "2026-11-26",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261202-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "forguse/ref-to-pptx-skill",
+      "summary": "給 Codex 等 agent 用的簡報 skill：依你上傳的視覺參考和內容素材設計頁面，先出 HTML 預覽，再匯出成「可編輯」的 PPTX 並核對。放進 `~/.agents/skills/` 即可，需要 Python 3.12+、Node 20+，匯出依賴 PPT Master 6.9.0+。做講座投影片時可以試試。",
+      "tags": [
+        "agent skill",
+        "codex",
+        "pptx",
+        "slides"
+      ],
+      "url": "https://github.com/forguse/ref-to-pptx-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 513,
+      "createdDate": "2026-11-28",
+      "license": "MIT"
+    },
+    {
+      "id": "20261202-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "firecrawl/yoji",
+      "summary": "Firecrawl 開源的桌面 agentic workspace：把待辦、行事曆、Slack／Asana inbox 和你的 AI agents 聊天放在同一個 app，鍵盤操作、menu bar 顯示現在與下一件事，agent 要做事前會在聊天裡請你批准。資料放在你自己的 Convex deployment（免費 cloud 或 self-host）。目前 macOS 需 Apple Silicon，Windows／Linux 仍是 preview，官方也說還很早期。",
+      "tags": [
+        "ai-agent",
+        "productivity",
+        "desktop app"
+      ],
+      "url": "https://github.com/firecrawl/yoji",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 406,
+      "createdDate": "2026-11-27",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261202-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "finiteloop/truss",
+      "summary": "Bret Taylor 發起、「為 agent 寫的軟體設計」的程式語言原型：不再優化人類撰寫的便利，而是優化「人類驗證」與正確性——寧可在寫的時候多花 token，換來可形式化驗證的行為。核心單位是 contract（規範資料結構、函式回傳、可存取的記憶體與狀態），provider 實作時要附 proof。作者自己說只是 prototype，想開啟討論。",
+      "tags": [
+        "programming language",
+        "formal verification",
+        "coding agent"
+      ],
+      "url": "https://github.com/finiteloop/truss",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 401,
+      "createdDate": "2026-11-30",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261202-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "LuminaBench/lumina-sfx",
+      "summary": "給 coding agent 的離線音效工作室：`npx skills add LuminaBench/lumina-sfx -g` 裝好後，直接用文字描述想聽的聲音，agent 會調整、疊加 2,882 個可編輯音效，匯出 WAV 或接進遊戲，也有 spatial audio 和替影片配音效的指南。音效可免版稅商用、不需標示，但禁止當成音色包／資料集／skill 再散布——跟你的音訊工作流直接相關。",
+      "tags": [
+        "audio",
+        "sound design",
+        "agent skill",
+        "spatial audio"
+      ],
+      "url": "https://github.com/LuminaBench/lumina-sfx",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 318,
+      "createdDate": "2026-11-21",
+      "license": "Custom (royalty-free use; no redistribution as pack/dataset)"
+    },
+    {
+      "id": "20261202-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "scrolltide/ai-studio-skill",
+      "summary": "免費 Claude skill，專做「滾動時會演出」的網頁（scroll film、多層 parallax、自己畫出來的路徑）。不是靠描述生成，而是從 9 個真實上線作品的完整原始碼起手，換成你的文案與配色，再在 0／25／50／75／100% 滾動位置截圖、檢查錯誤並修正；也能產出給 Lovable、v0、Cursor 用的 prompt。",
+      "tags": [
+        "claude skill",
+        "frontend",
+        "scroll animation"
+      ],
+      "url": "https://github.com/scrolltide/ai-studio-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 408,
+      "createdDate": "2026-11-23"
+    },
+    {
+      "id": "20261202-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "tarqmamdouh/agent-theater",
+      "summary": "把 Claude Code 寫到磁碟的紀錄即時變成像素風舞台：每個 workflow run 一條跑道、每個 phase 一個工作站，每個 agent 有角色和對話泡泡，看一眼就知道誰在寫 code、誰在 review、測試還在不在跑；還能輸出 time-lapse 影片。放第二螢幕當 multi-agent 監控，也是短影音素材。",
+      "tags": [
+        "claude-code",
+        "multi-agent",
+        "visualization"
+      ],
+      "url": "https://github.com/tarqmamdouh/agent-theater",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 317,
+      "createdDate": "2026-11-20"
+    },
+    {
+      "id": "20261202-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "lumtekvn/lumreels",
+      "summary": "把一段文字變成 1080×1920 直式影片，100+ 種風格：不用素材庫，而是讓 Claude 依風格描述現寫一個 HTML/SVG/WebGL 場景，看預覽幀自我修正後輸出 MP4。配樂與音效是合成並對齊動態的，英文旁白用本機 Kokoro（越南語用 VieNeu），混到 −14 LUFS，換音樂或配音不必重算畫面。",
+      "tags": [
+        "video generation",
+        "short-form video",
+        "creator tools",
+        "tts"
+      ],
+      "url": "https://github.com/lumtekvn/lumreels",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-18+stars:>50",
+      "stars": 217,
+      "createdDate": "2026-11-27"
+    },
+    {
+      "id": "20261202-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "ENTERPILOT/GoModel",
+      "summary": "用 Go 寫的開源、self-hosted AI gateway（定位是 LiteLLM 替代品）：一個 OpenAI／Anthropic 相容 API 接 OpenAI、Anthropic、Gemini、xAI、Ollama、vLLM 等，有 exact-match cache、per-request 成本追蹤、audit log、failover，docker 一行起；官網宣稱延遲比 LiteLLM 低 34 倍（廠商自測）。",
+      "tags": [
+        "llm gateway",
+        "litellm alternative",
+        "self-hosted"
+      ],
+      "url": "https://github.com/ENTERPILOT/GoModel",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50715415",
+      "stars": 1373,
+      "createdDate": "2025-12-05",
+      "license": "MIT",
+      "extra": {
+        "hnPoints": 40,
+        "hnComments": 15,
+        "website": "https://gomodel.enterpilot.io/"
+      }
+    },
+    {
+      "id": "20261202-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "devicedaw/device",
+      "summary": "免費開源 DAW，Mac／Windows／Linux 都能跑：real-time C++ 音訊引擎 + GPU 繪製的 Rust 介面。piano roll、take comping、自動化、延遲補償、stem／loop 匯出都有，內建 44 種樂器與效果器，也能掛 AU（Mac）、VST3、CLAP。目前 v0.5，Show HN 191 分。",
+      "tags": [
+        "daw",
+        "music production",
+        "open source"
+      ],
+      "url": "https://github.com/devicedaw/device",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50704595",
+      "stars": 230,
+      "createdDate": "2026-11-11",
+      "license": "AGPL-3.0",
+      "extra": {
+        "hnPoints": 191,
+        "hnComments": 88,
+        "website": "https://devicedaw.github.io/"
+      }
+    },
+    {
+      "id": "20261202-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "raine/draftmux",
+      "summary": "在 Claude Code／pi 裡打 `/draftmux Slack update for the team`，會 fork 目前 session 寫初稿，然後在旁邊開編輯器，即時預覽它貼到 GitHub、Slack、rich text 的樣子；可選取文字要替代版本、縮短，或用聊天只改那一段，最後複製或叫 agent 直接送出。Show HN 177 分。",
+      "tags": [
+        "claude-code",
+        "writing",
+        "agent ux"
+      ],
+      "url": "https://github.com/raine/draftmux",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50713581",
+      "stars": 117,
+      "createdDate": "2026-11-10",
+      "license": "MIT",
+      "extra": {
+        "hnPoints": 177,
+        "hnComments": 82,
+        "website": "https://draftmux.raine.dev/"
+      }
+    },
+    {
+      "id": "20261202-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "Obvious",
+      "summary": "「打造你自己的 software factory」：團隊設定標準、核准計畫、一起看原型，agent 負責 QA 每個變更，而且每次改 code 都附證據（錄影、測試結果、risk matrix），讓你有把握 review agent 的工作；回饋會回訓整個流程。",
+      "tags": [
+        "coding agent",
+        "agent qa",
+        "software factory"
+      ],
+      "url": "https://www.obvious.ai/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/1",
+      "extra": {
+        "phScore": 279,
+        "phRank": 1,
+        "productHuntUrl": "https://www.producthunt.com/products/obvious"
+      }
+    },
+    {
+      "id": "20261202-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "RELAI Agent Eval Loop",
+      "summary": "開源 plugin，把你 repo 已 merge 的 PR 轉成 evals（先確認正解會過、錯解會掛，再凍結），用 reviewer 的標準給 Claude Code、Codex 等打分：能不能動、能不能 merge、可不可信、花多少錢；接著改進 `CLAUDE.md`／`AGENTS.md`／skills，只保留量得出效果的。在 Harbor 裡跑，需要 Docker 或 Podman。",
+      "tags": [
+        "coding agent",
+        "evals",
+        "claude-code"
+      ],
+      "url": "https://github.com/relai-ai/agent-eval-loop",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/1",
+      "stars": 89,
+      "createdDate": "2026-11-11",
+      "license": "Apache-2.0",
+      "extra": {
+        "phScore": 152,
+        "phRank": 4,
+        "productHuntUrl": "https://www.producthunt.com/products/relai-agent-eval-loop"
+      }
+    },
+    {
+      "id": "20261202-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "RecPix",
+      "summary": "在 Claude Code、Codex 或 Cursor 打 `/recpix-demo`，agent 會自己點過你的 app 並寫旁白，RecPix 錄下來，配上跟著講到的地方 zoom、逐字字幕和 presenter；之後語音、字幕、版面都能再改。Mac，一次買斷 $49。",
+      "tags": [
+        "screen recording",
+        "video editing",
+        "claude-code"
+      ],
+      "url": "https://recpix.app",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/1",
+      "extra": {
+        "phScore": 86,
+        "phRank": 9,
+        "productHuntUrl": "https://www.producthunt.com/products/recpix"
+      }
+    },
+    {
+      "id": "20261202-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-02",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "Excellent",
+      "summary": "讀 Claude Code、Codex、Cursor 等 agent 本來就會留的 log，找出你的 email、keys、規則在哪裡出錯。免費版可看問題並保留一年 log；Pro 版能在動作執行前擋下、強制 agent 遵守你的 `CLAUDE.md`，並把資料夾 sandbox 起來——跟你研究的 permission boundary 相關。",
+      "tags": [
+        "agent security",
+        "observability",
+        "agent permissions"
+      ],
+      "url": "https://www.excellent.so/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/1",
+      "extra": {
+        "phScore": 85,
+        "phRank": 10,
+        "productHuntUrl": "https://www.producthunt.com/products/excellent-for-mac"
+      }
     }
   ],
-  "lastUpdated": "2026-12-02T03:36:23+08:00",
-  "updatedAt": "2026-12-02T03:36:23+08:00"
+  "lastUpdated": "2026-12-01T19:59:13Z",
+  "updatedAt": "2026-12-01T19:59:13Z"
 }
