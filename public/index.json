@@ -133548,8 +133548,259 @@
       ],
       "source": "Synthtopia",
       "sourceUrl": "https://www.synthtopia.com/content/2026/11/30/corenular-is-a-granular-effect-plugin-that-turns-audio-into-evolving-textures/"
+    },
+    {
+      "id": "20261202-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "AWS re:Invent：Greenlight 把 agent 權限變成「agent 外面執行的確定性規則」，IAM 也開始給每個 agent 自己的身分",
+      "summary": "AWS 這次把重點放在 agent 的 governance。AWS Greenlight（preview）用 automated reasoning 把公司的 policy 和流程轉成 deterministic rules，先抓出規則之間的漏洞與衝突，核准後在 agent 外面執行：就算 agent 判斷錯了，動作還是會被擋下來。新的 AWS IAM for agents 讓每個 agent 有自己的 identity；Bedrock Gateway（limited preview）可以按 user／group 設預算、照 identity 拆帳。同場也推出 open-weight 的 Amazon Ergo：Bedrock 上 $1／$3 per M tokens、每秒 400+ output tokens；AWS 自家 holdback eval 說它跑同樣任務比 Opus 5.5 快 3.5 倍、成本只要十分之一。",
+      "tags": [
+        "paradigm-shift",
+        "permission boundaries",
+        "agent identity",
+        "policy-as-code",
+        "Amazon Ergo"
+      ],
+      "url": "https://huggingface.co/collections/Amazon-FMR/amazon-ergo",
+      "source": "AWS News Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude 的 5 分鐘 prompt cache 吃掉 coding 帳單的 23%：GPT 的 cache 至少 30 分鐘才過期，停一下的成本差很多",
+      "summary": "Requesty 分析 30 天的 coding agent 流量（Claude Code、OpenCode、Codex 等）：Claude 帳單有 23.1% 花在重建已過期的 prompt cache，GPT 是 9.3%。差在預設 TTL，Claude 5 分鐘、GPT-6.1 Sol 至少 30 分鐘。光是 5 到 30 分鐘的停頓，Claude 就損失 15.2%，GPT 只有 0.8%。在 210K tokens 的 Opus 5.5 session 停 8 分鐘，原本 $0.04 的 cache read 會變成 $1.05 的 cache write。他們實測有效的解法：閒置時每 4.5 分鐘送一次 max_tokens=0 的 keep-alive ping，淨省 8–9%；要用 1 小時 TTL 的話，必須從第一個 request 就設定。",
+      "tags": [
+        "context management",
+        "prompt caching",
+        "Claude Code",
+        "cost"
+      ],
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "source": "Requesty Blog",
+      "sourceUrl": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "Hugging Face harness adapters：替每個 coding harness 各練一個小 LoRA，Qwen3.8-27B 在 Pi 上從 39% 升到 55%，token 用量少一半",
+      "summary": "HF 公開一份可重現的做法：base model 凍結，直接在真正上線的 harness 裡用 RL 訓練 rank-32 LoRA（Pi、OpenCode、Hermes Agent 各一個），並提供 GGUF。Qwen3.8-27B 在 Pi 上的 Terminal-Bench 2.1 從 39% 升到 55%，每題 token 從約 2.9K 降到 1.5K；SWE-bench Pro 最難的 51 題從 39.2% 升到 64.7%，主要是 tool call 變少、第一次就成功。三個合併成的 super-adapter 不是免費午餐，只用一個 harness 的話專屬版還是比較好。Pi 作者 Mario Zechner 也出面更正：差距來自 auto-compaction，不是丟掉了 reasoning。",
+      "tags": [
+        "paradigm-shift",
+        "local LLM",
+        "LoRA",
+        "coding-agent",
+        "context compaction"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude projects 開放 Team／Enterprise beta：一個 coordinator 對話把工作拆成多條平行 thread，並共用 project memory",
+      "summary": "新版 projects 每個都有一個主對話，叫 coordinator。你把所有需求和修正丟給它，它會把工作拆成各自的 thread 平行跑。cloud threads 會讀 project 的 memory，所以已經做過的決定會延續下去，關掉電腦後也繼續跑。官方舉的例子：每個 repo 開一條 thread、各自開 PR，或把一次 migration 拆開來做。限制：ZDR（含 Claude Code）、HIPAA、CMEK、透過 Bedrock 使用的組織都不能用。Team 方案 12/9 起預設開啟，除非 Owner 選擇不開。官方也提醒，project 消耗方案額度比單一 chat 快。",
+      "tags": [
+        "multi-agent",
+        "orchestrator",
+        "memory",
+        "Claude"
+      ],
+      "url": "https://x.com/claudeai/status/2127510153205608636",
+      "source": "Claude Blog",
+      "sourceUrl": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Claude Code v2.1.333：mods 可以讀 permission rules、看 prompt cache 狀態，值也能撐過 compaction；compaction 後不再自動重新附上檔案",
+      "summary": "這版有 268 條更新，大半是 mods（plugin）API：`$.state.set` 加上 `lasts: \"transcript\"`，值在 resume、fork、rewind 和 compaction 之後都還在；mods 可以唯讀 permission mode／rules 和 MCP servers；`session.usage()` 新增 `promptCache`，會顯示 cache 是否還熱、什麼時候過期、上次為什麼 miss；也能在 permission prompt 上方畫說明。另外，workflow 可以只停掉其中一個 agent、其他繼續跑；`/code-review` 開始讀 REVIEW.md；compaction 後上傳的檔案和存下來的 tool result 不再自動附回去，需要時 Claude 會自己重讀。",
+      "tags": [
+        "Claude Code",
+        "context compaction",
+        "permission",
+        "plugins"
+      ],
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+      "source": "GitHub Releases（anthropics/claude-code）",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Vercel Egress Firewall private beta：集中控管 Functions 和 Sandbox 裡的 agent 能把資料送去哪裡",
+      "summary": "可以用 domain 或 IP 設 allow／block，對外連線規則只要定義一次，就能套用到多個專案的 Functions 和 Sandboxes，也能查被擋下的流量和政策變更紀錄，並支援接 Secure Compute。這解決的是 agent 拿到 shell／網路之後的 data exfiltration：權限邊界不只管 agent 能「做」什麼，也管它能「連」到哪裡。目前要排 waitlist。",
+      "tags": [
+        "permission boundaries",
+        "sandbox",
+        "egress control",
+        "agent security"
+      ],
+      "url": "https://vercel.com/changelog/vercel-egress-firewall-is-available-in-private-beta",
+      "source": "Vercel Changelog",
+      "sourceUrl": "https://vercel.com/changelog/vercel-egress-firewall-is-available-in-private-beta",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "RJ Corwin〈From one Claude Code session to a team of agents〉：從每晚一個 session，到 10 幾個 worker 的「Pod」用 Slack 協作",
+      "summary": "一年來的演進紀錄：先寫 Cook 讓 Claude 自我 review 迴圈，直到功能真的做完；接著用 tmux 跑 orchestrator 加多個 agent；Mac mini 撐不住後，把舊筆電和 Nano 都接進來，擴到 10–11 個 worker，每晚 7–8 個 PR。最後自己寫 Catbox，把講 ACP 的 headless coding agent 接進 Slack，再加一層決策層判斷要不要叫醒 agent。他的結論：功能 agent 做得出來，但「好不好玩」還是要靠人的品味，所以他讓 agent 一律附上 in-game sliders 讓他自己調。（HN 59 分）",
+      "tags": [
+        "multi-agent",
+        "Claude Code",
+        "ACP",
+        "workflow"
+      ],
+      "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html",
+      "source": "RJ Corwin Blog",
+      "sourceUrl": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Anthropic 正式公開 lattice 密碼論文：攻擊 ML-KEM 的新方法規模「galactic」，外部審查小組建議 PQC 遷移照常進行（HN 781 分）",
+      "summary": "昨天收錄的「即將公開」有了下文。Anthropic 用未發布的 Claude model 找到一個 quantum quasi-polynomial 演算法，可以攻擊部分 Module-／Ring-LWE。不過套到 ML-KEM／ML-DSA 的實際參數時，需要的運算量遠高於既有攻擊，連 2^1000 次 quantum 運算都還不夠。CIRG 審查小組的建議：繼續往 post-quantum 遷移，選最高安全等級、用 hybrid、把系統設計成可以快速替換演算法；也呼籲 NIST 多標準化幾種不同數學基礎的方案。Anthropic 的 X 貼文約 920 萬次曝光，Cloudflare 也同步發了〈Post-quantum cryptography is still safe〉。",
+      "tags": [
+        "security",
+        "post-quantum",
+        "AI for science",
+        "Anthropic"
+      ],
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+      "source": "CIRG",
+      "sourceUrl": "https://cirg.org/statements/1/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "〈Anthropic suspended us in the most critical time of the year〉：eval 測試流量被當成 distillation，Opus 5.5 被停用（HN 272 分）",
+      "summary": "做電商 AI 客服的 Konvo AI 說：inference provider 的 T&S 團隊先來信，說他們的流量像是在做 distillation，限 24 小時內說明。被抓到的其實是 regression test suite：同一批腳本對話重複跑好幾次，再用 model 評分。他們幾小時內就回覆並提供證據，之後一週沒有任何回音，接著在黑五後最忙的那週直接收到 `model \"claude-opus-5-5\" is suspended for this organization`。因為每個 call 都有其他 model 家族當 fallback，流量自動切到 GPT，商家沒有受到影響。作者也指出：被 flag 的正好是 zero-data-retention 的路線。跟 11/26 的 Ask HN 是同一類事件。",
+      "tags": [
+        "platform risk",
+        "evals",
+        "multi-provider fallback",
+        "Anthropic"
+      ],
+      "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+      "source": "Weli's blog",
+      "sourceUrl": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "OpenAI〈People must remain in control of the future〉：主張限制 superintelligence 要比人類聰明多少，並用 perplexity 當共同的能力門檻（HN 303 分、463 則留言）",
+      "summary": "Sam Altman、Greg Brockman 署名的文章提出兩個原則：一、superintelligence 相對於人類能聰明多少要有上限，這個上限隨安全技術進步而調整；二、每跨過一個能力門檻，都要先證明 safeguards 足夠。他們認為 perplexity（文中稱是最接近 model IQ 的指標）搭配其他 eval，是業界共同標準最有希望的基礎，第一個門檻要看 monitorability。文中也提到 OpenAI 9 月曾暫停最強 model 的訓練和評估，並決定公開 perplexity 的進展。",
+      "tags": [
+        "AI safety",
+        "OpenAI",
+        "governance"
+      ],
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "source": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Pragmatic Engineer〈Inside Ramp's AI Transformation〉：自建 coding agent Inspect 已有 99% 工程師在用，所有 coding session 預設公開、誰都能接手",
+      "summary": "約 300 名工程師的 Ramp 自己做了 coding harness、model router、agentic runtime，現在還拆出來單獨賣（Ramp Router、Inspect、Glass）。文章整理七個關鍵決定：先把 quality gates（static analysis、unit 和 E2E test）做好再全面用 agent；不強制指定工具；CI 失敗、production error、on-call 事故都自動產生修正 PR；開發預設 multiplayer，每個 Inspect session 都公開、同事可以加入或接手。Inspect 的 session 數從 6 月到現在成長 6 倍，主要靠自動化觸發。（付費文，前半公開）",
+      "tags": [
+        "coding-agent",
+        "engineering culture",
+        "model router"
+      ],
+      "url": "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation",
+      "source": "The Pragmatic Engineer",
+      "sourceUrl": "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261202-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Gemini 4 的花費占比正在搶走 Anthropic 和 OpenAI 的份額：Vercel AI Gateway 和 OpenRouter 都看到同樣的變化",
+      "summary": "Vercel 公布 AI Gateway 數據：Gemini 4 第一週的花費中，Carbon 有 61% 是 AI Gateway 上的新支出，Neon 有超過一半來自原本偏好 Claude 的團隊。Guillermo Rauch 說 Gemini 正在「猛吃」Anthropic 和 OpenAI 的 spend share。OpenRouter 也說前一天用戶花在 Google model 上的錢超過 Anthropic（HN 47 分）。剛好跟這幾天的 Google 封號風暴、Anthropic 停權事件同時發生，model 選擇與多供應商策略又成了熱門話題。",
+      "tags": [
+        "model market",
+        "Gemini",
+        "AI Gateway"
+      ],
+      "url": "https://vercel.com/ai-gateway/leaderboards/models",
+      "source": "X（@vercel / @rauchg）",
+      "sourceUrl": "https://x.com/vercel/status/2127788958469816437",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-01T04:20:00+08:00",
-  "updatedAt": "2026-12-01T04:20:00+08:00"
+  "lastUpdated": "2026-12-02T03:06:48+08:00",
+  "updatedAt": "2026-12-02T03:06:48+08:00"
 }
