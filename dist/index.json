@@ -133787,7 +133787,7 @@
       "cycle": "morning",
       "priority": "low",
       "title": "Gemini 4 的花費占比正在搶走 Anthropic 和 OpenAI 的份額：Vercel AI Gateway 和 OpenRouter 都看到同樣的變化",
-      "summary": "Vercel 公布 AI Gateway 數據：Gemini 4 第一週的花費中，Carbon 有 61% 是 AI Gateway 上的新支出，Neon 有超過一半來自原本偏好 Claude 的團隊。Guillermo Rauch 說 Gemini 正在「猛吃」Anthropic 和 OpenAI 的 spend share。OpenRouter 也說前一天用戶花在 Google model 上的錢超過 Anthropic（HN 47 分）。剛好跟這幾天的 Google 封號風暴、Anthropic 停權事件同時發生，model 選擇與多供應商策略又成了熱門話題。",
+      "summary": "Vercel 公布 AI Gateway 數據：Gemini 4 Carbon 第一週的花費有 61% 是 AI Gateway 上的新支出，Gemini 4 Neon 的花費超過一半來自原本偏好 Claude 的團隊。Guillermo Rauch 說 Gemini 正在「猛吃」Anthropic 和 OpenAI 的 spend share。OpenRouter 也說，前一天用戶花在 Google model 上的錢超過 Anthropic，是 2026 年第一次（HN 47 分）。剛好跟這幾天的 Google 封號風暴、Anthropic 停權事件同時發生，model 選擇與多供應商策略又成了熱門話題。",
       "tags": [
         "model market",
         "Gemini",
@@ -133799,8 +133799,270 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261202-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 12/1 合併：內建 shell tool 支援 background task，dev server／build 丟到背景跑，agent 不用卡著等",
+      "summary": "接續 11/30 的 #33367（timeout 會清掉子行程）。#33391：llama-server 的 exec_shell_command 可以在開始時、執行中或逾時時把指令移到背景，agent 繼續做事，使用者和模型都能看到執行中的 task、讀 output、停止它。每個 task 綁定發起它的 conversation（靠 X-Conversation-Id），對話之間看不到彼此的 task，server 結束時一律清掉；沒送這個 header 的 client 行為不變。#33211（UI）：Llama Chat 在輸入框下方列出這個對話的背景 task，可以看 output（保留最後 256 KB），按 Stop 會連同它啟動的子行程一起停。另外 #33382 修好 quantized KV cache（-ctk／-ctv q8_0）在 Phi-4 這類架構上 graph node 預算不夠而 abort 的問題。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "tool integrations",
+        "background tasks",
+        "agent runtime"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33211",
+      "source": "GitHub merged PRs",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/33391",
+      "price": null,
+      "vram": "local-ready — 功能本身不吃 VRAM，跑什麼模型照舊",
+      "license": "MIT"
+    },
+    {
+      "id": "20261202-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "NVIDIA GTC DC：OpenShell 進到 Perplexity／ServiceNow 的本地 agent，8B 的 Nemotron 3.5 Decision 專做選 tool、分流、轉交",
+      "summary": "OpenShell 是 NVIDIA 貢獻給 CNCF 的 agent secure runtime（11/10 成為 Sandbox 專案，repo 已搬到 ai-openshell）：agent 跑在不受信任的 sandbox 裡，外面的 Supervisor 用 kernel 限制 syscall、依 policy 檢查網路請求、代管 credential（agent 拿不到真的金鑰），事件以 OCSF 格式記錄。agent 可以提議擴權，Policy Prover 用 formal verification 確認沒超過 operator 設的上限才自動核准。12/1 宣布：Perplexity Portable Computer 的 Windows app 本週以 beta 啟用 OpenShell；ServiceNow 的 Arc 桌面 agent 整個建在 OpenShell 上，搭配 NeMo Switchyard 先把查詢丟給小模型、需要時再升級到大模型。同場發表 Nemotron 3.5 Decision：8B 開放模型，幫 agent 分類請求、選 tool、把難題轉給人或更大的模型，預計本月稍後釋出；Nemotron 4 Super 要到 2027 年初。",
+      "tags": [
+        "ai_devtools",
+        "permission boundaries",
+        "agent sandbox",
+        "policy verification",
+        "model routing",
+        "tool selection"
+      ],
+      "url": "https://www.cncf.io/blog/2026/12/01/building-secure-ai-agent-infrastructure-with-openshell/",
+      "source": "NVIDIA Blog / CNCF Blog",
+      "sourceUrl": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
+      "price": null,
+      "vram": "local-ready（推估）— Nemotron 3.5 Decision 8B，Q4 約 5GB；官方寫的是 DGX Spark／RTX PRO 6000，權重本月稍後才釋出",
+      "license": "OpenShell：Apache-2.0；Nemotron 3.5 Decision：尚未公布"
+    },
+    {
+      "id": "20261202-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Caveling-2-Mini：只微調 attention 層的 Inkling-2-Mini，xhigh 下 reasoning token 少 43.1%，準確率維持 100.5%（Apache-2.0）",
+      "summary": "caveman-so 11/29 上架、11/30 釋出官方 GGUF。基底是 Inkling-2-Mini（26.4B MoE、3.4B active、1M context、文字＋視覺），只輕調 attention 層、其他權重不動，主打砍掉重複的 overthinking，可以直接替換原版做 reasoning、coding、tool use。作者自評（xhigh effort，9 個文字＋1M 長文 benchmark，n=3,935）：準確率 88.2%（原版 87.7%），reasoning token 少 43.1%、總輸出少 40.7%，平均 TTFA 快 1.71 倍；沒訓練過的視覺 benchmark 保留 99.3% 準確率、輸出少 54.0%；low effort 保留 95.6%、reasoning token 少 26.4%。",
+      "tags": [
+        "llm_inference",
+        "Inkling-2-Mini",
+        "reasoning efficiency",
+        "GGUF",
+        "MoE"
+      ],
+      "url": "https://huggingface.co/caveman-so/caveling-2-mini-GGUF",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/caveman-so/caveling-2-mini",
+      "price": null,
+      "vram": "quantize-ok — 官方 Q4_K_M 18.4GB、NVFP4 18.23GB，16GB 放不下，要把部分 MoE expert offload 到 RAM（--n-cpu-moe）；社群已有更低 bit 的 GSQ-RCO GGUF",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261202-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Millie 2（arXiv）：177B 模型在 12GB RAM 的手機上跑百萬 token context，短 context 14.1 tok/s",
+      "summary": "Ben Krause 11/30 的論文。百萬 token 時壓縮後的權重加 attention 資料共 69.5GB，遠超過手機 RAM，做法是串流：預測下一層會用哪些 expert，優先挑已經在 RAM 裡的；attention 用 Residency-Biased Attention（RBA），拿前一層的 state 對整段歷史的精簡 index 打分，已在 RAM 的 KV block 加分，缺的 block 趁前面幾層計算時預先抓。品質靠固定壓縮權重、只訓練 shared scales 找回來。iPhone 18 Pro 上短 context 14.1 tok/s，對百萬 token 文件問答 9.9 tok/s，也測了手機上的 browser／Android agent。對 16GB VRAM＋64GB RAM 的桌機來說，是同一類「讓 expert 和 KV 常駐偏好決定路由」的思路。摘要沒提到開源程式碼。",
+      "tags": [
+        "llm_inference",
+        "expert streaming",
+        "KV cache",
+        "long context",
+        "on-device"
+      ],
+      "url": "https://arxiv.org/abs/2611.41874",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.41874",
+      "price": null,
+      "vram": "N/A（研究方法）— 論文目標是 12GB RAM 的手機，未見公開程式碼或權重",
+      "license": "arXiv 論文（未見程式碼）"
+    },
+    {
+      "id": "20261202-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "HeteroMoE（arXiv）：依每次 MoE call 的實際 activation 決定哪些 expert 搬上 GPU，CPU＋GPU 混跑 DeepSeek-R1 吞吐快 1.45–4.40 倍",
+      "summary": "大 MoE 放不進單張 GPU 時，routed experts 留在 host memory、由 CPU 和 GPU 一起算。論文指出現有做法把每個 expert 的 CPU 成本當固定值加總，常把太多 expert 搬上 GPU。HeteroMoE 用 roofline cost model（考慮 fused CPU call 在 memory-bound 和 compute-bound 之間切換，以及 PCIe 傳權重的成本），依當下的 activation 和 GPU cache 狀態決定要搬哪幾個最熱、還沒 cache 的 expert。離線吞吐：H100 上 DeepSeek-R1 快 1.45–4.40 倍、Kimi-K2 快 1.51–3.70 倍；A6000 上 DeepSeek-R1 快 1.16–3.86 倍。針對 offline throughput 而不是單人互動推論，但和 llama.cpp 的 --n-cpu-moe 是同一個問題。",
+      "tags": [
+        "llm_inference",
+        "MoE offload",
+        "CPU-GPU hybrid",
+        "expert scheduling"
+      ],
+      "url": "https://arxiv.org/abs/2611.40668",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.40668",
+      "price": null,
+      "vram": "N/A（研究方法）— 實驗在 H100／A6000 伺服器；概念適用 16GB VRAM＋大 RAM 的 expert offload",
+      "license": "arXiv 論文"
+    },
+    {
+      "id": "20261202-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "HeadMem（arXiv）：拿 LLM 自己的 retrieval heads 當長文記憶，只存這些 head 的壓縮 key，比 Llama-3.1-8B 的 KV cache 省 290 倍",
+      "summary": "文件、codebase、agent history 常常先讀進來，之後被問很多次。HeadMem 每個模型偵測一次 retrieval heads（token-matching heads），只存它們的壓縮 keys；每個問題用這些 head 自己的 softmax 挑出要重讀的 token。不用訓練、不用另外的 embedding model，每題也不用重跑整段 context。在多問題 RULER 類 context 上大幅贏過四種 KV compression；可以和 StreamingLLM／SnapKV 共用 token 預算，各長度都保留 90% 以上的 full-budget 分數；和 BM25 或 dense retriever 合用，在 128k token 上贏過 BM25 和 reranked dense RAG（Llama-3.1-8B、Qwen2.5-7B）。對 agent memory 來說，是一個不用另建 index 的 recall 層。",
+      "tags": [
+        "rag_knowledge",
+        "memory systems",
+        "KV compression",
+        "long context",
+        "retrieval heads"
+      ],
+      "url": "https://arxiv.org/abs/2611.41395",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.41395",
+      "price": null,
+      "vram": "local-ready（推估）— 實驗模型是 8B／7B，存的記憶比完整 KV cache 小很多",
+      "license": "arXiv 論文"
+    },
+    {
+      "id": "20261202-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Transformers v5.25.0：kernels 變成預設依賴、from_pretrained 預設啟用，Flash Attention 不用另外裝；新增 Ergo、MiniCPM5-15B-A2.5B 等 7 個架構",
+      "summary": "pip install transformers 會自動裝 kernels，from_pretrained 預設啟用，RMSNorm、RoPE 等 op 直接變快，linear attention 模型（例如 Qwen3.5）受益最明顯；傳 attn_implementation=\"flash_attention_2\" 時，沒裝 flash-attn 也會自動改用 Hub 上對應的 kernel。要回到舊行為就傳 use_kernels=False，升級後數值或行為有差時先查這裡。新架構：Amazon Ergo、Aleph Alpha Kolibri 1.1（每第五層是 indexed_attention，K／V 取整到 NVFP4）、MiniCPM5-15B-A2.5B（15B MoE、2.5B active）、PI0.5、Param2Moe、LLaVA-OneVision-1.5、Ovis2.5。openbmb 官方的 MiniCPM5-15B-A2.5B HF repo 目前仍無法存取。",
+      "tags": [
+        "llm_inference",
+        "transformers",
+        "Hub kernels",
+        "Flash Attention",
+        "MoE"
+      ],
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+      "price": null,
+      "vram": "local-ready — library 本身；MiniCPM5 15B MoE 的 Q4 推估約 9GB",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261202-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "〈Access Control for Agentic AI: From Permissions to Effects〉（arXiv）：agent 的 authority 應該是「這次任務允許的效果」，不是一串 tool 權限",
+      "summary": "論文認為 RBAC、ABAC、zero trust 這些設計都預設「受保護的請求由受信任的程式碼決定」，但 agent 的 plan 會自己決定要哪些存取，而且邊做邊改。作者整理出 agent 打破授權模型的七個裂縫（自己寫執行路徑、帶效果的 delegation、context 影響決策卻不帶 authority 等），提出 AGAC：grant、plan、delegation、flow、state 五個 control plane，並證明五個性質，例如 delegation 只會縮權、資料不能擴大 authority、跨 enforcement point 組合不會遺失限制。把 40 多個近期系統對應到這個模型，給出 10 條設計原則。核心主張：authorization 才是 agentic AI 的 control plane，不是 model alignment。可以和上面 OpenShell 的 Policy Prover 對照看。",
+      "tags": [
+        "ai_devtools",
+        "permission boundaries",
+        "agent authorization",
+        "delegation",
+        "multi-agent"
+      ],
+      "url": "https://arxiv.org/abs/2611.40914",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.40914",
+      "price": null,
+      "vram": "N/A（論文）",
+      "license": "arXiv 論文"
+    },
+    {
+      "id": "20261202-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Amazon 第一個 open-weight 模型 Ergo：1.1T MoE（55B active）、1M context，最小的 MXFP4 也要 626GB（HN 165＋81＋76 分）",
+      "summary": "12/1 re:Invent 發布。HF 上有 MXFP4（626GB）、MXFP8（1.17TB）、BF16（2.22TB）三種權重，vLLM、SGLang 第一天就支援（兩邊都已合併 recipe／cookbook），transformers v5.25.0 也加了。官方數據：DeepSWE 74.2%、FrontierSWE v2 31.5%、Terminal-Bench 4.0 46.2%；Bedrock 上每百萬 token $1 in／$3 out（cached input $0.03），400+ output tok/s，Turbo mode 2,200 tok/s 限量預覽。授權是自家的 Amazon Ergo Open-Weights License：可以商用、修改、再散布，但經營 Model-as-a-Service 且年營收超過 2,000 萬美元要另外簽約，也禁止嘗試重建訓練資料。社群焦點：美國大廠下場做 open weights，但個人硬體完全跑不動。",
+      "tags": [
+        "llm_inference",
+        "open weights",
+        "MoE",
+        "agentic coding",
+        "vLLM",
+        "SGLang"
+      ],
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "source": "Hacker News / Amazon / Hugging Face",
+      "sourceUrl": "https://www.aboutamazon.com/amazon-ergo",
+      "price": null,
+      "vram": "cloud-only — MXFP4 就 626GB",
+      "license": "Amazon Ergo Open-Weights License（自訂；MaaS 年營收 >US$20M 要另簽約）"
+    },
+    {
+      "id": "20261202-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "CrowdGPT：用大家閒置的 RTX 卡一起訓練同一個 1B 模型，每台只拿 10MB 資料、只上傳權重 delta（HN 575 分）",
+      "summary": "社群主導的「無資料中心」訓練：client 連上後拿到一份 10MB 的公開資料切片和最新權重，在本地訓練，只把 delta 壓縮後傳回；server 檢查 NaN／Inf、尺寸、norm 範圍、和其他人 baseline 的偏離程度，再交叉驗證，合格的 delta 定期平均進全域模型、每版都發布到 HF。目前的模型：1B dense transformer、24 層、GQA、Qwen3 tokenizer（151K vocab）、BF16。支援 CUDA、ROCm、MPS、XPU，大約要 6GB 硬碟。官方的一行安裝是 curl | bash，裝之前先讀 source（官網自己也這樣建議）。",
+      "tags": [
+        "llm_training",
+        "federated training",
+        "distributed training",
+        "consumer GPU"
+      ],
+      "url": "https://github.com/Vxtzq/CrowdGPT",
+      "source": "Hacker News / CrowdGPT",
+      "sourceUrl": "https://www.crowdgpt.net/",
+      "price": null,
+      "vram": "local-ready（推估）— 1B 模型，16GB 卡可以參與",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261202-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Hetzner Inference API 上線：歐洲機房、零資料保留，相容 OpenAI 和 Anthropic API，GLM 5.3 Flash 每百萬 token €0.10／€0.40（HN 490 分）",
+      "summary": "Hetzner 把之前的免費實驗原型轉成正式付費服務，模型全在自家歐洲機房跑，不存對話、也不拿來訓練，可以設 usage limit，重複 prompt 有 caching 折扣。目前四個模型（未稅、每百萬 token）：GLM 5.3 Flash（320B、1M context、唯一吃圖片）€0.10 in／€0.40 out；GLM 5.3（753B）€0.63／€2.52；Aleph Alpha Kolibri 1（78B、德英雙語）€0.07／€0.28；BGE M3 embedding €0.01。提供 /v1/chat/completions、/v1/responses、/v1/embeddings 和 Anthropic 的 /v1/messages，沒有 /v1/completions、/v1/batches，也沒有免費試用。HN 討論：EU 合規是最大賣點，但也有人覺得價格不算便宜、沒有 DeepSeek，希望能 bring your own model。",
+      "tags": [
+        "infra_runtime",
+        "inference API",
+        "open-weight hosting",
+        "GDPR"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50712416",
+      "source": "Hacker News / Hetzner",
+      "sourceUrl": "https://www.hetzner.com/ai/inference-api/",
+      "price": null,
+      "vram": "cloud-only — 託管 API",
+      "license": "商業服務（託管的是 open-weight 模型）"
+    },
+    {
+      "id": "20261202-ai-012",
+      "radar": "ai-infra",
+      "date": "2026-12-02",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Belfort Bel-0：Llama 3.1 8B 全程在 FHE 加密資料上推論，接近 2 tok/s（HN 252 分）",
+      "summary": "Belfort 11/30 公開 demo：prompt 在裝置端加密，server 用 CKKS 在不解密的情況下算完，只有使用者能解開答案，連 sampling 都在 server 端加密完成，不用每個 token 回 client。Jeremy Kun 用自己的 key 實測過，翻掉一個 bit 解出來就是亂碼；他寫說幾個月前 8B 模型在 HE 下大約 30 秒一個 token，現在反過來變成每秒將近 2 個。限制：公開 demo 共用同一把 key（每位使用者的 key material 約 45 GiB）、一次對話只能問一題、輸入加輸出上限 500 token、一次只服務一個人、跑在 8 張 B200 上。HN 有人質疑沒辦法驗證跑的是哪個模型，也還沒有獨立審計。",
+      "tags": [
+        "infra_runtime",
+        "homomorphic encryption",
+        "private inference",
+        "CKKS"
+      ],
+      "url": "https://www.jeremykun.com/2026/11/30/belfort-fhe-llama/",
+      "source": "Hacker News / Belfort / Jeremy Kun",
+      "sourceUrl": "https://bel.belfortlabs.com/about",
+      "price": null,
+      "vram": "cloud-only — 8×B200",
+      "license": "Proprietary（research preview）"
     }
   ],
-  "lastUpdated": "2026-12-02T03:06:48+08:00",
-  "updatedAt": "2026-12-02T03:06:48+08:00"
+  "lastUpdated": "2026-12-02T03:33:25+08:00",
+  "updatedAt": "2026-12-02T03:33:25+08:00"
 }
