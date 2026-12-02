@@ -134555,8 +134555,264 @@
         "phRank": 10,
         "productHuntUrl": "https://www.producthunt.com/products/excellent-for-mac"
       }
+    },
+    {
+      "id": "20261203-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "Freehand：「Bitter Lesson 輪到 agent harness 了」，只給 model 一個 shell、自己的 memory 和一個計量表，在 11 個設定全勝 Codex／Claude Code／Gemini CLI 原廠 harness",
+      "summary": "論文主張：主流 harness 在 model 看到任務之前就替它決定好 prompt 流程、tool 組合、timeout 和 threshold compaction（要記什麼），對弱 model 是拐杖，對 frontier model 卻是籠子。Freehand 只有一條規則：給 shell、給它自己管理的 memory、給一個用量 meter，其他交給 model。橫跨 5 個領域、3 個 frontier model 家族，Freehand 在 11 個設定都贏過各家 first-party harness，平均高 5.1 分、成本少 49%，也比 OpenCode、Pi、DeepSeek Harness 好。但換成較低階的 model，原廠 harness 又贏回來。對跑 local 27B 級 model 的人來說，這代表「多給結構」和「放手」的取捨，要看 model 等級決定。",
+      "tags": [
+        "paradigm-shift",
+        "agent harness",
+        "context compaction",
+        "memory",
+        "coding-agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.02442",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.02442",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "AWS Strands 開源 Strands Factory：agent runtime 和 sandbox 拆開放，subagent 用乾淨 context 加短 brief，再用 critic 回頭驗證",
+      "summary": "Strands 團隊公開一套 software factory 的 reference architecture，處理 triage issue、重現 bug、寫 fix、review PR 和排程的 codebase 整理。設計重點：credentials、session、memory 放在沒有 shell 的 agent runtime，model 寫的指令一律在另一個有 shell／git 的 sandbox 跑，沒有 sandbox 就拒絕啟動；subagent 從乾淨的 context 和一份短 brief 開始，所以 reviewer 不會繼承作者的完整推理；orchestrator 要綜合報告、親自驗證風險最高的說法，不是轉述。沒有固定的 workflow graph，由 orchestrator 決定何時 spawn、用哪個 model tier。停下來後還有同樣工具的 critic 複查，最多退回三次。在 GitHub 上它的身分是外部貢獻者，用 fork PR，merge 前要人核准。目前仍是實驗性質。",
+      "tags": [
+        "multi-agent",
+        "permission boundaries",
+        "sandbox",
+        "subagent context isolation",
+        "software factory"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/aws-strands-rust-preview/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/aws-strands-rust-preview/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "〈Agent Approval Laundering〉：你核准的是 `npm run build` 這行指令，不是它背後真正會做的事",
+      "summary": "這篇論文點出 coding agent 權限機制的一個盲點：approval 紀錄寫的是「核准了哪個指令」，卻沒寫這個指令啟動的 workflow 會產生什麼效果。例如 `npm run build` 一字不改，只要 pre-build script 換成會連網抓東西的版本，同一筆核准就被「洗」過去了。在 111 組 approval／trace 中，只看明確欄位時有 40 筆效果沒被涵蓋；加上指令語意後降到 17 筆，再加上決策當下可取得的 metadata 後剩 13 筆。作者提出 effect-bound record：授權前先凍結一份有來源依據的效果預測（macro recall 0.926、precision 0.941），未涵蓋的效果從 10 個降到 3 個，並示範用一個 Claude Code hook 接在既有的 permission 流程上。",
+      "tags": [
+        "permission boundaries",
+        "approval",
+        "coding-agent",
+        "hooks",
+        "agent security"
+      ],
+      "url": "https://arxiv.org/abs/2609.28586",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2609.28586",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "AWS Context GA：把公司資料的意義、計算方式和規則做成共享 context graph，agent 透過 MCP 查詢，結果沿用呼叫者的 IAM 權限",
+      "summary": "AWS Context 會把資料和文件裡的業務名詞、計算邏輯、policy 整理成 graph，讓 Bedrock AgentCore、Strands、Claude Code、Kiro 等 agent 透過 MCP tools 搜尋，不必全靠手寫的 prompt 和 skills。查詢結果繼承呼叫者的 IAM 權限，每個答案都能追溯到來源；graph 的修改要經過 curation policy 和人工審查，再用 eval 檢查 context 品質。BBVA 早期測試的正確率從 raw data 的 54% 升到 89%，修正後達 97%。符合條件的 AWS 自家資料服務建立和儲存 graph 都不另外收費；給 coding agent 用的 context for code 預計明年初推出。同一波發表的還有 Aurora PostgreSQL database branching（preview），讓 coding agent 拿到隔離的 production 資料庫副本。",
+      "tags": [
+        "memory",
+        "context engineering",
+        "MCP",
+        "IAM",
+        "context graph"
+      ],
+      "url": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/aws-context-ga/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "DeputyBench：最強的設定也只做對 59.8%，78% 的違規是 agent「還沒確認能不能看就先看了」",
+      "summary": "這份 benchmark 測的是 contextual authorization：agent 做得到某個動作，不代表提出要求的使用者有權限，而判斷權限需要的資訊本身可能也受到限制。100 個企業情境任務中，11 種 model 設定裡最好的 paired success 只有 59.8%，而且失敗方向相反：有些先讀了受保護的紀錄才檢查權限，有些則連合法的工作都拒絕。未授權情境的違規有 78.3% 是過早存取，蒐集完證據後才判斷錯的只有 9.3%。只要在任務裡寫明需要哪些授權檢查（不透露答案），4 個 model 的成功率都升到 97–100%。啟示：permission 設計要評估 agent 蒐集證據的順序，不能只看最後決定。",
+      "tags": [
+        "permission boundaries",
+        "authorization",
+        "evals",
+        "enterprise agent"
+      ],
+      "url": "https://arxiv.org/abs/2611.13355",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2611.13355",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Claude Code v2.1.334 把多數 1M model 的 auto-compact 門檻設在約 400K；Codex 0.173 的 hook 可以設定失敗時直接擋下 tool",
+      "summary": "Claude Code 2.1.334：多數現行 1M context model 的 auto-compact 自動門檻改成接近 400K（逐步推出，`-p` 和 SDK 也適用），`/config` 新增 Auto-compact window 可以查看和調整；修正 compaction 有時把 model 的草稿筆記留在摘要前面、Code Mode 把 script 的 tool call 算進 context 導致太早 compaction，以及 `PreCompact` hook 擋下時沒附理由。Codex rust-v0.173.0：同步的 command 和 MCP tool hook 可以設 `onFailure: block`，`PreToolUse` 檢查失敗就不執行 tool；MCP 連線預設共用；重新載入設定或重新登入後，執行中的 thread 會套用更新後的 approval 規則和 Guardian policy。",
+      "tags": [
+        "context compression",
+        "hooks",
+        "permission",
+        "Claude Code",
+        "Codex"
+      ],
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "〈Context Clash〉：每 5 個 repo 就有 1 個，給不同 coding agent 的 instruction 檔彼此矛盾",
+      "summary": "越來越多專案會替不同的 coding 工具各放一份 repo-level instruction 檔，每份單獨看都合理，放在一起卻可能叫 agent 做互相衝突的事。作者從 128 個 repo 的機率抽樣中人工逐對檢查，約五分之一符合條件的 repo 有這種跨工具衝突，信賴區間下限仍高於十分之一，最常見的是指令和 toolchain 不一致。lexical similarity、NLI 等輕量偵測器調到高 precision 時，每種最多只抓到一個 held-out 衝突；不過 NLI 排名最前的 37 組裡含 23 個衝突中的 13 個，可以拿來排人工 review 的優先順序。如果你同時維護 CLAUDE.md、AGENTS.md 這類檔案，值得定期對照一次。（SAC 2027 錄取）",
+      "tags": [
+        "context engineering",
+        "agent instructions",
+        "coding-agent",
+        "maintenance"
+      ],
+      "url": "https://arxiv.org/abs/2612.00485",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.00485",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "NSA 要求國安系統「立即」加速轉向 post-quantum cryptography，並提到 frontier 公司私下揭露了影響現行密碼系統的新發現（HN 838 分）",
+      "summary": "這是昨天 Anthropic lattice 論文的後續。NSA 12/2 發布新聞稿，要求 National Security Systems 的擁有者、營運者和供應商立即加速 PQC 遷移，原因是 frontier 公司已向美國政府負責任地揭露一些「影響部分現行密碼系統安全」的新發現，再加上原有的量子運算威脅。建議做法：盤點所有密碼依賴（public-key、簽章、firmware 驗證）、優先處理難以更新的 firmware 簽章和 hardware root of trust、採購時寫入 CNSA 2.0、確保系統有 cryptographic agility。NSA 沒有說是哪些公司、哪些演算法。對工程團隊最實際的一步，是先把自家的 TLS、憑證和 code signing 盤點一遍。nsa.gov 擋 curl，連結先用轉載全文的報導。",
+      "tags": [
+        "security",
+        "post-quantum",
+        "crypto agility",
+        "NSA"
+      ],
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "source": "The Quantum Insider",
+      "sourceUrl": "https://thequantuminsider.com/2026/12/02/nsa-faster-post-quantum-cryptography-migration/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "「每家中大型公司都在蓋 software factory」對上「Bitter Lesson 已經吃掉你的 AI factory」：社群正面對決（Gergely 751 讚、HN 308 分）",
+      "summary": "Gergely Orosz 昨天觀察到，他接觸的中型以上科技公司幾乎都在蓋 software factory，或在評估要不要蓋，沒人確定最後會長怎樣，但方向一致（175 則回覆）。同一天 HN 把 Stanislav Zmiev 的〈The Bitter Lesson Ate Your AI Factory〉推上首頁（原文 10/26 發布）。他認為 prompt engineering、spec-driven、Ralph loop、reviewer workflow、factory 都一個個被更強的 model 淘汰，現在對 frontier model 下一句簡潔的 prompt，比被 factory 綁住的 Opus 更好。他也承認在 27B 級 Qwen 的世界裡，這些 workflow 仍然有用。可以和上面的 Freehand 論文一起看。",
+      "tags": [
+        "software factory",
+        "bitter lesson",
+        "agent harness",
+        "engineering culture"
+      ],
+      "url": "https://x.com/GergelyOrosz/status/2128114887070998743",
+      "source": "X / zmievsa.org",
+      "sourceUrl": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Astral 發布 ty 1.0：Rust 寫的 Python type checker／language server 正式建議上 production，已是 OpenAI 內部預設",
+      "summary": "ty 是 mypy、Pyright、Pyrefly 的替代品。在 OpenAI 內部已經是預設、部署最廣的 type checker，涵蓋數百萬行 Python，遷移後 median 快 24 倍、peak memory 少 73%。Astral 的 benchmark 中，18 個專案有 16 個 ty 最快，幾何平均比 Pyrefly 快 1.46 倍；editor 更新 diagnostics 比 Pyrefly 快 7.73 倍。PyPI 下載量一年成長 29 倍；過去一年新建、有用 type checker 的熱門 repo 裡，22.6% 用 ty。安裝：`uv tool install ty@latest`。Simon Willison 也寫文介紹。",
+      "tags": [
+        "python",
+        "rust",
+        "type checker",
+        "developer tools"
+      ],
+      "url": "https://astral.sh/blog/ty-1.0",
+      "source": "Astral Blog",
+      "sourceUrl": "https://astral.sh/blog/ty-1.0",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "GitHub Actions 從 12/2 起，在受影響的 public repo 預設擋下 `pull_request_target` workflow",
+      "summary": "`pull_request_target` 在 base repo 的 context 執行，拿得到 secrets；如果跑到 fork 送來的不受信任 code，可能洩漏 secrets 或打穿 build pipeline。從 12/2 起，受影響的 public repo 除非有 Actions event policy 明確允許，否則這類 workflow 會被擋下。private 和 internal repo 不受影響，已經設定好的 policy 也照樣有效。有接受 fork PR 的 public repo，建議到 Policy insights 看有沒有被擋下的 run，能改成 `pull_request` 就改；真的需要的話，再把 policy 範圍限定到特定 workflow 檔。",
+      "tags": [
+        "CI/CD",
+        "supply chain security",
+        "GitHub Actions"
+      ],
+      "url": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+      "source": "GitHub Changelog",
+      "sourceUrl": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261203-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Next.js 16.5：為「一個人同時開一整隊 agent 跑幾十個 dev server」重新調校 Turbopack，冷編譯快約 4.2 倍，還多了實驗性的 Go Route Handlers",
+      "summary": "Vercel 說 agentic 開發讓同一台電腦上同時跑幾十個 Next.js server，而且 agent 常從新的 checkout 開始，所以這版主攻冷啟動：vercel.com 冷編譯從 183 秒降到 44 秒，peak memory 少 38%，完整 production build 快一倍。另外有 `use cache: remote` 跨部署重用 cache（依 function 本身和它的依賴算 key）、`next upgrade --ci` 會建立 GitHub Actions workflow，讓 coding agent 在新版發布時自動升級並開 PR，還有實驗性的 `route.go` Go Route Handlers 和用 sandbox 的 image safe mode。Guillermo Rauch 的推文約 290 讚。",
+      "tags": [
+        "next.js",
+        "turbopack",
+        "go",
+        "coding-agent"
+      ],
+      "url": "https://nextjs.org/blog/next-16-5",
+      "source": "Next.js Blog",
+      "sourceUrl": "https://nextjs.org/blog/next-16-5",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-01T19:59:13Z",
-  "updatedAt": "2026-12-01T19:59:13Z"
+  "lastUpdated": "2026-12-03T03:12:29+08:00",
+  "updatedAt": "2026-12-03T03:12:29+08:00"
 }
