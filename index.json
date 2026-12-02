@@ -135548,8 +135548,184 @@
         "phRank": 16,
         "phDate": "2026-12-02"
       }
+    },
+    {
+      "id": "20261203-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "MiguMusic V1.0：雙 codebook 的整首歌生成與改編（arXiv）",
+      "summary": "從歌詞與風格描述生成整首歌：DoMT 雙 codebook tokenizer 同時負責語意與聲學細節，再用兩段 cascaded diffusion transformer 產出高保真 stereo 音訊，並支援 rearrangement。",
+      "priority": "high",
+      "tags": [
+        "full-song generation",
+        "music generation",
+        "diffusion",
+        "arxiv"
+      ],
+      "source": "arXiv cs.SD",
+      "sourceUrl": "https://arxiv.org/abs/2612.01638",
+      "url": "https://arxiv.org/abs/2612.01638"
+    },
+    {
+      "id": "20261203-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "Mureka-Synth：一個 zero-shot 模型同時合成歌聲與樂器（arXiv）",
+      "summary": "1B 參數的 Diffusion Transformer，以 MIDI 或 F0 contour 為條件，共用 latent 空間；可做彈奏轉歌聲、哼唱轉樂器軌、speech-to-singing 與 voice conversion。",
+      "priority": "high",
+      "tags": [
+        "voice conversion",
+        "neural audio",
+        "midi",
+        "arxiv"
+      ],
+      "source": "arXiv cs.SD",
+      "sourceUrl": "https://arxiv.org/abs/2612.01613",
+      "url": "https://arxiv.org/abs/2612.01613"
+    },
+    {
+      "id": "20261203-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "Aria-Structure：像聊天一樣與音樂模型共創曲式（arXiv）",
+      "summary": "在 Aria 自回歸音樂模型上建立多輪互動系統：使用者先彈一段 prompt，模型續寫，使用者可隨時插入新主題，系統再把它們編織成較大的曲式，也能做 structure-infilling。",
+      "priority": "high",
+      "tags": [
+        "music model",
+        "co-creation",
+        "composition",
+        "arxiv"
+      ],
+      "source": "arXiv cs.SD",
+      "sourceUrl": "https://arxiv.org/abs/2612.00553",
+      "url": "https://arxiv.org/abs/2612.00553"
+    },
+    {
+      "id": "20261203-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "Vexon Audio Tensile：把電貝斯演奏變成 synth 音色",
+      "summary": "Tensile 分析乾淨的電貝斯訊號，用音高、attack 與演奏力度去控制三層 monophonic synth voice，附 A/B morphing、filter 與節奏性 modulation。",
+      "priority": "high",
+      "tags": [
+        "bass",
+        "plugin",
+        "synth",
+        "sound design"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/02/vexon-audio-tensile-turns-electric-bass-performance-into-a-synth-voice/",
+      "url": "https://www.synthtopia.com/content/2026/12/02/vexon-audio-tensile-turns-electric-bass-performance-into-a-synth-voice/"
+    },
+    {
+      "id": "20261203-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "Q Up Arts MusicSketch 4.0：新增 StrumBuilder，快速做出擬真吉他聲部",
+      "summary": "MusicSketch 4.0 加入 StrumBuilder 功能，協助建立逼真的吉他 parts，並附多個虛擬樂器。",
+      "priority": "medium",
+      "tags": [
+        "guitar",
+        "music production",
+        "virtual instrument"
+      ],
+      "source": "DAWCrash",
+      "sourceUrl": "https://www.dawcrash.com/2026/12/02/q-up-arts-musicsketch-4-0-now-available/",
+      "url": "https://www.dawcrash.com/2026/12/02/q-up-arts-musicsketch-4-0-now-available/"
+    },
+    {
+      "id": "20261203-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "Sonicbits Exakt 1.4 加入 MPE 與 CLAP plugin 格式",
+      "summary": "Exakt 1.4 新增逐音符 MPE pitch／modulation 控制、macOS 與 Windows 的 CLAP 支援、27 個新 preset，並改進 Yamaha 四運算元 SysEx 匯入。",
+      "priority": "medium",
+      "tags": [
+        "mpe",
+        "clap",
+        "plugin",
+        "midi"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/01/sonicbits-exakt-1-4-mpe-clap/",
+      "url": "https://www.synthtopia.com/content/2026/12/01/sonicbits-exakt-1-4-mpe-clap/"
+    },
+    {
+      "id": "20261203-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "Riemann Synth：用黎曼 zeta 函數零點調 detune 的免費開源 synth",
+      "summary": "Riemann Synth 以 Riemann zeta 函數的零點決定 supersaw 的 unison detune，質數也用在效果與音源引擎；可在瀏覽器執行，或以 Mac／Windows plugin（VST3/AU）使用，免費且開源。",
+      "priority": "medium",
+      "tags": [
+        "open source",
+        "free plugin",
+        "vst3",
+        "synth"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/01/riemann-synth-is-a-free-open-source-instrument-inspired-by-prime-numbers/",
+      "url": "https://www.synthtopia.com/content/2026/12/01/riemann-synth-is-a-free-open-source-instrument-inspired-by-prime-numbers/"
+    },
+    {
+      "id": "20261203-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "Algoriddim djay Pro 6：Track Sense 自動把歌曲拆成段落",
+      "summary": "djay Pro 第 6 版加入 Track Sense，會分析並顯示歌曲的各個段落（section）；Gearnews 形容速度極快。",
+      "priority": "medium",
+      "tags": [
+        "dj software",
+        "audio analysis",
+        "music software"
+      ],
+      "source": "Gearnews",
+      "sourceUrl": "https://www.gearnews.com/algoriddim-djay-pro-dj/",
+      "url": "https://www.gearnews.com/algoriddim-djay-pro-dj/"
+    },
+    {
+      "id": "20261203-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "Show HN：在瀏覽器內執行的 vocal remover 與 audio-to-sheet-music",
+      "summary": "作者推出在瀏覽器端處理的 vocal remover 與音訊轉樂譜工具；HN 留言指出頁面文字對「不上傳檔案」的說明不夠一致，也有人問能否把各樂器分離後轉成 MIDI。討論熱度不高（約 4 分）。",
+      "priority": "medium",
+      "tags": [
+        "stem separation",
+        "vocal remover",
+        "transcription"
+      ],
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50728502",
+      "url": "https://news.ycombinator.com/item?id=50728502"
+    },
+    {
+      "id": "20261203-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "title": "DistroKid 首個 API 合作：整合 music-tech 公司 [untitled]",
+      "summary": "Music Ally 的發行業界彙整：DistroKid 首次與 API 夥伴合作，整合 music-tech 公司 [untitled]（Hayley Williams、PinkPantheress、Geese 等藝人使用）；同篇還有 Domino x CID 與 Symphonic payouts 消息。",
+      "priority": "medium",
+      "tags": [
+        "distribution",
+        "api",
+        "music industry"
+      ],
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/12/02/distribution-roundup-distrokid-api-domino-x-cid-symphonic-payouts/",
+      "url": "https://musically.com/2026/12/02/distribution-roundup-distrokid-api-domino-x-cid-symphonic-payouts/"
     }
   ],
-  "lastUpdated": "2026-12-02T19:58:04Z",
-  "updatedAt": "2026-12-02T19:58:04Z"
+  "lastUpdated": "2026-12-02T20:05:04Z",
+  "updatedAt": "2026-12-02T20:05:04Z"
 }
