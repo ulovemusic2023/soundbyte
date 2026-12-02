@@ -134811,8 +134811,270 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261203-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 12/2 合併：RTX 50 的 NVFP4 few-row MMQ 讓 speculative decoding 快 14%（#32610），同天也合併 Amazon Ergo 支援（#33485）",
+      "summary": "#32610 把 NVFP4 加進 few-row MMQ kernel（2–24 個 token 的 matmul），用在 Blackwell：RTX 50xx（cc 12.0）和 DGX Spark。這正是 speculative decoding verify 和小 batch 的形狀。RTX 5090 上 Qwen3.8-27B NVFP4 加 DFlash2 draft，每次 verify 從 20.76 降到 18.33 ms，161.9 → 184.9 tok/s（1.14 倍），acceptance 不變。小 batch 預設用 8-bit activation（W4A8），KLD 比舊的 4-bit 路徑低很多；MoE（Qwen3.6-35B-A3B）只快 1–5%，MoE experts 的 kernel 還要等之後的 PR。#33485：Ergo 1.1T 在 8 張 RTX PRO 6000 上跑通，tg128 23.3 tok/s，GGUF 622GB，本地卡跑不動。",
+      "tags": [
+        "llm_inference",
+        "NVFP4",
+        "speculative decoding",
+        "Blackwell",
+        "RTX 50"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33485",
+      "source": "GitHub PRs",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/32610",
+      "price": null,
+      "vram": "NVFP4 dense 模型（例如 8B）可直接用在 5070 Ti；Ergo 622GB 不可能",
+      "license": "MIT"
+    },
+    {
+      "id": "20261203-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Strata v0.2.24：16GB RTX 50（5060 Ti／5070 Ti／5080）修掉誤入慢速路徑，Inkling 2 Mini 的 KV cache 在 NVIDIA 預設改 FP8",
+      "summary": "12/2 下午（Taipei）釋出。和 5070 Ti 直接相關的有兩點：16GB RTX 50 卡現在會在做 memory plan 前就拒絕 fast mode，SQ-15 處理文件時不會再掉到慢速路徑；Inkling 2 Mini 的 KV cache 在 NVIDIA 卡上預設改成 FP8，cache 少一半，RTX 5070 12GB 讀 4K 文件時 decode 從 37.5 升到 46.3 tok/s（沒有 FP8 硬體的 A6000 會慢 1–2%）。另外第一個請求的 KV cache 改用 CUDA virtual memory 長大，不用複製；兩個 slot 下的追問會沿用整段 chat 的 prompt，首 token 從 6.6 秒縮到 0.8 秒。App 也重做，加入「跨 chat 保留記憶的 Harness」、computer use、task board。",
+      "tags": [
+        "llm_inference",
+        "FP8 KV cache",
+        "Inkling 2 Mini",
+        "RTX 50 16GB",
+        "agent harness memory"
+      ],
+      "url": "https://github.com/Niko1221/Strata",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/Niko1221/Strata/releases/tag/v0.2.24",
+      "price": null,
+      "vram": "16GB RTX 50 有專門修正；Inkling 2 Mini SQ-15／SQ-20 可跑",
+      "license": "MIT"
+    },
+    {
+      "id": "20261203-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Recursive Flint 1.1：40B-A2.5B 的 coding agent MoE（Apache-2.0），換 6 種 harness 都穩，tool call 錯誤 ≤0.4%",
+      "summary": "12/3 凌晨（Taipei）發布 open weights，ggml-org 半小時內就放出 GGUF。39.8B 總參數，每個 token 約 2.5B active，262K context。官方數字：Terminal-Bench 2.1 64.5%、SWE-bench Verified 76.6%、MCP-Atlas 66.8%。對做 agent 的人更有用的是：在 Pi、Mini-SWE-Agent、Claude Code、Cline、Codex 等 6 種 harness 各跑 200 題，解題率 91.0–93.5%，無法執行的 tool call ≤0.4%；4-bit NVFP4 只掉 1.2 分（舊版 Flint 掉 3.4）。GGUF 的 Q4_K_M 是 23.39GB、NVFP4 22.62GB，16GB 卡要把部分 experts 放到 RAM；active 只有 2.5B，offload 的速度損失應該比 dense 模型小，但還沒看到 16GB 的實測。",
+      "tags": [
+        "llm_inference",
+        "agentic coding",
+        "MoE",
+        "tool calling",
+        "GGUF",
+        "NVFP4"
+      ],
+      "url": "https://huggingface.co/ggml-org/Flint-v1.1-GGUF",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "price": null,
+      "vram": "Q4_K_M 23.39GB／NVFP4 22.62GB，16GB 需 expert offload 到 RAM（64GB 夠）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261203-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Basalt v0.6.1／v0.6.2：新增 Qwen3.6-35B-A3B、GLM-5.3-Flash，server 加上 sleep／wake 把 GPU 暫時讓給別的工作",
+      "summary": "v0.6.1 在 12/2 清晨（Taipei）釋出，v0.6.2 當晚只修一個 bug（DeepSeek-V4.1-Flash 多輪對話會回答到沒送出的內容）。Qwen3.6-35B-A3B 的 .basalt 檔是 21.1GiB，而且只能放單卡、全部常駐，所以 16GB 卡放不下；RTX 5090 上 decode 503–1,005 tok/s。GLM-5.3-Flash 的 experts 可以分到卡、另一張卡和 CPU。跟 agent 比較相關的是：thinking 超過預算會先收尾，減少亂發 tool call；POST /sleep 和 /wake 可以暫時把 GPU 讓出去，對話留在 RAM；也支援 raw /v1/completions 和 KoboldCpp API。Inkling 2 Mini 在小卡又能開回原本的 context（8GB 5070 可開 94K）。",
+      "tags": [
+        "llm_inference",
+        "Qwen3.6-35B-A3B",
+        "GLM-5.3-Flash",
+        "MoE expert offload",
+        "Blackwell"
+      ],
+      "url": "https://github.com/jesdga95/basalt/releases/tag/v0.6.2",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/jesdga95/basalt/releases/tag/v0.6.1",
+      "price": null,
+      "vram": "Qwen3.6-35B-A3B 需 21.1GiB（16GB 不行）；Inkling 2 Mini、GLM-5.3-Flash 可把 experts 放 RAM",
+      "license": "MIT"
+    },
+    {
+      "id": "20261203-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Ai2 DR-Tulu2-4B：完全開源的 4B deep research agent，只用 RL、沒有 SFT 或蒸餾，9／10 個 benchmark 是開源 agent 第一",
+      "summary": "以 Qwen3.5-4B 為底，直接做 RL，沒有 SFT，也沒有從 teacher 蒸餾。訓練時用 128K context、每次 rollout 最多 150 個 tool call，會多輪搜尋、讀文件、推理，再整理答案。Ai2 說在 10 個 deep research benchmark 裡有 9 個是開源 deep research agent 的 SOTA。權重、訓練資料（web／science／finance）和程式碼都放出來了，bartowski 也有 GGUF。4B 在 16GB 卡上可以開長 context，適合拿來研究本地 research agent 的 harness 和 tool loop。",
+      "tags": [
+        "ai_agents",
+        "deep research",
+        "RL",
+        "tool use",
+        "Qwen3.5-4B"
+      ],
+      "url": "https://github.com/allenai/dr-tulu2",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "price": null,
+      "vram": "4B BF16 約 9GB，16GB 可直接跑",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261203-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "SealKV（arXiv）：不用 calibration 的 2-bit KV cache，記憶體少 6.6 倍，Qwen3-14B 只掉 0.37 分；接進 vLLM 後 64K decode 最快 3.44 倍",
+      "summary": "把 trellis-coded quantization 用在一直變長的 KV cache 上：等一個 block 的 token 都到齊再編碼（sealed block），所以編碼不會卡住最新的 token，也能扣掉相鄰 token 共用的 per-channel offset。作者說 3-bit 以上幾乎無損；2-bit 時 KV 記憶體少 6.6 倍，Qwen3-14B 只掉 0.37 分，所有比較的 baseline 都輸它。整合進 vLLM，64K context 的 peak decode throughput 是 BF16 的 2.81 倍（4-bit）和 3.44 倍（2-bit）。16GB 卡跑長 context 時通常是 KV cache 先爆，所以值得追 code 有沒有放出來。",
+      "tags": [
+        "llm_inference",
+        "KV cache quantization",
+        "trellis-coded quantization",
+        "vLLM",
+        "long context"
+      ],
+      "url": "https://arxiv.org/abs/2612.02036",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.02036",
+      "price": null,
+      "vram": "方法論文；目標就是在固定 VRAM 下撐更長 context",
+      "license": "arXiv（code 未確認）"
+    },
+    {
+      "id": "20261203-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Anchor（arXiv）：把 agent 每次都要帶的長 skill／tool schema 壓成 KV prefix，4 倍壓縮還保留 59–65% 的 tool-call 準確度",
+      "summary": "現在的 agent 每個 request 都要帶很長的 procedural skill（tool schema 加使用說明）。KV-cache compaction 理論上可以省下這段 context，但現有方法壓完後 tool call 常常漏掉或參數錯。作者發現如果先訓 reconstruction 再訓 tool calling，第二階段會把第一階段存的東西洗掉（anchoring effect）。ANCHOR 在 on-policy distillation 時保留一個低權重的 reconstruction objective。另外做了 DomainBench：100 個 skill、716 題，沒有 skill 就答不出來。4 倍壓縮下，兩個 backbone 分別保留 full context 的 65.1% 和 58.9%，四個 baseline 只有 5.5–45.0%。",
+      "tags": [
+        "rag_knowledge",
+        "context compression",
+        "KV compaction",
+        "agent skills",
+        "tool calling"
+      ],
+      "url": "https://arxiv.org/abs/2612.02283",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.02283",
+      "price": null,
+      "vram": "方法論文",
+      "license": "arXiv"
+    },
+    {
+      "id": "20261203-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "DC-Bench（arXiv）：agent memory 有沒有留下「會改變下一步動作」的資訊？12 種方法最好也只有 27.9%",
+      "summary": "800 組軌跡橫跨 web、desktop、mobile、tool use 8 個領域。每組兩條軌跡任務和當前畫面都一樣，只差前面某個資訊，但正確的下一步不同；兩條都對才算分，所以靠固定答案拿不到分數。分兩層測：L1 是固定 reader 能不能找回資訊，L2 是固定 policy 能不能做對動作。12 種現有方法（規則保留歷史、in-context memory、external memory）最好成績是 L1 57.5%、L2 27.9%。作者提出 training-free 的 DC-Ledger：先推理「這個值變了，動作會不會變」再決定記什麼，拿到 64.6% 和 37.5%。設計 agent memory 時可以拿這種 paired test 當評估方式。",
+      "tags": [
+        "rag_knowledge",
+        "agent memory",
+        "benchmark",
+        "decision-critical memory"
+      ],
+      "url": "https://arxiv.org/abs/2612.01503",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.01503",
+      "price": null,
+      "vram": "方法論文",
+      "license": "arXiv"
+    },
+    {
+      "id": "20261203-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Unsloth 合併 #20820：純 CPU 也能在 packed GGUF 上訓 LoRA，還能直接匯出 llama.cpp 用的 LoRA GGUF",
+      "summary": "12/3 凌晨（Taipei）合併。之前 gguf_packed = True（GGUF 量化權重保持 packed、在上面訓 LoRA）只能在 GPU 上用，CPU backend 會丟 NotImplementedError。現在 CPU 走同一套 GGUF quantizer hook，量化的 Linear 每次用的時候由純 torch reference 解碼。save_pretrained_gguf(save_method=\"lora\") 在 CPU 上也會照指定只輸出 adapter（llama.cpp LoRA GGUF），不會再把整個模型 merge 後轉檔；沒有 Triton 的 macOS 也能 load。CPU 訓練速度不會快，但可以讓 5070 Ti 繼續跑推論，同時用 64GB RAM 在背景訓小 LoRA。",
+      "tags": [
+        "llm_training",
+        "LoRA",
+        "GGUF",
+        "CPU training",
+        "Unsloth"
+      ],
+      "url": "https://github.com/unslothai/unsloth",
+      "source": "GitHub PRs",
+      "sourceUrl": "https://github.com/unslothai/unsloth/pull/20820",
+      "price": null,
+      "vram": "CPU only，不吃 VRAM",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261203-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Lumine 2：開源 9B 遊戲 agent 自己打完 Cyberpunk 2077 主線，和遊戲共用一張 RTX 5090，峰值 14.1GB VRAM",
+      "summary": "12/2 開源（權重、10,000+ 小時遊戲資料、訓練 recipe、inference engine 全放）。以 Qwen3.5-9B 為底，直接看畫面、用鍵盤滑鼠操作，作者說是第一個打完現代 AAA 遊戲主線的 agent：Cyberpunk 2077 花 23.7 小時、Spider-Man 2 約 23 小時，沒訓練過的 Phantom Liberty 資料片也打完了。記憶分兩層：最近 24 秒的畫面，加上最多 15 個較早的推理 episode，用自家 SASH inference 管理，可以連續玩幾十個小時。和遊戲共用一張 RTX 5090 D v2，平均每步 136 ms、峰值 14.1GB。作者說瓶頸已經從操作轉到 multimodal memory 和 in-context learning。目前在 HF trending 前 40 名。",
+      "tags": [
+        "cv_ocr",
+        "multimodal agent",
+        "two-timescale memory",
+        "real-time inference",
+        "Qwen3.5-9B"
+      ],
+      "url": "https://github.com/LumineResearch/Lumine2",
+      "source": "Hugging Face Trending / arXiv",
+      "sourceUrl": "https://huggingface.co/LumineResearch/Lumine2",
+      "price": null,
+      "vram": "官方峰值 14.1GB（RTX 5090 D v2 與遊戲共用）；16GB 卡模型本身可跑，再加遊戲會很緊",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261203-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Google DeepMind CellGemma：以 Gemma 4 E4B 為底的開放模型，預測細胞對藥物的反應，單張 workstation GPU 就能跑（HN 517＋302 分）",
+      "summary": "12/1 發布。用超過 5.64 億個 cell state 訓練，預測細胞對四大類干預的反應，讓研究者先虛擬篩選上千種藥物和基因標的。和學術單位合作，已經在實驗室驗證：找到能讓原本有抗性的腫瘤細胞對 CAR T 免疫療法變敏感的候選藥物。Google 強調它刻意做小，不需要雲端叢集，一張現代 workstation GPU 就能私下跑大規模篩選。這是 Gemma 系列「小模型 + 垂直領域」的又一個例子，HN 兩篇合計 800+ 分。",
+      "tags": [
+        "open model",
+        "Gemma 4 E4B",
+        "domain-specific model",
+        "AI for science"
+      ],
+      "url": "https://huggingface.co/google/cellgemma-e4b",
+      "source": "Google Blog / Hacker News",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "price": null,
+      "vram": "E4B 等級，16GB 可直接跑",
+      "license": "Apache-2.0（HF model card）"
+    },
+    {
+      "id": "20261203-ai-012",
+      "radar": "ai-infra",
+      "date": "2026-12-03",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "NVIDIA × SpaceX 的 Kyber Galaxy：縮小版 Vera Rubin NVL72（72 顆 Rubin GPU），預計明年發射做軌道資料中心（HN 96 分、242 則留言）",
+      "summary": "GTC DC 2026 上發表。Kyber Galaxy 大小約是 Vera Rubin NVL72 的三分之一，一樣是 72 顆 Rubin GPU 加 32 顆 Vera CPU，用 NVLink／NVSwitch 互連，散熱、機構、電源都為太空重新設計，和 SpaceX 一起開發，預計明年送上軌道。它也是新的 Space Computing Platform 的基礎，同時推出 GeoNeMo toolkit 和 cuGeo、cuRF 函式庫，處理衛星和地理空間資料。NVIDIA 的理由是太空有無限太陽能和擴充空間，也不用面對地方居民反對蓋資料中心。",
+      "tags": [
+        "infra_runtime",
+        "datacenter",
+        "Vera Rubin",
+        "orbital compute"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50730556",
+      "source": "The Next Platform / Hacker News",
+      "sourceUrl": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+      "price": null,
+      "vram": "資料中心硬體",
+      "license": "n/a"
     }
   ],
-  "lastUpdated": "2026-12-03T03:12:29+08:00",
-  "updatedAt": "2026-12-03T03:12:29+08:00"
+  "lastUpdated": "2026-12-03T03:30:20+08:00",
+  "updatedAt": "2026-12-03T03:30:20+08:00"
 }
