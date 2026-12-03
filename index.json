@@ -136249,6 +136249,171 @@
       "price": null,
       "vram": "N/A（分析文章）",
       "license": "N/A"
+    },
+    {
+      "id": "20261204-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "mental-model",
+      "title": "Seth Godin〈What does it want?〉：AI 想要 context 和 control，卻不肯承擔 responsibility",
+      "summary": "Seth Godin 用「這個系統想要什麼」來看技術：城市要密度、internet 要時間和資料，而 AI 主要想要「更多」，尤其是 context 和 control。他把現在最有生產力的用法比喻成馬與騎士——馬出力、騎士決定方向；但馬越來越好，人就越想放掉韁繩。框架：權限可以交給 AI，責任不行，因為 responsibility 需要一個「我」——設計 agent 的權限邊界時，人要主動把責任留在自己身上。",
+      "tags": [
+        "ai-responsibility-gap",
+        "agent-permission",
+        "context-and-control",
+        "human-in-the-loop"
+      ],
+      "url": "https://seths.blog/2026/12/what-does-it-want-2/",
+      "source": "seths.blog",
+      "sourceUrl": "https://seths.blog/2026/12/what-does-it-want-2/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261204-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "mental-model",
+      "title": "Ted Gioia〈Don't Trust People Who Talk Like This〉：artists aren’t content engines（HN 1047 分）",
+      "summary": "David Ellison 以 1,110 億美元拿下 Warner Bros 後上 CNBC，滿口「win in every single vertical」「content engine」「profitable linear portfolio」。Gioia 認為決策者只剩商業術語可講，藝術已經可以在完全不考慮藝術家的情況下被討論；他呼籲創作者和樂迷打造自己的 parallel ecosystem。對做音樂和 podcast 的人：用什麼字描述作品，就決定了你會被怎麼對待。",
+      "tags": [
+        "creator-vs-content-engine",
+        "creator-economy",
+        "music-industry",
+        "parallel-ecosystem"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50728302",
+      "source": "The Honest Broker（HN 1047 分）",
+      "sourceUrl": "https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261204-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "operational",
+      "title": "〈AI adoption is an org design problem〉：別下命令，用 Strangler Fig 模式一個團隊一個團隊導入 AI（HN 185 分）",
+      "summary": "作者拿 Proton CEO 痛罵員工「loser thinking」、Meta 的 tokenmaxxing 排行榜撤回、Goldman Sachs 禁用 AI coding tools 當例子：top-down mandate 只會引發抗拒，或把瓶頸推到沒優化過的下游（例如 code review 爆量）。建議借用軟體的 Strangler Fig pattern：先挑少數願意的團隊 AI-native 化、讓他們試錯、確保對外交付的「output shape」不變，再推進到下一個節點；而且要為六個月後的模型設計組織，把組織當成會持續變形的有機體。",
+      "tags": [
+        "strangler-fig-ai-adoption",
+        "org-design",
+        "ai-mandate",
+        "change-management"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50733215",
+      "source": "cottageindustry.ai（HN 185 分）",
+      "sourceUrl": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261204-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "playbook",
+      "title": "SaaStr《The Agents #019》：agents 主動要求接手第一封 outbound，一個週末自建系統，還自己談成五位數贊助",
+      "summary": "SaaStr 現在是 3 個人加 21+ 個 agents。AI VP of Revenue「10K」和 Muse 要求自己寫第一封開發信，理由有二：第三方工具拿不到 SaaStr 自己的贊助歷史資料，而且 domain 歸 vendor 所有，agents 看不到 DMARC、DKIM、SPF。週六只寫 spec，週日就選了 Zapmail、在自家 GoDaddy 買 domain、設定 records 並開始 warm-up；同週 agents 幾乎獨力談成一筆五位數贊助。啟示：讓 agent 擁有它負責的基礎設施（domain、資料），它才能對結果負責到底。",
+      "tags": [
+        "agent-owned-infrastructure",
+        "ai-sdr",
+        "outbound",
+        "solo-team-leverage"
+      ],
+      "url": "https://www.saastr.com/we-built-our-own-outbound-tool-in-a-weekend-our-agents-picked-a-vendor-wed-never-heard-of-and-they-closed-a-sponsorship-on-their-own-the-agents-019/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/we-built-our-own-outbound-tool-in-a-weekend-our-agents-picked-a-vendor-wed-never-heard-of-and-they-closed-a-sponsorship-on-their-own-the-agents-019/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261204-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "operational",
+      "title": "Snowflake 一季多賺約 $190M 營收，只多了 19 個人：成長連四季加速，靠的是人均產出而不是先招人",
+      "summary": "Snowflake Q3 營收 $1.74B、年增 43%，成長率 30%→33%→35%→43% 連四季加速；這季營收季增約 $190M，淨增員工只有 19 人（今年累計淨增 353 人，去年同期約 1,200 人）。產品毛利率指引從 74% 降到 73.5%，換來成長加速，non-GAAP 營業利益率則升到 17%。框架：手上握有資料、workflow 或 system of record 的公司，能從 AI 拿到第二條成長曲線；離這些隔一層的，比較容易被 AI 取代。",
+      "tags": [
+        "output-per-employee",
+        "system-of-record",
+        "ai-gross-margin",
+        "saas-metrics"
+      ],
+      "url": "https://www.saastr.com/5-interesting-learnings-from-snowflake-at-7-billion-in-revenue-run-rate-43-growth-four-straight-quarters-of-acceleration-and-just-19-net-new-hires/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/5-interesting-learnings-from-snowflake-at-7-billion-in-revenue-run-rate-43-growth-four-straight-quarters-of-acceleration-and-just-19-net-new-hires/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261204-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "playbook",
+      "title": "〈The end of freelance web development〉：接案 17 年的工程師準備收掉 web 開發生意（HN 606 分、496 則留言）",
+      "summary": "作者說客戶用幾個 tokens 就能以零頭價格拿到更好的結果，只要 tokens 這麼便宜，他的生意就撐不下去。他也指出現在「管理 coding agents」其實是 micromanagement——每行輸出都得讀；但另一面，一個開發者變成了 one-man army，幾天就做完以前要好幾週的字典、逆向工程和字幕翻譯專案。對 solo founder：賣「工時」的生意正在被 token 價格重新定價，賣判斷與驗證才有剩下的空間。（原文 URL 標 2026/11/04，本週才在 HN 爆紅）",
+      "tags": [
+        "freelance-repricing",
+        "one-man-army",
+        "agent-micromanagement",
+        "solo-founder"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50732864",
+      "source": "marcarea.com（HN 606 分）",
+      "sourceUrl": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261204-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "quotable",
+      "title": "Alex Hormozi：安於現狀的代價比失敗更高，因為安於現狀是永久的",
+      "summary": "Hormozi 的一句話：失敗是暫時的，安於現狀則是永久的，所以 settling 的代價比 failure 更高。",
+      "tags": [
+        "risk-taking",
+        "settling",
+        "mindset"
+      ],
+      "url": "https://x.com/AlexHormozi/status/2128511240502911067",
+      "source": "X @AlexHormozi",
+      "sourceUrl": "https://x.com/AlexHormozi/status/2128511240502911067",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261204-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "quotable",
+      "title": "Seth Godin〈“I know how you did that.”〉：難的不是知道怎麼做，而是真的去做",
+      "summary": "Seth Godin 說線上閱讀各種 tips and tricks，TLDR 都只是更多「知道怎麼做」；真正的挑戰是知道和做到之間的落差。",
+      "tags": [
+        "execution",
+        "knowing-vs-doing"
+      ],
+      "url": "https://seths.blog/2026/12/i-know-how-you-did-that/",
+      "source": "seths.blog",
+      "sourceUrl": "https://seths.blog/2026/12/i-know-how-you-did-that/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
   "lastUpdated": "2026-12-04T03:29:51+08:00",
