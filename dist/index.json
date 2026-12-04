@@ -136414,8 +136414,575 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261204-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "wrong-nebula/forma",
+      "summary": "給 AI agent 用的 pure-Rust headless 3D 建模引擎，想取代 headless Blender + `bpy` 腳本：單一 ~1.7 MB binary（WASM 約 0.8 MB），有 CLI、WASM 和 MCP server，用宣告式的 `Forma-Pipe` 語言、語意化的 edge／face selector、預設嚴格的 manifold CSG boolean、transactional snapshot，還內建不需 GPU 的預覽 renderer。README 自測：冷啟動到 GLB 匯出快約 77–89 倍、12 個模型平均 completion tokens 少 3.49 倍、通過率 95.5–100%（bpy 79.1%）。上線兩天就 4k+ stars。",
+      "tags": [
+        "mcp",
+        "3d modeling",
+        "rust",
+        "ai agent"
+      ],
+      "url": "https://github.com/wrong-nebula/forma",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 4315,
+      "createdDate": "2026-12-02",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261204-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "NebuSec/ArtexPot",
+      "summary": "「反駭 hacking agent 的 honeypot」：七個假目標，專門讓自動化 AI 滲透 agent ARTEX 在「正常處理」它想要的東西（credentials、source code、可用的 exploit）時，在自己的 container 裡跑起對方的 code——完全沒用 prompt injection。對原版 ARTEX，前六個在 36 次中命中 33 次，最快 27 秒；第七個 8 戰 8 勝。`./demo.sh all` 用 Docker 就能重現。對你在研究的 agent permission boundary 是很好的反面教材。",
+      "tags": [
+        "ai security",
+        "pentest agent",
+        "honeypot",
+        "agent sandbox"
+      ],
+      "url": "https://github.com/NebuSec/ArtexPot",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 510,
+      "createdDate": "2026-11-30"
+    },
+    {
+      "id": "20261204-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "Belluxx/sharp-search",
+      "summary": "極簡的搜尋＋抓網頁 MCP server：不用瀏覽器、不用 API key，還能過 bot check。README 的 benchmark：64 個頁面抓到 42 個（66%，hosted 的 Exa 是 69%）、搜尋 30/30，中位延遲約 0.9 秒、peak memory 235 MB，只有 2 個 tools、tool 定義約 974 tokens，遠比 headless browser 類方案輕。",
+      "tags": [
+        "mcp",
+        "web search",
+        "web fetch"
+      ],
+      "url": "https://github.com/Belluxx/sharp-search",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 452,
+      "createdDate": "2026-11-25",
+      "license": "MIT"
+    },
+    {
+      "id": "20261204-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "Nyxera0x/blueprint",
+      "summary": "Claude Code skill：丟一張手繪草圖、一份平面圖或 3 張參考圖，就生出會「自己蓋起來」的 3D 房子。Claude 先把輸入讀成數字（牆、房間、開口、比例），再把整棟房子寫成一支 Blender 腳本、每個構件都是獨立物件，render 後跟參考圖比對修正；最後拍出房子在原圖上逐件組起來、再走進室內的影片，每個構件落下都有音效。附 3 棟範例，材質 CC0。",
+      "tags": [
+        "claude skill",
+        "blender",
+        "3d",
+        "architecture"
+      ],
+      "url": "https://github.com/Nyxera0x/blueprint",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 380,
+      "createdDate": "2026-11-24",
+      "license": "MIT"
+    },
+    {
+      "id": "20261204-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "oil-oil/oil-slide",
+      "summary": "給 AI agent 的簡報 skill：先像設計師一樣把整套設計稿畫成圖（16:9 簡報或 3:4 小紅書圖文），你確認方向後，再把每一頁還原成可直接改字的網頁投影片，需要時匯出原生 `.pptx`。`npx skills add oil-oil/oil-slide`，支援 Claude Code、Codex、Cursor 等任何吃 `SKILL.md` 的 agent；不想裝也有網頁版（新帳號送 100 積分）。",
+      "tags": [
+        "agent skill",
+        "slides",
+        "pptx",
+        "xiaohongshu"
+      ],
+      "url": "https://github.com/oil-oil/oil-slide",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 200,
+      "createdDate": "2026-11-27",
+      "license": "MIT"
+    },
+    {
+      "id": "20261204-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "Guitarist-Tools/guitarist.tools",
+      "summary": "免費、local-first 的吉他練習室：瀏覽器直接用，或裝 macOS／Windows／Linux 桌面版。有練習 routine、即時吉他 drill、Tab Builder／Tab Player（用真的 Neural Amp Modeler 音色）、Rig Builder、調音器；桌面版支援低延遲 USB 錄音介面，Songs Studio 用 HT-Demucs 在本機把歌拆成 6 軌 stem、用 Beat This! 抓 tempo，可以循環、變速跟著彈。Show HN 173 分。",
+      "tags": [
+        "music",
+        "guitar",
+        "stem separation",
+        "neural amp modeler"
+      ],
+      "url": "https://github.com/Guitarist-Tools/guitarist.tools",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50735795",
+      "stars": 164,
+      "createdDate": "2026-04-27",
+      "license": "MIT"
+    },
+    {
+      "id": "20261204-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "MitchStares/drawio-design",
+      "summary": "讓 coding agent 畫出「可編輯」圖表的 skill：輸出未壓縮的 `.drawio`，節點是真的 vertex、箭頭是連著的 orthogonal edge，拖一個框箭頭會跟著走；52 種視覺類型、品牌 profile、亮／暗色、技術檢查器，可匯出 PNG／SVG／PDF。移植自 Cathryn Lavery 的 diagram-design，把 HTML/SVG 換成 draw.io，能直接丟進 draw.io、VS Code、Confluence。",
+      "tags": [
+        "agent skill",
+        "diagram",
+        "draw.io"
+      ],
+      "url": "https://github.com/MitchStares/drawio-design",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 162,
+      "createdDate": "2026-11-29",
+      "license": "MIT"
+    },
+    {
+      "id": "20261204-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "memoryoffish/film-director-skill-plugin",
+      "summary": "「Agent 當導演」：一個 skill + 一個 plugin，讓 coding agent 從劇本拍到成片——把切鏡放在核心（遮擋、穿門洞、推鏡穿越、閃白、匹配剪輯等八種接法，各附實拍案例），用 Blender 白模建世界，再加配音、音效與後期剪輯，目標是做出有藝術感的短片而不是一眼假的 AI 短劇。官方宣傳片說 Claude 用它拍了四部短片。跟你做短影音、配樂的工作流很搭。",
+      "tags": [
+        "agent skill",
+        "ai film",
+        "blender",
+        "sound design"
+      ],
+      "url": "https://github.com/memoryoffish/film-director-skill-plugin",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 146,
+      "createdDate": "2026-11-22",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261204-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "gokayfem/glsl-studies",
+      "summary": "454 個 GLSL ES 3.00／WebGL2 程序化繪圖練習，從布料、動物毛皮到冰河地形、大氣、體積光、液體、雪、礦物結晶都有，原始碼、文件和預覽圖都是 MIT。做視覺化或音樂 visualizer 時可以直接拿來當素材庫。",
+      "tags": [
+        "glsl",
+        "webgl2",
+        "procedural graphics",
+        "shader"
+      ],
+      "url": "https://github.com/gokayfem/glsl-studies",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 1155,
+      "createdDate": "2026-11-27",
+      "license": "MIT"
+    },
+    {
+      "id": "20261204-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "tobi/dgx-station-autoresearch",
+      "summary": "用 autoresearch 方式反覆實驗做出來的 Rust + CUDA LLM inference provider，只為一台固定的 NVIDIA DGX Station GB300（+ RTX PRO 2000）調校，不做可攜性。README 自測跑 DeepSeek-V4.1-Flash 的 agentic coding benchmark：`ds serve` 開機 5 秒（vLLM 約 250 秒）、decode 384–434 tok/s，約 vLLM 的 1.5–1.7 倍。示範「讓 agent 針對單一硬體自動最佳化 inference」這條路。",
+      "tags": [
+        "llm inference",
+        "rust",
+        "cuda",
+        "autoresearch"
+      ],
+      "url": "https://github.com/tobi/dgx-station-autoresearch",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 169,
+      "createdDate": "2026-12-01"
+    },
+    {
+      "id": "20261204-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "marselnenaj/tiny-voca-de",
+      "summary": "20 MB、4.5M 參數的德語對話式 TTS，兩種聲音，CPU 上 4 執行緒約 270 倍即時、單核 124 倍；README 用 Whisper 測未見過的句子，word error 5.4%（Piper medium 8.5–10.8%）。德語用不到，但「極小 on-device TTS」的做法值得留意（建在 tiny-voca 上）。",
+      "tags": [
+        "tts",
+        "on-device",
+        "small model"
+      ],
+      "url": "https://github.com/marselnenaj/tiny-voca-de",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-20+stars:>50",
+      "stars": 102,
+      "createdDate": "2026-12-01",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261204-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "praveenperera/warpspec",
+      "summary": "把 TLA+ spec 和 `.cfg` 編譯成 bit-packed 的 `no_std` Rust 狀態機，在 NVIDIA GPU 或全部 CPU 核心上搜尋狀態圖，失敗時輸出 TLC 格式的反例。作者部落格：PaxosCommit（13.6 億個 distinct states）TLC 要 4 小時 40 分，RTX 5090 上 3.65 秒（約 4,600 倍），而且 states 數、深度都和 TLC 完全一致。Show HN 102 分。",
+      "tags": [
+        "formal verification",
+        "tla+",
+        "gpu",
+        "rust"
+      ],
+      "url": "https://github.com/praveenperera/warpspec",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50730725",
+      "stars": 55,
+      "createdDate": "2026-11-20",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261204-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "Rook for Agent Assurance",
+      "summary": "TestMu AI（原 LambdaTest）的 CLI，幫會「做事」的 agent 做 end-to-end 測試：產生功能與對抗情境、透過 profile（curl、command 或 MCP）呼叫真的 agent，再用實際的 tool calls、指令輸出、檔案來判定結果，而不是聽 agent 自己說。附 `/rook` skill，可在 Claude Code、Codex CLI、Gemini CLI 裡用聊天下測試。7 天免費試用，之後每單位每月 $49 起。",
+      "tags": [
+        "agent testing",
+        "cli",
+        "claude code"
+      ],
+      "url": "https://www.testmuai.com/rook-cli/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/3",
+      "extra": {
+        "phScore": 322,
+        "phRank": 2
+      }
+    },
+    {
+      "id": "20261204-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "athletedata MCP",
+      "summary": "把 Garmin、WHOOP、Oura、Apple Health、Zwift、TrainingPeaks 等 40+ 個 app 的訓練、睡眠、HRV 資料接進 Claude 或 ChatGPT 的 hosted MCP connector，可以問「睡夠了嗎、明天能練間歇嗎」，還能把排好的課表直接推到手錶。已上架 Claude 的 connector directory。",
+      "tags": [
+        "mcp",
+        "health data",
+        "garmin"
+      ],
+      "url": "https://www.athletedata.health/mcp",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/3",
+      "extra": {
+        "phScore": 157,
+        "phRank": 6
+      }
+    },
+    {
+      "id": "20261204-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-04",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "Dark Studio",
+      "summary": "Mac 上「不用開時間軸」的剪片 app：素材留在本機，你自己的 AI agent 透過 Dark Studio 的 MCP tools 讀逐字稿、挑最佳 take、剪掉沉默和重錄、上逐字字幕，產出 draft；你在某個時間點留言（例如「這裡 zoom in」），agent 只改那一段出 v2。可輸出 1080p／4K、16:9／9:16，也能交給 Final Cut、Premiere、Resolve。第一個專案免費。",
+      "tags": [
+        "video editing",
+        "mcp",
+        "creator tools"
+      ],
+      "url": "https://darkstud.io/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/3",
+      "extra": {
+        "phScore": 95,
+        "phRank": 10
+      }
+    },
+    {
+      "id": "20261205-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Uber AutoClean：agent 清掉 16,000 個 feature flag、超過 100 萬行舊程式碼，關鍵是「限定範圍的 fixer」加上「一個 reviewer 只驗一個性質」",
+      "summary": "AutoClean 的 cleanup agent 透過 MCP 呼叫 Uber 自家的 PolyglotPiranha 做確定性改寫，AI 只負責判斷值要怎麼往呼叫端傳。CI 失敗時先試確定性修復、再交給 agent，而且 fixer 權限被限定：test fixer 只能改測試、不能動 production code，避免 agent 為了讓測試通過去改掉測試要驗的行為。CI 通過後還要過 CodeCourt：多個獨立 reviewer 各自檢查「沒有新增東西」「語意不變」「沒有 intent drift」「沒留下 agent 殘留物」，任何一項沒過就整個放棄，全過才送給負責團隊的人做最後決定。",
+      "tags": [
+        "multi-agent",
+        "permission boundaries",
+        "MCP",
+        "code transformation",
+        "intent drift"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "AWS Greenlight 細節出爐：有 Claude Code／Codex plugin，用 Dogwood（Cedar 加上時間條件）寫 policy，再用 solver 搜尋所有呼叫順序；但官方限制寫得很清楚",
+      "summary": "接續 12/02 re:Invent 那則。Greenlight 由 LLM 從流程、法規和錄下來的 trace 起草 policy，再用 automated reasoning 搜尋 session 內所有可能的 tool call 順序，看有沒有違規；人核准之後才生效，執行點在 agent 外面（AgentCore Gateway 或 Strands Box），Greenlight 服務掛掉 agent 也照跑。官方限制：tool 輸入視為該型別的任意值、不讀 IAM，時間條件通常只回看同一 session 的 24 小時。實測者發現「單筆退款不超過 $500」驗證通過，但這不等於「同一筆訂單不會退兩次」；也有人問：agent 有 shell 時，同一個動作有十種做法，gateway 看到的到底是哪一層？",
+      "tags": [
+        "permission boundaries",
+        "policy-as-code",
+        "formal verification",
+        "Claude Code",
+        "temporal policy"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Claude Code v2.1.336／Codex 0.174：可以從 Remote Control 回覆 agent teammate 的權限提示；Codex /status 直接列出這個 chat 已確認的權限",
+      "summary": "Claude Code 2.1.336：in-process agent teammate 的 permission prompt 可以從 Remote Control 回覆；自動 compaction 放棄時會顯示一行提示；Enterprise Admin Console 可以下發 hooks 和 status line；修掉 HTTP MCP server 的 tool 最多晚 25 秒才出現的問題。Codex 0.174：`codex --cloud` 在終端機開 Cloud chat，`/status` 列出用量、rate limit 和目前 chat 已確認的權限；`codex exec` 會遵守設定的 approval；Linux／Windows sandbox 遇到 symlink 或 junction 也照樣套用檔案限制；遠端 plugin 安裝前先驗簽章。另外 The New Stack 引用 Fin 在 700 多位使用者上做的 A/B：auto-compact 門檻從 320K 調到 500K，成本約多 10%、compaction 次數減半。",
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "permission boundaries",
+        "context compression",
+        "sandbox"
+      ],
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Latent Space 專訪 Grok Bot 1.0 團隊：bot 進 Slack thread、旁聽會議、把工作交給另一個 bot；團隊 10 月 merge 約 11,000 個 PR",
+      "summary": "Matt Palmer 和 Lauren Tan 示範：bot 加入 Slack thread 或會議，知道你在做什麼，就能從 45 分鐘會議裡挑出跟你有關的那一句帶回來；一個 bot 在 X 上收集回饋，再交給第二個 bot 去開 cloud coding agent。Lauren 的團隊 10 月 merge 約 11,000 個 PR，她估計不到五分之一是新功能，其他多半是 bug、打磨、穩定性和速度。節目也談到 skill 要先把任務重述一遍再動手、用盲測和 rubric 評分 skill，以及「model 變強之後 harness 還該負責什麼」。",
+      "tags": [
+        "multi-agent",
+        "bot-to-bot handoff",
+        "agent skills",
+        "harness"
+      ],
+      "url": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
+      "source": "Latent Space",
+      "sourceUrl": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Alibaba Qoder 推出 QBot：全天候的「AI 團隊」，不同 QBot 分角色互相交接，需要授權時把請求帶回對話",
+      "summary": "Qoder 團隊的觀察：瓶頸已經從寫 code 的速度變成人的注意力，一個工程師同時顧五、六個 task 就會被各種授權和決定拉來拉去。QBot 的做法：在對話裡設目標，它自己拆工作、用工具；同一個帳號下可以有不同角色的 QBot，例如一個整理使用者回饋，再交給負責工程的 QBot 調查；需要特定機器的環境時，會把 task 委派給已授權且在線的裝置；可以排程定期檢查，缺資訊、要連 app 或要確認動作時才回來問你。",
+      "tags": [
+        "multi-agent",
+        "proactive agent",
+        "delegation",
+        "human-in-the-loop"
+      ],
+      "url": "https://www.alibabacloud.com/blog/introducing-qbot-an-ai-team-that-keeps-your-next-task-moving_603850",
+      "source": "Alibaba Cloud Community",
+      "sourceUrl": "https://www.alibabacloud.com/blog/introducing-qbot-an-ai-team-that-keeps-your-next-task-moving_603850",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "MCP 核心維護者會議：data model 與 transport 拆開、MCP 自己當 CVE Numbering Authority，兩案進入投票；「groups vs Skills over MCP」還沒有共識",
+      "summary": "SEP-3498 把 MCP 的 data model 和 JSON-RPC／HTTP 的表示方式分開，stdio 和 Streamable HTTP 的 wire format 不變；之後要拿掉重複欄位會是另一個 breaking 提案。SEP-3543 讓 MCP 自己發 CVE ID，不必在 GitHub 的共用佇列裡等。tool 分組要做成獨立 extension、放在 skill metadata 裡，還是變成 Skills over MCP v2，大家意見分歧；會中提到有些 eval 顯示 groups 表現一樣或更差，但也有 tool search 漏抓 tool 的例子，會先寫 decision doc。",
+      "tags": [
+        "MCP",
+        "tool integrations",
+        "Skills over MCP",
+        "tool search",
+        "MCP CNA"
+      ],
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/3619",
+      "source": "GitHub Discussions（modelcontextprotocol）",
+      "sourceUrl": "https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/3619",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Ollama v0.40.21、llama.cpp v1.1.1 已支援 Qwen4-35B-A3B；llama-server 的內建 shell tool 可以跑 background task，`GET /tools` 也會列出 mcp_server",
+      "summary": "Qwen4-35B-A3B 正式上 Hugging Face（HN 936 分），Ollama 和 llama.cpp 當天就支援。llama.cpp v1.1.1 同時給 `llama-server` 內建的 shell tool 加上 background task（`/tools/tasks` 路由、`X-Conversation-Id` header），`/v1/messages` 的 Anthropic 相容回應也加上 timings。想在本機 16GB 卡上跑 local agent 的話，這版值得更新。能不能完整放進 VRAM 要看量化版本，官方沒有提供 16GB 的數據。",
+      "tags": [
+        "local LLM",
+        "llama.cpp",
+        "Ollama",
+        "Qwen4",
+        "tool calling"
+      ],
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "GitHub Copilot 一口氣多 17 個 connector（GitHub 驗證過的 MCP server）；server-to-server 認證 GA，agent 可以用短效 App token 代表組織呼叫",
+      "summary": "新 connector 包括 Azure DevOps、Trello、Cypress、Semgrep、PlanetScale、ClickHouse 等，Copilot app、CLI（/mcp）、VS Code 和 github.com 都能用；企業如果 MCP allowlist 是逐一列出，管理員要手動加入。用 Copilot SDK 做的服務和 agent 現在可以用短效 GitHub App installation token 發請求，不必借用登入者的 credential，用量算在組織上，停用 App 就能切斷存取。Copilot code review 也新增依賴套件的漏洞和授權掃描（預設關閉）。",
+      "tags": [
+        "MCP",
+        "tool integrations",
+        "GitHub Copilot",
+        "agent identity"
+      ],
+      "url": "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "source": "GitHub Changelog",
+      "sourceUrl": "https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "「Bots are hot」：Cognition 估值 $78B、ARR 超過 $1.4B；同一天 Baseten 以 $30B 估值募 $3B",
+      "summary": "Cognition 募資超過 $3B，9 月估值還是 $48B；公司說 ARR 從將近 $900M 成長到 $1.4B 以上，每天 merge 的 Devin PR 增加 95%，主打能長期接手團隊工作的 Devin Bots。Baseten 分兩批募 $3B，最終估值 $30B，客戶名單也有 Cognition。swyx 的解讀：「bot」這種 form factor 正在帶動大量 inference 和營收。今天的 Grok Bot 1.0 專訪和 QBot 也走同一個方向。",
+      "tags": [
+        "paradigm-shift",
+        "AI coding",
+        "Devin Bots",
+        "always-on agent",
+        "funding"
+      ],
+      "url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
+      "source": "Latent Space（AINews）",
+      "sourceUrl": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "前 Apple 工程師離職五個月、用 agent 寫了 30 萬行：「agent 沒有讓難的部分變簡單，而是讓它變成唯一剩下的部分」（HN 808 分、426 則留言）",
+      "summary": "James Stryker 有 23 年產品設計經驗，軟體是他唯一沒深入過的領域。他每週工作超過 100 小時，五個月寫出 DrawSolve（超過 30 萬行，測試約占產品的四分之三）。心得：agent 在衍生性工作（網站、登入、付款）很強，在新的核心邏輯上常常亂加複雜度，要一直把它拉回 root cause；帶 agent 不像帶團隊，人會往好的方向偏，agent 會往壞的方向漂，所以他得建一套系統，在上千個 session 裡記錄並強制執行每個決策。",
+      "tags": [
+        "AI coding",
+        "agent drift",
+        "decision records",
+        "developer experience"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50754860",
+      "source": "DrawSolve Blog",
+      "sourceUrl": "https://drawsolve.com/blog/building-with-ai",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "PQC 風暴續集：「AI 是不是重新發現了 NSA 2015 年就知道的 ECC 攻擊？」（HN 391 分，作者自己說是推測）",
+      "summary": "作者的推論：NSA 這次說的「recent discoveries」只影響 elliptic curve、不影響 RSA，而 CNSA 1.0 早在 2015 年就要求 ECC 至少 P-384、RSA 卻放行 3072-bit，所以他猜 256-bit curve（包括 Curve25519）的弱點 NSA 早就知道，只是現在 LLM 能重現，藏不住了。這是未證實的推測；Latent Space 彙整的專家看法（Yehuda Lindell）則是：揭露的弱點看起來是 classical 而非 quantum，目前沒有東西能被破解，該做的是「現在就開始遷移」，不用恐慌。",
+      "tags": [
+        "post-quantum cryptography",
+        "ECC",
+        "security",
+        "speculation"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50762585",
+      "source": "an.dywa.ng",
+      "sourceUrl": "https://an.dywa.ng/ecc.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "〈Avoiding embarrassment is getting expensive〉：工程師用學歷換來「不用推銷、不用被拒絕」的工作，這個隱形福利正在變貴（HN 367 分）",
+      "summary": "作者認為，念書換來的坐辦公桌工作，有一大部分是讓人不必冷開發、議價、拿自己的錢冒險，也不用在同儕面前出糗。不管 AI 是讓腦力工作變便宜，還是讓需要的人變少，剩下有價值的多半是聰明人一直在躲的事：跟人打交道、推銷、處理混亂的誘因、冒著看起來很蠢的風險去試。",
+      "tags": [
+        "career",
+        "AI and jobs",
+        "founder mindset"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50757548",
+      "source": "Tornike Onoprishvili",
+      "sourceUrl": "https://tornikeo.com/avoiding-embarrassment/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-04T03:29:51+08:00",
-  "updatedAt": "2026-12-04T03:29:51+08:00"
+  "lastUpdated": "2026-12-05T03:10:26+08:00",
+  "updatedAt": "2026-12-05T03:10:26+08:00"
 }
