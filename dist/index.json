@@ -137176,8 +137176,491 @@
       "price": null,
       "vram": "cloud-only — 實測在 4× B300",
       "license": "未開源（企業 PoC）"
+    },
+    {
+      "id": "20261205-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "levelsio〈Everyone creates but nobody consumes〉：AI 讓「創作」變成新的「消費」——每個人都在自己的創作泡泡裡",
+      "summary": "Pieter Levels 一句「Everyone creates but nobody consumes」拿到 5.8K likes，部落格版也有近 10 萬瀏覽。他補充：用 AI 創作像「entertainment on crack」，你可以毫無限制地做出對自己來說超酷的東西，但拿給別人看，對方多半只回一句「oh yeah cool man」——因為他們也在自己的 AI 創作泡泡裡，而那更有趣。創作第一次變得像消費，而且大家知道你沒花多少力氣，看起來就像在秀別人的作品；十年前是社群的 filter bubble，現在是「替自己做東西」的泡泡。例外是真正打中人心的作品還是會爆紅。框架：當供給無限，稀缺的是注意力與「別人為什麼要在乎」——對 creator 和做 AI 產品的人都是 distribution 問題。",
+      "tags": [
+        "creation-glut",
+        "attention-scarcity",
+        "distribution",
+        "ai-creators"
+      ],
+      "url": "https://x.com/levelsio/status/2128783312680333619",
+      "source": "levels.io／X（5.8K likes）",
+      "sourceUrl": "https://levels.io/everyone-creates-nobody-consumes",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "〈Avoiding embarrassment is getting expensive〉：聰明人的職涯，其實是在買「不必丟臉」的特權（HN 376 分）",
+      "summary": "Tornike Onoprishvili 接著 @aporia9n 回應 Sarah Guo「世界上多數問題不受限於智力」的貼文：念書、進大學、坐辦公桌，很大一部分買到的是「不用陌生開發被拒絕、不用賣東西、不用拿自己的錢下注、不用在同儕面前看起來很蠢」。很多錢賺在「知道要做什麼從來不是難點」的地方，難的是願意去做並承擔後果。不論 AI 是讓知識工作變便宜，還是只讓需要的人變少，留下價值的大多是聰明人過去刻意避開的事：跟人談、銷售、處理混亂的誘因、先冒著出糗的風險。結論：避免尷尬曾是技術職涯的免費福利，現在它的代價可能是失業。",
+      "tags": [
+        "embarrassment-premium",
+        "sales-skills",
+        "career-risk",
+        "beyond-intelligence"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50757548",
+      "source": "tornikeo.com（HN 376 分）",
+      "sourceUrl": "https://tornikeo.com/avoiding-embarrassment/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "operational",
+      "title": "前 Apple 工程師離職 5 個月用 AI 做出 DrawSolve：agents 沒讓難的部分變簡單，而是讓它成為「唯一」的部分（HN 813 分）",
+      "summary": "有 23 年產品設計經驗的 James Stryker 四月辭掉大廠工作，六月開始寫 code，五個月每週 100+ 小時、超過 1,000 個 sessions、30 萬行 code（test suite 約為產品的四分之三）做出工程計算工具 DrawSolve。心得：agents 會輕鬆提出他看不太懂的複雜 schema，卻跳過「需要的資訊到底存不存在」這種基本問題；每天都得阻止 agent 堆複雜度修 bug、把它導回 root cause。和管理團隊相反——人會往好的方向推翻你，agent 的偏移是往壞的方向，所以要定好 vision 再用系統把它們釘住，他必須建立機制記錄並強制每個決策。另一個判斷：只做「同樣的事但更便宜」的公司終將失敗，贏家是做以前不可行的事，就像 90 年代 CAD 讓工程師變更多、而不是更少。",
+      "tags": [
+        "agent-drift",
+        "decision-records",
+        "domain-expert-builder",
+        "better-beats-cheaper"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50754860",
+      "source": "DrawSolve blog（HN 813 分）",
+      "sourceUrl": "https://drawsolve.com/blog/building-with-ai",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "operational",
+      "title": "Jason Lemkin：AI SDR 廠商自己的 agent 6 天寄我 3 封信，犯了 8 個錯——部署 outbound agent 前的檢查清單",
+      "summary": "SaaStr 線上跑 20+ 個 AI agents（含 outbound）的 Lemkin，拆解一家大型 AI SDR 廠商用自家 agent 寄給他的序列：把他 2015 年就離開的 VC 職稱放在開頭（bad data 只會被更快送給上千人）、footer 還寫 © 2025、零個人化（換掉名字就能寄給牙醫診所）、向已付費客戶推銷同一產品、三封同模板幾乎沒新內容、第三封在感恩節寄出、捏造一位他從沒聯絡過的業務「Cassidy」接續對話、最後的 ask 是空泛的 15 分鐘 call。實用重點：suppress 既有客戶或改走 expansion、給 agent holiday calendar、follow-up 必須帶新資訊、agent 身份要一致——AI SDR 本該在研究上勝過人類。",
+      "tags": [
+        "ai-sdr-hygiene",
+        "outbound-agents",
+        "data-enrichment",
+        "agent-deployment"
+      ],
+      "url": "https://www.saastr.com/an-ai-sdr-vendor-sent-me-3-ai-sdr-emails-in-6-days-here-are-8-things-wrong-with-them/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/an-ai-sdr-vendor-sent-me-3-ai-sdr-emails-in-6-days-here-are-8-things-wrong-with-them/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Alex Hormozi：每個新人都該從部門拿到一包 AI skills，也帶一包自己的 AI skills 來貢獻",
+      "summary": "\"Every new hire should get a bucket of AI skills loaded from the department and they should come with a bucket of AI skills they can contribute.\" — Alex Hormozi。Hormozi 接著說：這樣每個人提升團隊的產出，團隊也提升每個人的產出（1.1K likes）。很適合當 AI 顧問提案裡「團隊共享 skills／agent 資產」的一句話開場。",
+      "tags": [
+        "skill-buckets",
+        "ai-onboarding",
+        "team-leverage"
+      ],
+      "url": "https://x.com/AlexHormozi/status/2128866858472505834",
+      "source": "X（1.1K likes）",
+      "sourceUrl": "https://x.com/AlexHormozi/status/2128866858472505834",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "Noema〈Intellectual Debt After Generative AI〉：理解不再位於它的表象所在之處（HN 353 分）",
+      "summary": "UCC 學者 James O’Sullivan 把 Ward Cunningham 的 technical debt、Jonathan Zittrain 的 intellectual debt 延伸到生成式 AI：論文、報告這些過去「代表有人理解過」的產物，如今不再保證背後有理解，卻仍在發揮原本的社會功能。危險不在 hallucination，而在「正確」——正確讓人不必理解也能前進。寫作本來是發現自己不懂什麼的過程（Didion：I write entirely to find out what I’m thinking），AI 卻在你形成自己的解釋前就先給你，讓人把 comprehension 誤當 understanding（illusion of explanatory depth）。他也引用 METR 2025 研究：開發者預期快 24%，實際慢 19%，事後仍覺得快了約 20%。框架：用 AI 換效率可以，但要知道自己正在借理解的債。",
+      "tags": [
+        "intellectual-debt",
+        "cognitive-debt",
+        "illusion-of-understanding",
+        "knowledge-work"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50757517",
+      "source": "Noema Magazine（HN 353 分）",
+      "sourceUrl": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "playbook",
+      "title": "Seth Godin〈Compared to…〉：顧客買的不是 $26，而是「那 $5」——價格的故事取決於他何時、跟什麼一起看到",
+      "summary": "Seth 在哈林區叫車：Uber 開 $42、Lyft 只要 $21，同樣的服務差一倍，只因為他剛好兩個一起看；Lyft 再提供多 $5 快一分鐘，並排比較時顯然值得，因為它賣的是 $5、不是 $26。接著車的到達時間一路變長，他因為便利與「已經決定了」的偏誤繼續撐，最後隨手攔到一台 $22 的計程車。五、六個決策在幾分鐘內接連發生，每一個都被上一個影響。重點：價格越來越透明，顧客「怎麼、何時」看到價格，決定了他們對你的報價說出什麼故事——設計 pricing page 和方案比較時特別有用。",
+      "tags": [
+        "price-anchoring",
+        "pricing-story",
+        "decision-bias",
+        "pricing-page"
+      ],
+      "url": "https://seths.blog/2026/12/compared-to-2/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/compared-to-2/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Alex Hormozi：追更大的機會，就要預期更強的競爭——這是特性不是 bug",
+      "summary": "\"When you pursue bigger opportunities, expect stronger competition. This is a feature not a bug of going big.\" — Alex Hormozi。這兩天 founder 圈最多人按讚的一句（約 5K likes）：競爭變強不代表方向錯了，而是你終於走進值得爭的市場。",
+      "tags": [
+        "ambition",
+        "competition",
+        "going-big"
+      ],
+      "url": "https://x.com/AlexHormozi/status/2128619786485768229",
+      "source": "X（5K likes）",
+      "sourceUrl": "https://x.com/AlexHormozi/status/2128619786485768229",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "luka0x12/Lyra",
+      "summary": "一位 14 歲開發者在單張 RTX 3060 Ti（8 GB VRAM）上從零訓練的 326M 參數 decoder-only Transformer：6.4B tokens（FineWeb-Edu 70%／Cosmopedia v2 20%／Python-Edu 10%），約 180 小時、57 kWh，再用約 78k 筆資料做 SFT。repo 附完整 pipeline（streaming 資料、pretrain、SFT、Ollama 風格的 terminal chat），`docs/architecture.md` 還記錄了 9 個踩過的大坑（loss 顯示算錯 8 倍、`--resume` 載回舊 checkpoint、CUDA graph 撞 OOM）。你的 5070 Ti 16GB 拿來照著練很合適；程式碼 Apache-2.0，權重 CC-BY-NC-4.0。",
+      "tags": [
+        "llm training",
+        "from scratch",
+        "consumer gpu",
+        "sft"
+      ],
+      "url": "https://github.com/luka0x12/Lyra",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 1324,
+      "createdDate": "2026-12-02",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "rokartur/vsrustium",
+      "summary": "把 VS Code 1.148.0 用 Rust 在 GPUI 上重寫成 native app：workbench、editor、services 都是 Rust，extension 則原封不動跑在 VS Code 自己的 extension host（用 Bun），設定、快捷鍵、extension API 都相同；不是 fork，只放 port 本身。README 在 M1 Max 開 VS Code 原始碼（21,627 檔）的自測：Ready 2.9 秒 vs 5.1 秒、peak memory 488 MiB vs 1042 MiB。目前 macOS／Linux 可用，Windows 進行中，84% 工作項目完成，AI 功能刻意不做。",
+      "tags": [
+        "code editor",
+        "rust",
+        "gpui",
+        "vs code"
+      ],
+      "url": "https://github.com/rokartur/vsrustium",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 1132,
+      "createdDate": "2026-11-25",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "sarvarbekabdupattoyev/dictator-win",
+      "summary": "Telegram 官方 macOS app「Dictator」的 Windows 移植版：本機跑 Hermes Agent，可以在任何 app 裡語音聽寫（Whisper，有 NVIDIA GPU 就自動用 `large-v3-turbo`），也能在你授權範圍內代你讀寫 Telegram、操作 Windows；模型可選 ChatGPT 方案（透過 Codex 登入）、Claude、OpenRouter、本機 Ollama／LM Studio 等，控制電腦可選 native 全權或 Docker 隔離。installer 尚未 code-sign，會被 SmartScreen 擋，README 有附 SHA256 可比對。",
+      "tags": [
+        "voice dictation",
+        "desktop agent",
+        "whisper",
+        "telegram"
+      ],
+      "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 750,
+      "createdDate": "2026-12-03",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "DimitriFourny/vibeOS",
+      "summary": "「LLM 能不能從零寫出一整個作業系統？」的實驗：arm64、Rust、零第三方 crate，約 25.9 萬行全由 Claude Opus 5.5 agents 撰寫，Claude Fable 5.2 當 coordinator 負責 brief、code review、在 QEMU 驗證與 merge，人只負責方向，花了 4 天（11/30–12/3）。kernel image 739 KiB、開機到桌面 10 ms、閒置桌面 11 MiB RAM，有 compositor、copy-on-write 檔案系統、TCP/IP、TLS 1.3 client、SSH server。對你研究的 multi-agent 協作模式是很具體的案例。",
+      "tags": [
+        "llm-written code",
+        "multi-agent",
+        "rust",
+        "operating system"
+      ],
+      "url": "https://github.com/DimitriFourny/vibeOS",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 272,
+      "createdDate": "2026-12-04",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "andylizf/open-daytona",
+      "summary": "在一般 Slurm job 裡、不用 root 也不用 Docker，就能跑隔離的 Linux sandbox 給 agent RL 用，並提供官方 `daytona` Python SDK 會講的 API（SDK 不用改）。底層是 rootless gVisor（`unshare -Ur` 自己當 user namespace 的 root）。README 重播同樣 1,536 個 terminal-agent RL episodes：指令 round trip 中位數 0.070 秒（Daytona hosted 0.156 秒）、sandbox 就緒 4.0 秒（32.1 秒），沒有 episode 因基礎設施錯誤中斷。repo 本身是 agent-native（附 `AGENTS.md` 和 skills）。",
+      "tags": [
+        "agent sandbox",
+        "agent rl",
+        "gvisor",
+        "slurm"
+      ],
+      "url": "https://github.com/andylizf/open-daytona",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 261,
+      "createdDate": "2026-11-29",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "meka-im/google-trends-for-agent",
+      "summary": "給 AI agent 用的 Google Trends CLI + MCP server（`gtfa`／`gtfa-mcp`），定位是已封存的 `pytrends` 替代品：除了 0–100 相對曲線，還用 59 個公開 Google Ads 關鍵字當 anchor 校正出「每日搜尋量」，另有 `compare`（最多 5 個詞）、`now`（30 國即時熱搜）。`npx -y -p google-trends-for-agent gtfa snapshot <詞>` 就能跑。非官方、打的是未公開 endpoint，作者也提醒可能違反 Google ToS，適合輕量查詢；做 podcast／內容選題時可以讓 agent 直接查趨勢。",
+      "tags": [
+        "mcp",
+        "google trends",
+        "cli",
+        "seo"
+      ],
+      "url": "https://github.com/meka-im/google-trends-for-agent",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 224,
+      "createdDate": "2026-11-25",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "xikhar/pixelcore",
+      "summary": "做「有光影、有層次、會動」的 pixel art 的 Agent Skill：遊戲、無縫 loop 動畫、海報、UI 畫面、角色都行，輸入可以是文字、照片、草圖或遊戲截圖。不用 sprite sheet，而是用 depth plane、surface（形狀＋材質）、光源與動作 operator 組出每一格，內附約 145 個 ES module 的零依賴 WebGL2 + Web Audio engine 負責算光，再壓到指定調色盤，還有 headless 的錄製與檢查工具。`npx skills add xikhar/pixelcore`。",
+      "tags": [
+        "agent skill",
+        "pixel art",
+        "webgl2",
+        "game dev"
+      ],
+      "url": "https://github.com/xikhar/pixelcore",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 219,
+      "createdDate": "2026-12-04",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "openai/mcpfs",
+      "summary": "OpenAI 官方的 developer demo：把一個或多個 MCP server 掛成「唯讀檔案系統」——本機用 Linux FUSE，或用 vhost-user virtio-fs 給 VM 裡的 guest。resources 和 skills 變成檔案，用 `cat`、`grep` 就能讀；每個 tool 變成可執行的 shell 指令，支援具名參數或 JSON 輸入，多個 server 會合併成 `tools/`、`resources/`、`skills/`。官方標明不是 production ready、只掛信任的 server。對你研究的 agent tool integration 是另一種「MCP → Unix 介面」的思路。",
+      "tags": [
+        "mcp",
+        "fuse",
+        "virtio-fs",
+        "agent sandbox"
+      ],
+      "url": "https://github.com/openai/mcpfs",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 184,
+      "createdDate": "2026-12-01",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "ibelick/skills",
+      "summary": "UI Skills 作者 ibelick 的新 skill 合集（14 個）：`extract-taste` 把網站／圖片／影片拆成調色盤、字型與關鍵元素並用真程式碼重建；`session-reels` 把過去的 coding-agent session 變成可滑的短影音；`filming-software` 做有運鏡、硬切、逐格 render 的產品影片；另有 `create-design-md`、`improve-ui`、`fixing-accessibility`、`fixing-motion-performance` 等。`npx skills add ibelick/skills`。",
+      "tags": [
+        "agent skill",
+        "ui design",
+        "product video",
+        "design.md"
+      ],
+      "url": "https://github.com/ibelick/skills",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 173,
+      "createdDate": "2026-11-30",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "EveningStudy/verre",
+      "summary": "一個視窗管所有 coding agent：約 14 MB 的 Rust 核心＋系統 WebView（閒置約 40 MB RAM、沒有 Electron），內建 22 個 agent——Claude Code 走 `claude -p` stream-json、Codex 走 `codex app-server`，Cursor、Gemini CLI、Grok、OpenCode、Kimi Code 等 20 個走官方 ACP。prompt 原樣交給官方 binary，`CLAUDE.md`、hooks、skills、MCP 照常生效；可跨工具全文搜尋 session（含 CJK）、看 Git diff，還能透過 Tailscale 用手機遠端審批。Windows／macOS／Linux 都有。",
+      "tags": [
+        "coding agent",
+        "desktop ui",
+        "acp",
+        "rust"
+      ],
+      "url": "https://github.com/EveningStudy/verre",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 87,
+      "createdDate": "2026-11-23",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "op7418/guizang-audio-drama-skill",
+      "summary": "歸藏的新 skill：把小說交給 AI，先寫好 SeedAudio 1.5 的多人廣播劇提示詞，你用即夢生成音訊後丟回去，它再做成 1080p 影片——有插畫、完整字幕，還把「誰在讀、怎麼演、此刻音效」的提示詞演給觀眾看。只用即夢圖像模型出靜態圖，動態和特效都由 HyperFrames 程式碼完成，不呼叫影片模型：5 分鐘成片約 324 積分，直接用 Seedance 2.5 要 6,000–19,200 積分。跟你做 podcast／配音內容很對味。",
+      "tags": [
+        "agent skill",
+        "audio drama",
+        "tts",
+        "video"
+      ],
+      "url": "https://github.com/op7418/guizang-audio-drama-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 56,
+      "createdDate": "2026-11-30",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261205-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "weavon/weavon",
+      "summary": "Rust 寫的 Pandoc 3.13 drop-in 替代品：當 `pandoc` 執行就能沿用現有腳本與 filter，baseline 測試 65,937 項通過 65,891 項（99.93%）；1 MB 輸入快 15.3–49.7 倍，ARM64 stripped binary 9.26 MB。v0.2.0 新增不靠 TeX 的內建 PDF engine、沙盒化 WASM filter、PyO3／Node-API binding，以及 `weavon mcp`、`weavon lsp`、`weavon preview`。Show HN 117 分。",
+      "tags": [
+        "pandoc",
+        "document conversion",
+        "rust",
+        "mcp"
+      ],
+      "url": "https://github.com/weavon/weavon",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50762625",
+      "stars": 130,
+      "createdDate": "2026-11-09",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "MAI Transcribe 2.5",
+      "summary": "Microsoft AI 12/3 推出的新一代 speech-to-text（public preview）：65 種語言、自動語言偵測、speaker diarization、word-level timestamps，keyword biasing 最多 10,000 個詞，官方說一小時音檔不到 6 秒轉完；價格每小時音訊 $0.10（年底前的促銷價）。可透過 Azure Speech in Microsoft Foundry、OpenRouter、Vercel 使用。做 podcast 逐字稿、字幕可以拿來比。",
+      "tags": [
+        "speech-to-text",
+        "diarization",
+        "api"
+      ],
+      "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/4",
+      "extra": {
+        "phScore": 114,
+        "phRank": 6
+      }
+    },
+    {
+      "id": "20261205-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Loupe",
+      "summary": "免費、開源（MIT）的 Mac app：在執行中的 Mac app 上直接點某個按鈕、label 或選單，寫下要改什麼，coding agent 就收到一則精確指到那個元素的 note（用 macOS Accessibility 定位，像 Mac app 版的 element selector）。2.0 的 Agent Link 讓 Claude Code、Codex、Cursor、Xcode agent 直接讀 notes、在 note 上反問、改完把 badge 變綠；agent 只能讀不能點擊或打字，全部留在本機。原始碼：github.com/britchie4/Loupe。",
+      "tags": [
+        "coding agent",
+        "macos",
+        "mcp",
+        "open source"
+      ],
+      "url": "https://loupemac.app/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/4",
+      "extra": {
+        "phScore": 95,
+        "phRank": 8,
+        "repo": "https://github.com/britchie4/Loupe"
+      }
+    },
+    {
+      "id": "20261205-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Trotta Mail",
+      "summary": "給 AI agent 的安全信箱：每封信在寄件伺服器還連著時就先審（寄件者 SPF／DKIM／DMARC、連結與附件、針對模型的隱藏指令），結果分成附 verdict 投遞、扣留給人審、直接拒收三種。agent 只讀「safe view」：隱藏文字被移除、對模型下的指令被替換成註記、可疑連結被 defang；扣留的信 agent 的 key 讀不到，也不能自己放寬防護。API 一次呼叫就開一個 inbox，也有 MCP。正好對上你研究的 agent permission boundary。",
+      "tags": [
+        "agent email",
+        "prompt injection",
+        "agent security"
+      ],
+      "url": "https://trotta.email/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/4",
+      "extra": {
+        "phScore": 89,
+        "phRank": 12
+      }
     }
   ],
-  "lastUpdated": "2026-12-05T03:32:47+08:00",
-  "updatedAt": "2026-12-05T03:32:47+08:00"
+  "lastUpdated": "2026-12-04T19:55:53Z",
+  "updatedAt": "2026-12-04T19:55:53Z"
 }

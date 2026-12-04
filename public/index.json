@@ -137342,8 +137342,325 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261205-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "luka0x12/Lyra",
+      "summary": "一位 14 歲開發者在單張 RTX 3060 Ti（8 GB VRAM）上從零訓練的 326M 參數 decoder-only Transformer：6.4B tokens（FineWeb-Edu 70%／Cosmopedia v2 20%／Python-Edu 10%），約 180 小時、57 kWh，再用約 78k 筆資料做 SFT。repo 附完整 pipeline（streaming 資料、pretrain、SFT、Ollama 風格的 terminal chat），`docs/architecture.md` 還記錄了 9 個踩過的大坑（loss 顯示算錯 8 倍、`--resume` 載回舊 checkpoint、CUDA graph 撞 OOM）。你的 5070 Ti 16GB 拿來照著練很合適；程式碼 Apache-2.0，權重 CC-BY-NC-4.0。",
+      "tags": [
+        "llm training",
+        "from scratch",
+        "consumer gpu",
+        "sft"
+      ],
+      "url": "https://github.com/luka0x12/Lyra",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 1324,
+      "createdDate": "2026-12-02",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "rokartur/vsrustium",
+      "summary": "把 VS Code 1.148.0 用 Rust 在 GPUI 上重寫成 native app：workbench、editor、services 都是 Rust，extension 則原封不動跑在 VS Code 自己的 extension host（用 Bun），設定、快捷鍵、extension API 都相同；不是 fork，只放 port 本身。README 在 M1 Max 開 VS Code 原始碼（21,627 檔）的自測：Ready 2.9 秒 vs 5.1 秒、peak memory 488 MiB vs 1042 MiB。目前 macOS／Linux 可用，Windows 進行中，84% 工作項目完成，AI 功能刻意不做。",
+      "tags": [
+        "code editor",
+        "rust",
+        "gpui",
+        "vs code"
+      ],
+      "url": "https://github.com/rokartur/vsrustium",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 1132,
+      "createdDate": "2026-11-25",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "sarvarbekabdupattoyev/dictator-win",
+      "summary": "Telegram 官方 macOS app「Dictator」的 Windows 移植版：本機跑 Hermes Agent，可以在任何 app 裡語音聽寫（Whisper，有 NVIDIA GPU 就自動用 `large-v3-turbo`），也能在你授權範圍內代你讀寫 Telegram、操作 Windows；模型可選 ChatGPT 方案（透過 Codex 登入）、Claude、OpenRouter、本機 Ollama／LM Studio 等，控制電腦可選 native 全權或 Docker 隔離。installer 尚未 code-sign，會被 SmartScreen 擋，README 有附 SHA256 可比對。",
+      "tags": [
+        "voice dictation",
+        "desktop agent",
+        "whisper",
+        "telegram"
+      ],
+      "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 750,
+      "createdDate": "2026-12-03",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "DimitriFourny/vibeOS",
+      "summary": "「LLM 能不能從零寫出一整個作業系統？」的實驗：arm64、Rust、零第三方 crate，約 25.9 萬行全由 Claude Opus 5.5 agents 撰寫，Claude Fable 5.2 當 coordinator 負責 brief、code review、在 QEMU 驗證與 merge，人只負責方向，花了 4 天（11/30–12/3）。kernel image 739 KiB、開機到桌面 10 ms、閒置桌面 11 MiB RAM，有 compositor、copy-on-write 檔案系統、TCP/IP、TLS 1.3 client、SSH server。對你研究的 multi-agent 協作模式是很具體的案例。",
+      "tags": [
+        "llm-written code",
+        "multi-agent",
+        "rust",
+        "operating system"
+      ],
+      "url": "https://github.com/DimitriFourny/vibeOS",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 272,
+      "createdDate": "2026-12-04",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "andylizf/open-daytona",
+      "summary": "在一般 Slurm job 裡、不用 root 也不用 Docker，就能跑隔離的 Linux sandbox 給 agent RL 用，並提供官方 `daytona` Python SDK 會講的 API（SDK 不用改）。底層是 rootless gVisor（`unshare -Ur` 自己當 user namespace 的 root）。README 重播同樣 1,536 個 terminal-agent RL episodes：指令 round trip 中位數 0.070 秒（Daytona hosted 0.156 秒）、sandbox 就緒 4.0 秒（32.1 秒），沒有 episode 因基礎設施錯誤中斷。repo 本身是 agent-native（附 `AGENTS.md` 和 skills）。",
+      "tags": [
+        "agent sandbox",
+        "agent rl",
+        "gvisor",
+        "slurm"
+      ],
+      "url": "https://github.com/andylizf/open-daytona",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 261,
+      "createdDate": "2026-11-29",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "meka-im/google-trends-for-agent",
+      "summary": "給 AI agent 用的 Google Trends CLI + MCP server（`gtfa`／`gtfa-mcp`），定位是已封存的 `pytrends` 替代品：除了 0–100 相對曲線，還用 59 個公開 Google Ads 關鍵字當 anchor 校正出「每日搜尋量」，另有 `compare`（最多 5 個詞）、`now`（30 國即時熱搜）。`npx -y -p google-trends-for-agent gtfa snapshot <詞>` 就能跑。非官方、打的是未公開 endpoint，作者也提醒可能違反 Google ToS，適合輕量查詢；做 podcast／內容選題時可以讓 agent 直接查趨勢。",
+      "tags": [
+        "mcp",
+        "google trends",
+        "cli",
+        "seo"
+      ],
+      "url": "https://github.com/meka-im/google-trends-for-agent",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 224,
+      "createdDate": "2026-11-25",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "xikhar/pixelcore",
+      "summary": "做「有光影、有層次、會動」的 pixel art 的 Agent Skill：遊戲、無縫 loop 動畫、海報、UI 畫面、角色都行，輸入可以是文字、照片、草圖或遊戲截圖。不用 sprite sheet，而是用 depth plane、surface（形狀＋材質）、光源與動作 operator 組出每一格，內附約 145 個 ES module 的零依賴 WebGL2 + Web Audio engine 負責算光，再壓到指定調色盤，還有 headless 的錄製與檢查工具。`npx skills add xikhar/pixelcore`。",
+      "tags": [
+        "agent skill",
+        "pixel art",
+        "webgl2",
+        "game dev"
+      ],
+      "url": "https://github.com/xikhar/pixelcore",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 219,
+      "createdDate": "2026-12-04",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "openai/mcpfs",
+      "summary": "OpenAI 官方的 developer demo：把一個或多個 MCP server 掛成「唯讀檔案系統」——本機用 Linux FUSE，或用 vhost-user virtio-fs 給 VM 裡的 guest。resources 和 skills 變成檔案，用 `cat`、`grep` 就能讀；每個 tool 變成可執行的 shell 指令，支援具名參數或 JSON 輸入，多個 server 會合併成 `tools/`、`resources/`、`skills/`。官方標明不是 production ready、只掛信任的 server。對你研究的 agent tool integration 是另一種「MCP → Unix 介面」的思路。",
+      "tags": [
+        "mcp",
+        "fuse",
+        "virtio-fs",
+        "agent sandbox"
+      ],
+      "url": "https://github.com/openai/mcpfs",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 184,
+      "createdDate": "2026-12-01",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "ibelick/skills",
+      "summary": "UI Skills 作者 ibelick 的新 skill 合集（14 個）：`extract-taste` 把網站／圖片／影片拆成調色盤、字型與關鍵元素並用真程式碼重建；`session-reels` 把過去的 coding-agent session 變成可滑的短影音；`filming-software` 做有運鏡、硬切、逐格 render 的產品影片；另有 `create-design-md`、`improve-ui`、`fixing-accessibility`、`fixing-motion-performance` 等。`npx skills add ibelick/skills`。",
+      "tags": [
+        "agent skill",
+        "ui design",
+        "product video",
+        "design.md"
+      ],
+      "url": "https://github.com/ibelick/skills",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 173,
+      "createdDate": "2026-11-30",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "EveningStudy/verre",
+      "summary": "一個視窗管所有 coding agent：約 14 MB 的 Rust 核心＋系統 WebView（閒置約 40 MB RAM、沒有 Electron），內建 22 個 agent——Claude Code 走 `claude -p` stream-json、Codex 走 `codex app-server`，Cursor、Gemini CLI、Grok、OpenCode、Kimi Code 等 20 個走官方 ACP。prompt 原樣交給官方 binary，`CLAUDE.md`、hooks、skills、MCP 照常生效；可跨工具全文搜尋 session（含 CJK）、看 Git diff，還能透過 Tailscale 用手機遠端審批。Windows／macOS／Linux 都有。",
+      "tags": [
+        "coding agent",
+        "desktop ui",
+        "acp",
+        "rust"
+      ],
+      "url": "https://github.com/EveningStudy/verre",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 87,
+      "createdDate": "2026-11-23",
+      "license": "MIT"
+    },
+    {
+      "id": "20261205-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "op7418/guizang-audio-drama-skill",
+      "summary": "歸藏的新 skill：把小說交給 AI，先寫好 SeedAudio 1.5 的多人廣播劇提示詞，你用即夢生成音訊後丟回去，它再做成 1080p 影片——有插畫、完整字幕，還把「誰在讀、怎麼演、此刻音效」的提示詞演給觀眾看。只用即夢圖像模型出靜態圖，動態和特效都由 HyperFrames 程式碼完成，不呼叫影片模型：5 分鐘成片約 324 積分，直接用 Seedance 2.5 要 6,000–19,200 積分。跟你做 podcast／配音內容很對味。",
+      "tags": [
+        "agent skill",
+        "audio drama",
+        "tts",
+        "video"
+      ],
+      "url": "https://github.com/op7418/guizang-audio-drama-skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-11-21+stars:>50",
+      "stars": 56,
+      "createdDate": "2026-11-30",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261205-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "weavon/weavon",
+      "summary": "Rust 寫的 Pandoc 3.13 drop-in 替代品：當 `pandoc` 執行就能沿用現有腳本與 filter，baseline 測試 65,937 項通過 65,891 項（99.93%）；1 MB 輸入快 15.3–49.7 倍，ARM64 stripped binary 9.26 MB。v0.2.0 新增不靠 TeX 的內建 PDF engine、沙盒化 WASM filter、PyO3／Node-API binding，以及 `weavon mcp`、`weavon lsp`、`weavon preview`。Show HN 117 分。",
+      "tags": [
+        "pandoc",
+        "document conversion",
+        "rust",
+        "mcp"
+      ],
+      "url": "https://github.com/weavon/weavon",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50762625",
+      "stars": 130,
+      "createdDate": "2026-11-09",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "id": "20261205-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "MAI Transcribe 2.5",
+      "summary": "Microsoft AI 12/3 推出的新一代 speech-to-text（public preview）：65 種語言、自動語言偵測、speaker diarization、word-level timestamps，keyword biasing 最多 10,000 個詞，官方說一小時音檔不到 6 秒轉完；價格每小時音訊 $0.10（年底前的促銷價）。可透過 Azure Speech in Microsoft Foundry、OpenRouter、Vercel 使用。做 podcast 逐字稿、字幕可以拿來比。",
+      "tags": [
+        "speech-to-text",
+        "diarization",
+        "api"
+      ],
+      "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/4",
+      "extra": {
+        "phScore": 114,
+        "phRank": 6
+      }
+    },
+    {
+      "id": "20261205-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Loupe",
+      "summary": "免費、開源（MIT）的 Mac app：在執行中的 Mac app 上直接點某個按鈕、label 或選單，寫下要改什麼，coding agent 就收到一則精確指到那個元素的 note（用 macOS Accessibility 定位，像 Mac app 版的 element selector）。2.0 的 Agent Link 讓 Claude Code、Codex、Cursor、Xcode agent 直接讀 notes、在 note 上反問、改完把 badge 變綠；agent 只能讀不能點擊或打字，全部留在本機。原始碼：github.com/britchie4/Loupe。",
+      "tags": [
+        "coding agent",
+        "macos",
+        "mcp",
+        "open source"
+      ],
+      "url": "https://loupemac.app/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/4",
+      "extra": {
+        "phScore": 95,
+        "phRank": 8,
+        "repo": "https://github.com/britchie4/Loupe"
+      }
+    },
+    {
+      "id": "20261205-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Trotta Mail",
+      "summary": "給 AI agent 的安全信箱：每封信在寄件伺服器還連著時就先審（寄件者 SPF／DKIM／DMARC、連結與附件、針對模型的隱藏指令），結果分成附 verdict 投遞、扣留給人審、直接拒收三種。agent 只讀「safe view」：隱藏文字被移除、對模型下的指令被替換成註記、可疑連結被 defang；扣留的信 agent 的 key 讀不到，也不能自己放寬防護。API 一次呼叫就開一個 inbox，也有 MCP。正好對上你研究的 agent permission boundary。",
+      "tags": [
+        "agent email",
+        "prompt injection",
+        "agent security"
+      ],
+      "url": "https://trotta.email/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/4",
+      "extra": {
+        "phScore": 89,
+        "phRank": 12
+      }
     }
   ],
-  "lastUpdated": "2026-12-05T03:43:31+08:00",
-  "updatedAt": "2026-12-05T03:43:31+08:00"
+  "lastUpdated": "2026-12-04T19:55:53Z",
+  "updatedAt": "2026-12-04T19:55:53Z"
 }
