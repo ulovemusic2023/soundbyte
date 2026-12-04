@@ -137176,8 +137176,174 @@
       "price": null,
       "vram": "cloud-only — 實測在 4× B300",
       "license": "未開源（企業 PoC）"
+    },
+    {
+      "id": "20261205-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "levelsio〈Everyone creates but nobody consumes〉：AI 讓「創作」變成新的「消費」——每個人都在自己的創作泡泡裡",
+      "summary": "Pieter Levels 一句「Everyone creates but nobody consumes」拿到 5.8K likes，部落格版也有近 10 萬瀏覽。他補充：用 AI 創作像「entertainment on crack」，你可以毫無限制地做出對自己來說超酷的東西，但拿給別人看，對方多半只回一句「oh yeah cool man」——因為他們也在自己的 AI 創作泡泡裡，而那更有趣。創作第一次變得像消費，而且大家知道你沒花多少力氣，看起來就像在秀別人的作品；十年前是社群的 filter bubble，現在是「替自己做東西」的泡泡。例外是真正打中人心的作品還是會爆紅。框架：當供給無限，稀缺的是注意力與「別人為什麼要在乎」——對 creator 和做 AI 產品的人都是 distribution 問題。",
+      "tags": [
+        "creation-glut",
+        "attention-scarcity",
+        "distribution",
+        "ai-creators"
+      ],
+      "url": "https://x.com/levelsio/status/2128783312680333619",
+      "source": "levels.io／X（5.8K likes）",
+      "sourceUrl": "https://levels.io/everyone-creates-nobody-consumes",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "〈Avoiding embarrassment is getting expensive〉：聰明人的職涯，其實是在買「不必丟臉」的特權（HN 376 分）",
+      "summary": "Tornike Onoprishvili 接著 @aporia9n 回應 Sarah Guo「世界上多數問題不受限於智力」的貼文：念書、進大學、坐辦公桌，很大一部分買到的是「不用陌生開發被拒絕、不用賣東西、不用拿自己的錢下注、不用在同儕面前看起來很蠢」。很多錢賺在「知道要做什麼從來不是難點」的地方，難的是願意去做並承擔後果。不論 AI 是讓知識工作變便宜，還是只讓需要的人變少，留下價值的大多是聰明人過去刻意避開的事：跟人談、銷售、處理混亂的誘因、先冒著出糗的風險。結論：避免尷尬曾是技術職涯的免費福利，現在它的代價可能是失業。",
+      "tags": [
+        "embarrassment-premium",
+        "sales-skills",
+        "career-risk",
+        "beyond-intelligence"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50757548",
+      "source": "tornikeo.com（HN 376 分）",
+      "sourceUrl": "https://tornikeo.com/avoiding-embarrassment/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "operational",
+      "title": "前 Apple 工程師離職 5 個月用 AI 做出 DrawSolve：agents 沒讓難的部分變簡單，而是讓它成為「唯一」的部分（HN 813 分）",
+      "summary": "有 23 年產品設計經驗的 James Stryker 四月辭掉大廠工作，六月開始寫 code，五個月每週 100+ 小時、超過 1,000 個 sessions、30 萬行 code（test suite 約為產品的四分之三）做出工程計算工具 DrawSolve。心得：agents 會輕鬆提出他看不太懂的複雜 schema，卻跳過「需要的資訊到底存不存在」這種基本問題；每天都得阻止 agent 堆複雜度修 bug、把它導回 root cause。和管理團隊相反——人會往好的方向推翻你，agent 的偏移是往壞的方向，所以要定好 vision 再用系統把它們釘住，他必須建立機制記錄並強制每個決策。另一個判斷：只做「同樣的事但更便宜」的公司終將失敗，贏家是做以前不可行的事，就像 90 年代 CAD 讓工程師變更多、而不是更少。",
+      "tags": [
+        "agent-drift",
+        "decision-records",
+        "domain-expert-builder",
+        "better-beats-cheaper"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50754860",
+      "source": "DrawSolve blog（HN 813 分）",
+      "sourceUrl": "https://drawsolve.com/blog/building-with-ai",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "operational",
+      "title": "Jason Lemkin：AI SDR 廠商自己的 agent 6 天寄我 3 封信，犯了 8 個錯——部署 outbound agent 前的檢查清單",
+      "summary": "SaaStr 線上跑 20+ 個 AI agents（含 outbound）的 Lemkin，拆解一家大型 AI SDR 廠商用自家 agent 寄給他的序列：把他 2015 年就離開的 VC 職稱放在開頭（bad data 只會被更快送給上千人）、footer 還寫 © 2025、零個人化（換掉名字就能寄給牙醫診所）、向已付費客戶推銷同一產品、三封同模板幾乎沒新內容、第三封在感恩節寄出、捏造一位他從沒聯絡過的業務「Cassidy」接續對話、最後的 ask 是空泛的 15 分鐘 call。實用重點：suppress 既有客戶或改走 expansion、給 agent holiday calendar、follow-up 必須帶新資訊、agent 身份要一致——AI SDR 本該在研究上勝過人類。",
+      "tags": [
+        "ai-sdr-hygiene",
+        "outbound-agents",
+        "data-enrichment",
+        "agent-deployment"
+      ],
+      "url": "https://www.saastr.com/an-ai-sdr-vendor-sent-me-3-ai-sdr-emails-in-6-days-here-are-8-things-wrong-with-them/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/an-ai-sdr-vendor-sent-me-3-ai-sdr-emails-in-6-days-here-are-8-things-wrong-with-them/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Alex Hormozi：每個新人都該從部門拿到一包 AI skills，也帶一包自己的 AI skills 來貢獻",
+      "summary": "\"Every new hire should get a bucket of AI skills loaded from the department and they should come with a bucket of AI skills they can contribute.\" — Alex Hormozi。Hormozi 接著說：這樣每個人提升團隊的產出，團隊也提升每個人的產出（1.1K likes）。很適合當 AI 顧問提案裡「團隊共享 skills／agent 資產」的一句話開場。",
+      "tags": [
+        "skill-buckets",
+        "ai-onboarding",
+        "team-leverage"
+      ],
+      "url": "https://x.com/AlexHormozi/status/2128866858472505834",
+      "source": "X（1.1K likes）",
+      "sourceUrl": "https://x.com/AlexHormozi/status/2128866858472505834",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "Noema〈Intellectual Debt After Generative AI〉：理解不再位於它的表象所在之處（HN 353 分）",
+      "summary": "UCC 學者 James O’Sullivan 把 Ward Cunningham 的 technical debt、Jonathan Zittrain 的 intellectual debt 延伸到生成式 AI：論文、報告這些過去「代表有人理解過」的產物，如今不再保證背後有理解，卻仍在發揮原本的社會功能。危險不在 hallucination，而在「正確」——正確讓人不必理解也能前進。寫作本來是發現自己不懂什麼的過程（Didion：I write entirely to find out what I’m thinking），AI 卻在你形成自己的解釋前就先給你，讓人把 comprehension 誤當 understanding（illusion of explanatory depth）。他也引用 METR 2025 研究：開發者預期快 24%，實際慢 19%，事後仍覺得快了約 20%。框架：用 AI 換效率可以，但要知道自己正在借理解的債。",
+      "tags": [
+        "intellectual-debt",
+        "cognitive-debt",
+        "illusion-of-understanding",
+        "knowledge-work"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50757517",
+      "source": "Noema Magazine（HN 353 分）",
+      "sourceUrl": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "playbook",
+      "title": "Seth Godin〈Compared to…〉：顧客買的不是 $26，而是「那 $5」——價格的故事取決於他何時、跟什麼一起看到",
+      "summary": "Seth 在哈林區叫車：Uber 開 $42、Lyft 只要 $21，同樣的服務差一倍，只因為他剛好兩個一起看；Lyft 再提供多 $5 快一分鐘，並排比較時顯然值得，因為它賣的是 $5、不是 $26。接著車的到達時間一路變長，他因為便利與「已經決定了」的偏誤繼續撐，最後隨手攔到一台 $22 的計程車。五、六個決策在幾分鐘內接連發生，每一個都被上一個影響。重點：價格越來越透明，顧客「怎麼、何時」看到價格，決定了他們對你的報價說出什麼故事——設計 pricing page 和方案比較時特別有用。",
+      "tags": [
+        "price-anchoring",
+        "pricing-story",
+        "decision-bias",
+        "pricing-page"
+      ],
+      "url": "https://seths.blog/2026/12/compared-to-2/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/compared-to-2/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261205-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-05",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Alex Hormozi：追更大的機會，就要預期更強的競爭——這是特性不是 bug",
+      "summary": "\"When you pursue bigger opportunities, expect stronger competition. This is a feature not a bug of going big.\" — Alex Hormozi。這兩天 founder 圈最多人按讚的一句（約 5K likes）：競爭變強不代表方向錯了，而是你終於走進值得爭的市場。",
+      "tags": [
+        "ambition",
+        "competition",
+        "going-big"
+      ],
+      "url": "https://x.com/AlexHormozi/status/2128619786485768229",
+      "source": "X（5K likes）",
+      "sourceUrl": "https://x.com/AlexHormozi/status/2128619786485768229",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-05T03:32:47+08:00",
-  "updatedAt": "2026-12-05T03:32:47+08:00"
+  "lastUpdated": "2026-12-05T03:43:31+08:00",
+  "updatedAt": "2026-12-05T03:43:31+08:00"
 }
