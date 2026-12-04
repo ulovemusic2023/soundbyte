@@ -136981,8 +136981,203 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261205-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Qwen4-35B-A3B 開放權重：35B MoE、每 token 約 3B active、原生 1M context，只有 10 層留 KV cache（HN 939 分）",
+      "summary": "Qwen4 系列第一個開放權重模型，Apache-2.0。35B MoE（256 experts，8 routed + 1 shared，HF blog 說每 token 約 3.8B active），另外帶 20B n-gram embedding（engram）和 2B MTP drafter，文字／圖片／影片輸入、原生 1,048,576 context。架構是 30 層 Gated DeltaNet + 10 層 Qwen Sparse Attention，只有那 10 層留 KV cache，vLLM 說 1M context 的 NVFP4 cache 只要 8 GiB。Unsloth 引用 DeepSWE v1.1 61.8、Terminal-Bench 4.1 21.2。16GB 卡的官方建議：2-bit／3-bit quant，engram 放 SSD；Unsloth 表上 16GB 卡 decode 約 70 tok/s，開 `--moe-cache-mib` 約 127 tok/s。",
+      "tags": [
+        "llm_inference",
+        "Qwen4",
+        "MoE",
+        "GGUF",
+        "engram SSD offload",
+        "1M context"
+      ],
+      "url": "https://unsloth.ai/docs/models/qwen4",
+      "source": "Hugging Face / Unsloth / vLLM Blog",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "price": null,
+      "vram": "quantize-ok — UD-Q4_K_M 主檔 23.7GB 放不進 16GB，要把 MoE experts 丟 RAM（你有 64GB）＋ 11.5GB engram 放 SSD；Unsloth 建議 16GB 卡用 2/3-bit（UD-IQ3_XXS 主檔 17.2GB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261205-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Qwen4 day-0 跑在 RTX 5070 Ti：FLYX v0.3.0 實測 UD-IQ4_XS 135 tok/s（開 MTP），Strata 0.2.26 加專用 engine；koboldcpp 1.126、exllamav3 1.7.0 也支援了",
+      "summary": "FLYX v0.3.0（單檔 65.6MB Windows exe）直接在 RTX 5070 Ti 16GB 上驗證 unsloth 的 UD-IQ4_XS、UD-Q4_K_XL、UD-IQ3_XXS、UD-Q5_K_S、UD-Q5_K_XL，跟 llama.cpp logits 的 KL 0.0079–0.0131。16GB offload 預設改成保留 MTP（每層少放 7–14 個 expert 在 GPU），code decode UD-IQ4_XS 135 vs 106 tok/s、UD-Q4_K_XL 111 vs 92 tok/s；另外號稱 16GB VRAM 跑 352K context QSA。Strata 0.2.26 新增 `strata-q4-lite` engine，Unsloth GGUF 可開到 1M context，卡放不下的部分讀 RAM／硬碟。llamaperf 上一則使用者回報：5070 Ti + 64GB DDR4 用 Strata 跑 UD-Q4_K_M 短 prompt 103–120 tok/s，同一台 llama.cpp 39–45 tok/s（使用者回報，非官方）。koboldcpp 1.126、exllamav3 1.7.0 同日加 Qwen4 支援。",
+      "tags": [
+        "llm_inference",
+        "Qwen4",
+        "RTX 5070 Ti",
+        "MTP",
+        "expert offload"
+      ],
+      "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.26",
+      "source": "GitHub Releases / llamaperf",
+      "sourceUrl": "https://github.com/enwove/flyx/releases/tag/v0.3.0",
+      "price": null,
+      "vram": "quantize-ok — FLYX 在 RTX 5070 Ti 16GB 實測，experts 部分放 RAM",
+      "license": "FLYX Apache-2.0／Strata MIT"
+    },
+    {
+      "id": "20261205-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Obit Research Mallard 1.0：把 Qwen3.8-27B 的 KV cache 縮 5.2 倍，262K context 的 cache 從 17.18GB 降到 3.32GB（Apache-2.0）",
+      "summary": "不重訓，直接把 Qwen3.8-27B 裡 16 層傳統 attention 改成 MLA 風格的 latent KV（4-bit 儲存），48 層 Gated DeltaNet 不動；9B 版同理。每 token cache 從 65,536 bytes 降到 12,656 bytes。官方自測：MMLU-Pro 83.4 vs 80.8、HumanEval+ 94.51 vs 91.46，但 GPQA Diamond、AIME、IFEval strict 略低，推理 token 也比原版多。注意：要用他們的 obit_llama.cpp fork，原版 llama.cpp／Ollama／LM Studio 讀不了；數字都是實驗室自己量的，消費級 GPU 還沒測。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "MLA",
+        "GGUF",
+        "long context"
+      ],
+      "url": "https://github.com/ObitDevelopment/obit_llama.cpp",
+      "source": "Hugging Face（Show HN）",
+      "sourceUrl": "https://huggingface.co/obitresearch/Obit-Mallard-1.0-27B",
+      "price": null,
+      "vram": "quantize-ok — 27B UD-Q3_K_XL 12.91GB；16GB 卡大約 128K context 放得下，full 262K 會超（推估）；9B Q8 + full context 約 11.2GB",
+      "license": "模型 Apache-2.0／obit_llama.cpp MIT"
+    },
+    {
+      "id": "20261205-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "〈Building an LLM Inference Engine from Scratch〉：10 步優化在 RTX 3060 上從 150 做到 2,143 tok/s，約 vLLM／SGLang 的 98%",
+      "summary": "Eason Huang 用 Qwen3-0.6B（bf16、RTX 3060 12GB）從零寫 serving engine，每個優化一個 git tag：KV cache → continuous batching → chunked prefill → Flash Attention（222→577）→ paged KV cache（577→1,315）→ prefix caching → CUDA graphs → overlap scheduling → torch.compile（1,451→2,143）。vLLM 2,176、SGLang 2,187。作者也寫明自己的引擎是 in-process 量測、對手走 HTTP，對自己略有利。文章 11/20 發表，這週在 X 上又被轉起來；想搞懂 vLLM 為什麼快，這篇很適合照著 commit 讀。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "paged attention",
+        "continuous batching",
+        "LLM engineering"
+      ],
+      "url": "https://github.com/GuyOnWifi/scheduler",
+      "source": "Blog（easonhuang.dev）/ X",
+      "sourceUrl": "https://easonhuang.dev/blog/llm_inference_engine",
+      "price": null,
+      "vram": "local-ready — 原文就是 RTX 3060 12GB 跑 Qwen3-0.6B",
+      "license": "repo 未標示授權"
+    },
+    {
+      "id": "20261205-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "EchoMem（arXiv）：11 個記憶系統都把該記的存進去了（98.1%），但真正送到回答裡的只有 52.4%",
+      "summary": "專測「隱性關聯」的長期對話記憶 benchmark：1,309 題、對話歷史最長 193K tokens，把關聯分成 constraint-oriented 和 optimization-oriented 兩類共九個子類型。評了四大類架構共 11 個記憶系統，平均 98.1% 的目標記憶有存進 store，但有效送達（delivery）只有 52.4%；就算送到了也不一定被用上，constraint 類比 optimization 類更容易被用到。對做 agent memory 的人來說，瓶頸在 retrieval／delivery，不在 storage。論文說 code 和 benchmark 會公開，但 GitHub repo 目前打不開。",
+      "tags": [
+        "rag_knowledge",
+        "agent memory",
+        "long-term memory",
+        "benchmark"
+      ],
+      "url": "https://arxiv.org/abs/2612.05380",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.05380",
+      "price": null,
+      "vram": "N/A（benchmark 論文）",
+      "license": "arXiv 論文（code repo 目前 404）"
+    },
+    {
+      "id": "20261205-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Layer-Streamed QLoRA（arXiv）：一次只放幾層在 GPU，0.6B–32B 共 12 組設定，分數跟標準 QLoRA 幾乎一樣，代價是慢 1.05–4.99 倍",
+      "summary": "比較標準 QLoRA 和「逐層在 CPU／GPU 之間搬」的 layer-streamed QLoRA，模型涵蓋 Phi-3、Qwen3、Qwen3.5（0.6B–32B），用 Dolly-15k 微調。GSM8K 最大差距 0.0099、MMLU 0.0026，沒有固定哪邊比較好；每一組的 peak GPU memory 都比較低，但同一張卡上訓練時間變成 1.05×–4.99×。對 16GB 卡想微調比較大的模型，這是有實證的取捨數據。",
+      "tags": [
+        "llm_training",
+        "qlora",
+        "fine-tuning",
+        "offload"
+      ],
+      "url": "https://arxiv.org/abs/2612.03585",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.03585",
+      "price": null,
+      "vram": "local-ready — 方法本身就是為了降 peak VRAM（訓練變慢）",
+      "license": "arXiv 論文"
+    },
+    {
+      "id": "20261205-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "multi-agent 現實檢查兩篇（arXiv）：443 個 LangGraph 專案 67.3% 其實是固定 workflow 或單 agent；latent communication 全輸給傳文字",
+      "summary": "〈Are They Really Multi-Agent?〉分析 443 個有部署檔的開源 LangGraph 系統：67.3% 其實是固定 workflow 或單 agent，宣稱架構的專案有 40.7% 誇大 agent 數量，只有 3 個系統讓 agent 角色有自己的 container，而且 multi-agent 系統更常在沒有隔離的情況下執行模型產生的 code。〈LatentCommBench〉比較 7 種讓 agent 之間傳 hidden state／KV cache 的 latent communication 方法：沒有一種平均分數贏過單模型或傳文字，最好的 learned interface 還比傳文字低 11.81 分、payload 大約 12,700 倍。",
+      "tags": [
+        "ai_devtools",
+        "multi-agent",
+        "LangGraph",
+        "sandboxing",
+        "latent communication"
+      ],
+      "url": "https://arxiv.org/abs/2612.03355",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.05071",
+      "price": null,
+      "vram": "N/A（實證研究）",
+      "license": "arXiv 論文"
+    },
+    {
+      "id": "20261205-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Axel Labs：用一張 RTX 4090 跑原版 748B DeepSeek-V4.1-Flash，decode 78.76 tok/s，但吃掉 468.1 GiB 主機 RAM（HN 391 分）",
+      "summary": "不重新量化，直接用官方 FP8 + MXFP4 權重（510.3GB），一張 4090（VRAM 用 22.7/24 GiB）＋一顆 EPYC 9534。長篇 SVG 生成 6,862 tokens、decode 78.76 tok/s、TTFT 4.50 秒；但 18 個短 prompt 的平均只有 42.81 tok/s；128K-token log 撈三個值全對，TTFT 196.9 秒。重點是大部分權重放 RAM，所以這是「大 RAM 伺服器 + 一張消費卡」的結果，不是 16GB 桌機能照做的。Axel Engine 沒開源，下一步要測 DDR4 便宜機器。",
+      "tags": [
+        "llm_inference",
+        "MoE offload",
+        "DeepSeek",
+        "host RAM"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50751970",
+      "source": "Axel Labs / Hacker News",
+      "sourceUrl": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "price": null,
+      "vram": "cloud-only — 要 24GB 卡＋約 468 GiB 主機 RAM",
+      "license": "模型 MIT／Axel Engine 未開源"
+    },
+    {
+      "id": "20261205-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-05",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Fujitsu Kozuchi PHOTON：把現有 open-weight Transformer 轉成階層式架構，1M-token 長文併發 throughput 11.4 倍（Laguna S 2.1）",
+      "summary": "Fujitsu 12/4 發表，可把 Transformer 架構的 open-weight 模型轉成 PHOTON（ACL 2026 論文的階層式自迴歸架構：bottom-up encoder 把 token 壓成低頻 latent、top-down decoder 平行還原，減少 decode 時的 KV cache 流量）。在 4 張 B300 上、約 1M-token 併發長文、input:output 15:1、KV cache 命中率 90% 的條件下，Laguna S 2.1 throughput 11.4 倍、Inkling 2 Small 9.3 倍。注意 10 倍只適用這種長 context、高 cache 命中的 agent 工作負載；目前只開放企業 PoC，沒有釋出程式。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "model conversion",
+        "long context"
+      ],
+      "url": "https://aclanthology.org/2026.acl-long.1778.pdf",
+      "source": "Mynavi TECH+ / Fujitsu 新聞稿 / ACL 2026",
+      "sourceUrl": "https://news.mynavi.jp/techplus/article/20261204-5480767/",
+      "price": null,
+      "vram": "cloud-only — 實測在 4× B300",
+      "license": "未開源（企業 PoC）"
     }
   ],
-  "lastUpdated": "2026-12-05T03:10:26+08:00",
-  "updatedAt": "2026-12-05T03:10:26+08:00"
+  "lastUpdated": "2026-12-05T03:32:47+08:00",
+  "updatedAt": "2026-12-05T03:32:47+08:00"
 }
