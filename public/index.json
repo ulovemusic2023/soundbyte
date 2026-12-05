@@ -138096,8 +138096,225 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261206-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "SGLang v1.0.0：1.x 第一版，Paged Experts 從硬碟分頁 expert，167GB 的 DeepSeek-V4-Flash 在一張 16GB RTX 5070 Ti（62GB RAM）跑約 14 tok/s",
+      "summary": "0.5 系列的整合版，1835 個 PR、418 位貢獻者。對你最有感的是 Paged Experts 改成可以從 disk 分頁 MoE expert：官方 release note 寫 DeepSeek-V4-Flash（167GB checkpoint）在單張 16GB RTX 5070 Ti、62GB RAM 上約 14 tok/s；另外 int4 Qwen3-30B-A3B 在 5070 Ti 上 decode 234.1 tok/s（+10.3%）、experts 留在 disk 讓重啟 load_model 從 34 秒降到 21.7 秒。權限面：admin routes 現在必須用獨立的 `--admin-api-key`，`--api-key` 不再能解鎖，credential 也不再出現在 log 和 server info。其他：sgl-router 0.1.0 取代 sgl-model-gateway；實驗性 Rust server（`SGLANG_RUST_SERVER=1`）涵蓋 OpenAI、`/v1/responses`、Anthropic Messages API、Ollama 等路由；所有 tool-call parser 都在 streaming chunk 邊界測過，修掉 tool call 被吞或合併的問題。升級注意：0.5 deprecated 的 flag 直接拒絕啟動，PyPI 版要 CUDA 13 driver＋toolkit 13.0。",
+      "tags": [
+        "llm_inference",
+        "SGLang",
+        "Paged Experts",
+        "MoE offload",
+        "admin-api-key",
+        "tool calling"
+      ],
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "price": null,
+      "vram": "quantize-ok — 引擎本身沒問題；大 MoE 要靠 Paged Experts 把 expert 放 RAM／SSD（官方例子用 62GB RAM，你的 64GB 剛好夠但很緊）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261206-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "FLYX v0.3.1：Qwen4-35B-A3B 在 RTX 5070 Ti 16GB 上 32K prompt TTFT 快到 1.94 倍，MTP 開 4-bit draft experts 達 126.7 tok/s",
+      "summary": "這版專攻「16GB 卡跑 Qwen4-35B-A3B」，數字都是在 RTX 5070 Ti 16GB 量的。Prompt：64-row int8 expert kernel 擴到 IQ4_XS／Q5_K／Q6_K 等 expert，32K prompt 的 TTFT UD-IQ4_XS 7.9→5.5 秒、UD-Q4_K_XL 10.5→5.4 秒（Linux）。MTP：`draft_experts=auto` 把 MTP 層的 experts 用 Q4_K 存（432 MiB，原本 528），讓更多 target experts 留在 GPU，UD-IQ4_XS chat decode 126.7 tok/s（plain 111.0）、UD-Q4_K_XL 104.7（plain 85.3）。重複載入會重用上次的結果，UD-IQ4_XS 載入 41.6→23.6 秒（Windows 11）。另外修掉 Windows 記憶體不足時 `flyx serve` 先回報 ready、之後每個 request 都回 HTTP 500 的問題。官方說所有 drafter 輸出都跟 plain decoding 相同。",
+      "tags": [
+        "llm_inference",
+        "Qwen4",
+        "MTP",
+        "RTX 5070 Ti",
+        "speculative decoding"
+      ],
+      "url": "https://github.com/enwove/flyx/releases/tag/v0.3.1",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/enwove/flyx/releases/tag/v0.3.1",
+      "price": null,
+      "vram": "quantize-ok — UD-IQ4_XS／UD-Q4_K_XL 加 expert offload，在 16GB 5070 Ti 實測",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261206-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 12/5 合併：Qwen4 MTP 的 hidden norm 改成跨全部 stream，code 編輯 draft 接受率 66.8%→73.2%；RTX 50 跑 NVIDIA NVFP4 checkpoint 的 speculative decoding 快 1.47 倍",
+      "summary": "#33778：qwen4exp 的 MTP 之前把 pre-FC hidden RMSNorm 分 stream 做，vLLM／SGLang 是對整個 hc*n_embd 一次做；改成後者，Qwen4-35B-A3B Q4_K_M、`draft-mtp` depth 3 的 code copy/edit 接受率 66.8%→73.2%，mixed chat 46.0%→47.5%，GGUF 不用重轉、target 輸出不變（depth 1 沒差）。#33584：F8_E4M3 加入 few-row MMQ，Blackwell（RTX 50）從 2 個 token 起用。NVIDIA 的 NVFP4 checkpoint 把 attention／GDN projection 留在 FP8，以前在 speculative decoding 的小 batch 會掉到 MMVF／cuBLASLt、比 Q8_0 attention 慢約 30%；RTX 5090 上 Qwen3.8-27B NVFP4＋DFlash2 從 150.97 到 222.71 tok/s。用 Qwen4 MTP 的話，更新後自己重測接受率。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "Qwen4 MTP",
+        "NVFP4",
+        "F8_E4M3",
+        "speculative decoding"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33584",
+      "source": "GitHub merged PRs",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/33778",
+      "price": null,
+      "vram": "local-ready — 引擎修正，不增加 VRAM；Qwen4-35B-A3B 本身在 16GB 仍需 quant＋expert offload",
+      "license": "MIT"
+    },
+    {
+      "id": "20261206-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "LocalAI v5.2.0：本地 agent 多步驟 automation（可逐步開 approval）、每個 user 可用哪些 add-on、saved agent 能用哪些 tool 都能設定",
+      "summary": "Agents → Automations 可以用事件、webhook、排程或新檔案觸發多步驟 workflow，步驟間傳結果、分支、對每個 item 重複。權限設計值得看：approval 預設關閉，要在會「送出或刪除東西」的步驟自己打開；管理員可以限制每個 user 能用哪些 add-on（移除權限會停掉相關工作、恢復權限不會自動重開連線）；saved agent 做委派工作時能用哪些 tool 也可以選。官方還提醒分享匯出的 workflow 前先檢查 URL 裡有沒有夾 token。推論面：llama.cpp 有 per-model 速度控制、負載高時自動調整 drafting、GPU 記憶體不夠時 stream experts。另有免 VPN 串接多個 instance 的 relay。",
+      "tags": [
+        "llm_inference",
+        "agent permissions",
+        "approval gate",
+        "workflow automation",
+        "LocalAI"
+      ],
+      "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0",
+      "price": null,
+      "vram": "local-ready — 平台本身；VRAM 看你載入的模型",
+      "license": "MIT"
+    },
+    {
+      "id": "20261206-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "HarnessTax（arXiv）：同一個 model 換 harness 成功率幾乎不變，成本差很多；Claude Code 在 Terminal-Bench 4.0 花的錢是 Pi 的 2.1 倍",
+      "summary": "8 個 model × 3 個 production harness（Claude Code、Codex、Pi）× 4 個 benchmark（SWE-bench Lite、Terminal-Bench 2.0／4.0、Terminal-Bench Science 0.1）。結論：固定 model 時 harness 對成功率影響很小、對成本影響很大（作者叫它 harness tax）。只有 4 個 tool 的 Pi 在每個 benchmark 都在 cost-success Pareto 前緣。多出來的成本主要來自每次呼叫都重送的 system prompt、tool definitions（包括從沒被用到的 tool）和累積的 context。逐一改 component：Codex 開 subagents 在 Terminal-Bench 2.0 成本 3.0 倍、成功率沒提升。對 context 壓縮和 tool 設計是很直接的數據。",
+      "tags": [
+        "ai_devtools",
+        "harness tax",
+        "context compression",
+        "tool definitions",
+        "subagents"
+      ],
+      "url": "https://arxiv.org/abs/2612.05657",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.05657",
+      "price": null,
+      "vram": "N/A（研究論文／新聞）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261206-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "PrismGuard（arXiv）：tool-using agent 的 runtime 防護改輸出「風險訊號」而不是一個 verdict，阻擋嚴格度用規則調、不用重訓",
+      "summary": "現有 monitor 把 context 處理和判決綁在一起：transcript 變長或被截斷會丟掉早期限制、誤報上升。PrismGuard 用 State Tracker 把已確認的歷史增量摘要成兩個隔離欄位：Task Intent（使用者目標與限制）和 Execution Environment（動作進度、標了來源的觀察），待執行的 tool 參數保持原文。Signal Guard 一次 forward pass 對一組 typed safety questions 平行打分（不 decode token），再用 deterministic rules 組合，operator 可以調嚴格度或為新領域加問題。四個 action-safety benchmark 最高 91.02% F1，multi-step STAC 攻擊比 baseline 高最多 10.60 F1；用生成式 state compression 取代固定截斷，誤報率最多降 22.95 個百分點。",
+      "tags": [
+        "ai_devtools",
+        "agent permissions",
+        "runtime guard",
+        "state compression"
+      ],
+      "url": "https://arxiv.org/abs/2612.06137",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.06137",
+      "price": null,
+      "vram": "N/A（研究論文／新聞）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261206-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Drift Monitor（arXiv）：3.35B 小模型從外面讀 agent session、打「偏離需求」分數，超過門檻才叫貴的 advisor model",
+      "summary": "便宜的 agent 會「做出看起來合理、但不是使用者要的東西」，每步都請強模型審又太貴。作者 fine-tune 3.35B 的 tiny-aya-global 輸出一個 0–100 的 drift 分數，訓練資料是 16 種偏離模式各配一個「只差在使用者授權了什麼」的正常對照，加 1,902 個真實 session（共 90,365 筆）。770 個 held-out 真實 session 上 AUROC 0.552→0.960，乾淨步驟誤報 100%→5.4%；同樣 prompt 下兩個 frontier model 的誤報多 5–6 倍。實際 agent（256 sessions）：留下的未要求檔案每 session 2.48→0，task check 通過率 84%→99%，advisor 呼叫量在偏離 session 只要逐輪審查的 29%。作者也列出失敗情境：刪除、agent 拒絕修正、在被要求的檔案裡偏離。",
+      "tags": [
+        "ai_devtools",
+        "multi-agent",
+        "agent monitoring",
+        "model routing"
+      ],
+      "url": "https://arxiv.org/abs/2612.06122",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.06122",
+      "price": null,
+      "vram": "local-ready — monitor 本身 3.35B，16GB 卡可直接跑（權重是否釋出論文摘要未提）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261206-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Black Forest Labs FLUNG 8B：把 FLUX 的 flow model 搬到文字，一次起草 128 個 token 再平行去噪，每次 forward 平均 4.8 個 token",
+      "summary": "BFL 第一個 language model，7.9B（含 embedding 9.0B）language flow transformer，用 variational flow matching 在約 1T token 開源資料上從零訓練，再做 SFT、distillation、DPO 和 GRPO。它不是一個一個 token 寫，而是把 128-token block 當噪聲一起 refine：預設 64 步＋early stop 每次 forward 4.8 個 token，32 步 early stop 可到 6.5。預設設定下 GSM8K 87.9、HumanEval 70.7、IFEval 76.0（論文 3 seeds 平均）。注意是 research artifact、CC BY-NC 4.0，不能商用；要 `trust_remote_code`，目前沒有 GGUF。",
+      "tags": [
+        "llm_inference",
+        "language flow model",
+        "parallel decoding",
+        "Black Forest Labs"
+      ],
+      "url": "https://arxiv.org/abs/2612.06003",
+      "source": "Hugging Face trending / arXiv",
+      "sourceUrl": "https://huggingface.co/black-forest-labs/flung-8b",
+      "price": null,
+      "vram": "quantize-ok — 9.0B BF16 權重約 18GB，放不進 16GB；要等量化或 8-bit 載入（推估）",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "20261206-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "《Reinforcement Learning from Verifiable Rewards》免費線上書：從 verifier 設計、reward hacking 到 agentic RLVR（HN 64 分）",
+      "summary": "Kian Kyars 寫的 RLVR 參考書，免費線上閱讀。章節從 outcome／process rewards、learned 與 programmatic verifier，一路講到怎麼把檢查變成訓練訊號、test-time verification、reward hacking，以及 long-context、multimodal、agentic RLVR 和一份 frontier recipe；附錄有 practical verifier design checklist。最近 PocketRL、DR-Tulu2 這類「只靠 RL」的小模型很多，這本適合補理論。",
+      "tags": [
+        "llm_training",
+        "RLVR",
+        "reward hacking",
+        "verifier design"
+      ],
+      "url": "https://rlvrbook.com/",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50773827",
+      "price": null,
+      "vram": "N/A（研究論文／新聞）",
+      "license": "N/A"
+    },
+    {
+      "id": "20261206-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "NVIDIA 延後提交 10-Q：自認 internal control 有 material weaknesses，Jensen Huang 獨立調查進行中（HN 210 分）",
+      "summary": "NVIDIA 錯過 10/25 結束那一季 10-Q 的 12/4 期限，CNBC 說這是 2006 年 9 月以來第一次。依 SEC 12b-25 通知，董事會 11/8 起對 Jensen Huang 與 Megaspeed 前高層的關係展開獨立調查，也涵蓋前 EVP Ajay Puri 的政策違規和出口管制問題；公司認定 senior management 沒有設好 tone at the top、沒有依規定申報利益關係，構成 ICFR 的 material weaknesses。12b-25 給 5 天寬限，最晚 12/9 要交。這是公司治理新聞，不是產品或供貨變動，但會影響接下來對 GPU 供應鏈的市場情緒。",
+      "tags": [
+        "infra_runtime",
+        "NVIDIA",
+        "SEC filing",
+        "governance"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50767641",
+      "source": "CNBC / Hacker News",
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
+      "price": null,
+      "vram": "N/A（研究論文／新聞）",
+      "license": "N/A"
     }
   ],
-  "lastUpdated": "2026-12-05T19:13:48Z",
-  "updatedAt": "2026-12-05T19:13:48Z"
+  "lastUpdated": "2026-12-05T19:29:35Z",
+  "updatedAt": "2026-12-05T19:29:35Z"
 }
