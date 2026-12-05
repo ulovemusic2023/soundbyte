@@ -138480,8 +138480,368 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261206-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "dayuwang401/SCR-VL",
+      "summary": "長影片 LLM 的 context 管理：在 context 中段編輯（刪段、重解碼）後，不用從第一個變動 token 起整段重算，而是利用 M-RoPE 對整段平移的 segment 旋轉 cached keys 直接重用 KV cache。README 數據：Qwen2.5-VL-7B 重建快 1.7–1.8 倍、96–97% 題目答案與完整重算一致；附 vLLM 0.34 plugin（編輯後 TTFT 快 1.5–1.7 倍）。論文 arXiv 2611.18718。",
+      "tags": [
+        "kv-cache",
+        "context management",
+        "vllm",
+        "video llm"
+      ],
+      "url": "https://github.com/dayuwang401/SCR-VL",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 373,
+      "createdDate": "2026-11-23",
+      "license": "Apache-2.0",
+      "extra": {
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "CybeDefend/cybedefend",
+      "summary": "開源 Snyk 替代品，給 coding agent 跑的 AppSec：`npx skills add` 裝好後在 Claude Code／Codex／Cursor 打 `/cybedefend`，開源 scanner 先掃，再由你的 agent 當 AI scanner 找商業邏輯與權限漏洞，並把每個漏洞寫成 repo 測試裡的 exploit 來證明，最後給 SHIP 或 NOT YET。需要 Docker（首次約 6 GB images），自架 dashboard 綁 127.0.0.1，附 MCP server。也上了 Product Hunt 12/5 日榜 #4（score 151）。",
+      "tags": [
+        "claude-code skill",
+        "mcp",
+        "security",
+        "coding agent"
+      ],
+      "url": "https://github.com/CybeDefend/cybedefend",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 314,
+      "createdDate": "2026-11-23",
+      "license": "AGPL-3.0",
+      "extra": {
+        "phRank": 4,
+        "phScore": 151,
+        "phUrl": "https://www.producthunt.com/products/cybedefend",
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "hinderling/splat-to-model",
+      "summary": "把手機走一圈拍的房間變成 3D Gaussian Splat，再交給「builder + reviewer」多 agent 分區協作，重建成可編輯、無碰撞的 Blender/Cycles 模型。第一階段用 COLMAP 做 revisit loop closure 消除漂移；第二階段把 splat 切成 zone 平行建模、縫合、審查燈光與機構。附 PIPELINE_PROTOCOL.md 整理多 agent 協作心得。repo 未標 license。",
+      "tags": [
+        "multi-agent",
+        "blender",
+        "3dgs",
+        "agent workflow"
+      ],
+      "url": "https://github.com/hinderling/splat-to-model",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 282,
+      "createdDate": "2026-11-29",
+      "extra": {
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "xintu1314/screenbench",
+      "summary": "解決 AI 生 UI「第 3 個畫面就走樣」的問題：把多畫面 design system 和本機多螢幕 iPhone canvas（:4310）包成 18 個 MCP tools，給 Claude Code／Cursor／Codex／Antigravity 用。內含 24 套免費多畫面設計系統（tokens.css + guide.md），在 canvas 上按 `C` 點 DOM 元素留註解、agent 呼叫 `get_feedback()` 讀回，也能掃 QR 在手機預覽。`npm i -g screenbench` 後 `screenbench setup` 自動接 agent。",
+      "tags": [
+        "mcp",
+        "claude code",
+        "cursor",
+        "ui design"
+      ],
+      "url": "https://github.com/xintu1314/screenbench",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 245,
+      "createdDate": "2026-11-30",
+      "license": "MIT",
+      "extra": {
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "worth-trying",
+      "title": "narmi924/slipwing",
+      "summary": "vercel-labs agent-desktop + agent-browser 的獨立 Windows 版：agent 透過 UI Automation 在你沒看的視窗背景填表、按按鈕，用你的 Chrome 登入狀態開自己的分頁，你的滑鼠不被搶。送出／付款／刪除會先在 chat 等你點頭；做過的任務可存成命名流程重跑（README：8 個重複任務 360 s → 189 s）。安裝時會註冊成 Claude Code／Codex skill，也有 MCP。",
+      "tags": [
+        "computer use",
+        "windows",
+        "mcp",
+        "agent permissions"
+      ],
+      "url": "https://github.com/narmi924/slipwing",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 118,
+      "createdDate": "2026-11-23",
+      "license": "Apache-2.0",
+      "extra": {
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "worth-trying",
+      "title": "noobsera13-hash/music-cli",
+      "summary": "Rust 寫的 Hi-Res 終端機播放器（ratatui + symphonia + cpal + rustfft）：單一 binary 支援 FLAC／ALAC／Opus 等、Windows WASAPI Exclusive 可選 DAC、rubato sinc resampling，有 FFT visualizer、逐字 karaoke（.lrc／lrclib）、5-band EQ，來源含本機、YouTube Music、SoundCloud、網路電台，另有 Android APK。README 為俄文。",
+      "tags": [
+        "music tech",
+        "audio",
+        "rust",
+        "tui"
+      ],
+      "url": "https://github.com/noobsera13-hash/music-cli",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 110,
+      "createdDate": "2026-11-27",
+      "license": "MIT",
+      "extra": {
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "worth-trying",
+      "title": "PenglinChina/footgun-guard",
+      "summary": "讓 coding agent 避開 80 條已知 footgun 的四層 guard：① SKILL.md／AGENTS.md 指令層 ② 零依賴確定性 detector（61 條做成規則）③ 編輯後 hook 把發現以 additionalContext 回灌 agent（不阻塞）④ CI 門禁（exit code 2、SARIF、GitHub annotation）。README 直接列出 19 條機器判不了、需人工的項目，很誠實。",
+      "tags": [
+        "coding agent",
+        "hooks",
+        "guardrails",
+        "ci"
+      ],
+      "url": "https://github.com/PenglinChina/footgun-guard",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 77,
+      "createdDate": "2026-11-27",
+      "license": "MIT",
+      "extra": {
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "pydantic/monty",
+      "summary": "Pydantic 做的 Rust 版安全 Python sandbox，專跑 LLM 生成的 code：sandbox 裡沒有檔案系統、環境變數和網路，只能透過你傳入的 functions／mounts 碰 host。README：從 pool 取一個新 sandbox <1 ms（sandbox 服務約 1500 ms）。Python／JS／Rust 都能裝。本週 GitHub Trending Rust 週榜 +233 stars。",
+      "tags": [
+        "sandbox",
+        "code execution",
+        "agent security",
+        "rust"
+      ],
+      "url": "https://github.com/pydantic/monty",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/rust?since=weekly",
+      "stars": 9256,
+      "createdDate": "2023-05-28",
+      "license": "MIT",
+      "extra": {
+        "starsThisWeek": 233,
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "google/agentmesh",
+      "summary": "Google 的 AI agent 私有網路：每個 agent 旁跑一個 node，可發布／發現／呼叫其他 node 的 tools 與 models，預設什麼都不可達、依 service name 授權，身分來自 OIDC 換發的短效憑證。不用 mesh 也能當本機多協定 LLM gateway，給 Claude Code、Codex CLI、Gemini CLI、Antigravity 切換 trust zone（public／mesh／offline）並追 token 成本。本週 Go 週榜 +327 stars。",
+      "tags": [
+        "multi-agent",
+        "llm gateway",
+        "agent identity",
+        "mcp"
+      ],
+      "url": "https://github.com/google/agentmesh",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/go?since=weekly",
+      "stars": 1883,
+      "createdDate": "2026-04-21",
+      "license": "Apache-2.0",
+      "extra": {
+        "starsThisWeek": 327,
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "Notion Notetaker",
+      "summary": "Notion 的會議記錄工具，主打「給你、團隊和你的 AI agents 用的 meeting memory」：會議內容進 Notion workspace，成為 agent 可讀的記憶來源。",
+      "tags": [
+        "agent memory",
+        "meeting notes"
+      ],
+      "url": "https://www.notion.so",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/5",
+      "extra": {
+        "phRank": 3,
+        "phScore": 171,
+        "phUrl": "https://www.producthunt.com/products/notion",
+        "section": "focus"
+      }
+    },
+    {
+      "id": "20261206-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "DEEIX-AI/cpui",
+      "summary": "Rust 原生桌面 UI 框架，完全用 CPU 繪製、不需 GPU：immediate mode（`if ui.button(\"Save\").clicked()` 就是 handler）、鏈式樣式 `.p(24).gap(12)`、40+ widgets。README：閒置 800×600 視窗 27 MB 記憶體、hello 範例 2 MB 執行檔、整個 frame 約 0.1 ms。0.1 系列首發，上線 8 天破千 stars。",
+      "tags": [
+        "rust",
+        "gui",
+        "desktop app"
+      ],
+      "url": "https://github.com/DEEIX-AI/cpui",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 1241,
+      "createdDate": "2026-11-28",
+      "license": "Apache-2.0",
+      "extra": {
+        "section": "must-know"
+      }
+    },
+    {
+      "id": "20261206-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "hyscaler/HyScribe",
+      "summary": "用 Rust 重寫的 WordPress drop-in 替代：直接指向既有 WordPress DB 和 wp-content，單一 binary 服務、不跑 PHP、不改 schema，隨時能切回 PHP WordPress；plugin 改成有權限宣告的 WebAssembly sandbox。動機是 10 月的 PHP2Shell。README 自己警告：尚未 production ready、不支援有 plugin 的站。Show HN 94 分、80 則留言。",
+      "tags": [
+        "rust",
+        "wordpress",
+        "wasm sandbox"
+      ],
+      "url": "https://github.com/hyscaler/HyScribe",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50744619",
+      "stars": 668,
+      "createdDate": "2026-11-25",
+      "license": "AGPL-3.0",
+      "extra": {
+        "section": "must-know"
+      }
+    },
+    {
+      "id": "20261206-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "worth-trying",
+      "title": "dellarb/registreasy",
+      "summary": "一個 container 搞定的自架 Docker image registry：底層 CNCF Distribution + Nginx，只有 push／pull 兩個帳號（pull 密碼不設就允許匿名拉），附網頁列出 images、刪除前先預覽。適合 home lab 或小團隊。Show HN 51 分。",
+      "tags": [
+        "self-hosted",
+        "docker",
+        "devops"
+      ],
+      "url": "https://github.com/dellarb/registreasy",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50740889",
+      "stars": 109,
+      "createdDate": "2026-12-02",
+      "license": "AGPL-3.0",
+      "extra": {
+        "section": "must-know"
+      }
+    },
+    {
+      "id": "20261206-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "mjmirza/app-store-compliance",
+      "summary": "App Store／Google Play 上架前的退件檢查手冊 + pre-submission guard：整理 128 種退件模式與修法、privacy manifest／Data safety 檢查，以及 117 個追蹤中的法規期限（EU AI Act、DSA、COPPA 等），可直接在 Claude Code 裡用。本週 GitHub Trending 週榜 +3,284 stars。License 為 OpenRoots ORA 2.3（非 OSI）。",
+      "tags": [
+        "app store",
+        "compliance",
+        "claude code"
+      ],
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending?since=weekly",
+      "stars": 11206,
+      "createdDate": "2026-06-06",
+      "license": "NOASSERTION",
+      "extra": {
+        "starsThisWeek": 3284,
+        "section": "must-know"
+      }
+    },
+    {
+      "id": "20261206-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-06",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "Quantum Guard for Mac",
+      "summary": "免費開源的 Mac menu bar app，找出 SSH、curl、git、Remote Login、Apple TLS 設定和瀏覽器哪裡還在用傳統 key exchange，能修的幫你修，每個變更先預覽、可復原。剛好接上本週 PQC 遷移熱潮。",
+      "tags": [
+        "post-quantum",
+        "security",
+        "mac"
+      ],
+      "url": "https://github.com/gabeperez/quantum-guard",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/5",
+      "license": "Apache-2.0",
+      "extra": {
+        "phRank": 6,
+        "phScore": 103,
+        "phUrl": "https://www.producthunt.com/products/quantum-guard-for-mac",
+        "site": "https://gabeperez.github.io/quantum-guard/",
+        "section": "must-know"
+      }
     }
   ],
-  "lastUpdated": "2026-12-05T19:29:35Z",
-  "updatedAt": "2026-12-05T19:29:35Z"
+  "lastUpdated": "2026-12-05T20:04:18Z",
+  "updatedAt": "2026-12-05T20:04:18Z"
 }
