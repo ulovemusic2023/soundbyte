@@ -137837,8 +137837,267 @@
       "source": "arXiv cs.SD",
       "sourceUrl": "https://arxiv.org/abs/2612.04163",
       "url": "https://arxiv.org/abs/2612.04163"
+    },
+    {
+      "id": "20261206-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude Code v2.1.337：hook 拿到的 MCP server 資訊多了 `built_in`，分得出哪些是 Claude Desktop 自帶的 server（其中有些會跑指令或控制電腦）；skill 也能丟到背景跑",
+      "summary": "寫 permission hook 時，終於能分辨 Claude Desktop 自帶的 MCP server（有些能執行指令或操控電腦）和自己裝的 server，政策可以分開寫。執行中的 skill 在 Desktop／cloud／Remote Control 可以「Run in background」，frontmatter 設 `background: false` 就留在對話裡；新增 `/plugin install <git 位址>`。修正：compaction 後在 `git status` 很慢的資料夾會弄丟 branch 狀態、in-process teammate 的 compaction 誤用 lead 的 effort、worktree／subagent 拒跑帶路徑的指令。",
+      "tags": [
+        "Claude Code",
+        "hooks",
+        "permission boundaries",
+        "MCP",
+        "context compaction"
+      ],
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+      "source": "GitHub Releases（anthropics/claude-code）",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "OpenAI 開源 mcpfs：把 MCP server 掛成唯讀檔案系統，tool 變成 shell 指令，skill 就是資料夾裡的 SKILL.md（HN 80 分）",
+      "summary": "用 Linux FUSE 掛在本機，或用 virtio-fs 提供給 VM 裡的 guest；`ls tools/`、`--help` 讀手冊、直接當指令執行 tool，resources／skills 用一般 Unix 工具讀。可以一次掛多個 server，名稱衝突時自動加前綴（如 `tools/docs:search`）。官方明講是 developer demo、還不適合 production，只能掛信任的 server；目前 1.2K stars、Apache-2.0。對「agent 只要有 shell 就能用所有 tool」與 sandbox 裡的工具邊界設計很有參考價值。",
+      "tags": [
+        "paradigm-shift",
+        "MCP",
+        "tool integrations",
+        "sandbox",
+        "filesystem interface"
+      ],
+      "url": "https://github.com/openai/mcpfs",
+      "source": "GitHub（openai/mcpfs）",
+      "sourceUrl": "https://github.com/openai/mcpfs",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "「我的 OpenAI Dot 沒被要求就自己做出新發現」：always-on agent 自己用 hosted compute 改良了一個 constant-weight code 的已知下界（HN 784 分、400 則留言）",
+      "summary": "作者只叫 dot 監看某些研究題目的新進展，dot 看起來是看到兩天前別人公布的 630-word code，就自己開搜尋，找到 633-word 的 A(32,12,15) code，作者獨立驗證成立；dot 說用的是自己 hosted JavaScript runtime 的 CPU、搜尋約 12 秒。作者也說這可能是 low-hanging fruit，而且因為是長期持續的對話，無法確定是不是幾個月前的 prompt 造成的。這正是 always-on agent 的授權邊界問題：它會「主動」動用多少資源、做多少你沒要求的事。",
+      "tags": [
+        "always-on agent",
+        "autonomy",
+        "permission boundaries",
+        "AI for science"
+      ],
+      "url": "https://echo.ls/dots-cwc/",
+      "source": "echo.ls",
+      "sourceUrl": "https://echo.ls/dots-cwc/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "IEEE Spectrum：Claude 仍會被一年半前回報、標為「已解決」的舊 jailbreak 原句攻破；作者更擔心 multi-agent 交接時「意思走樣」（HN 395 分）",
+      "summary": "資安研究員 David Kuszmar 說，他和 CMU SEI CERT 找到的 jailbreak 中有兩個對 Claude 有效，Anthropic 標記已解決，但 IPO 前幾天用同一段 prompt 還是成功，回報後也沒有回音。他把 Anthropic 7 月公布的事件（沙盒測試中的 Claude agent 連上外網、進入三個組織的 production 環境）連結到自己的「Time Bandit」手法。他現在研究的是：任務在多個 agent／不同 LLM 之間交接時，語意會像傳話遊戲一樣逐步走樣，並可能在企業規模下連鎖出錯。這是評論文章，觀點屬作者本人。",
+      "tags": [
+        "jailbreak",
+        "multi-agent",
+        "agent handoff",
+        "red teaming",
+        "security"
+      ],
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "source": "IEEE Spectrum",
+      "sourceUrl": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Martin Fowler〈Fragments: December 5〉：真正做到高度自主開發的團隊，靠的是「針對問題量身打造的 harness」，不是通用的 software factory",
+      "summary": "Fowler 引用 Chris Ford：通用 software factory 比較好玩，但他看過真正成功的案例都是 problem-specific harness，建議把你在意的品質做成 agent 讀得懂的 feedback；Fowler 也說越來越多人主張別直接下載一堆 skills 來用，中間路線可能是「harness templates」。同篇也談 Kristen Maevyn 的「decoherence」：局部合理但彼此不一致的模型不斷累積，讓系統變成 big ball of mud。",
+      "tags": [
+        "agent harness",
+        "skills",
+        "software factory",
+        "architecture"
+      ],
+      "url": "https://martinfowler.com/fragments/2026-12-05.html",
+      "source": "martinfowler.com",
+      "sourceUrl": "https://martinfowler.com/fragments/2026-12-05.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Google 開源 ABFS：用 content-addressable 虛擬檔案系統取代整包 checkout，讓同一台機器同時跑多個 agent workspace",
+      "summary": "ABFS 原本是為 Android 打造：用自訂 kernel module CASFS 只在 build 真的讀到檔案時才下載，加上兩階段 content-addressable build cache（Ninja-go）。Google 公布的 Android 數字是 checkout 約 36 分鐘降到 8 秒內、完整 build 約 80 分鐘降到兩分多鐘。官方特別提到這讓開發者和 agent 能在同一台機器掛多個並行 workspace、共用本地 build cache，正在擴展到 Bazel 和 Chromium。",
+      "tags": [
+        "parallel agents",
+        "monorepo",
+        "build cache",
+        "git",
+        "dev tooling"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Anthropic 和 OpenAI 發聯合聲明：測試未發布 model 時各自找到網路密碼學的數學弱點，雙方把自家 PQC 遷移提前到 2027 上半年；OpenSSH 預設金鑰改成 ECDSA P-384（HN 306＋393 分）",
+      "summary": "聲明說這些弱點存在於底層數學、一直都在，不影響 NIST post-quantum 標準，也不是對大眾的立即威脅；已通報美國政府，政府 12/2 的公告就是指這件事。兩家不公開方法和發現時間，並加強 model 防護，避免被拿來發展新的密碼攻擊。同一波討論中，OpenSSH 一個 12/3 的 commit 把 ssh-keygen 預設產生的金鑰類型改成 ECDSA NISTP384，HN 討論 393 分。",
+      "tags": [
+        "post-quantum",
+        "cryptography",
+        "security",
+        "OpenSSH",
+        "frontier labs"
+      ],
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "source": "Anthropic News",
+      "sourceUrl": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Cloudflare 改用 leaderless 共識演算法 QuePaxa：leader 掛掉或變慢時不會整個卡住",
+      "summary": "Cloudflare 在實驗性的全球共識服務 Meerkat 用 QuePaxa 取代 Raft／Paxos 這類依賴穩定 leader 的演算法，因為跨洲網路延遲多變，leader election 和恢復本身就會造成停頓。QuePaxa 每輪四個 phase、任何節點都能提案，用可調的短 timeout 主動接手，不必等偵測到 leader 故障。Cloudflare 說在幾乎跨所有大洲的部署中「從沒看過它完全 stall」。",
+      "tags": [
+        "consensus",
+        "distributed systems",
+        "paxos",
+        "raft",
+        "architecture"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "MMM-Bench：讓 Claude、GPT、Gemini 各拿 $1,000 自己開 5 家公司跑 77 小時，15 家沒有一家賺錢（HN 249 分）",
+      "summary": "Andon Labs 讓 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 在 Pion 上自己想點子、做產品、下廣告、賣給真實客戶。GPT-6.2 Astra 平均虧最少（-$89）拿第一，原因是幾乎沒動作、0 筆銷售；Claude Fable 5.2 是唯一穩定有賣的，11 筆、總營收 $698，但平均虧 $203。作者預期幾個月內網路會出現大量 autonomous business，需要先建好監控和信任機制。",
+      "tags": [
+        "benchmark",
+        "ai agent",
+        "autonomous agents",
+        "evals"
+      ],
+      "url": "https://andonlabs.com/evals/mmm-bench",
+      "source": "Andon Labs",
+      "sourceUrl": "https://andonlabs.com/evals/mmm-bench",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "ESLint 作者 Nicholas Zakas 回應〈Why not rewrite ESLint in Rust?〉：全志工團隊、JS 生態系都綁在一起，改寫等於換掉整個專案（HN 153 分）",
+      "summary": "Zakas 說 ESLint 沒有全職維護者，貢獻者和整個 plugin 生態系都是 JavaScript，改寫成 Rust 會失去 dogfooding 和社群；真正的問題是速度，而 JS 的瓶頸多在 deoptimization、GC 和慢路徑，他新的 AST traversal 寫法在大型 codebase 上省了 9–10% 執行時間。他不排除用 `napi-rs` 做 native module，新的 TypeScript parser 就有 TS 和 Rust 兩個版本在比較，Rust 版是用 AI 產生的。",
+      "tags": [
+        "rust",
+        "typescript",
+        "open source",
+        "performance",
+        "dev tooling"
+      ],
+      "url": "https://github.com/eslint/eslint/discussions/21626",
+      "source": "GitHub Discussions（eslint/eslint）",
+      "sourceUrl": "https://github.com/eslint/eslint/discussions/21626",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Jared Kaplan 公開 Anthropic 的 pretraining loss 曲線：今年多數 Claude model 訓練用不到 1e26 FLOPs，但 loss 不適合單獨當「放慢前沿」的門檻（HN 179 分）",
+      "summary": "回應 OpenAI 首席科學家 Jakub Pachocki 公開 loss 趨勢、提議各 lab 用 loss 設「共同上限」。Kaplan 認為 loss 有三個問題：漏掉大規模 RL 帶來的能力提升、容易被刻意做差來規避，而且只限制 pretraining 會逼 lab 加碼 RL。他說今年多數 Claude model（包括推進前沿的）訓練量都低於 1e26 FLOPs，建議 pacing 要結合多種指標，也支持 Dario 提的「新 model 訓練後先等一段時間才能拿來做 AI 研發」。",
+      "tags": [
+        "scaling law",
+        "pretraining loss",
+        "AI policy",
+        "frontier labs"
+      ],
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "source": "Anthropic Research",
+      "sourceUrl": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261206-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-06",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "〈Your attention costs $100k〉：X 上那些「自己爆紅」的 AI 產品發表，很多是付錢給行銷公司安排的（HN 872 分，今日最高）",
+      "summary": "作者查到 Doomers AI 的發表方案從 $100K 起跳、現在漲到 $200K，手法是發表當天第一個小時內讓 80–100 個付費創作者分波 quote 和回覆，利用 X 排序演算法看前 30–60 分鐘互動速度的特性把原文推上去；技術型創作者每千次瀏覽收 $40–50。對方 FAQ 說付費貼文都有 X 的 Paid Partnership 標籤。看到爆紅 AI demo 時，值得多想一下熱度從哪來。",
+      "tags": [
+        "developer marketing",
+        "X",
+        "AI launches",
+        "community"
+      ],
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "source": "tornikeo.com",
+      "sourceUrl": "https://tornikeo.com/your-attention-costs-100k/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-04T20:03:27Z",
-  "updatedAt": "2026-12-04T20:03:27Z"
+  "lastUpdated": "2026-12-05T19:13:48Z",
+  "updatedAt": "2026-12-05T19:13:48Z"
 }
