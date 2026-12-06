@@ -139270,8 +139270,172 @@
       "price": null,
       "vram": "local-ready — 原作者就是在 8GB 卡上訓練的",
       "license": "Code Apache-2.0／Weights CC BY-NC 4.0"
+    },
+    {
+      "id": "20261207-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "operational",
+      "title": "Lenny × Jack Gaul（Serval）：FDE 是成長最快的職位——職缺一年 +400%，而 Serval 從沒請過 PM",
+      "summary": "Lenny 最新一集訪問 Serval（估值 30 億美元以上、AI-native 的 ServiceNow 挑戰者）第 8 號員工、帶起 FDE 團隊的 Jack Gaul。節目頁寫到：forward deployed engineer 職缺過去一年成長 400%，但很少人真的懂 FDE 在做什麼；而 Serval 至今沒請過任何 product manager。這集談 FDE 的三個核心技能、怎麼對客戶說 no，以及為什麼現在 PM 轉做 deployment 可能是最好的職涯選擇。框架：AI 產品的瓶頸從「做出功能」移到「在客戶的真實 workflow 裡部署起來」——這正是 AI 顧問的工作，也可以拿來包裝服務。（完整 takeaways 為付費內容，以上只取公開節目頁）",
+      "tags": [
+        "forward-deployed-engineer",
+        "ai-deployment",
+        "no-pm-org",
+        "ai-consulting"
+      ],
+      "url": "https://x.com/lennysan/status/2129624145013133504",
+      "source": "Lenny's Podcast",
+      "sourceUrl": "https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261207-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "operational",
+      "title": "Paul Graham：判斷哪家新創會贏，最好的指標是「你自己是不是真的在用它的產品」——Pershing Square 用了 Legora 之後直接投資",
+      "summary": "Bill Ackman 說 Pershing Square 團隊很小，所以特別專注用 AI 工具提升生產力；他們身處高度監管產業，法務能力很關鍵，legal 成了最早導入 AI 的場景之一，用得滿意之後還投資了 Legora 最新一輪。Paul Graham 轉發評論：預測哪家新創會贏，大概沒有比「自己是真實使用者」更好的 heuristic，這也是挑選要加入哪家新創的好方法。對 AI 顧問的啟示：小團隊導入 AI，從「能力關鍵又重複」的部門下手；而真實使用經驗本身就是最好的 due diligence。",
+      "tags": [
+        "user-as-investor",
+        "dogfooding-heuristic",
+        "small-team-ai",
+        "legal-ai"
+      ],
+      "url": "https://x.com/BillAckman/status/2129622274537869643",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2129639297162621152",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261207-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "quotable",
+      "title": "Jason Lemkin：agent 的 dashboard v1 一天做完，讓 agent 真的能跑營收卻花了一年、500–1,000 小時",
+      "summary": "\"v1 of our agent's dashboard took a day. Getting to an agent that runs our revenue took a year and 500 to 1,000 hours.\" — Jason Lemkin。SaaStr〈Sh*t Our Agents Do〉系列的一句話：demo 很快，但要做到能上 production、能負責結果的 agent，得投入大量時間反覆打磨。很適合拿來跟顧問客戶溝通 agent 專案的時程預期。",
+      "tags": [
+        "agent-hardening-gap",
+        "demo-vs-production",
+        "ai-agents"
+      ],
+      "url": "https://x.com/jasonlk/status/2129410823432904827",
+      "source": "X @jasonlk",
+      "sourceUrl": "https://x.com/jasonlk/status/2129410823432904827",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261207-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "quotable",
+      "title": "Lawrence Lessig〈Against AI-shaming〉：要羞辱用 AI 的一般人，就該同樣羞辱用幕僚代筆的權貴",
+      "summary": "\"If the relatively powerless are going to be shamed for using AI, let's shame the relatively powerful for using staff.\" — Lawrence Lessig。Simon Willison 12/5 收錄 Lessig 的觀點：重要人物一直有人替他們寫稿、準備演講，社會早就接受了，那為什麼一般人不能享有同樣的特權？很適合《還沒被取代》聊「用 AI 寫東西算不算作弊」。",
+      "tags": [
+        "ai-shaming",
+        "ai-ethics",
+        "ghostwriting"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+      "source": "Simon Willison's Weblog",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261207-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "mental-model",
+      "title": "DHH：每月 $200 的 Gemini Ultra 訂閱，價值至少一百萬美元——以前這筆錢請得起 4–5 個工程師一年（12K likes）",
+      "summary": "DHH 說直到不久前，100 萬美元能請 4–5 個工程師一年，而他的 AI agent「Neon」現在一個月做完的事，毫無疑問比那還多；例如讓 Omarchy 原生跑在小米新平板上，前一天開工、隔天就已完全可用。他還說至今一次都沒把額度用滿，每次快用完廠商就重置額度，「從來沒有 $200 這麼好用過，像是找到了 matrix 裡的生產力 glitch」，而且已經開始懷念這個時刻。框架：當 AI 讓勞動力的價格只剩原本的零頭，訂閱補貼期是一段有限的窗口——現在該做的是把這段補貼換成能留下來的資產（產品、系統、流程）。",
+      "tags": [
+        "ai-leverage-repricing",
+        "subsidy-window",
+        "solo-team-leverage",
+        "ai-coding"
+      ],
+      "url": "https://x.com/dhh/status/2129507404060746122",
+      "source": "X @dhh（12K likes）",
+      "sourceUrl": "https://x.com/dhh/status/2129494369015153107",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261207-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "playbook",
+      "title": "Jason Lemkin〈If You Get a Strong M&A Offer, Should You Sell?〉：Cursor 拒絕 OpenAI 最後賣到 $60B，Figma 錯過 $20B 現在只值約 $13B",
+      "summary": "Lemkin 的框架：好的收購 offer 代表你還在 compounding，但 9 成情況下這個 buyer 不會回頭——買方的 champion 會離職、會自己做或改買對手。Cursor 在 $100M ARR 時拒絕 OpenAI，之後 16 個月衝到 $4B ARR，被 SpaceX 以 $60B 收購；Figma 的 $20B 交易被監管擋下，雖然營收破 $1B，市值卻只剩約 $13.1B，算上時間價值等於少拿一半。VC 和 founder 的數學不同：多翻一倍可以讓 VC 的基金變好看，對你的人生可能沒差，但歸零就是一切。他最後只問一題：這是不是你的 life's work？是而且在加速，就繼續；不是，就收下 offer、別回頭。說 no 之前先檢查四個數字：近四季成長率、NRR、未來兩季 pipeline，以及 AI 讓你的產品更有價值還是更容易被取代；猶豫時可以用 secondary 先拿點錢下桌。",
+      "tags": [
+        "exit-math",
+        "founder-vs-vc-incentives",
+        "life-s-work-test",
+        "m-and-a"
+      ],
+      "url": "https://www.saastr.com/if-you-get-a-strong-ma-offer-should-you-sell/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/if-you-get-a-strong-ma-offer-should-you-sell/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261207-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "quotable",
+      "title": "Paul Graham：我當創業者的動機很簡單——需要賺錢，而創業看起來比替別人打工更有效率（3.8K likes）",
+      "summary": "\"I needed to make money, and starting a startup seemed a more efficient way to do it than to get a job working for someone else.\" — Paul Graham。高中生問 PG 是什麼「激勵他成為創業者」，他的回答毫不浪漫。適合拿來拆解「創業一定要有偉大使命」的迷思。",
+      "tags": [
+        "founder-motivation",
+        "entrepreneurship",
+        "myth-busting"
+      ],
+      "url": "https://x.com/paulg/status/2129529457778028678",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2129529457778028678",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261207-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "quotable",
+      "title": "Sahil Bloom：學會讓身邊的人看起來很好——沒人會忘記是誰拉了他一把（5K likes）",
+      "summary": "\"Learn how to make the people around you look good.\" — Sahil Bloom。這兩天 founder 圈按讚數最高的建議之一：大方給功勞、分享機會、在對方不在場時稱讚他，這種能量會吸引最優秀的人。",
+      "tags": [
+        "leadership",
+        "generosity",
+        "talent-magnet"
+      ],
+      "url": "https://x.com/SahilBloom/status/2129283584066257148",
+      "source": "X @SahilBloom",
+      "sourceUrl": "https://x.com/SahilBloom/status/2129283584066257148",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-07T03:31:21+08:00",
-  "updatedAt": "2026-12-07T03:31:21+08:00"
+  "lastUpdated": "2026-12-07T03:39:27+08:00",
+  "updatedAt": "2026-12-07T03:39:27+08:00"
 }
