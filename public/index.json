@@ -139071,8 +139071,207 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261207-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Basalt v0.7.0：加入 Qwen4-35B-A3B，16GB 卡把 experts 放 RAM 就能跑，RTX 5090 單請求 structured output 1,099 tok/s",
+      "summary": "Blackwell 專用的本地推論引擎（12/6 09:29 台北發布）。新支援 Qwen4-35B-A3B，官方 pack 34.4GB（NVFP4 routed experts＋int8 dense projections，內含 MTP 與 DFlash 2 drafter）。release note 寫 16GB 卡可以跑：experts 放 RAM，擺放方式照內建的 expert profile（就是在 16GB 卡上學出來的那份）。RTX 5090 單請求開 DFlash 2：structured output 1,099 tok/s、對話 531 tok/s，32K prompt 讀取 31,466 tok/s。continuous batching 擴到 Flash-Next、Inkling 2 Mini、DeepSeek-V4.1-Flash、Hy4-flash。另外修掉一個坑：從 script 背景啟動的 `basalt serve` 會忽略 SIGINT、一直佔住 GPU。已知問題：16GB RTX 5080 上 Flash-Next 開 `--kv-resident`，經 server decode 比 0.6.1 慢（#1248）。",
+      "tags": [
+        "llm_inference",
+        "Basalt",
+        "Qwen4-35B-A3B",
+        "NVFP4",
+        "expert offload",
+        "DFlash 2"
+      ],
+      "url": "https://github.com/jesdga95/basalt/releases/tag/v0.7.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/jesdga95/basalt/releases/tag/v0.7.0",
+      "price": null,
+      "vram": "quantize-ok — 16GB 卡要把 routed experts 放 RAM（照官方 expert profile）；pack 34.4GB，你的 64GB RAM 夠用",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 合併 #33698：MoE expert cache 改成 pipelined direct I/O，DGX Spark 跑 156GB 的 DeepSeekV4-Flash，prompt 從 151.7 秒降到 9.5 秒",
+      "summary": "12/6 11:21（台北）合併。expert 沒命中 cache 時用 O_DIRECT 讀，讀進 32 個 2MiB pinned slot 組成的 ring，每個 slot 讀完就上傳，disk 和 copy engine 同時跑，中間不用 synchronize；每張卡的 pinned memory 從 512MiB 降到 64MiB。不用加 flag：mmap 的 expert 超過可用記憶體 1.2 倍就自動開啟（`LLAMA_MOE_CACHE_DIRECT_IO=0/1` 可以強制關／開），Windows 也支援。DGX Spark（121GB）跑 DeepSeekV4-Flash：和 master 的 mmap 比，418-token prompt 151.7 秒→9.53 秒，decode 0.89→4.50 t/s；RTX PRO 6000 限制 24GiB cgroup 跑 Qwen3.8-Flash-Next IQ4_NL，prompt 比前一版 #33490 快（32.3→20.5 秒）。用 KLD 驗過，輸出和 mmap 上傳一致。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "moe-cache",
+        "O_DIRECT",
+        "expert streaming"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33698",
+      "source": "GitHub merged PRs",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/33698",
+      "price": null,
+      "vram": "quantize-ok — 給 RAM＋VRAM 放不下的大 MoE 用，expert 從 NVMe 串流；模型能放進 64GB RAM 時不會觸發",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Taigi Qwen3-TTS 1.7B LoRA v7：Qwen3-TTS 的台語 LoRA，可以做 TTS，也能用參考錄音 voice cloning（實驗版）",
+      "summary": "leon80148 在 12/6 上架（14:57 台北）。這是掛在官方 Qwen3-TTS-12Hz-1.7B-Base 上的完整 talker LoRA（rank 32、alpha 64、250 個 linear module），一個 adapter 就能載入，不用疊舊版。v7（step 768）是多輪微調加聽評後選出來的比較基準，後面 v8–v10 都沒取代它。作者自己寫：發音、聲調、連讀變調、長句完整性和聲線相似度都還可能出錯，也沒有通過母語者整體驗收。repo 只有 adapter 權重和設定，沒附訓練資料。建議只用 speaker embedding 當條件，長文照標點切段。剛上架，還沒有社群回饋。",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "Qwen3-TTS",
+        "LoRA",
+        "voice cloning"
+      ],
+      "url": "https://huggingface.co/leon80148/taigi-qwen3-tts-1.7b-lora-v7",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/leon80148/taigi-qwen3-tts-1.7b-lora-v7",
+      "price": null,
+      "vram": "local-ready — 1.7B base 用 BF16 加上 LoRA，16GB 綽綽有餘（依模型大小估計）",
+      "license": "Other（research-use notice）"
+    },
+    {
+      "id": "20261207-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Caesura-0.6B：先用 96k 小時「沒有文字」的對話語音預訓練，再教它讀稿；um、停頓都是模型自己生的（Apache-2.0）",
+      "summary": "Manifestro 的英文 TTS（arXiv 2612.05410，權重 12/3 上 HF）。第一階段：515M 的 speech LM 只看約 96k 小時的對話語音（Mimi codec tokens），完全不用文字；第二階段：用 7,053 小時有逐字稿的資料教它讀稿，script、voice prompt 和對方說的話都接在同一個 sequence 前面。filler 和停頓不是規則或 LLM 改寫塞進去的，用一個 manner level（0 calm～2 very lively）調整。30 句比較集上，best-of-5 的 WER 是 0.016（單次 0.025），兩個商用系統單次是 0.014 和 0.002。論文也承認：對方那一輪話幾乎沒被模型用到。目前只支援英文，可以直接 `pip install caesura-tts`。適合拿來當 voice agent 的聲音。",
+      "tags": [
+        "tts_speech",
+        "Caesura",
+        "conversational TTS",
+        "Mimi codec",
+        "speech LM"
+      ],
+      "url": "https://huggingface.co/manifestro/caesura-0.6B",
+      "source": "arXiv / Hugging Face",
+      "sourceUrl": "https://arxiv.org/abs/2612.05410",
+      "price": null,
+      "vram": "local-ready — 約 620M 參數",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261207-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Unsloth 合併 #21845：full finetuning 加入 opt-in 的 int8 recipe，RTX 3090／5090 實測比 bf16 快 1.33／1.29 倍，peak memory 不變",
+      "summary": "12/7 03:14（台北）合併。GeForce RTX 30／40／50 上，bf16 GEMM（fp32 accumulate）只有半速，int8 GEMM 是全速。設定 `float8_training = \"int8\"` 加 `full_finetuning = True` 後，forward 和 input-gradient 改走 rotated int8（128 的 block Walsh-Hadamard、per-row scale），weight gradient 仍然是 16-bit。scale 最大的 1/16 rows 保留 16-bit，用來處理 attention-sink 的 outlier；不留的話 loss 會飄。Qwen3-0.6B 在 L4 上跑 30 步，loss 只多 0.18%，peak memory 一樣。注意：1.33／1.29 倍是在加 outlier rows 之前測的。前一天（12/6 07:34 台北）還合併了 #21700：Studio 的 LoRA base precision 可以選 fp8_lora、FP8、NVFP4、MXFP4，以及 QAT scheme。",
+      "tags": [
+        "llm_training",
+        "Unsloth",
+        "int8 training",
+        "full finetuning",
+        "QAT"
+      ],
+      "url": "https://github.com/unslothai/unsloth/pull/21845",
+      "source": "GitHub merged PRs",
+      "sourceUrl": "https://github.com/unslothai/unsloth/pull/21845",
+      "price": null,
+      "vram": "local-ready — 就是為 GeForce 卡設計的；能 full finetune 的模型大小還是受 16GB 限制",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261207-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Datawhale《How-Agentic：從零開始設計智能體》：從 harness、context 壓縮、memory 一路講到 multi-agent 和 Agent Infra 的開源手冊",
+      "summary": "Hello-Agents 的續作，12/4 開 repo，目前 222⭐。上篇 4 章用同一個旅行助手逐步加功能：Agent Harness 和容錯恢復；本地 tool、MCP、Skills 按需載入；多輪任務狀態、輸入預算和壓縮回讀，順便剖析 KV／prefix cache 怎麼複用；RAG 混合檢索加跨會話偏好 memory。下篇 6 個專題各自附完整專案：agent memory（時間版本管理、原文回讀、用小模型整理記憶再微調）、multi-agent 協作、自進化 agent、Agentic RL（GRPO／GiGPO）、具身 agent、Agent Infra（沙盒電腦、執行隔離、斷點恢復、並發調度、預算控制）。內容是簡體中文，和你在研究的 agent 系統設計幾乎一一對應。README 說有 PDF，但 repo 目前還沒有任何 release。",
+      "tags": [
+        "ai_devtools",
+        "agent harness",
+        "context compression",
+        "agent memory",
+        "multi-agent",
+        "MCP"
+      ],
+      "url": "https://github.com/datawhalechina/how-agentic",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/datawhalechina/how-agentic",
+      "price": null,
+      "vram": "N/A（教學手冊；第 5、8、9 章需要 GPU）",
+      "license": "未標示（repo 沒有 LICENSE）"
+    },
+    {
+      "id": "20261207-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ISTA-DASLab 釋出 Qwen4-35B-A3B 的 GSQ-RCO 非均勻 GGUF：IQ3_XXS 放 GPU 只要 14.03GB，保留 99.6% 分數（r/LocalLLaMA 12/6 熱門第一）",
+      "summary": "每個 tensor 各自選量化型別：GSQ（Gumbel-Softmax 量化）負責單一 tensor 的低 bit 量化，RCO 在總大小預算下分配每個 tensor 用哪種型別，產出的仍是標準 GGUF。共四個檔，GPU 上的大小分別是：IQ2_S（2.75bpw）11.88GB、Q2_K_XL 12.96GB、IQ3_XXS 14.03GB、IQ3_S 15.11GB。在 AIME25、GPQA-Diamond、LiveCodeBench v6 上，IQ3_XXS 保留 base 平均的 99.6%，IQ3_S 99.1%，作者說兩者差距在雜訊範圍內。token embedding 和 n-gram table 由 llama.cpp 放在 system RAM，不佔 VRAM；n-gram table 是 BF16 40.96GB 或 Q8_0 21.76GB。社群意見分歧：有人說是無資料中心使用者的一大步，也有人覺得 Gemma4 26B 在部分測試更好、Qwen4 想太多。",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "GGUF",
+        "GSQ-RCO",
+        "Qwen4-35B-A3B"
+      ],
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "source": "r/LocalLLaMA（via OpenTrends）/ Hugging Face",
+      "sourceUrl": "https://opentrends.io/sources/reddit-localllama",
+      "price": null,
+      "vram": "quantize-ok — IQ3_XXS 14.03GB 可以全上 5070 Ti，但留給 KV 的空間只剩約 2GB（估），IQ2_S／Q2_K_XL 比較寬鬆；n-gram table 用 Q8_0（21.76GB）放 64GB RAM 沒問題",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261207-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Meta FAIR 開源 Mini-Frontier-Lab：29 個 LLM 訓練研究任務讓 agent 從零練模型，8 個 frontier model 最好的 pass@1 也只有 3.4% 達標",
+      "summary": "Meta FAIR 和 Stanford、Berkeley、Princeton、UW 合作，12/6 開 repo（MIT）。任務涵蓋 pretraining、mid-training、SFT、RL、RLHF、serving，每題給一台 8-GPU（H100／H200）節點、3–14 小時。每題有一條由人類專家設定的 Frontier bar，達到才算解出。最有意思的是 chain-of-environments：agent 帶著上一關的 checkpoint 和筆記進下一關；full-loop 模式一路從隨機權重做到 assistant，每個 stage 都是新的 agent session，只能靠 checkpoint 和筆記交接。結果：8 個 frontier model 最好的 pass@1 達標率是 3.4%，作者認為離完整的 recursive self-improvement 還很遠。每個任務都是 Harbor task，sandbox 跑在 Daytona 或 Modal。跨 session 的 memory／handoff 設計可以參考它的交接方式。",
+      "tags": [
+        "llm_training",
+        "agent benchmark",
+        "recursive self-improvement",
+        "chain-of-environments",
+        "Harbor"
+      ],
+      "url": "https://github.com/facebookresearch/Mini-Frontier-Lab",
+      "source": "Mini-Frontier-Lab report",
+      "sourceUrl": "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf",
+      "price": null,
+      "vram": "cloud-only — 每個任務要 8×H100／H200",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-07",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Lyra-326M：14 歲開發者用一張 8GB RTX 3060 Ti 從零訓練 326M 模型，完整 pretrain／SFT pipeline 開源（GitHub 1.7k⭐）",
+      "summary": "塞爾維亞的 Luka（14 歲）做的 326M decoder-only Transformer：6.4B tokens、context 1024，資料來自 FineWeb-Edu、Cosmopedia、Python-Edu，有 base 和 Instruct 兩版。repo 附 pretrain、SFT、inference 的完整 pipeline、data builder，還有一份記錄踩過哪些坑的 failure ledger。GIGAZINE 12/6 報導後在社群擴散。程式碼是 Apache-2.0，權重是 CC BY-NC 4.0（不能商用）。想在 5070 Ti 上自己練小模型、走一遍完整訓練流程，可以拿來當範本。",
+      "tags": [
+        "llm_training",
+        "from-scratch pretraining",
+        "small LM",
+        "consumer GPU"
+      ],
+      "url": "https://github.com/luka0x12/Lyra",
+      "source": "GIGAZINE",
+      "sourceUrl": "https://gigazine.net/gsc_news/en/20261206-lyra-326m",
+      "price": null,
+      "vram": "local-ready — 原作者就是在 8GB 卡上訓練的",
+      "license": "Code Apache-2.0／Weights CC BY-NC 4.0"
     }
   ],
-  "lastUpdated": "2026-12-07T03:09:32+08:00",
-  "updatedAt": "2026-12-07T03:09:32+08:00"
+  "lastUpdated": "2026-12-07T03:31:21+08:00",
+  "updatedAt": "2026-12-07T03:31:21+08:00"
 }
