@@ -139434,8 +139434,266 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261207-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "rising-fast",
+      "title": "wespreadjam/openaeo",
+      "summary": "免費開源的 AEO（Answer Engine Optimization）工具包：教你怎麼讓 ChatGPT、Claude、Gemini、Perplexity、Copilot、Google AI 在買家問「該用什麼」時推薦你的產品。內容有兩塊：一個讓 coding agent 跑的 skill，用免費工具做完整 AEO audit，最後產出排好優先順序的修正清單；另一塊是 Jam 團隊整理的方法、案例與 playbook。不需要 API key、付費工具或 dashboard。",
+      "tags": [
+        "aeo",
+        "agent-skill",
+        "ai-visibility",
+        "marketing"
+      ],
+      "url": "https://github.com/wespreadjam/openaeo",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 990,
+      "createdDate": "2026-11-29",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "rising-fast",
+      "title": "antfu/img-auto-parallax",
+      "summary": "antfu 的新作：把 <img> 換成這個 WebComponent，任何照片都能在裝置端即時做深度估計，產生景深與視差效果（底層是 Vercel 的 vgpu）。需要 HTTPS 和 WebGPU；沒有 WebGPU 的裝置可以提供預先算好的 depth map，改用 WebGL 渲染。拿來做作品集或 landing page 很有質感。",
+      "tags": [
+        "webcomponent",
+        "webgpu",
+        "depth-estimation",
+        "creator-tool"
+      ],
+      "url": "https://github.com/antfu/img-auto-parallax",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 927,
+      "createdDate": "2026-11-30",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "rising-fast",
+      "title": "xuliang2024/wechat-notify-agent",
+      "summary": "自架的企業微信／個人微信推送 gateway（Server醬、PushPlus 的開源替代）：設定一次企業微信應用，拿到 API key 後，Claude Code、Codex、Cursor、CI/CD 或 Python script 只要一個 HTTP 請求，就能把「長任務跑完」「告警」推到微信。可以用 Docker 一鍵部署。agent 背景任務完成通知的做法可以參考。",
+      "tags": [
+        "ai-agent",
+        "notification",
+        "claude-code",
+        "self-hosted"
+      ],
+      "url": "https://github.com/xuliang2024/wechat-notify-agent",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 491,
+      "createdDate": "2026-11-30",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "rising-fast",
+      "title": "beautifulrem/tdl-next",
+      "summary": "用 Rust 重寫 iyear/tdl 的 Telegram 下載／上傳／匯出工具（指令叫 tdln），保留原本的指令格式。每個 data center 有自己的 media 連線池，遇到 flood wait 會自動退避；進度以 chunk 為單位存在 SQLite，程序被砍掉也能從斷點續傳。同一個引擎同時提供 CLI 和全螢幕 TUI。11 天衝到 2.4K 星。",
+      "tags": [
+        "cli",
+        "tui",
+        "rust",
+        "telegram"
+      ],
+      "url": "https://github.com/beautifulrem/tdl-next",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 2397,
+      "createdDate": "2026-11-26",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261207-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "worth-trying",
+      "title": "PyModel/verdict",
+      "summary": "macOS menu bar app，在 Mac 本機跑 Perplexity 開放授權的 Decider v1.3 決策模型（Flash 4B／旗艦 27B），並在 localhost 提供 Decisions API；預設只綁 loopback，資料不出機器。內建支援 v1.3 新協定的 llama.cpp server（README 說原版 llama.cpp 不支援），下載模型時會逐檔核對 SHA-256。非 Perplexity 官方專案。",
+      "tags": [
+        "local-llm",
+        "apple-silicon",
+        "menubar-app",
+        "llama.cpp"
+      ],
+      "url": "https://github.com/PyModel/verdict",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 118,
+      "createdDate": "2026-11-30",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "worth-trying",
+      "title": "pddamq/ReelFlow",
+      "summary": "把抖音 12 月新推出的官方 douyin-open-cli 包成本地 GUI 工作台＋短影音流水線：官方逐字稿 → LLM（DeepSeek／Qwen／OpenAI／本地 Ollama）拆解「黃金 3 秒」並改寫腳本 → FFmpeg 切 9:16 直播高光 → 發佈到抖音、小紅書、B站、快手、視頻號、TikTok，另附 11 個 MCP tools。主打中國平台；README 裡「零風控」之類的說法是作者自己講的，沒有驗證。",
+      "tags": [
+        "short-video",
+        "mcp",
+        "creator-tool",
+        "ffmpeg"
+      ],
+      "url": "https://github.com/pddamq/ReelFlow",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 102,
+      "createdDate": "2026-12-04",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "20261207-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "on-the-radar",
+      "title": "samuelgursky/davinci-resolve-mcp",
+      "summary": "DaVinci Resolve Studio 的 MCP server，讓 Claude／Cursor 等 agent 直接操作 Resolve。README 標示 API coverage 100%、預設 37 個 tools（完整模式 390 個），另有 18 個離線 advanced tools，live test 通過率 96.7%。12/6 剛發 v5.13.1（修 Windows 上多個 launcher 同時啟動時的 lock 問題），也有繁中 README。剪片自動化可以直接試。",
+      "tags": [
+        "mcp",
+        "davinci-resolve",
+        "video-editing",
+        "creator-tool"
+      ],
+      "url": "https://github.com/samuelgursky/davinci-resolve-mcp",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 4620,
+      "createdDate": "2025-03-18",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "on-the-radar",
+      "title": "scenario-labs/skills",
+      "summary": "Scenario 的 Agent Skills 合集：教 Claude Code、Cursor、Codex 等 agent 透過 Scenario MCP 產出可上線的圖片、影片、音訊、材質、3D 素材，會幫你挑模型、先估價再花錢，並保持角色一致。另有一組 expert tools，直接操作本機的 Blender、ZBrush、Maya、Unreal、Unity、Godot（不需要 Scenario MCP）。最近一天內就有多個 release 和修正。",
+      "tags": [
+        "agent-skill",
+        "generative-ai",
+        "blender",
+        "mcp"
+      ],
+      "url": "https://github.com/scenario-labs/skills",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 4849,
+      "createdDate": "2026-08-12",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "on-the-radar",
+      "title": "tinjakr/mometal",
+      "summary": "Apple Silicon（M1–M5）專用的本地 LLM 推論引擎，用 C++20／Objective-C++／Metal 寫成，沒有 runtime 依賴，提供 OpenAI 與 Anthropic 相容的 HTTP API。讓 Neural Engine 負責 prefill、GPU 負責 generate；在 single-copy 模式（Qwen3.5／3.8）兩者共用同一份權重記憶體頁，所以 ANE prefill 幾乎不增加記憶體。repo 裡附了與 mlx-lm、Splash 的同條件對照 benchmark。星數還少，但做法值得追。",
+      "tags": [
+        "local-llm",
+        "apple-silicon",
+        "metal",
+        "neural-engine"
+      ],
+      "url": "https://github.com/tinjakr/mometal",
+      "source": "GitHub API (topic:local-llm)",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 34,
+      "createdDate": "2026-11-25",
+      "license": "MIT"
+    },
+    {
+      "id": "20261207-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "product-hunt",
+      "title": "Mira",
+      "summary": "12/6 Product Hunt 日榜第 1（score 218）。自稱是 IDE、ADE 之後的「agent workspace」：同時指揮多個 agent，有 AI triage 和跨 session 的 @-handoff；一個方案用所有 frontier models（也能 BYOK），內建 35 個平台、60+ 個 MCP 的 agent tools，支援雲端常駐和手機核准，檔案是你磁碟上的普通檔案，也能一鍵匯入 Cursor、Orca、T3 Code 的設定。",
+      "tags": [
+        "agent-workspace",
+        "coding-agent",
+        "multi-agent"
+      ],
+      "url": "https://mira.pro/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/6"
+    },
+    {
+      "id": "20261207-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "product-hunt",
+      "title": "PandaProbe",
+      "summary": "12/6 日榜第 3（score 188）。開源的 agent engineering 平台（AGPL-3.0，GitHub 1.9K 星），在開發和 production 環境 trace、evaluate、monitor、debug AI agent。想替自己的雷達或多 agent 系統加觀測性，可以拿來和 Langfuse 這類工具比較。",
+      "tags": [
+        "agent-observability",
+        "llm-eval",
+        "open-source"
+      ],
+      "url": "https://github.com/chirpz-ai/pandaprobe",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/6"
+    },
+    {
+      "id": "20261207-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "product-hunt",
+      "title": "Human Required",
+      "summary": "12/6 日榜第 9（score 86）。macOS 15+ 的專注 app：監看本機的 Codex／Claude Code session，agent 一做完或需要你回覆，就封鎖你選的網站（Chrome／Safari）和 Mac app，連配對的 iPhone 遊戲也會擋，逼你回去 review、交下一個任務。很直接地處理「agent 在等人、人在滑 YouTube」的問題。",
+      "tags": [
+        "focus-app",
+        "claude-code",
+        "codex",
+        "macos"
+      ],
+      "url": "https://humanrequired.app/",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/6"
+    },
+    {
+      "id": "20261207-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-07",
+      "cycle": "monday",
+      "priority": "product-hunt",
+      "title": "musicrank",
+      "summary": "12/6 日榜第 12（score 77）。獨立開發者做的音樂榜單聚合站：把 Spotify、YouTube、Apple Music、Shazam、Deezer、Billboard 等 12 個平台、168 國共 756 張每日榜單合併，每首歌、歌手、專輯各一頁，每個國家一張總榜，資料回溯到 2017。免費、不用註冊；可以追蹤一首歌，進新國家、創新高或拿第一時寄 email 通知。（產品官網網址未確認，連結是 hunted.space 的 launch 頁）",
+      "tags": [
+        "music-data",
+        "streaming-charts",
+        "music-tech"
+      ],
+      "url": "https://hunted.space/product/musicrank",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/6"
     }
   ],
-  "lastUpdated": "2026-12-07T03:39:27+08:00",
-  "updatedAt": "2026-12-07T03:39:27+08:00"
+  "lastUpdated": "2026-12-06T19:50:51.155064+00:00",
+  "updatedAt": "2026-12-06T19:50:51.155064+00:00"
 }
