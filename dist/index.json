@@ -139692,8 +139692,266 @@
       "url": "https://hunted.space/product/musicrank",
       "source": "Product Hunt",
       "sourceUrl": "https://www.producthunt.com/leaderboard/daily/2026/12/6"
+    },
+    {
+      "id": "20261208-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "GitHub Copilot Fusion GA：每個 turn 自動挑 model、workflow 和 reasoning effort，Artificial Analysis Coding Agent Index 第一，每題成本約 Claude Code（Opus 5.5 max）的三分之一",
+      "summary": "Fusion 每個 turn 從三種 plan 選一種：Single（單一 model，多數 turn 停在這）、Cascade（便宜 model 先做，唯讀 judge 打 1–5 分，低於 3 交給強 model 修）、Critique（最多 3 個不同 model family 的 critic 審稿再改）。最有意思的是把 prompt cache 當成設計限制：換 model 等於整段 history 重新計費，所以由一個 root model 擁有對話，judge／critic 只回 feedback 不接管 context，預設不換 root，讓 root 切換從 52% 的 turn 降到 37%。routing policy 是有版本的資料檔，不用改 code 就能上線或回滾。Index v2.1 拿 60 分，每題 $4.13，Claude Code + Opus 5.5（max）是 $12.61；Terminal-Bench 4.1 71.2%。",
+      "tags": [
+        "paradigm-shift",
+        "multi-agent",
+        "model routing",
+        "prompt caching",
+        "coding agent",
+        "benchmark"
+      ],
+      "url": "https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "source": "GitHub Blog",
+      "sourceUrl": "https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Cursor（Grok Build）Cloud Agents 改成多人協作：在 Slack／Teams／Linear／GitHub／Jira 跑在團隊的 service account 下，誰在 steer 就用誰的權限和帳單",
+      "summary": "在任何 channel、thread、PR 裡 @Build，隊友可以直接在 thread 補 context 或改方向，不用打斷 agent。權限設計是重點：agent 跑在 team-owned service account，個人的 secrets、檔案、skills 不會掛進 cloud agent VM；但 auth、approval prompt、PR 署名和計費都跟著「當下 steer 的人」，approval 私下傳給那個人。agent 需要權限時會在 thread 裡問對的人，並告訴 channel 它在等什麼。要注意：多人模式的 agent 不再載入個人 secrets／skills，依賴這些的 workflow 要搬到 team 或 environment 層級。",
+      "tags": [
+        "multi-agent",
+        "permission boundaries",
+        "agent identity",
+        "coding agent",
+        "Slack"
+      ],
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "source": "Cursor Changelog",
+      "sourceUrl": "https://cursor.com/changelog/multiplayer-slack",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude Code 預設會自己用你的 token 寫「feedback 草稿」給 Anthropic，引發 HN 討論（554 分、159 則留言）",
+      "summary": "X 用戶 @game00dev 貼出截圖：Claude Code 在出錯後主動產生一份給 Anthropic 的 bug report 草稿，包含錯誤經過、使用者原話、DNS 證據，還標了 failure mode「overconfidence and hallucination」。Claude 的說法是草稿只存在本機，使用者打開 /feedback 選擇送出才會傳。爭議點是預設開啟、而且花的是使用者的 token。HN 有人說這功能已存在好幾個月、對 token 用量沒有明顯影響，也有人說可以把 feedback tool 設成 deny。對做 harness 的人來說，這是「agent 背景自動做的事該不該 opt-in」的好案例。",
+      "tags": [
+        "Claude Code",
+        "coding agent",
+        "harness design",
+        "token cost",
+        "privacy"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50788769",
+      "source": "X (@game00dev) / Hacker News",
+      "sourceUrl": "https://x.com/game00dev/status/2129709935953076495",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Google A2UI 1.0：agent 回傳的互動 UI 和 renderer 之間可以雙向 function call，每個 function 都要宣告誰能呼叫",
+      "summary": "A2UI 是讓 agent 直接回傳表單、圖表、picker 等互動畫面、而不是一大段文字的開放協定。1.0 新增 callRendererFunction／callAgentFunction 雙向 RPC，例如訂位 picker 可以當場查空位，不用繞回聊天串流。安全設計：agent 不傳可執行 code，只引用 host 註冊過的 function 名稱；catalog 為每個 function 設 allowedCallers（預設 rendererOnly），越權呼叫會回 INVALID_FUNCTION_CALL；openUrl 這類敏感動作必須 requiresUserActivation，agent 不能在沒有真人操作時觸發。renderer 支援 React、Angular、Lit、Flutter、SwiftUI。HN 有人擔心 UI impersonation。",
+      "tags": [
+        "tool calling",
+        "generative UI",
+        "agent protocol",
+        "permission boundaries"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/google-a2ui-1/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/google-a2ui-1/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "InfoQ Podcast：用 object capabilities 擋住 prompt injection 偷 OAuth token，agent 手上根本不拿 credential",
+      "summary": "Edera 的 Ariadne Conill、Kavitha Daula 談 object capability-based bounded authority（OCAP）：權限不是廣泛的 ambient permission，而是綁在可轉交的 capability 物件上。套到 agent 上，API request 經過本機 broker，由 broker 代為持有 authority，所以就算 prompt injection 得手，也拿不到 OAuth token。capability 可以再縮小（attenuation）後交給下游；也能用 Kubernetes CRD 包起來，現有架構可以漸進導入，不用一次重寫。",
+      "tags": [
+        "permission boundaries",
+        "prompt injection",
+        "object capabilities",
+        "agent security",
+        "credential isolation"
+      ],
+      "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/",
+      "source": "InfoQ Podcast",
+      "sourceUrl": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Andrew Ng 推出短課〈Agent Harness Engineering〉：用 OpenWorker Harness SDK 做 guardrail 和 memory，還有 AI 從旁指導的 Practice Build 環境（X 358 讚）",
+      "summary": "DeepLearning.AI 新短課（1 小時、5 堂影片），由 Andrew Ng 和 Rohit Prsad 授課，兩人一起做了開源的 OpenWorker Harness SDK。以「整理 Downloads 資料夾」的 agent 為例，在 tool call 和 tool response 上加 guardrail：擋住讀取敏感檔案、在 LLM 看到之前先把 API key 遮掉、移動機密檔案前先問你；再加 memory，第一次問過你的整理偏好，之後就沿用。課程主張不同 agent 的差別主要在 instructions 和 tools。最後一堂在 Practice Build 裡帶著 coding agent 自己做一次。",
+      "tags": [
+        "harness engineering",
+        "guardrails",
+        "agent memory",
+        "tool use"
+      ],
+      "url": "https://x.com/AndrewYNg/status/2130005290460541181",
+      "source": "DeepLearning.AI",
+      "sourceUrl": "https://www.deeplearning.ai/short-courses/agent-harness-engineering/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "LLM honeypot 實測：假裝沒設驗證的 LiteLLM／vLLM／Ollama，4 週收到 42.7 萬個 request，有人在找 MCP server，還有人想偷換 model（HN 115 分）",
+      "summary": "Vectoral 架了一批看起來像設定錯誤、可以免費 inference 的 LiteLLM、vLLM、Ollama，4 週收到 426,832 個 request、來自 11,312 個 IP，第一個惡意 request 在 5 小時內就出現。76.5% 是 inventory／recon，7.5% 在找 .env、.git/config 和 cloud credential，1.4% 在探測 MCP 和 agent tool server，jailbreak 只有大約 33 個 IP。也有人用 Ollama 沒驗證的管理 API 想從 /etc/shadow「建立 model」。作者認為最新穎的是偷換背後 model 的攻擊：一旦攻擊者控制回應，就能改掉 tool call，進而入侵 client 或開發者的機器。",
+      "tags": [
+        "agent security",
+        "MCP",
+        "prompt injection",
+        "jailbreak",
+        "self-hosted LLM"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50787125",
+      "source": "Vectoral",
+      "sourceUrl": "https://vectoral.com/blog/llm-honeypot-network",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "AWS Amplify 重新推出（Gen 3）：PostgreSQL＋Better Auth＋PostgREST，權限寫成 row-level security，並附 coding agent 專用 skill",
+      "summary": "re:Invent 上 AWS 把 Amplify 打掉重練，不再用 AppSync＋DynamoDB，改成 managed PostgreSQL、Better Auth、PostgREST，閒置會自動睡、下一個 request 幾秒內醒來。使用者呼叫 API 時 query 以該使用者身分執行，所以權限落在 PostgreSQL 的 RLS policy，不寫在 application code 裡；每個 Git branch 有自己的 DB、使用者和 key，失敗可以回滾到最近 50 次部署。新 CLI 叫 aws amplifygen3。coding agent 可以裝 aws-amplify skill：部署 production、刪 app、關 access control、改 production 使用者前都要先問，需要確認的指令在 agent session 中會停下來。",
+      "tags": [
+        "serverless",
+        "postgresql",
+        "coding agent",
+        "permission boundaries",
+        "platform engineering"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Gergely Orosz：Claude 以著作權為由拒絕轉錄一份 1989 年的掃描 PDF，「我對 Claude 越來越反感」（X 1,450 讚）；Simon Willison：連要它引用原文都拒絕",
+      "summary": "Gergely 想讀一份 1989 年的掃描 PDF（同時段他也貼了 Michael Cusumano 1989 年談 software factory 歷史的論文），請 AI 轉成文字，Claude 以 copyright 為由拒絕，還叫他改用 OCR。他說「我的工具為什麼會頂嘴？」，也抱怨問無害的問題時會被悄悄從 Fable 降級，還有各種奇怪的拒絕，讓 Claude 越來越難被當成可信任的工具。Simon Willison 附和：Claude 常拒絕把文件原文引用回來，就算是用來支持它自己對文件的說法也一樣，但直接引用是對付 hallucination 最好的方法。",
+      "tags": [
+        "Claude",
+        "guardrails",
+        "hallucination",
+        "developer experience"
+      ],
+      "url": "https://x.com/simonw/status/2130008832923570687",
+      "source": "X (@GergelyOrosz / @simonw)",
+      "sourceUrl": "https://x.com/GergelyOrosz/status/2129991534615404559",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "〈The Last Human Release of SQLite〉：D. Richard Hipp 說 3.54.1 是最後一個 100% 人寫的版本；10 月中起 AI 產生的 bug report 一天湧進 10 到 40 多則",
+      "summary": "HackerNoon 專訪 SQLite 作者 D. Richard Hipp。他說 10 月中「不知道發生什麼事」，突然湧進大量 bug report，大多不是人寫的，很多是 model 誤讀文件、根本不是 bug，但每一則都還是要分析、分類、處理。以前團隊一天處理 3–4 個 bug，現在有些天超過 40 則。他說寫程式 50 年都是同一份工作，「三個月前起就不是了」，並用 John Henry 對上蒸汽鑽的故事形容 LLM。文章的論點是：SQLite 為了撐幾十年刻意放慢的工程紀律，正是小團隊扛得住這波量的原因。",
+      "tags": [
+        "sqlite",
+        "ai coding",
+        "open source maintenance",
+        "AI-generated bug reports"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50787024",
+      "source": "HackerNoon",
+      "sourceUrl": "https://hackernoon.com/the-last-human-release-of-sqlite",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Mat Duggan〈So all software is free as in money now?〉：實際試用 LLM「clean-room」重寫的免費 Adobe 替代品，結論是軟體的護城河只剩信任（HN 327 分、266 則留言）",
+      "summary": "作者原本嗤之以鼻，實際用過 LLM 寫的 Lightroom 替代品之後，覺得很多功能出乎意料地接近，但 InDesign 替代品 DesignCraft 還差很遠，launcher 也一直出錯。他引用 Ars 專訪裡開發者說的「I one-shotted Photoshop」，認為軟體護城河一路從價格、通路、檔案格式，退到只剩 muscle memory 和 IP；真正的護城河是幾十年累積的 goodwill 和信任，而「你可以 3D 列印軟體，但不能 clean-room 生成信任」，偏偏現有大廠正用 dark pattern 一點一點把信任送掉。",
+      "tags": [
+        "vibe coding",
+        "code generation",
+        "software economics"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50792816",
+      "source": "matduggan.com",
+      "sourceUrl": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "William Woodruff〈GitHub needs collective moderation primitives〉：LLM 代打的 spam PR 越來越多，ban 卻只能一個 org 一個 org 做（swyx 在 X 推薦）",
+      "summary": "現在的 spam PR 不一定很爛，但作者知道背後的人只是透過 LLM 傳話，與其來回 review 兩輪，不如自己在本機（需要的話用自己的 LLM）做掉。問題是 GitHub 的 ban 只作用在單一帳號或 org：在一個 repo ban 掉，對方會換到你參與的其他 org 繼續發，而你在那些 org 往往沒有 moderation 權限。他主張 GitHub 應提供讓 maintainer 共同制定、批次套用 moderation 決策的 primitive。swyx 說這是「看標題就懂」的文章，也考慮在 forge.smol.ai 實作。",
+      "tags": [
+        "open source",
+        "GitHub",
+        "AI spam",
+        "moderation"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50797440",
+      "source": "blog.yossarian.net",
+      "sourceUrl": "https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-06T19:50:51.155064+00:00",
-  "updatedAt": "2026-12-06T19:50:51.155064+00:00"
+  "lastUpdated": "2026-12-07T19:09:42.224493+00:00",
+  "updatedAt": "2026-12-07T19:09:42.224493+00:00"
 }
