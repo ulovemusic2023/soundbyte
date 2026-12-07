@@ -140636,6 +140636,164 @@
       "url": "https://hunted.space/product/motn-ai",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/product/motn-ai"
+    },
+    {
+      "id": "20261208-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Suno 推出獨立的 Edit Lyrics：改歌詞時保留原本 melody、vocals 與 arrangement",
+      "summary": "Suno 12/7 在 release notes 宣布，修改既有歌曲的歌詞現在有獨立的 Edit Lyrics 選項，可從歌曲旁的三點選單，或在 Create 裡從 Remix/Edit 下拉選單進入，不必再繞 Remix。官方說這套流程專門處理改詞，設計上會保留原本的 melody、vocals 與 arrangement；修改會存成新版本，原曲不變。目前僅 Web 可用。",
+      "tags": [
+        "suno",
+        "music ai",
+        "edit lyrics"
+      ],
+      "source": "Suno Release Notes",
+      "sourceUrl": "https://suno.com/release-notes",
+      "url": "https://suno.com/release-notes"
+    },
+    {
+      "id": "20261208-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "YouTube 將完全由 AI 生成的曲目排除在 subscription payouts 之外，並推出歌聲 likeness detection",
+      "summary": "YouTube 官方部落格 12/4 宣布三項更新：開始向參與的藝人及其代表推出 singing-voice likeness detection，自動掃描模擬該藝人歌聲的 AI 內容，由藝人決定是否要求下架；正在推出調整，把 fully AI-generated tracks 排除在音樂訂閱分潤之外；YouTube 與 YouTube Music 也會在 AI 佔重要部分的歌曲加上標示。",
+      "tags": [
+        "music ai",
+        "likeness detection",
+        "music industry",
+        "youtube"
+      ],
+      "source": "YouTube Blog",
+      "sourceUrl": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
+      "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
+    },
+    {
+      "id": "20261208-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Migu Music 正式推出主打中國傳統音樂的 MGC Music",
+      "summary": "RouteNote 12/6 報導，中國移動旗下 Migu Music 於 12/5 在成都 2026 China AI Conference 推出 MGC Music，聚焦傳統中國樂器、五聲音階、地方音樂風格與戲曲。報導引述中國媒體稱，該模型已進入 Artificial Analysis 全球 AI 音樂生成模型前五；並稱清華大學主導的專家評測認為它在傳統樂器音色上勝過 Suno。Migu 也把 AI 寫歌放進串流 app，並計畫推出 API，但價格與國際可用性尚未確認。",
+      "tags": [
+        "music generation",
+        "music ai",
+        "MGC Music"
+      ],
+      "source": "RouteNote Radar",
+      "sourceUrl": "https://routenote.com/radar/chinas-migu-music-launches-mgc-music-ai-model-to-rival-suno/",
+      "url": "https://routenote.com/radar/chinas-migu-music-launches-mgc-music-ai-model-to-rival-suno/"
+    },
+    {
+      "id": "20261208-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "MaaC（Music as a Code）：用文字寫譜，可和 AI agent 共製，支援 VST3／CLAP／AUv2",
+      "summary": "Show HN（12/7）介紹 MaaC，一個把文字樂譜編譯成 WAV 的 Rust library 與 CLI。README 寫明可以離線使用內建 synth，也能把既有的 VST3／CLAP／AUv2 plugin、MIDI、SoundFont 與 WAV clip 帶進 MaaC Studio，並把 plugin track freeze 回 .maac，做出可版本控制、byte-identical 的離線 render。專案標示 experimental，Apache-2.0，GitHub 約 16 stars。",
+      "tags": [
+        "music as code",
+        "daw",
+        "ai agent",
+        "vst3",
+        "open source music"
+      ],
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/tksuns12/maac",
+      "url": "https://github.com/tksuns12/maac"
+    },
+    {
+      "id": "20261208-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "First Circuit：免費八軌 sampler、drum synth 與 step sequencer，新增 Windows 支援",
+      "summary": "Synthtopia 12/7 報導，First Circuit 是免費的八軌 sampler、drum synthesizer 與 step sequencer，靈感來自 Elektron Digitakt 與 Roland SP-404 這類硬體 beatmaking 流程。可以在個別 sequencer step 換 sample，也能把單一 hit 或最近播放的 loop resample 進 sample pool，並有 Scatter 與 tuned string resonator。0.18.8 新增 Windows 支援與可調整大小的介面；macOS 支援 AU、VST3 與 standalone，Windows x64 支援 VST3 與 standalone。",
+      "tags": [
+        "sampler",
+        "drum machine",
+        "step sequencer",
+        "free software"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/07/free-first-circuit-sampler-synth-sequencer-now-available-for-mac-windows/",
+      "url": "https://www.synthtopia.com/content/2026/12/07/free-first-circuit-sampler-synth-sequencer-now-available-for-mac-windows/"
+    },
+    {
+      "id": "20261208-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "PSOrvia FM：免費六運算子 FM synthesizer，附引導式學習模式",
+      "summary": "Petit Souris 釋出免費的 PSOrvia FM 1.0.1，macOS、Windows、Linux 可用。它有 32 組內建 algorithm，也能自訂 operator 連線；每個 operator 有 16 種 waveform，並有 guided learning mode，從兩個 operator 逐步帶到完整六運算子架構。另含四軌 step sequencer、arpeggiator、chord tools，以及 1,153 個 factory preset，支援六運算子 SysEx bank 匯入匯出。格式為 CLAP、VST3、LV2 與 standalone，macOS 另有 Audio Unit。",
+      "tags": [
+        "synthesizer",
+        "fm synthesis",
+        "free plugin"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/07/free-six-operator-fm-synthesizer-psorvia-fm-designed-to-make-fm-easy/",
+      "url": "https://www.synthtopia.com/content/2026/12/07/free-six-operator-fm-synthesizer-psorvia-fm-designed-to-make-fm-easy/"
+    },
+    {
+      "id": "20261208-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "SpaceKidLabs 推出三個免費 macOS plugin：BIRD、GENDY 與 Granular Drums",
+      "summary": "SpaceKidLabs 釋出三個免費 macOS plugin。BIRD 是 physical modeling synth，把八種 exciter（含 pluck、bow、blow、FM、grains、dust）送進兩個耦合共振體；GENDY 取法 Xenakis 的 GENDYN stochastic synthesis，持續改變波形；Granular Drums 把一段錄音切成 grains，變成可演奏的鼓組。BIRD 與 GENDY 支援 MTS-ESP microtuning。三者為 macOS 的 VST3 與 CLAP，Windows 版仍是 beta。",
+      "tags": [
+        "physical modeling",
+        "granular",
+        "free plugin",
+        "synthesizer"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/07/spacekidlabs-intros-three-free-plugins-bird-gendy-granular-drums/",
+      "url": "https://www.synthtopia.com/content/2026/12/07/spacekidlabs-intros-three-free-plugins-bird-gendy-granular-drums/"
+    },
+    {
+      "id": "20261208-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "SynthMaker Filament：瀏覽器可玩的 modular synth，module 以電路模擬發聲",
+      "summary": "倫敦開發者 Jorge Costa 推出 SynthMaker Filament，可在瀏覽器或 SynthMaker 的 Mac、iPad、Windows、Linux app 裡 patch 虛擬 module。主 case 含 keys、oscillator、envelope、LFO、noise、transistor ladder filter、VCA 與 output；較大的 Kestrel case 加上 clock、random looper 與 quantiser，可以自己產生並播放 pattern。SynthMaker 說電路型 module 是逐零件模擬，另有用 DSP 而非電路模擬的 digital module。編輯電路與自訂 module 是 Pro 功能。",
+      "tags": [
+        "modular synthesizer",
+        "circuit simulation",
+        "synthesizer"
+      ],
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/07/synthmaker-filament-is-a-browser-based-modular-synthesizer-with-real-circuit-simulation/",
+      "url": "https://www.synthtopia.com/content/2026/12/07/synthmaker-filament-is-a-browser-based-modular-synthesizer-with-real-circuit-simulation/"
+    },
+    {
+      "id": "20261208-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-08",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "fedDSP loadNgo：免費雙 cabinet IR 處理器，給吉他與貝斯混搭箱體音色",
+      "summary": "fedDSP 釋出免費的 loadNgo，用來混合兩個 cabinet IR，內建 25 個 cabinet IR，也可匯入自己的 WAV、AIF、AIFF。兩個獨立 cabinet slot 可分別調音量、反相與微調時間；RANDO 會自動挑選 IR 組合，ALIGN 可把其中一個 cabinet 的時間最多調 2 ms。另有八頻段 EQ、ROOM ambience、PUSH、SIZE 與 UNMUD。Windows 與 macOS 的 VST3、AU、AAX 免費下載。",
+      "tags": [
+        "guitar",
+        "cabinet ir",
+        "free plugin"
+      ],
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/free-loadngo-dual-cabinet-ir-processor-plugin-by-feddsp/",
+      "url": "https://rekkerd.org/free-loadngo-dual-cabinet-ir-processor-plugin-by-feddsp/"
     }
   ],
   "lastUpdated": "2026-12-08T04:25:00+08:00",
