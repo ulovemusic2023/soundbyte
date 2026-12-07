@@ -140175,8 +140175,174 @@
       "price": null,
       "vram": "cloud-only — 560B 參數，官方配置要 8×H200 級或 4×B300",
       "license": "MIT"
+    },
+    {
+      "id": "20261208-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Alex Danco〈The Innovator's DiLLMa〉：taste 是軟體最貴的部分——LLM 讓「只為自己做的 slop」從低端顛覆，但 LLM 本身也容易 overserve 客戶",
+      "summary": "a16z 的 Alex Danco 主張《創新者的兩難》30 週年要被重讀，而且要回到它的原意：這是一個關於 cost structure 的理論。他聚焦「企業內部的 vibe coding」：權力從由上而下採購的通用解，移向第一線自己生成的特定解。通用軟體要容納上百萬客戶的差異，需要大量難學的 taste；只為自己做的特定解，taste 是可選的，所以 LLM 生成的「純功能軟體」正是從低端切入的經典顛覆。但反過來，LLM 天生容易 overserve 客戶，加上高估值逼新創追求高滲透、高毛利，它們也可能被「System One 決策模型 + 精心設計的傳統軟體」從更低端反顛覆。框架：評估任何 AI 產品（或替客戶設計 agent）都可以問一句——它是 low-end disruptive，還是 low-end disruptable？",
+      "tags": [
+        "low-end-disruption",
+        "innovators-dilemma",
+        "taste-is-expensive",
+        "overserving"
+      ],
+      "url": "https://www.a16z.news/p/the-innovators-dillma",
+      "source": "a16z News",
+      "sourceUrl": "https://www.a16z.news/p/the-innovators-dillma",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "playbook",
+      "title": "Jason Lemkin：AI 產品比 Salesforce 好 10 倍還不夠——deal size 沒到 pre-AI 對手的 2 倍，就還沒有 Agentic Revenue",
+      "summary": "Lemkin 說 SaaStr Fund 不再投資只是「搶走軟體預算」的 agentic B2B 公司：10 倍好的產品能贏 bake-off，但 CFO 看到的還是同一條預算線，最後被 incumbent 補上 AI、被採購壓價，掉進約 2x ARR 估值的陷阱。新的 AI 預算流向三種產品：直接帶來營收、大幅砍成本、產出團隊會據以行動的 insight——錢來自人力、代理商、BPO 那幾條遠大於軟體的預算線（SaaStr 自己是 3 個人 + 20 多個 production agents）。他要看的三件事：你的中位 deal size 和 pre-AI 對手並排、錢來自哪條預算線、第一年後 deal size 是否成長。最常見的錯：明明取代了 $300k 的工作，卻因為品類行情只收 $30k。框架：依「取代的工作」定價，而不是依「取代的工具」定價——AI 顧問案報價也適用。",
+      "tags": [
+        "agentic-roi",
+        "value-based-pricing",
+        "budget-line",
+        "ai-consulting"
+      ],
+      "url": "https://www.saastr.com/im-done-investing-in-ai-that-just-steals-software-budget-show-me-deals-2x-bigger-than-the-pre-ai-incumbents/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/im-done-investing-in-ai-that-just-steals-software-budget-show-me-deals-2x-bigger-than-the-pre-ai-incumbents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "operational",
+      "title": "〈They are vibecoding in the field〉：連電都不穩的珊瑚礁保育員都在用 agents 寫軟體——你的媽媽可能是下一個（HN 114 分）",
+      "summary": "作者在 Reef Futures 會議觀察到：很多從沒寫過程式、沒有任何支援人力的第一線保育員，正用 AI agents 做珊瑚健康的標註系統、募款與周邊商品網站，甚至直接請 Claude 把大學發表在 GitHub 上的疾病分類模型套用到當天潛水拍的 GoPro 影片。他的兩個 takeaway：一、比以往更要走到使用者身邊確認在做對的東西，否則他們會自己找 Claude 做出「夠好」的版本；二、當人人都在做 UI，成為有好 API 的 system of record 更重要——使用者不會說「API」，只會說「幫我疊上天氣資料」，agent 會自己找便宜好用的 API。框架：和 Danco 那篇呼應，「特定解」正從第一線長出來；這也是《還沒被取代》可以聊的真實案例。",
+      "tags": [
+        "field-vibecoding",
+        "end-user-programming",
+        "system-of-record",
+        "api-first"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50797510",
+      "source": "fig.blue（HN 114 分）",
+      "sourceUrl": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Jason Lemkin：合作多年的外包離職了，理由是 agents 接手太多財務工作，他沒有足夠有趣的事可做",
+      "summary": "\"We had a long-time contractor quit last week. Why? He said he no longer had enough interesting work to do with our agents handling so much of finance. There will be more of this in 2027.\" — Jason Lemkin。不是被裁，而是自己覺得工作變無聊而離開——AI 取代工作的另一種樣貌，很適合《還沒被取代》開場。",
+      "tags": [
+        "ai-and-jobs",
+        "agents-in-finance",
+        "work-meaning"
+      ],
+      "url": "https://x.com/jasonlk/status/2130015737754616148",
+      "source": "X @jasonlk",
+      "sourceUrl": "https://x.com/jasonlk/status/2130015737754616148",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Mat Duggan〈So all software is free as in money now?〉：真正的護城河從來不是軟體本身，而是幾十年累積的信任——而 incumbent 正用 dark pattern 一點一點把它送掉（HN 349 分、282 則留言）",
+      "summary": "當過企業 Mac IT 的作者，本來嗤之以鼻「有人用 AI 做出免費的 Adobe Suite」，實際試用 LLM 寫的 Lightroom 替代品後卻心裡一沉：啟動快、吃資源少，大部分功能都在（InDesign 替代品還差很遠）。他回顧軟體護城河的演變：價格、通路、貨架 → 檔案格式、企業業務團隊 → 現在只剩肌肉記憶和智慧財產權。他的結論是，Adobe、Office 這類產品真正的護城河是「這群人真心為你好」的商譽；Creative Cloud 取消永久授權、取消費與 dark pattern 越過了那條看不見的貪婪線。框架：軟體可以被 3D 列印，信任不能——對任何靠訂閱維生的 creator 或 SaaS 都是警訊。",
+      "tags": [
+        "trust-moat",
+        "software-commoditization",
+        "dark-patterns",
+        "incumbent-risk"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50792816",
+      "source": "matduggan.com（HN 349 分）",
+      "sourceUrl": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "playbook",
+      "title": "〈\"ARR\" Stands for \"Fraud\"〉：Annualized Run-rate Revenue 偷用 Annual Recurring Revenue 的縮寫，挑最好的一天乘以 365（HN 248 分）",
+      "summary": "作者從 X 上流傳的一則說法切入：OpenAI 對 WSJ 說的「$3B 廣告 run rate」是拿 Cyber Monday 單日營收年化而來。他的核心論點是，ARR 曾是新創指標的黃金標準，因為「Annual Recurring Revenue」代表會續約、很難造假；而「Annualized Run-rate Revenue」用同一個縮寫，讓公司挑一段最好的時間外推 12 個月——他拿 Enron 的 mark-to-market 會計類比：自己選數字、自己往外推。框架：看任何 AI 公司（包括自己）的營收數字，先問「recurring 還是 run-rate？取哪一段時間？」；對 founder 來說，報數字時主動講清楚口徑，本身就是信任資產。（文中對 OpenAI 的指控為作者觀點，事實部分引自第三方推文）",
+      "tags": [
+        "run-rate-revenue",
+        "metrics-honesty",
+        "arr",
+        "ai-bubble"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50789142",
+      "source": "maddo.xxx（HN 248 分）",
+      "sourceUrl": "https://maddo.xxx/thoughts/arr-stands-for-fraud.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "operational",
+      "title": "Alex Hormozi：以前以為集中化比較省；有兩條營收線，就該有兩個完全專注的團隊（654 likes）",
+      "summary": "Hormozi 修正自己的看法：共用團隊省了薪資，卻要不斷協調；拆成兩個專注的團隊薪資更高，但動得快得多——「花更多，也得到更多」。框架：協調成本是隱形的稅，組織設計（包括 multi-agent 分工）該用「減少協調」而不是「減少人頭」來優化。",
+      "tags": [
+        "org-design",
+        "focus",
+        "coordination-cost",
+        "multi-team"
+      ],
+      "url": "https://x.com/AlexHormozi/status/2129965406605517060",
+      "source": "X @AlexHormozi",
+      "sourceUrl": "https://x.com/AlexHormozi/status/2129965406605517060",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261208-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Naval：機器不可能成為神，因為機器不會愛（10K likes）",
+      "summary": "\"A machine cannot be God because a machine can not love.\" — Naval Ravikant。這兩天 founder 圈按讚數最高的一句，簡短但很適合延伸成「AI 能取代什麼、不能取代什麼」的 Threads 討論。",
+      "tags": [
+        "ai-and-humanity",
+        "naval",
+        "love"
+      ],
+      "url": "https://x.com/naval/status/2129958930612637982",
+      "source": "X @naval",
+      "sourceUrl": "https://x.com/naval/status/2129958930612637982",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-08T03:29:01+08:00",
-  "updatedAt": "2026-12-08T03:29:01+08:00"
+  "lastUpdated": "2026-12-08T03:42:34+08:00",
+  "updatedAt": "2026-12-08T03:42:34+08:00"
 }
