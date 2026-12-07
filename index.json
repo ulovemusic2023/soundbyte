@@ -140341,8 +140341,303 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261208-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "wrong-nebula/sculta",
+      "summary": "把 headless Blender 的 3D 建模用 pure Rust 重寫給 AI agent 用：約 1.7 MB 單一 binary（WASM 版不到 1 MB），有 CLI 和 MCP server，用宣告式的 Sculta-Pipe 語法（box | bevel | cut）加語意化選取器，不用寫脆弱的 bpy script。README 自家 benchmark 寫冷啟動比 bpy 快約 80 倍、completion tokens 少 3.5 倍；`npx -y sculta-3d` 就能直接試。6 天破萬星。",
+      "tags": [
+        "mcp",
+        "3d",
+        "rust",
+        "ai-agent",
+        "blender"
+      ],
+      "url": "https://github.com/wrong-nebula/sculta",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 12538,
+      "createdDate": "2026-12-02",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261208-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "HKUDS/Game-Anything",
+      "summary": "港大 HKUDS 的「玩中學」平台：讓 AI 把任何想學的主題變成互動遊戲，知識直接寫進遊戲規則，不是被動做測驗。範例裡有一款 Music Theory → Street Band，透過選和弦來體會主、下屬、屬功能怎麼推動旋律；也可以自己做遊戲、發 PR 投到 GameHub 分享。",
+      "tags": [
+        "ai-agent",
+        "edtech",
+        "game-generation",
+        "music-theory"
+      ],
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 2172,
+      "createdDate": "2026-12-06",
+      "license": "MIT"
+    },
+    {
+      "id": "20261208-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "nullmoth/daisy",
+      "summary": "把 Windows 程式、舊的 32-bit Mac app 預先改寫成真正的 64-bit Mac app（不是 VM 也不是模擬器）。對做音樂的重點：Windows VST2（32/64-bit）和 32-bit Mac VST2 外掛可以轉成 64-bit VST2 + Audio Unit，Logic 能直接載入；不過在 Apple silicon 上外掛目前還是 Intel build、透過 Rosetta 跑。原始碼公開，但 app 沒有 Apple 簽章、license 沒標清楚，試之前先看清楚。",
+      "tags": [
+        "vst",
+        "audio-plugin",
+        "macos",
+        "music-production"
+      ],
+      "url": "https://github.com/nullmoth/daisy",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 1010,
+      "createdDate": "2026-11-28",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "20261208-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "EL4CTEO/rust-blender-mcp",
+      "summary": "用 Rust 重寫的 Blender MCP：21 個型別化工具涵蓋建模、材質、UV、bake、動畫、render，model 幾乎不用自己寫 Python；每次修改都是一個 transaction（一步 undo、附 scene diff、失敗自動 rollback），Python 預設跑在 guarded 模式。`claude mcp add` 一行接上 Claude Code。",
+      "tags": [
+        "mcp",
+        "claude-code",
+        "blender",
+        "rust"
+      ],
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp",
+      "source": "GitHub API (topic:claude-code)",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 657,
+      "createdDate": "2026-12-03",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261208-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "sidharthrajaram/walle",
+      "summary": "專門清 Claude Code／Codex 跑完留下的垃圾：整個資料夾的 undo snapshot、/tmp 裡的 scratch clone、舊 worktree 等等。用你自己的 Claude Code／Codex 判斷，不經第三方；會記住你要保留什麼（WALLE.md），刪之前會先確認沒在用、沒動過、也沒還沒 push 的東西。macOS menu bar 每 10 分鐘檢查一次。",
+      "tags": [
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "macos"
+      ],
+      "url": "https://github.com/sidharthrajaram/walle",
+      "source": "GitHub API (topic:claude-code)",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 518,
+      "createdDate": "2026-12-01",
+      "license": "MIT"
+    },
+    {
+      "id": "20261208-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "sakuraoxo-clio/weiyu-vibevideo-skills",
+      "summary": "抖音創作者「喂鱼」公開的 AI 剪輯 skills（Claude Code／Codex）：丟一支口播或訪談影片，按流程做內容重構、開頭、標題、封面、精剪、字幕，再包成兩種豎屏風格——「人後大字」和講人物關係用的「圓窗關係圖」。README 宣稱用在某帳號上 30 天播放 606.5 萬。個人免費，禁止商用。",
+      "tags": [
+        "claude-code",
+        "agent-skill",
+        "video-editing",
+        "creator-tools"
+      ],
+      "url": "https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 291,
+      "createdDate": "2026-12-05",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "id": "20261208-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "worth-trying",
+      "title": "sergiobanhos/generate-icons",
+      "summary": "一個 agent skill：照你的 design system 畫一整套原創 icon library，可以輸出 React、Vue、Svelte、React Native 或 SVG。做 app／網站時不想混用好幾套 icon 風格的話，可以試試。",
+      "tags": [
+        "agent-skill",
+        "design-system",
+        "icons"
+      ],
+      "url": "https://github.com/sergiobanhos/generate-icons",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 264,
+      "createdDate": "2026-11-26",
+      "license": "MIT"
+    },
+    {
+      "id": "20261208-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "google-deepmind/formal-papers",
+      "summary": "DeepMind 開放的 Lean 4 論文形式化合集，加上共用的 PaperLib。內容全是 AI 自動生成：proof 有過 kernel 檢查，但官方明講定義和敘述可能有錯，引用大定理的地方用 megatheorem（axiom）先擋著。適合追「AI 做數學驗證」走到哪的人。",
+      "tags": [
+        "lean4",
+        "formal-verification",
+        "ai-for-math"
+      ],
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "stars": 1240,
+      "createdDate": "2026-12-04",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261208-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "WhiteTowerAI/ohmygame",
+      "summary": "TypeScript 週榜（本週 +1,720⭐）。開源的 AI 做遊戲工作室：描述一款遊戲，agent 會寫設計文件、做美術、寫 code、自己試玩修 bug，然後發成一個連結。圖片、影片、3D、配音、音效、音樂都放在同一張 canvas 上；不內建 model，要接你自己的 provider 或 coding agent。目前是 beta。",
+      "tags": [
+        "ai-agent",
+        "game-generation",
+        "creator-tools"
+      ],
+      "url": "https://github.com/WhiteTowerAI/ohmygame",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "stars": 5741,
+      "createdDate": "2026-08-11",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261208-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "BytePioneer-AI/codex-host",
+      "summary": "TypeScript 週榜（本週 +202⭐）。Codex 風格的多 agent coding GUI：可以跨 harness 委派任務、讓多個 agent 在群聊裡協作，也能跨機器合作。在找 multi-agent coding 介面的話可以參考。",
+      "tags": [
+        "multi-agent",
+        "coding-agent",
+        "gui"
+      ],
+      "url": "https://github.com/BytePioneer-AI/codex-host",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "stars": 3810,
+      "createdDate": "2026-07-24",
+      "license": "LGPL-3.0"
+    },
+    {
+      "id": "20261208-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "GTAI-1/flow-mcp",
+      "summary": "TypeScript 週榜（本週 +191⭐）。從 Claude、Codex 或本機控制面板驅動 Google Flow 產影片（Mac／Windows），用的是你 Google AI 訂閱的額度，不走按量計費的 video API，也不用裝瀏覽器擴充。repo 沒有 license，而且走訂閱額度的做法有 ToS 灰色地帶，先觀望就好。",
+      "tags": [
+        "mcp",
+        "video-generation",
+        "creator-tools"
+      ],
+      "url": "https://github.com/GTAI-1/flow-mcp",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "stars": 1087,
+      "createdDate": "2026-09-21"
+    },
+    {
+      "id": "20261208-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "Gemini 4 Live & Live Translate",
+      "summary": "12/7 PH 日榜第 2（188 upvotes）。Google 的即時語音模型和同步口譯：照 Google 自己的數字，首次回應 0.39 秒、Tau Voice v2 79.6%；Live Translate 開始翻譯不到 2 秒。支援 70+ 語言、2,000+ voices，開發者可以在 AI Studio／Gemini Live API 試用 preview。（PH 頁擋 curl，連結放 hunted.space 的 launch 頁）",
+      "tags": [
+        "voice-ai",
+        "speech-translation",
+        "realtime"
+      ],
+      "url": "https://hunted.space/product/gemini-6",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/product/gemini-6"
+    },
+    {
+      "id": "20261208-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "OpenPencil",
+      "summary": "12/7 PH 日榜第 3（164 upvotes）。開源、可以自架、跟 Figma 相容的設計工具：能開／存 .fig，跟 Figma 互相 copy-paste；有 Motion timeline，可以輸出 React／Vue 元件；Claude Code、Codex 能直接在 canvas 上用自己的 cursor 操作，其他 agent 走 MCP。",
+      "tags": [
+        "design-tool",
+        "open-source",
+        "mcp",
+        "figma"
+      ],
+      "url": "https://hunted.space/product/openpencil-2",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/product/openpencil-2"
+    },
+    {
+      "id": "20261208-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "axel.md",
+      "summary": "12/7 PH 日榜第 5（131 upvotes）。在 terminal 裡編排 agent，是為 Rex 設計的：用 thread 加具名 agent 管 Claude Code、Codex、OpenCode，session 不會斷，也能透過 Tailscale 操作你其他的機器。",
+      "tags": [
+        "coding-agent",
+        "terminal",
+        "orchestration"
+      ],
+      "url": "https://hunted.space/product/axel-3",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/product/axel-3"
+    },
+    {
+      "id": "20261208-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-08",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "Motn 2.0",
+      "summary": "12/7 PH 日榜第 6（105 upvotes）。AI motion designer：在 Claude／ChatGPT 裡透過 Motn MCP 下一個 prompt，就會在 canvas 上生出成品廣告（圖片、片段、motion graphics、音樂、配音），每個元素都是節點可以單獨改，不用整支重生；做出效果好的可以存成 workflow，一鍵改尺寸。按用量付費。",
+      "tags": [
+        "video-ads",
+        "mcp",
+        "creator-tools"
+      ],
+      "url": "https://hunted.space/product/motn-ai",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/product/motn-ai"
     }
   ],
-  "lastUpdated": "2026-12-08T03:42:34+08:00",
-  "updatedAt": "2026-12-08T03:42:34+08:00"
+  "lastUpdated": "2026-12-08T04:25:00+08:00",
+  "updatedAt": "2026-12-08T04:25:00+08:00"
 }
