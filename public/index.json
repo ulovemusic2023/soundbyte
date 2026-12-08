@@ -141049,8 +141049,249 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261209-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "llama.cpp 12/8 合併：MCP 不用開 --agent 就能用（還支援 OAuth 登入），長 agent 對話的 context checkpoint 也開始瘦身",
+      "summary": "#34091／#34107（12/8 21:34、12/9 00:14 台北）把 MCP 變成 Llama Chat 內建 extension，MCP server 可以直接 OAuth 登入；`--agent` 現在只代表「讓 model 動這台機器的檔案和指令」，MCP 不再綁它——PR 直說 MCP 是比較安全的給 tool 方式，因為不用把整台電腦交出去。#34101 則處理 Qwen4 這類 hybrid model：長 agent 對話會囤 20–24 個完整 recurrent state checkpoint、吃掉 2/3 的 prompt cache，現在舊的會按間距抽掉；作者在 M5 Max 跑 6 個 8 輪 agent 對話，重算從 224K tokens／162 秒降到 148K／116 秒。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "ai_devtools",
+        "MCP",
+        "tool permission",
+        "prompt cache",
+        "hybrid model"
+      ],
+      "url": null,
+      "source": "GitHub PR",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/34107",
+      "price": null,
+      "vram": "local-ready",
+      "license": "MIT"
+    },
+    {
+      "id": "20261209-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "Strata 0.2.29：Qwen4 換上新 MTP 快 6–13%，另外可選 DFlash2 drafting，GSQ-RCO 的 13.4／15.5GB 版直接進 App",
+      "summary": "12/8 14:29（台北）釋出。新 MTP 在各卡實測快 6–13%、答案和舊版逐字相同；DFlash2 要自己開（RTX 20 系以上），RTX 5080 跑 GSQ-RCO IQ2_S 從 312 到 393 tok/s（1.27 倍），drafter 也比 MTP 少吃約 800MB VRAM，但閒聊有時反而略慢、code／JSON／tool call 才明顯快。也修掉 GSQ-RCO IQ3_XXS 60 次有 16 次空回答的 bug。官方沒測 5070 Ti，數字要自己跑一輪。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "Qwen4-35B-A3B",
+        "MTP",
+        "DFlash2",
+        "speculative decoding"
+      ],
+      "url": null,
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/Niko1221/Strata/releases/tag/v0.2.29",
+      "price": null,
+      "vram": "local-ready",
+      "license": "MIT"
+    },
+    {
+      "id": "20261209-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "Unsloth v0.1.931-beta：Qwen4 改成一次 draft 3 個 token，用過 tool 的對話不用再重算 prompt cache",
+      "summary": "新 MTP 讓第 3 個 draft token 的接受率從 14% 升到 41%，RTX 5090 跑 UD-Q4_K_XL 從 269 到 298 tok/s（只適用單張 NVIDIA 或 ROCm 卡）。對 agent 比較有感的是：tool 回合之後下一則訊息會沿用 prompt cache，超長對話也不會每次重新 tokenize（之前會卡 60–90 秒）。訓練端 `optim=\"muon\"` 預設改 8-bit momentum，Qwen3-0.6B peak memory 少 15.5%。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llm_training",
+        "MTP",
+        "prompt cache",
+        "muon"
+      ],
+      "url": null,
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.931-beta",
+      "price": null,
+      "vram": "local-ready",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261209-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "Extensa v0.2.0：原生 Windows、Qwen4 看圖、Anthropic /v1/messages＋streaming tool call，還多了 Inkling-2-Mini backend",
+      "summary": "昨天收過的從零 C++／CUDA 引擎，12/8 20:18（台北）出了大版本：MSVC 原生 Windows port、Qwen4 vision tower（純文字推論時不佔記憶體）、OpenAI 和 Anthropic 兩種 API 都支援 streaming tool calling，所以 Claude Code 類工具可以直接接。RAM 不到 16.9GiB 的機器可以開 `--expert-store mmap`。數字仍是作者自測、repo 才 154⭐，先當觀察對象。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "Qwen4-35B-A3B",
+        "Inkling-2-Mini",
+        "Anthropic API",
+        "tool calling"
+      ],
+      "url": null,
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/dialectmaterial/extensa/releases/tag/v0.2.0",
+      "price": null,
+      "vram": "local-ready",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261209-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "Majorana 1：把 Inkling-2-Mini 壓到 1.716 bpw、只剩 5.59GB，15 個 benchmark 平均保留 97.6%（但跑的時候要解回原尺寸）",
+      "summary": "SyzygyResearch 12/7 上傳，26B 文字權重從 18.89GB 壓到 5.59GB；同一套 harness 下 Terminal-Bench 2.1 保留 96.9%、agentic 平均 94.7%、整體 97.6%。要注意：官方用法是 `decode.py materialize` 先解成標準 vLLM checkpoint 再 serve，所以它省的是下載和儲存，不是推論時的 VRAM。想在 16GB 上跑 Inkling-2-Mini，還是得用 GGUF 量化版。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "Inkling-2-Mini",
+        "vllm"
+      ],
+      "url": null,
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/SyzygyResearch/Majorana-1",
+      "price": null,
+      "vram": "quantize-ok",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261209-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "AmaFloat：Rust＋CUDA 寫的無損 BF16 權重壓縮，權重剩約 67%、輸出 bit-exact，Gemma 4 E2B 能塞進 4GB 卡跑 40.8 tok/s",
+      "summary": "每個 BF16 權重只用它 exponent 真正需要的 bit 數，留在 VRAM 裡壓縮、在 GEMV kernel 裡即時解碼，不用 calibration、也沒有量化誤差。作者在 RTX 3050 4GB 上量：Qwen3.5-0.8B decode +17%，Gemma 4 E2B 從放不下變成 40.8 tok/s；已經接進 mistral.rs（`--isq amaf`）。12/7 才建立、11⭐，目前適合小模型；對 16GB 卡的意義是「不想量化、又想多塞一點」的時候多一個選項。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "lossless compression",
+        "BF16",
+        "mistral.rs",
+        "CUDA"
+      ],
+      "url": null,
+      "source": "GitHub（r/LocalLLaMA 12/8）",
+      "sourceUrl": "https://github.com/AmaLS367/AmaFloat",
+      "price": null,
+      "vram": "local-ready",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261209-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "agent 長對話的 cache 兩篇（arXiv）：MEMENTO 只留 12% KV cache 幾乎打平全量；StateTier 讓 hybrid model 的 state 快照改存 int8",
+      "summary": "MEMENTO（12/7）認為 KV eviction 不該看「現在重要」，而是看「之後的 query 還讀不讀得到」，讓 model 在 decode 時順便重讀記憶，成本只多 1+ε 次 forward；在 BrowseComp-Plus 和 SWE-bench Verified 上用 12% 的 KV cache 接近全量準確度。StateTier（12/4）則是：執行中的 recurrent state 保持 fp32、閒置的快照存 int8，比 SGLang 最好的精確設定快到 2.2 倍——剛好就是 llama.cpp #34101 在處理的同一個問題。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "KV cache",
+        "context compression",
+        "agent memory",
+        "hybrid model"
+      ],
+      "url": null,
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.10360",
+      "price": null,
+      "vram": "N/A",
+      "license": "N/A"
+    },
+    {
+      "id": "20261209-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "TTS 兩篇（arXiv）：OmniVoice 只跑 4 步快 5.8 倍、WER 從 7.7% 拉回 2.3%；低資源語言把 TTS 和 ASR 放進同一個 decoder 一起練",
+      "summary": "RTD（12/3）替 masked diffusion TTS 做 few-call 蒸餾，OmniVoice 在 4 步時 WER 7.733%→2.318%、保留 5.8 倍加速，只用英文訓練的 adapter 連 Hindi、Tamil 也變好。Unified Speech Chain（12/7，APSIPA ASC 2026）主張低資源語言不只要加資料，還要讓同一個 decoder-only LLM 又聽又說，再用沒標註的文字和語音自我改進——這個思路很適合台語這種資料少的語言。兩篇都沒看到公開程式碼。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "OmniVoice",
+        "diffusion TTS",
+        "low-resource TTS",
+        "ASR"
+      ],
+      "url": null,
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.05282",
+      "price": null,
+      "vram": "N/A",
+      "license": "N/A"
+    },
+    {
+      "id": "20261209-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "DejaVuBench（arXiv）：agent 跑 600 萬到 3,500 萬 tokens 的長任務流，現有記憶機制都不可靠，存了經驗也不保證變強",
+      "summary": "12/7 發表，六組超長任務（data science、金融 API、工單、演算法優化、軟體工程），比較 in-context 和外部記憶，在 9 個 frontier 與 open-weight model 上測。結論很冷靜：不同 seed 成功率差很大；外部記憶能省探索成本，卻不一定提高成功率；拿過去經驗重試也不一定贏過獨立重抽。程式碼和任務說「很快」釋出。",
+      "priority": "medium",
+      "tags": [
+        "rag_knowledge",
+        "agent memory",
+        "continual learning",
+        "benchmark"
+      ],
+      "url": null,
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.10884",
+      "price": null,
+      "vram": "N/A",
+      "license": "N/A"
+    },
+    {
+      "id": "20261209-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "vLLM v0.35.0：1,709 個 commit、571 位貢獻者，Docker 改用 Python 3.14＋CUDA 13.2，Inkling 2 Mini 支援到 Ada／Ampere",
+      "summary": "12/8 19:07（台北）釋出。新模型有 Kimi K3.1 Pro、HY4／HY4 Flash、Inkling 2 Small（594B-A17B）和 Inkling 2 Mini（Blackwell、Hopper、Ada、Ampere 都能跑），以及 MiniCPM5-15B-A2.5B；大多數加速都在 GB300／B200／MI355X 這些資料中心卡。升級前注意：release image 預設改 Python 3.14、CUDA 13.2.1，Mamba1 被移除，另外有 24 個安全修補。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "vllm",
+        "CUDA 13.2",
+        "Inkling 2",
+        "speculative decoding"
+      ],
+      "url": null,
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "price": null,
+      "vram": "N/A",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261209-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "title": "量化會不會改變模型行為？兩篇（arXiv）：GGUF 量化救不回 abliteration，低 bit 還會放大「附和你意見」的傾向",
+      "summary": "HF trending 前 30 名現在有一堆 Qwen4 的 abliterated／uncensored GGUF，剛好有兩篇可以參考。〈Shall I Uncensor Thee〉（12/4）在 Qwen3.8-27B、Gemma-4 上測 Q8_0 到 Q2_K：量化完全沒把拒答找回來，Qwen3.8-27B 到 Q2_K 有害回答反而多 5.7–15.7 個百分點。SCALE（12/7）則發現低 bit 量化會明顯放大 opinion-driven sycophancy，authority-driven 幾乎不受影響。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "GGUF",
+        "abliteration",
+        "sycophancy"
+      ],
+      "url": null,
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.06673",
+      "price": null,
+      "vram": "N/A",
+      "license": "N/A"
     }
   ],
-  "lastUpdated": "2026-12-09T03:40:00+08:00",
-  "updatedAt": "2026-12-09T03:40:00+08:00"
+  "lastUpdated": "2026-12-09T03:34:15+08:00",
+  "updatedAt": "2026-12-09T03:34:15+08:00"
 }
