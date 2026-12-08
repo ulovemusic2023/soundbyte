@@ -140794,8 +140794,263 @@
       "source": "Rekkerd",
       "sourceUrl": "https://rekkerd.org/free-loadngo-dual-cabinet-ir-processor-plugin-by-feddsp/",
       "url": "https://rekkerd.org/free-loadngo-dual-cabinet-ir-processor-plugin-by-feddsp/"
+    },
+    {
+      "id": "20261209-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude Code v2.1.339：auto mode 內建的 safety check 即將結束、改由 server 端接手；對話換帳號／org 時會先問你",
+      "summary": "直連 Anthropic 或走 gateway、拿不到 server 端檢查的 session，會看到「auto mode 內建 safety check 即將結束」的警告；另外也提醒：會修改 tool input 的 hooks，在這個檢查結束後行為會改變。safety check 無法執行時，auto mode 現在會在更多情況下改成詢問你，而不是直接拒絕，包括 sandboxed 指令要連到新 host 的時候。對話要在另一個 account 或 organization 上繼續之前，terminal 會先跳出提示。Mods 的 `$.model.complete`／`stream` 新增 `from`，可以從快取好的 prefix 接著對話；`/btw` 休息後重付整段對話費用的問題也修好了，現在跟著 `promptCacheTtl` 走。Self-hosted runner 有 breaking change：`--trust-workspace false` 需要先把 allow rules、sandbox hosts 和 model 寫進 host 的 settings.json。",
+      "tags": [
+        "permission-boundaries",
+        "auto-mode",
+        "hooks",
+        "prompt-cache",
+        "Claude Code"
+      ],
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "LangChain 白皮書〈Building Persistent Agents〉：agent 正變成「目標導向、always-on、越用越好、多人多介面」的常駐型態",
+      "summary": "LangChain 把 persistent agent 定義成四個特徵：追求超過單次 run 的目標、always-on（有事件就醒來接續）、從過去的 run 學習、直接在團隊既有系統裡多人使用。白皮書用三個角度看行為：Designed（靠管 context 的 harness 和可靠的 runtime）、Observed（traces、evals、agent 輔助分析）、Governed（代表不同人行動時的邊界和權限必須確定性地強制執行）。例子包括 OpenClaw、Meta Muse、Claude Duet、OpenAI Dots 和 xAI 的 Grok Bot，以及 LangChain 內部的 GTM Agent、LangSmith Engine。Harrison Chase 在 X 上說「persistent agents 是每個 agent 正在變成的樣子」。",
+      "tags": [
+        "paradigm-shift",
+        "persistent-agents",
+        "agent governance",
+        "memory",
+        "multi-agent"
+      ],
+      "url": "https://x.com/hwchase17/status/2130361119625879797",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/building-persistent-agents",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "OpenAI Performance Factory：Codex agents 三個多月追了 1,700 多次效能調查、找出 600 多個 root cause",
+      "summary": "OpenAI 把效能團隊的手法寫成可重用的 skill「perf-forensics」，再讓效能 alert 自動開啟雲端 Codex session。Performance Factory 的架構是四塊：task service、dispatch loop、雲端 Codex 執行、event subscriptions。工程師用設定檔加 Markdown 定義 task 狀態、允許的狀態轉換，以及哪些步驟需要人介入。agent 用 scoped service identity 控權限，也讓 agent 的動作和人的動作分得開；等 code review、CI 或部署時會暫停，事件到了再自動接續。部署後由另一個 agent 驗證效能是否回到 baseline，沒有就退回調查，不算解決。",
+      "tags": [
+        "multi-agent",
+        "agent workflow",
+        "scoped identity",
+        "skills",
+        "Codex"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/openai-performance-factory/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/openai-performance-factory/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "OpenRouter〈State of AI 2026〉：agent 送出的 token 占 79%，平均一個 agentic request 帶 86,200 tokens，是人的 24 倍",
+      "summary": "OpenRouter 說 agentic API key 送出的 token 比例從 2025 年 12 月的 19% 升到 2026 年 11 月的 79%；10 月平均 agentic request 約 86,200 tokens，人類 key 約 3,500，差約 24 倍，因為 agent 會反覆重讀自己的工作。在他們平台上，平均 uncached input token 比 cached 貴將近 8 倍，output token 貴約 28 倍，所以整個產業都在拚把重讀的 context 留在 cache。open-weight model 在 11 月 23 日那週處理了 78% 的 token，但 closed-weight model 仍拿走將近四分之三的花費（HN 91 分）。",
+      "tags": [
+        "context engineering",
+        "prompt-cache",
+        "agentic workloads",
+        "open-weight"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50810899",
+      "source": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/state-of-ai/2026",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Google：在 Gemini Enterprise 裡讓 machine-to-machine 呼叫的 agent 各自隔離，不再靠 All users 或靜態 Service Account key",
+      "summary": "agent 從聊天視窗移到背景（被 ticketing、CI/CD、Cloud Run 或其他 orchestrator agent 呼叫）後，請求就不再帶著人的身分，問題變成怎麼控制每個 workload 的 blast radius。文章指出 Gemini Enterprise UI 不能替 machine identity 設 per-agent 權限，團隊常退而開放給 All users、給大範圍 project role，或匯出靜態 SA key。Google 的做法是把敏感 agent 設成 Restricted，每個程式化請求都要過兩層獨立的 Cloud IAM 檢查，再搭配 keyless identity，給個別服務或外部 workload 最小權限；文中列了三種 production M2M 驗證模式，附 companion repo。",
+      "tags": [
+        "permission-boundaries",
+        "M2M auth",
+        "per-agent IAM",
+        "least privilege"
+      ],
+      "url": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
+      "source": "Google Developers Blog",
+      "sourceUrl": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "InfoQ〈Dependable Decisions from Probabilistic Components〉：每筆重要決策都要留一份 sealed decision manifest",
+      "summary": "作者主張可靠性不是把 model 變成確定性，而是把它關在決策邊界明確、可測試的受控 workflow 裡。「相同輸入」只有在整個決策 context 都有版本時才有意義：case snapshot、適用日期、model、prompt、rules、retrieval corpus、驗證政策。repeatability、correctness、confidence 是三件不同的事；每筆重要交易都該產生 sealed decision manifest，就算重跑 model 結果不同，也能重建和稽核當時的決定。文章以 Form I-9 為例，並引用 EU AI Act 第 15 條對「一致性」的要求。",
+      "tags": [
+        "agent reliability",
+        "auditability",
+        "decision manifest",
+        "EU AI Act"
+      ],
+      "url": "https://www.infoq.com/articles/dependable-ai-sealed-decision-manifests/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/articles/dependable-ai-sealed-decision-manifests/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "數學家 Levent Alpöge 宣稱和一位匿名同事「大量使用 Claude」得到 abc、Vojta、effective Mordell 等猜想的證明（X 2.4 萬讚、HN 650 分）",
+      "summary": "Alpöge 在 X 上說，在 GRH 之後幾天，他和一位暫不具名的同事「heavily heavily using Claude」得到一串結果，包括 abc（number fields 上）、effective Roth、effective Mordell、Vojta、effective Zilber-Pink，還有 ERH 的新證明等。他說關鍵是「找到正確的定義」，並表示論文很快會公開，目前只放出 statements 壓縮檔；這些都還是宣稱，尚未經過同儕審查。HN 上有 624 則留言在討論；swyx 開玩笑說「Anthropic 正在 DDoS 數學」。",
+      "tags": [
+        "paradigm-shift",
+        "AI for math",
+        "Claude",
+        "research agents"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50802204",
+      "source": "X",
+      "sourceUrl": "https://x.com/__alpoge__/status/2130080183470411888",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "HashiCorp 公告 CI 系統遭入侵（HCSEC-2026-64）：暫停新 release，建議先別自動升級 Terraform 和 providers（HN 688 分）",
+      "summary": "HashiCorp 12 月 5 日發現 CI 系統有疑似惡意活動，正在調查 build、signing、發佈流程用的 credentials 是否被取得，並輪換受影響的 credentials。目前沒有證據顯示已發佈的社群版或企業版被竄改，但已限制新 release。建議：檢查 log 是否有公告中的 IOC、用 dependency lock file 釘住 Terraform providers、只從官方管道取得 providers，調查期間暫停自動升級 HashiCorp 軟體。",
+      "tags": [
+        "supply chain security",
+        "CI/CD",
+        "Terraform",
+        "credentials"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50807594",
+      "source": "HashiCorp Discuss",
+      "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Pragmatic Engineer〈What's a \"software factory\" anyway?〉：Gergely 選它當年度詞彙，但也收錄「應該把這個詞退休」的反方意見",
+      "summary": "Gergely Orosz 回顧 software factory 從 1970 年代到今年的演變：年初是 Ralph loops 和 loop engineering，年中起 OpenAI、Ramp、Stripe、Uber 等都分享了自己的版本，Factory、Warp 等廠商也開始賣可設定的 software factory。文中 Grok Bot 最多產的貢獻者 Lauren Tan 說她的團隊做到每月 10,000 個 PR 靠的是工程紀律、static analysis、verification 和 formal methods，並主張這個詞該退休；文章也建議用「dark loops」來自動化修 bug 這類工作。Gergely 另在 X 上說，software factory 廠商那麼重視 FDE，可能是因為他們其實在幫客戶補 CI/CD、o11y、feature flag 這些基本功（1,052 讚）。",
+      "tags": [
+        "software factory",
+        "dark loops",
+        "engineering rigor",
+        "agentic SDLC"
+      ],
+      "url": "https://x.com/GergelyOrosz/status/2130094538043641942",
+      "source": "The Pragmatic Engineer",
+      "sourceUrl": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Donald Knuth 年度聖誕講座〈Claude and The Art of Computer Programming〉聽講心得（HN 375 分、269 則留言）",
+      "summary": "LessWrong 上這篇（轉自 Oblomovka）記述 Knuth 今年的聖誕講座：從 2022 年寫信數落 Wolfram 拿 GPT 生成的 MMIX 程式給他 debug，到展示各家 chatbot 的幻覺。作者寫到 Knuth 秀出書籍 bug report 從今年 5 月左右開始暴增（一封信 17 個、91 個，後來兩百多個），他因此暫停了 $2.56 的找錯獎金；LLM 甚至開始回答章末的研究問題。注意：這篇後段刻意寫得像散文（作者自稱聽到一半睡著），細節請以 Stanford 之後公開的錄影為準。",
+      "tags": [
+        "AI and programming culture",
+        "Knuth",
+        "Claude",
+        "errata"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50809071",
+      "source": "LessWrong",
+      "sourceUrl": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "CVE-2026-143532：Linux 從 4.11 起，沒有權限的使用者也能搶走別人的 TCP port（HN 742 分）",
+      "summary": "oss-security 公告指出，2017 年 v4.11 一個略過衝突檢查的效能最佳化，讓沒有特權的使用者、process 或 sandboxed app 可以劫持其他 process 正在用的 port，拿到它全部的流量；任何設定都受影響，條件是 TCP 且 listen 在 0.0.0.0。CVSS 7.8，修補已進到 v7.4-rc4 和所有受支援的 stable 版本，公告附可重現的 PoC。在同一台機器上跑多個 agent sandbox 或 dev server 的人值得儘快更新 kernel。",
+      "tags": [
+        "sandbox",
+        "Linux kernel",
+        "security",
+        "multi-tenant"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50800677",
+      "source": "oss-security（Openwall）",
+      "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261209-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-09",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "〈Local LLM Development is here?〉：Qwen4 35B A3B 對 Copilot 的 GPT Terra 6.1，結論是「GPT 做 plan、本機 model 做實作」（HN 104 分、146 則留言）",
+      "summary": "作者用同一個前後端任務比較：planning 時間 Qwen4 4 分 30 秒、GPT Terra 6.1 5 分鐘；實作時 Qwen4 花 89 分鐘、要修正 10 次，GPT 58 分鐘、修正 4 次。差距在於 Qwen4 比較不會「補上需求裡沒寫清楚的部分」，plan 漏了安全檢查，Copilot Review 因此抓到 2 個安全問題（作者也提醒 Copilot Review 底層是 GPT，可能有偏差）。他的結論是用 GPT 做 planning、Qwen4 做 implementation，可省下大量 token 花費。",
+      "tags": [
+        "local LLM",
+        "coding agent",
+        "planner-executor",
+        "Copilot"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50806994",
+      "source": "blog.klabbet.com",
+      "sourceUrl": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-08T04:25:00+08:00",
-  "updatedAt": "2026-12-08T04:25:00+08:00"
+  "lastUpdated": "2026-12-09T03:40:00+08:00",
+  "updatedAt": "2026-12-09T03:40:00+08:00"
 }
