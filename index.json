@@ -141750,8 +141750,267 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261210-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude Code v2.1.340：accept edits 模式每次 `mv` 都要問、auto mode 擋下被 safety check 標記的 MCP 瀏覽器操作；Codex 0.175 讓 plugin 自帶 hooks",
+      "summary": "Claude Code v2.1.340 把 accept edits 模式改成每個 `mv` 都先詢問，headless、背景和排程執行需要加 `Bash(mv *)` 之類的 allow rule；auto mode 遇到 safety check 標記的 MCP 瀏覽器／模擬器操作（例如 Playwright 點擊），就算有 rule 允許也會擋下。管理端新增 `lockedEffortLevel`，可以鎖住整個組織的 effort level；Gateway 新增 `managed.require_loaded_settings`，沒載入組織設定的 Claude Code 會被拒絕，audit events 也多了登入紀錄、IP 和 user agent。同一天的 Codex 0.175：Agent Plugins 可以在 `plugin.json` 宣告 hooks（走原本的 hook approval flow），`codex exec --cloud` 可以從 script 跑 Cloud 任務並輸出 JSON，`--approve-for-me` 不會再延續到 `/new`、`/resume` 開的新對話。",
+      "tags": [
+        "permission-boundaries",
+        "auto-mode",
+        "hooks",
+        "managed-settings",
+        "Claude Code",
+        "Codex"
+      ],
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "PayPal 的企業 MCP gateway：接了近 200 個 MCP server、3,318 個 tool，跑過 360 萬次呼叫；model 只看得到 `tool_search` 和 `execute_tool` 兩個 meta-tool",
+      "summary": "所有 client（員工、內部 agent、核准的外部 client）都只連 gateway，由 gateway 確認 request 身分並一路帶到下游；員工走 SSO，agent 用範圍更窄的 access policy。授權在 server 和單一 tool 兩個層級都檢查，而且 discovery 時查一次、執行前再查一次，不只靠一開始的登入。為了不把幾千個 tool schema 塞進 context，model 只拿到兩個 meta-tool：`tool_search` 用語意搜尋找出「這個呼叫者能用的 tool」，`execute_tool` 執行前會重新檢查授權。Server 上架時會檢查來源、依賴，以及 tool 描述裡有沒有誤導或隱藏內容，敏感的 server 還要人工審核。團隊的結論是：「轉發 request 是最簡單的部分，identity、authorization 和 onboarding 花掉大部分時間。」",
+      "tags": [
+        "MCP gateway",
+        "tool-integrations",
+        "permission-boundaries",
+        "context-compression",
+        "tool search"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "LangSmith Managed Agents 上線：把 persistent agent 需要的 schedules、memory、sandbox、per-user auth 和 governance 打包成託管服務",
+      "summary": "前一天才發〈Building Persistent Agents〉白皮書，LangChain 隔天就推出產品：Managed Agents 把 Deep Agents harness 和 LangSmith Agent Server 綁在一起，內建 durable execution、排程和 trigger、閒置自動縮容、crash recovery，還能在執行中途調整方向。Memory 分成「使用者」和「agent」兩種範圍，另有 dreaming 機制從過去的工作學習；governance 包含 model／tool gateway、egress controls、kill switch、audit log 和 agent registry。可以在 Studio 用自然語言做原型，再匯出成 Python／TypeScript；部署在 LangSmith Cloud、BYOC 或 self-hosted，接 Slack、Gmail 等管道。新用戶到 12/31 可以免費用 LangSmith Plus。",
+      "tags": [
+        "persistent-agents",
+        "memory",
+        "agent governance",
+        "self-hosted",
+        "multi-agent"
+      ],
+      "url": "https://x.com/hwchase17/status/2130724278219977095",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/langsmith-managed-agents",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Uber 怎麼證明一個 agent skill 真的有用：同一組 prompt 有無 skill 各跑一次，讓 judge 盲選；資料倉儲 skill 勝率 87%",
+      "summary": "Uber 在隔離環境裡把同樣的 prompt 分別在「有 skill」和「沒 skill」的情況下跑，再由 judge 在不知道哪份有用 skill 的情況下挑比較好的答案，也會拿掉 instruction 的部分內容測試 skill 是否仍有幫助。查資料倉儲的 skill 贏了 87% 的比較；沒有 skill 的 run 多了 13% 的 tool call、tool error 是 6 倍、時間多 31%。全公司共享 5,000 多個 skill，約 100 個在 always-on tier；內部 CLI「aifx」把公司、團隊、repo、工作目錄、使用者和本機六層設定合併，再寫成 Claude Code、Codex、OpenCode 各自的設定格式，後面的層級只能加 plugin、不能移除前面加的。Skill 發布後用 OpenTelemetry 追蹤版本，以及是 agent 自己選的還是使用者指定的。",
+      "tags": [
+        "agent skills",
+        "evals",
+        "Claude Code",
+        "Codex",
+        "config layering"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/uber-agent-skills/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/uber-agent-skills/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Hugging Face 發布 recall-eval：專測「coding agent 的 memory 工具找不找得到答案」，真實 transcript 裡 BM25 前 30 名有 19–33% 漏掉答案",
+      "summary": "HF 認為 LongMemEval 是聊天紀錄，不適合 coding agent（session 大多是 tool call 和 tool result），所以自己做了 recall-eval：676 題、6 組資料、英中葡三種語言，來源包括 Claude Code、Codex、pi、Cursor、OpenCode 的真實 session，附 message 層級的標準答案和零依賴的 scorer。結果：在一般聊天資料上 BM25 加 reranker 幾乎都找得到，但在 coding-agent transcript 上 BM25 前 30 名就有 19% 到 33% 的題目漏掉答案，reranker 也救不回來。HF 自家的 funes（本機 Lance 索引）靠 hybrid search、把前後 prompt 一起帶出來的「exchange framing」和本機 reranker 提高分數，但 HF 也說 funes 是在這份資料上調的，算主場優勢。",
+      "tags": [
+        "agent memory",
+        "benchmark",
+        "coding-agent",
+        "retrieval",
+        "context"
+      ],
+      "url": "https://huggingface.co/blog/recall-eval",
+      "source": "Hugging Face Blog",
+      "sourceUrl": "https://huggingface.co/blog/recall-eval",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "VS Code 1.150：Agents window 一個 session 可以跨多個資料夾和 repo、VS Code 重啟後 agent session 自動接續、remote agent host 可用自己的 API key",
+      "summary": "Multi-root workspace（實驗功能）讓一個 Agents window session 同時處理多個本機資料夾和 Git repo，可以每個 repo 各開一個 worktree，但 AGENTS.md 等 instructions 只從預設資料夾載入。更新造成 VS Code 重啟時，還在跑的本機 Copilot harness session 會自動繼續；正在等你確認 tool 或回答問題的 session 不會自己繼續。BYOK model 可以分享給 SSH、dev tunnel、WSL 上的 remote agent host，key 只放在記憶體裡；另有 sandbox profiles，可以在不同 remote host 重複使用 sandbox 設定。也可以把 debug session 直接附給 agent 看。",
+      "tags": [
+        "coding-agent",
+        "sandbox",
+        "multi-repo",
+        "BYOK",
+        "VS Code"
+      ],
+      "url": "https://code.visualstudio.com/updates/v1_150",
+      "source": "VS Code Release Notes",
+      "sourceUrl": "https://code.visualstudio.com/updates/v1_150",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Cloudflare CLI（cf）1.0 GA：2,900 多個指令從 API schema 自動產生，JSON 一律走 stdout、所有 API 指令都能 `--dry-run`，明講是給你和你的 agent 用的",
+      "summary": "cf 成為所有 Cloudflare 專案建議的預設 CLI。每個 API 指令都把結構化 JSON 輸出到 stdout，提示、進度和分頁資訊走 stderr，所以互動、shell pipeline 和 coding agent 用起來都一樣；每個 API 指令都支援 `--dry-run` 先預覽 request。設定檔從 wrangler.toml 改成有型別檢查的 `cloudflare.config.ts`，agent 透過 language server 就能在部署前抓到打錯的欄位；`cf migrate` 一個指令就能從 Wrangler 轉過來。",
+      "tags": [
+        "agent-friendly CLI",
+        "tool-integrations",
+        "dry-run",
+        "Cloudflare"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50814250",
+      "source": "Cloudflare Changelog",
+      "sourceUrl": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Anthropic 更新 Usage Policy：禁止用 Claude 開發破解主流密碼學的新方法；密碼學家 Paul Grubbs 撰文批評「NSA 不用開一槍就能贏下一場 Crypto War」",
+      "summary": "新的 safeguards 已經在 Opus 5.5、Fable 5.2、Mythos 5.2 上線，Anthropic 估計會影響不到 0.006% 的 Opus session，而且連 Cyber Verification Program 的客戶也適用。範圍包括攻擊現行標準演算法和 post-quantum 替代方案、安全通訊協定設計；幫 app 加密、修過時的 cipher suite 或弱 random seed 不受影響，但官方也承認可能誤擋新密碼學設計和數論等相關數學研究，可以在 Claude Code 用 /feedback 回報誤判。Michigan 的 Paul Grubbs 認為，這類限制會讓獨立和學術的公開密碼學研究窒息，HN 兩篇合計近 700 分；BBC 也報導了這件事。",
+      "tags": [
+        "AI policy",
+        "cryptanalysis",
+        "usage policy",
+        "Claude"
+      ],
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "source": "Claude Changelog",
+      "sourceUrl": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "HashiCorp 入侵事件後續：HCP Terraform（原 Terraform Cloud）發現未授權存取，整個服務暫停",
+      "summary": "HashiCorp 在 12/10 00:13（台北時間）更新 HCSEC-2026-64：HCP Terraform 環境裡發現未授權存取，為了圍堵已經暫停 HCP Terraform 服務。Vault、Terraform 等自架和 on-prem 產品不在影響範圍；releases.hashicorp.com 上的各產品 release，以及 HashiCorp 自己維護的 Terraform providers（包含 AWS、Azure、GCP）都已確認是真的。前一天的更新說 Signore1 簽章金鑰沒有被外洩的證據；第三方和社群 providers 不經過 HashiCorp 的 CI，所以不在調查範圍。官方建議不變：用 lock file 鎖住依賴，先別自動升級。",
+      "tags": [
+        "supply-chain security",
+        "CI/CD",
+        "Terraform",
+        "incident"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50825254",
+      "source": "HashiCorp Discuss",
+      "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Vercel〈State of Production AI 2026〉：open-weight 拿下 62% token、agent 約占九成花費；Next.js 16.5 同步開始支援用 Go 寫 route，理由是 coding agent 讓多語言不再是負擔",
+      "summary": "根據 AI Gateway 數據：open-weight model 的 token 占比 11 個月從 7% 衝到 62%，Z.ai 和 Moonshot 的花費占比從不到 2% 變成 25%；Anthropic 每個月花費都是第一，但份額從 69% 掉到 40%，不過也是新團隊最常選的第一個 model（39%）；Vercel 估計 11 月約九成花費來自 agent。swyx 的解讀是「open model 拿走約 75% token、frontier 拿走約 75% 營收」。同時 Next.js 16.5 推出實驗性的 `route.go`／`proxy.go`，並開始用 Go 重寫 `next start` server；Vercel 說由 coding agent 觸發的部署從年初的 3% 成長到 11 月的 60%。",
+      "tags": [
+        "open-weight",
+        "agentic token share",
+        "Next.js",
+        "Go",
+        "coding-agent"
+      ],
+      "url": "https://nextjs.org/blog/native-languages-in-nextjs",
+      "source": "Vercel Blog",
+      "sourceUrl": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "John Carmack 長文回應「為什麼傳奇開發者都愛 AI」：新工具總會讓某些技能貶值，「這就是進步的代價，而且整體來說很划算」（X 6.4K 讚、HN 1,097 則留言）",
+      "summary": "有人問 Carmack 為什麼喜歡 AI、覺得 Gen-AI 不該出現在創作裡，他回了一篇長文：他認為反 AI 運動多半不是直接來自經濟威脅，而是團體認同放大了原本的 motivated reasoning。他舉 Socrates 批評文字、畫家批評攝影、組合語言工程師批評高階語言為例，說新工具總會讓某些技能貶值；把某些工具當成「不乾淨」而不讓它們實際競爭，是在自我設限，「真心在找最好工具的團隊，都在 AI 裡找到價值」。他也用攝影普及的例子回應「slop 會淹沒好作品」的擔心。HN 437 分、1,097 則留言，是這兩天留言最多的討論。",
+      "tags": [
+        "AI discourse",
+        "developer culture",
+        "tooling"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50812260",
+      "source": "X",
+      "sourceUrl": "https://x.com/ID_AA_Carmack/status/2130364067005251907",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Google 開源 Anneal：Rust 的形式驗證工具，目標是讓 unsafe Rust 也能「compile 過就能跑」（HN 681 分）",
+      "summary": "Anneal 需要三樣東西：程式、你寫的規格、證明程式符合規格的 proof；跑 `cargo anneal verify` 之後，會產出一份人看得懂的收據，列出哪些已證明、哪些是假設、哪些不成立。它想把 Rust 的 compile-time 保證延伸到 unsafe code，以及記憶體安全以外、開發者自訂的 contract；FFI、inline asm 這些 Rust Abstract Machine 以外的部分還是要手動 axiomatize。設計原則是讓 TCB 小而好審計，把「找 proof」和「檢查 proof」分開。官方說目前是 alpha，「還不是可靠的正確性 oracle，但是很好用的 bug oracle」。",
+      "tags": [
+        "formal verification",
+        "Rust",
+        "Lean 4",
+        "unsafe"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50818064",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/google/anneal",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-09T04:00:43+08:00",
-  "updatedAt": "2026-12-09T04:00:43+08:00"
+  "lastUpdated": "2026-12-10T03:08:53+08:00",
+  "updatedAt": "2026-12-10T03:08:53+08:00"
 }
