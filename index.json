@@ -142265,8 +142265,173 @@
       "price": null,
       "vram": "quantize-ok（Qwen4-35B-A3B 在 16GB 需量化＋experts offload）",
       "license": "Blog（Qwen4 權重 Apache-2.0）"
+    },
+    {
+      "id": "20261210-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "playbook",
+      "title": "Jason Lemkin〈How Agents Churn Differently Than Humans〉：agents 在任何人比價前就選好供應商、不告而別、而且很少回頭",
+      "summary": "SaaStr 由 3 個人 + 20 多個 agents 營運，Lemkin 整理一年來 agents 替他們選、換、留供應商的觀察：一、agent 跳過 shortlist 和 bake-off，直接拿品類龍頭、60 秒接好，人類還沒約 demo 競爭就結束了；二、agent 不吃應酬、QBR 和「下季就有這功能」，只看呼叫成功率、速度和成本；三、某供應商掛了 48 小時，主 agent 自己繞過去，從此沒回去——合約還在、logo 還在客戶名單上，用量已歸零，seat-based health score 完全看不到；四、agent 一旦滿意就很少換（他們的 AI VP of Finance 評估 Brex→Ramp 後建議不換）；五、agent 只會因五件事流失：產品壞、價格暴漲、rate limit／quota 卡住、MCP/API 太弱、資安出事；六、簡單工具 agent 會自己重做（用了 10 年的 Zapier，最後一個 Zap 被 agent 15 分鐘重建）。框架：先不加提示問三、四個通用 agent「這件事你會怎麼做」——它們沒點名你，就先修這個再花錢買流量；替客戶設計 agent 系統時，供應商選擇與退出也該是明確的 policy。",
+      "tags": [
+        "agent-churn",
+        "agent-default-vendor",
+        "agent-buyers",
+        "api-first"
+      ],
+      "url": "https://www.saastr.com/how-agents-churn-differently-than-humans-they-pick-before-anyone-shops-leave-without-telling-you-and-rarely-come-back/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/how-agents-churn-differently-than-humans-they-pick-before-anyone-shops-leave-without-telling-you-and-rarely-come-back/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "operational",
+      "title": "Metaview CTO Nick Mayhew：全公司 AI adoption 從不到 20% 到 88%——用 Claude Code 把試算表搬進可用白話查詢的 MCP 資料庫，連財務長都在發 PR",
+      "summary": "Claire Vo 的 How I AI 這集，Metaview CTO 現場示範：原本全公司靠一張只有一個人看得懂的 master 試算表，後來 ops 和 head of finance 用 Claude Code 把資料搬進分析資料庫並包成 MCP，任何人都能用白話問即時公司數據；一個 live query 顯示每週 AI adoption 88%，還能按部門、按工具（Claude Chat／Claude Code／Cowork）拆。內部 Slack coding agent Rook 累積 3,500+ sessions、1,600 個 merged PR。他的幾個重點：追蹤「每個工具的實際使用」比數 license 更有資訊；leader 必須親手 build agent 才會懂；2027 的主題是 agent cost optimization。框架：導入 AI 先把公司資料變成 agent 可查詢的介面，adoption 才量得到、也才會擴散——很適合當 AI 顧問案的第一步。",
+      "tags": [
+        "ai-adoption-metrics",
+        "mcp",
+        "internal-agents",
+        "agent-cost"
+      ],
+      "url": "https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company",
+      "source": "How I AI（Lenny's Newsletter 網路）",
+      "sourceUrl": "https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "playbook",
+      "title": "a16z〈Whose Revenue Is It?〉：AI 公司的營收該認 gross 還是 net？同樣的客戶與現金流，報出來可以差 2～10 倍",
+      "summary": "a16z Portfolio Finance 的 Ivan Makarov 指出：AI-native 公司賣 tokens、credits、inference，收到的錢有一大塊直接付給模型供應商，於是「營收是誰的」從 SaaS 時代的會計小事變成生死問題——可能是 $10M 和 $100M 的差別，也是能不能募資的差別。判準沿用 ASC 606 的 principal vs. agent：你在產品交給客戶之前是否擁有控制權；就像房仲的營收是佣金，不是整間房子的價格。他整理出四個問題：誰的營收、認多少、何時認、怎麼報給投資人，並強調 GAAP 若認 net，ARR／CARR 也要 net。框架：簽下一份大合約、或對外報 top line 之前，先把口徑寫成有依據的文件（文章自註非會計建議，需與審計確認）——和前天〈ARR stands for Fraud〉是同一題的正面版本。",
+      "tags": [
+        "gross-vs-net-revenue",
+        "revenue-recognition",
+        "ai-pricing",
+        "metrics-honesty"
+      ],
+      "url": "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits",
+      "source": "a16z News",
+      "sourceUrl": "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "quotable",
+      "title": "Paul Graham：避開新技術通常是錯的，但不讓 AI 替你寫作不是——這個情況不一樣（4.2K likes）",
+      "summary": "\"It's usually a mistake to avoid using new technology. But it's not a mistake to avoid letting AI do your writing for you. That case is different.\" — Paul Graham。給在寫《還沒被取代》或經營 Threads 的人一句定心丸：工具可以全面擁抱，但「自己的聲音」值得自己寫。",
+      "tags": [
+        "ai-writing",
+        "craft",
+        "creator"
+      ],
+      "url": "https://x.com/paulg/status/2130665348483665927",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2130665348483665927",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "mental-model",
+      "title": "Adam Mastroianni〈Life has seven secrets but I can only remember one at a time〉：人生的祕密是 10% 格言 + 90%「but for real」（HN 350 分）",
+      "summary": "作者一生目睹多次車禍、每次都發誓要珍惜生命，然後每次都忘記。他的結論：人生的 Secrets 並不深奧，就是大家早就知道的事，只是後面要加上「but for real」——過了 35 歲，要學的課很少，要「相信」的課很多。忘記再重學也許是心智的淘金：同一課反覆出現，才證明它是真的，而且只有在不同情境裡看過它，才懂它的深度與廣度；他也引用 Erik Hoel 的看法，故事和夢是心智對抗 overfitting 的方法。框架：與其追新的洞見，不如設計能反覆「重新相信」老道理的機制（重讀、寫作、說故事）。",
+      "tags": [
+        "relearn-the-obvious",
+        "mental-models",
+        "overfitting",
+        "storytelling"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50810573",
+      "source": "Experimental History（HN 350 分）",
+      "sourceUrl": "https://www.experimental-history.com/p/life-has-seven-secrets-but-i-can",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "operational",
+      "title": "Ask HN〈I'm burned out〉：能做出來的東西變多了，讓人看見卻比以前更難（HN 1,092 分、585 則留言）",
+      "summary": "發文者說自己對 AI、agentic coding 同樣興奮，卻是職涯中最 burnout 的時候：變化太快、想法太多、注意力被打散；他把點子變成產品比以前容易得多，但在人人都被內容淹沒的時代，取得 attention 和 distribution 比以前更難，於是開始懷疑「做出好東西卻沒人在乎」的意義，並詢問大家怎麼應對。框架：當 creation 成本趨近零，瓶頸移到 distribution 與自我節奏——這是 builder 與 creator 都在面對的共同問題，也呼應 levelsio 的〈Everyone creates but nobody consumes〉。",
+      "tags": [
+        "burnout",
+        "distribution",
+        "attention-scarcity",
+        "builder-life"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50808749",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50808749",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "quotable",
+      "title": "Naval：人生一直在考你，而且你沒辦法臨時抱佛腳（13K likes）",
+      "summary": "\"Life tests you constantly, and you can’t cram for the exam.\" — Naval Ravikant。這兩天 founder 圈按讚數最高的一句，可延伸成「平常的習慣才是真正的準備」。",
+      "tags": [
+        "naval",
+        "character",
+        "preparation"
+      ],
+      "url": "https://x.com/naval/status/2130563561239826925",
+      "source": "X @naval",
+      "sourceUrl": "https://x.com/naval/status/2130563561239826925",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "quotable",
+      "title": "Paul Graham：別人來問建議時，答案越明顯，越可能是他不想聽的（5.2K likes）",
+      "summary": "\"When people ask for advice, the more obvious the answer is, the more likely it's something they don't want to hear.\" — Paul Graham。和 Mastroianni「90% but for real」剛好呼應：大多數好建議都很老套，難的是真的去做。",
+      "tags": [
+        "advice",
+        "obvious-truths",
+        "paul-graham"
+      ],
+      "url": "https://x.com/paulg/status/2130613772804829570",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2130613772804829570",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-09T19:28:27Z",
-  "updatedAt": "2026-12-09T19:28:27Z"
+  "lastUpdated": "2026-12-10T03:42:42+08:00",
+  "updatedAt": "2026-12-10T03:42:42+08:00"
 }
