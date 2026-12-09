@@ -142430,8 +142430,331 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261210-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "DominikScholz/walzer",
+      "summary": "自稱「the three.js of audio」：一首歌就是幾行 JavaScript，在瀏覽器 live editor 邊寫邊聽，再用約 350 KB（gzip）的 Rust/WASM engine 在 app 內即時 render，用 sampled instruments、filter、reverb、sidechain 取代 General MIDI。設計上 AI-first：錯誤會回報行號、歌曲可編譯成 JSON score 給 agent 檢查，`npm run render` 直接 CLI 出 WAV。作者註明仍在早期、語法可能大改。",
+      "tags": [
+        "music-generation",
+        "audio",
+        "wasm",
+        "rust",
+        "ai-coding"
+      ],
+      "url": "https://github.com/DominikScholz/walzer",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/DominikScholz/walzer",
+      "stars": 628,
+      "createdDate": "2026-12-07",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "erkamyaman/sleepytoken",
+      "summary": "把 Claude／Codex／Gemini 等訂閱方案在重置前沒用完的額度拿來夜間自動開工：讀你的 agent sessions、筆記、TODO 與 issues，排出你反覆提到的點子，自己「grill」成 SPEC.md，再讓多個 coding agent 平行實作，額度用完就由下一個 agent 從 NOTES.md 接手，早上給一份報告。用的是你既有的 CLI 登入，README 提醒要關掉 paid overage 才不會多花錢。",
+      "tags": [
+        "coding-agent",
+        "autonomous agent",
+        "claude-code",
+        "codex",
+        "multi-agent"
+      ],
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/erkamyaman/sleepytoken",
+      "stars": 481,
+      "createdDate": "2026-12-08",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "boracomet/go-anything",
+      "summary": "讓 coding agent 把 TypeScript／Python／Rust／PHP 等 app 逐步改寫成 Go，每一步都對照原程式行為，直到 `go-anything gate` 通過才算完成；`go-anything setup` 會裝進 Claude Code、Codex、Cursor、Gemini CLI、OpenCode。是 erkamyaman「rust-anything」的 Go 版移植，新增 Laravel → Laravel Go 逐 route 遷移。README 說明仍在建置中，可用指令以 docs/STATUS.md 為準。",
+      "tags": [
+        "coding-agent",
+        "code migration",
+        "cli tool",
+        "go"
+      ],
+      "url": "https://github.com/boracomet/go-anything",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/boracomet/go-anything",
+      "stars": 352,
+      "createdDate": "2026-12-02",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "QwenAudio/Qwen-Audio-Jev",
+      "summary": "給一段錄音＋自然語言問題＋候選答案，用專門的 decision head 一次 forward pass 輸出各選項機率（Choice）、是非機率（Noul）或評分（Score），不用 autoregressive 生成再解析文字。提供 Hugging Face Space、可在 CPU 跑的 Tiny 版（含 160 ms 粒度的 speech activity），並可透過 FunASR 用自己標註的錄音 fine-tune。適合拿來做音訊自動分類／品質判斷。",
+      "tags": [
+        "audio",
+        "audio classification",
+        "speech",
+        "local inference"
+      ],
+      "url": "https://github.com/QwenAudio/Qwen-Audio-Jev",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/QwenAudio/Qwen-Audio-Jev",
+      "stars": 314,
+      "createdDate": "2026-11-29",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "hi-harness/hi-harness",
+      "summary": "把你已在用的 harness（Codex、Pi、OpenClaw）變成「主動型」個人助理：獨立的 Decision Model 評估進來的事件，決定要開工、等待還是記錄；每個 Goal 有自己的對話、任務與進度，可被訊息、外部事件或排程喚回。channel plugins 支援 Feishu、DingTalk、桌面通知，Gmail 等 app 透過 Composio 接。",
+      "tags": [
+        "agent harness",
+        "proactive agent",
+        "openclaw",
+        "codex"
+      ],
+      "url": "https://github.com/hi-harness/hi-harness",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/hi-harness/hi-harness",
+      "stars": 241,
+      "createdDate": "2026-11-30",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261210-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "minpeter/agent-iphone",
+      "summary": "從 Linux／macOS／Windows 透過 USB 或免 root 的 Wi-Fi CoreDevice 控制實體 iOS 27+ iPhone／iPad 的 CLI ＋ MCP server：不需 Mac、Xcode、開發者帳號、WebDriverAgent 或越獄。`--som` 用本地 OCR＋Accessibility 把 UI 元件標成編號目標，讓便宜模型也能操作；預設唯讀，遇 Face ID／2FA 會交還給人。repo 目前沒有標示 license。",
+      "tags": [
+        "mcp",
+        "computer use",
+        "ios",
+        "cli tool"
+      ],
+      "url": "https://github.com/minpeter/agent-iphone",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/minpeter/agent-iphone",
+      "stars": 203,
+      "createdDate": "2026-12-04"
+    },
+    {
+      "id": "20261210-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "bmz404/ReelCue",
+      "summary": "給 AI assistant 用的影片配樂 skill：丟一支你喜歡其配樂的參考影片＋自己的影片，引導 agent 依參考風格作新 score、把音效對齊關鍵動作、混音時保留對白；配樂起伏與結束點跟著你的剪輯走，預設不動畫面、長度與 frame rate。目前為 v1.0.0-beta.1。",
+      "tags": [
+        "agent skill",
+        "music ai",
+        "sound design",
+        "video"
+      ],
+      "url": "https://github.com/bmz404/ReelCue",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/bmz404/ReelCue",
+      "stars": 195,
+      "createdDate": "2026-12-03",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "std-microblock/SponsorSkipperNet",
+      "summary": "純音訊的 temporal segment localization 模型＋Chromium 擴充：以 SenseVoice Encoder 為底、用數千小時中英社群標註資料訓練，從音訊直接找出 intro／outro／sponsor／selfpromo／interaction 五類片段並標在進度條上。全部本地推論、不依賴外部 API 或群眾標註的查詢資料庫，新影片也能用，另有離線 CLI。",
+      "tags": [
+        "audio",
+        "on-device",
+        "speech",
+        "browser extension"
+      ],
+      "url": "https://github.com/std-microblock/SponsorSkipperNet",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/std-microblock/SponsorSkipperNet",
+      "stars": 170,
+      "createdDate": "2026-12-06",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "vovanphuc/HarmoChrono",
+      "summary": "48 kHz 即時串流 voice isolator，純 Opset-17 ONNX、不需 PyTorch，可跑 WebGPU／WASM。主打處理 RNNoise、DeepFilterNet 不擅長的「旁邊有人在講話」（babble）、殘響與街噪，作者自報 CPU 上每 10 ms frame p50 8.81 ms（Pro）／5.68 ms（Base）。定位是給 Pipecat、LiveKit、WebRTC 類 voice agent 的本地前處理。license 欄位為 NOASSERTION。",
+      "tags": [
+        "audio",
+        "dsp",
+        "speech enhancement",
+        "on-device",
+        "onnx"
+      ],
+      "url": "https://github.com/vovanphuc/HarmoChrono",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/vovanphuc/HarmoChrono",
+      "stars": 148,
+      "createdDate": "2026-12-07"
+    },
+    {
+      "id": "20261210-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "georgi/dsp-for-vibecoders",
+      "summary": "《DSP for Vibecoders》：44 頁 PDF＋LaTeX＋Markdown 手冊，談怎麼用 coding agent 寫真正能上線的即時音訊軟體，從 processBlock() 的 hard real-time 限制、aliasing、ZDF filter、band-limited synthesis 到 VST3／AU／CLAP host shell，以及防 Goodhart 的對抗式驗證與實際聆聽。序章直接講「為什麼 agent 寫的 DSP 會壞」。",
+      "tags": [
+        "dsp",
+        "audio plugin",
+        "vst",
+        "ai coding"
+      ],
+      "url": "https://github.com/georgi/dsp-for-vibecoders",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/georgi/dsp-for-vibecoders",
+      "stars": 134,
+      "createdDate": "2026-12-07",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "sahenjp/mekiki",
+      "summary": "AI agent 安裝套件前的「目利き」：MCP server＋CLI＋Agent Skill，`mekiki hook` 掛在 Claude Code／Codex／Cursor 的指令前，擋下 slopsquatting 假套件（例如 `npm install lodahs` 會以 exit code 2 被擋）；另有 `compare` 用實際資料比較候選 repo、`audit` 檢查 Cargo.lock。強調唯讀、不外傳程式碼與機密。",
+      "tags": [
+        "mcp",
+        "agent skill",
+        "supply chain security",
+        "claude-code"
+      ],
+      "url": "https://github.com/sahenjp/mekiki",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/sahenjp/mekiki",
+      "stars": 115,
+      "createdDate": "2026-12-04",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "riseandignite/minimail",
+      "summary": "本機跑的極簡多帳號 Gmail client（Mac app）：鍵盤操作、⌘K 指令、snooze、沒人回就自動浮回、一鍵退訂；Claude 摘要／草稿不需 API key，Claude Code、Codex 等 agent 可以搜尋、讀信、寄信或留草稿給你審。沒有自家 server、帳號或 analytics。12/8 上 Show HN（49 points）。",
+      "tags": [
+        "mcp",
+        "ai agent",
+        "email",
+        "productivity"
+      ],
+      "url": "https://github.com/riseandignite/minimail",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50807502",
+      "stars": 65,
+      "createdDate": "2026-12-04",
+      "license": "MIT",
+      "extra": {
+        "hnPoints": 49
+      }
+    },
+    {
+      "id": "20261210-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "on-the-radar",
+      "title": "grapedjuice/ytm-rs",
+      "summary": "Rust（egui＋rodio）寫的原生 YouTube Music 桌面 app，不用 Electron、也不藏瀏覽器，播放時約 130 MB 記憶體（作者對照 Chrome 分頁 496 MB）；支援同步 karaoke 歌詞與 30 種主題，Windows／macOS／Linux。本週 GitHub Trending 週榜 +1,531 stars。",
+      "tags": [
+        "music",
+        "rust",
+        "desktop app"
+      ],
+      "url": "https://github.com/grapedjuice/ytm-rs",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending?since=weekly",
+      "stars": 4043,
+      "createdDate": "2026-10-06",
+      "license": "GPL-3.0",
+      "extra": {
+        "starsThisWeek": 1531
+      }
+    },
+    {
+      "id": "20261210-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "product-hunt",
+      "title": "Lenz",
+      "summary": "ChatGPT 與 Claude 裡的「第二雙眼睛」：要它複查一份草稿，就會拿獨立來源核對數字、日期與引用，打開你引用的來源確認內容真的這樣說，並附證據指出要再看的地方；與寫稿的模型分開。已上架為 ChatGPT 與 Claude 官方 app。",
+      "tags": [
+        "fact-checking",
+        "chatgpt app",
+        "claude app"
+      ],
+      "url": "https://hunted.space/dashboard/lenz-2",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/lenz-2",
+      "extra": {
+        "upvotes": 248,
+        "phRank": 2,
+        "phRankDate": "2026-12-09"
+      }
+    },
+    {
+      "id": "20261210-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "product-hunt",
+      "title": "Switch AI",
+      "summary": "把 Claude Code、Codex 等 agent 帶進 Slack、Teams、Discord 或 Telegram，隊友也帶自己的 agent，大家在同一個房間協作做產品上線、code review、bug triage，內建 30+ 房間範本。可用 Switch Cloud 免費開始，也標示 open source 可自架。",
+      "tags": [
+        "coding-agent",
+        "multi-agent",
+        "slack"
+      ],
+      "url": "https://hunted.space/dashboard/switch-11",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/switch-11",
+      "extra": {
+        "upvotes": 244,
+        "phRank": 3,
+        "phRankDate": "2026-12-09"
+      }
     }
   ],
-  "lastUpdated": "2026-12-10T03:42:42+08:00",
-  "updatedAt": "2026-12-10T03:42:42+08:00"
+  "lastUpdated": "2026-12-09T19:53:45Z",
+  "updatedAt": "2026-12-09T19:53:45Z"
 }

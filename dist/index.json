@@ -142265,8 +142265,496 @@
       "price": null,
       "vram": "quantize-ok（Qwen4-35B-A3B 在 16GB 需量化＋experts offload）",
       "license": "Blog（Qwen4 權重 Apache-2.0）"
+    },
+    {
+      "id": "20261210-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "playbook",
+      "title": "Jason Lemkin〈How Agents Churn Differently Than Humans〉：agents 在任何人比價前就選好供應商、不告而別、而且很少回頭",
+      "summary": "SaaStr 由 3 個人 + 20 多個 agents 營運，Lemkin 整理一年來 agents 替他們選、換、留供應商的觀察：一、agent 跳過 shortlist 和 bake-off，直接拿品類龍頭、60 秒接好，人類還沒約 demo 競爭就結束了；二、agent 不吃應酬、QBR 和「下季就有這功能」，只看呼叫成功率、速度和成本；三、某供應商掛了 48 小時，主 agent 自己繞過去，從此沒回去——合約還在、logo 還在客戶名單上，用量已歸零，seat-based health score 完全看不到；四、agent 一旦滿意就很少換（他們的 AI VP of Finance 評估 Brex→Ramp 後建議不換）；五、agent 只會因五件事流失：產品壞、價格暴漲、rate limit／quota 卡住、MCP/API 太弱、資安出事；六、簡單工具 agent 會自己重做（用了 10 年的 Zapier，最後一個 Zap 被 agent 15 分鐘重建）。框架：先不加提示問三、四個通用 agent「這件事你會怎麼做」——它們沒點名你，就先修這個再花錢買流量；替客戶設計 agent 系統時，供應商選擇與退出也該是明確的 policy。",
+      "tags": [
+        "agent-churn",
+        "agent-default-vendor",
+        "agent-buyers",
+        "api-first"
+      ],
+      "url": "https://www.saastr.com/how-agents-churn-differently-than-humans-they-pick-before-anyone-shops-leave-without-telling-you-and-rarely-come-back/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/how-agents-churn-differently-than-humans-they-pick-before-anyone-shops-leave-without-telling-you-and-rarely-come-back/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "operational",
+      "title": "Metaview CTO Nick Mayhew：全公司 AI adoption 從不到 20% 到 88%——用 Claude Code 把試算表搬進可用白話查詢的 MCP 資料庫，連財務長都在發 PR",
+      "summary": "Claire Vo 的 How I AI 這集，Metaview CTO 現場示範：原本全公司靠一張只有一個人看得懂的 master 試算表，後來 ops 和 head of finance 用 Claude Code 把資料搬進分析資料庫並包成 MCP，任何人都能用白話問即時公司數據；一個 live query 顯示每週 AI adoption 88%，還能按部門、按工具（Claude Chat／Claude Code／Cowork）拆。內部 Slack coding agent Rook 累積 3,500+ sessions、1,600 個 merged PR。他的幾個重點：追蹤「每個工具的實際使用」比數 license 更有資訊；leader 必須親手 build agent 才會懂；2027 的主題是 agent cost optimization。框架：導入 AI 先把公司資料變成 agent 可查詢的介面，adoption 才量得到、也才會擴散——很適合當 AI 顧問案的第一步。",
+      "tags": [
+        "ai-adoption-metrics",
+        "mcp",
+        "internal-agents",
+        "agent-cost"
+      ],
+      "url": "https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company",
+      "source": "How I AI（Lenny's Newsletter 網路）",
+      "sourceUrl": "https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "playbook",
+      "title": "a16z〈Whose Revenue Is It?〉：AI 公司的營收該認 gross 還是 net？同樣的客戶與現金流，報出來可以差 2～10 倍",
+      "summary": "a16z Portfolio Finance 的 Ivan Makarov 指出：AI-native 公司賣 tokens、credits、inference，收到的錢有一大塊直接付給模型供應商，於是「營收是誰的」從 SaaS 時代的會計小事變成生死問題——可能是 $10M 和 $100M 的差別，也是能不能募資的差別。判準沿用 ASC 606 的 principal vs. agent：你在產品交給客戶之前是否擁有控制權；就像房仲的營收是佣金，不是整間房子的價格。他整理出四個問題：誰的營收、認多少、何時認、怎麼報給投資人，並強調 GAAP 若認 net，ARR／CARR 也要 net。框架：簽下一份大合約、或對外報 top line 之前，先把口徑寫成有依據的文件（文章自註非會計建議，需與審計確認）——和前天〈ARR stands for Fraud〉是同一題的正面版本。",
+      "tags": [
+        "gross-vs-net-revenue",
+        "revenue-recognition",
+        "ai-pricing",
+        "metrics-honesty"
+      ],
+      "url": "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits",
+      "source": "a16z News",
+      "sourceUrl": "https://www.a16z.news/p/whose-revenue-is-it-tokens-credits",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "quotable",
+      "title": "Paul Graham：避開新技術通常是錯的，但不讓 AI 替你寫作不是——這個情況不一樣（4.2K likes）",
+      "summary": "\"It's usually a mistake to avoid using new technology. But it's not a mistake to avoid letting AI do your writing for you. That case is different.\" — Paul Graham。給在寫《還沒被取代》或經營 Threads 的人一句定心丸：工具可以全面擁抱，但「自己的聲音」值得自己寫。",
+      "tags": [
+        "ai-writing",
+        "craft",
+        "creator"
+      ],
+      "url": "https://x.com/paulg/status/2130665348483665927",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2130665348483665927",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "mental-model",
+      "title": "Adam Mastroianni〈Life has seven secrets but I can only remember one at a time〉：人生的祕密是 10% 格言 + 90%「but for real」（HN 350 分）",
+      "summary": "作者一生目睹多次車禍、每次都發誓要珍惜生命，然後每次都忘記。他的結論：人生的 Secrets 並不深奧，就是大家早就知道的事，只是後面要加上「but for real」——過了 35 歲，要學的課很少，要「相信」的課很多。忘記再重學也許是心智的淘金：同一課反覆出現，才證明它是真的，而且只有在不同情境裡看過它，才懂它的深度與廣度；他也引用 Erik Hoel 的看法，故事和夢是心智對抗 overfitting 的方法。框架：與其追新的洞見，不如設計能反覆「重新相信」老道理的機制（重讀、寫作、說故事）。",
+      "tags": [
+        "relearn-the-obvious",
+        "mental-models",
+        "overfitting",
+        "storytelling"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50810573",
+      "source": "Experimental History（HN 350 分）",
+      "sourceUrl": "https://www.experimental-history.com/p/life-has-seven-secrets-but-i-can",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "operational",
+      "title": "Ask HN〈I'm burned out〉：能做出來的東西變多了，讓人看見卻比以前更難（HN 1,092 分、585 則留言）",
+      "summary": "發文者說自己對 AI、agentic coding 同樣興奮，卻是職涯中最 burnout 的時候：變化太快、想法太多、注意力被打散；他把點子變成產品比以前容易得多，但在人人都被內容淹沒的時代，取得 attention 和 distribution 比以前更難，於是開始懷疑「做出好東西卻沒人在乎」的意義，並詢問大家怎麼應對。框架：當 creation 成本趨近零，瓶頸移到 distribution 與自我節奏——這是 builder 與 creator 都在面對的共同問題，也呼應 levelsio 的〈Everyone creates but nobody consumes〉。",
+      "tags": [
+        "burnout",
+        "distribution",
+        "attention-scarcity",
+        "builder-life"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50808749",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50808749",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "quotable",
+      "title": "Naval：人生一直在考你，而且你沒辦法臨時抱佛腳（13K likes）",
+      "summary": "\"Life tests you constantly, and you can’t cram for the exam.\" — Naval Ravikant。這兩天 founder 圈按讚數最高的一句，可延伸成「平常的習慣才是真正的準備」。",
+      "tags": [
+        "naval",
+        "character",
+        "preparation"
+      ],
+      "url": "https://x.com/naval/status/2130563561239826925",
+      "source": "X @naval",
+      "sourceUrl": "https://x.com/naval/status/2130563561239826925",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "quotable",
+      "title": "Paul Graham：別人來問建議時，答案越明顯，越可能是他不想聽的（5.2K likes）",
+      "summary": "\"When people ask for advice, the more obvious the answer is, the more likely it's something they don't want to hear.\" — Paul Graham。和 Mastroianni「90% but for real」剛好呼應：大多數好建議都很老套，難的是真的去做。",
+      "tags": [
+        "advice",
+        "obvious-truths",
+        "paul-graham"
+      ],
+      "url": "https://x.com/paulg/status/2130613772804829570",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2130613772804829570",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261210-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "DominikScholz/walzer",
+      "summary": "自稱「the three.js of audio」：一首歌就是幾行 JavaScript，在瀏覽器 live editor 邊寫邊聽，再用約 350 KB（gzip）的 Rust/WASM engine 在 app 內即時 render，用 sampled instruments、filter、reverb、sidechain 取代 General MIDI。設計上 AI-first：錯誤會回報行號、歌曲可編譯成 JSON score 給 agent 檢查，`npm run render` 直接 CLI 出 WAV。作者註明仍在早期、語法可能大改。",
+      "tags": [
+        "music-generation",
+        "audio",
+        "wasm",
+        "rust",
+        "ai-coding"
+      ],
+      "url": "https://github.com/DominikScholz/walzer",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/DominikScholz/walzer",
+      "stars": 628,
+      "createdDate": "2026-12-07",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "erkamyaman/sleepytoken",
+      "summary": "把 Claude／Codex／Gemini 等訂閱方案在重置前沒用完的額度拿來夜間自動開工：讀你的 agent sessions、筆記、TODO 與 issues，排出你反覆提到的點子，自己「grill」成 SPEC.md，再讓多個 coding agent 平行實作，額度用完就由下一個 agent 從 NOTES.md 接手，早上給一份報告。用的是你既有的 CLI 登入，README 提醒要關掉 paid overage 才不會多花錢。",
+      "tags": [
+        "coding-agent",
+        "autonomous agent",
+        "claude-code",
+        "codex",
+        "multi-agent"
+      ],
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/erkamyaman/sleepytoken",
+      "stars": 481,
+      "createdDate": "2026-12-08",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "boracomet/go-anything",
+      "summary": "讓 coding agent 把 TypeScript／Python／Rust／PHP 等 app 逐步改寫成 Go，每一步都對照原程式行為，直到 `go-anything gate` 通過才算完成；`go-anything setup` 會裝進 Claude Code、Codex、Cursor、Gemini CLI、OpenCode。是 erkamyaman「rust-anything」的 Go 版移植，新增 Laravel → Laravel Go 逐 route 遷移。README 說明仍在建置中，可用指令以 docs/STATUS.md 為準。",
+      "tags": [
+        "coding-agent",
+        "code migration",
+        "cli tool",
+        "go"
+      ],
+      "url": "https://github.com/boracomet/go-anything",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/boracomet/go-anything",
+      "stars": 352,
+      "createdDate": "2026-12-02",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "QwenAudio/Qwen-Audio-Jev",
+      "summary": "給一段錄音＋自然語言問題＋候選答案，用專門的 decision head 一次 forward pass 輸出各選項機率（Choice）、是非機率（Noul）或評分（Score），不用 autoregressive 生成再解析文字。提供 Hugging Face Space、可在 CPU 跑的 Tiny 版（含 160 ms 粒度的 speech activity），並可透過 FunASR 用自己標註的錄音 fine-tune。適合拿來做音訊自動分類／品質判斷。",
+      "tags": [
+        "audio",
+        "audio classification",
+        "speech",
+        "local inference"
+      ],
+      "url": "https://github.com/QwenAudio/Qwen-Audio-Jev",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/QwenAudio/Qwen-Audio-Jev",
+      "stars": 314,
+      "createdDate": "2026-11-29",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "hi-harness/hi-harness",
+      "summary": "把你已在用的 harness（Codex、Pi、OpenClaw）變成「主動型」個人助理：獨立的 Decision Model 評估進來的事件，決定要開工、等待還是記錄；每個 Goal 有自己的對話、任務與進度，可被訊息、外部事件或排程喚回。channel plugins 支援 Feishu、DingTalk、桌面通知，Gmail 等 app 透過 Composio 接。",
+      "tags": [
+        "agent harness",
+        "proactive agent",
+        "openclaw",
+        "codex"
+      ],
+      "url": "https://github.com/hi-harness/hi-harness",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/hi-harness/hi-harness",
+      "stars": 241,
+      "createdDate": "2026-11-30",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261210-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "minpeter/agent-iphone",
+      "summary": "從 Linux／macOS／Windows 透過 USB 或免 root 的 Wi-Fi CoreDevice 控制實體 iOS 27+ iPhone／iPad 的 CLI ＋ MCP server：不需 Mac、Xcode、開發者帳號、WebDriverAgent 或越獄。`--som` 用本地 OCR＋Accessibility 把 UI 元件標成編號目標，讓便宜模型也能操作；預設唯讀，遇 Face ID／2FA 會交還給人。repo 目前沒有標示 license。",
+      "tags": [
+        "mcp",
+        "computer use",
+        "ios",
+        "cli tool"
+      ],
+      "url": "https://github.com/minpeter/agent-iphone",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/minpeter/agent-iphone",
+      "stars": 203,
+      "createdDate": "2026-12-04"
+    },
+    {
+      "id": "20261210-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "bmz404/ReelCue",
+      "summary": "給 AI assistant 用的影片配樂 skill：丟一支你喜歡其配樂的參考影片＋自己的影片，引導 agent 依參考風格作新 score、把音效對齊關鍵動作、混音時保留對白；配樂起伏與結束點跟著你的剪輯走，預設不動畫面、長度與 frame rate。目前為 v1.0.0-beta.1。",
+      "tags": [
+        "agent skill",
+        "music ai",
+        "sound design",
+        "video"
+      ],
+      "url": "https://github.com/bmz404/ReelCue",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/bmz404/ReelCue",
+      "stars": 195,
+      "createdDate": "2026-12-03",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "std-microblock/SponsorSkipperNet",
+      "summary": "純音訊的 temporal segment localization 模型＋Chromium 擴充：以 SenseVoice Encoder 為底、用數千小時中英社群標註資料訓練，從音訊直接找出 intro／outro／sponsor／selfpromo／interaction 五類片段並標在進度條上。全部本地推論、不依賴外部 API 或群眾標註的查詢資料庫，新影片也能用，另有離線 CLI。",
+      "tags": [
+        "audio",
+        "on-device",
+        "speech",
+        "browser extension"
+      ],
+      "url": "https://github.com/std-microblock/SponsorSkipperNet",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/std-microblock/SponsorSkipperNet",
+      "stars": 170,
+      "createdDate": "2026-12-06",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "vovanphuc/HarmoChrono",
+      "summary": "48 kHz 即時串流 voice isolator，純 Opset-17 ONNX、不需 PyTorch，可跑 WebGPU／WASM。主打處理 RNNoise、DeepFilterNet 不擅長的「旁邊有人在講話」（babble）、殘響與街噪，作者自報 CPU 上每 10 ms frame p50 8.81 ms（Pro）／5.68 ms（Base）。定位是給 Pipecat、LiveKit、WebRTC 類 voice agent 的本地前處理。license 欄位為 NOASSERTION。",
+      "tags": [
+        "audio",
+        "dsp",
+        "speech enhancement",
+        "on-device",
+        "onnx"
+      ],
+      "url": "https://github.com/vovanphuc/HarmoChrono",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/vovanphuc/HarmoChrono",
+      "stars": 148,
+      "createdDate": "2026-12-07"
+    },
+    {
+      "id": "20261210-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "georgi/dsp-for-vibecoders",
+      "summary": "《DSP for Vibecoders》：44 頁 PDF＋LaTeX＋Markdown 手冊，談怎麼用 coding agent 寫真正能上線的即時音訊軟體，從 processBlock() 的 hard real-time 限制、aliasing、ZDF filter、band-limited synthesis 到 VST3／AU／CLAP host shell，以及防 Goodhart 的對抗式驗證與實際聆聽。序章直接講「為什麼 agent 寫的 DSP 會壞」。",
+      "tags": [
+        "dsp",
+        "audio plugin",
+        "vst",
+        "ai coding"
+      ],
+      "url": "https://github.com/georgi/dsp-for-vibecoders",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/georgi/dsp-for-vibecoders",
+      "stars": 134,
+      "createdDate": "2026-12-07",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "sahenjp/mekiki",
+      "summary": "AI agent 安裝套件前的「目利き」：MCP server＋CLI＋Agent Skill，`mekiki hook` 掛在 Claude Code／Codex／Cursor 的指令前，擋下 slopsquatting 假套件（例如 `npm install lodahs` 會以 exit code 2 被擋）；另有 `compare` 用實際資料比較候選 repo、`audit` 檢查 Cargo.lock。強調唯讀、不外傳程式碼與機密。",
+      "tags": [
+        "mcp",
+        "agent skill",
+        "supply chain security",
+        "claude-code"
+      ],
+      "url": "https://github.com/sahenjp/mekiki",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/sahenjp/mekiki",
+      "stars": 115,
+      "createdDate": "2026-12-04",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "riseandignite/minimail",
+      "summary": "本機跑的極簡多帳號 Gmail client（Mac app）：鍵盤操作、⌘K 指令、snooze、沒人回就自動浮回、一鍵退訂；Claude 摘要／草稿不需 API key，Claude Code、Codex 等 agent 可以搜尋、讀信、寄信或留草稿給你審。沒有自家 server、帳號或 analytics。12/8 上 Show HN（49 points）。",
+      "tags": [
+        "mcp",
+        "ai agent",
+        "email",
+        "productivity"
+      ],
+      "url": "https://github.com/riseandignite/minimail",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50807502",
+      "stars": 65,
+      "createdDate": "2026-12-04",
+      "license": "MIT",
+      "extra": {
+        "hnPoints": 49
+      }
+    },
+    {
+      "id": "20261210-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "on-the-radar",
+      "title": "grapedjuice/ytm-rs",
+      "summary": "Rust（egui＋rodio）寫的原生 YouTube Music 桌面 app，不用 Electron、也不藏瀏覽器，播放時約 130 MB 記憶體（作者對照 Chrome 分頁 496 MB）；支援同步 karaoke 歌詞與 30 種主題，Windows／macOS／Linux。本週 GitHub Trending 週榜 +1,531 stars。",
+      "tags": [
+        "music",
+        "rust",
+        "desktop app"
+      ],
+      "url": "https://github.com/grapedjuice/ytm-rs",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending?since=weekly",
+      "stars": 4043,
+      "createdDate": "2026-10-06",
+      "license": "GPL-3.0",
+      "extra": {
+        "starsThisWeek": 1531
+      }
+    },
+    {
+      "id": "20261210-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "product-hunt",
+      "title": "Lenz",
+      "summary": "ChatGPT 與 Claude 裡的「第二雙眼睛」：要它複查一份草稿，就會拿獨立來源核對數字、日期與引用，打開你引用的來源確認內容真的這樣說，並附證據指出要再看的地方；與寫稿的模型分開。已上架為 ChatGPT 與 Claude 官方 app。",
+      "tags": [
+        "fact-checking",
+        "chatgpt app",
+        "claude app"
+      ],
+      "url": "https://hunted.space/dashboard/lenz-2",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/lenz-2",
+      "extra": {
+        "upvotes": 248,
+        "phRank": 2,
+        "phRankDate": "2026-12-09"
+      }
+    },
+    {
+      "id": "20261210-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-10",
+      "cycle": "thursday",
+      "priority": "product-hunt",
+      "title": "Switch AI",
+      "summary": "把 Claude Code、Codex 等 agent 帶進 Slack、Teams、Discord 或 Telegram，隊友也帶自己的 agent，大家在同一個房間協作做產品上線、code review、bug triage，內建 30+ 房間範本。可用 Switch Cloud 免費開始，也標示 open source 可自架。",
+      "tags": [
+        "coding-agent",
+        "multi-agent",
+        "slack"
+      ],
+      "url": "https://hunted.space/dashboard/switch-11",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/switch-11",
+      "extra": {
+        "upvotes": 244,
+        "phRank": 3,
+        "phRankDate": "2026-12-09"
+      }
     }
   ],
-  "lastUpdated": "2026-12-09T19:28:27Z",
-  "updatedAt": "2026-12-09T19:28:27Z"
+  "lastUpdated": "2026-12-09T19:53:45Z",
+  "updatedAt": "2026-12-09T19:53:45Z"
 }
