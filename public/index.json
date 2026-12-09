@@ -142060,7 +142060,7 @@
       "date": "2026-12-10",
       "cycle": "morning",
       "title": "台語 ASR 新論文 LSCoT-ASR：在逐字稿前加一小段固定標籤，Qwen3-ASR-0.6B＋LoRA 在 TAT-MOE 拿到 CER 12.48%",
-      "summary": "師大 Berlin Chen 團隊（ISCSLP 2026 錄取，12/7 上 arXiv）：不靠 LLM 生成 chain-of-thought，而是在轉寫前加一段用規則從逐字稿算出來的短前綴（講話領域、句子長度、有沒有台華混講）。Qwen3-ASR-0.6B 的 audio encoder 和 decoder 都上 LoRA，CER 12.48%，比只調 audio 的 LoRA 相對降 11.4%，和微調過的 Whisper-large-v3 差不多，但參數不到它的 40%。有趣的是連「空的前綴」都比 LLM 生成的 context 好，作者認為前綴其實是在當 decoding regularizer。目前只看到論文，沒看到程式碼或權重。",
+      "summary": "Wei-Jun Mao、Berlin Chen 等人（ISCSLP 2026 錄取，12/7 上 arXiv）：不靠 LLM 生成 chain-of-thought，而是在轉寫前加一段用規則從逐字稿算出來的短前綴（講話領域、句子長度、有沒有台華混講）。Qwen3-ASR-0.6B 的 audio encoder 和 decoder 都上 LoRA，CER 12.48%，比只調 audio 的 LoRA 相對降 11.4%，和微調過的 Whisper-large-v3 差不多，但參數不到它的 40%。有趣的是連「空的前綴」都比 LLM 生成的 context 好，作者認為前綴其實是在當 decoding regularizer。目前只看到論文，沒看到程式碼或權重。",
       "priority": "high",
       "tags": [
         "taigi_speech",

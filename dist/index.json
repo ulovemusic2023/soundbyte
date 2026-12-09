@@ -142009,8 +142009,264 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261210-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "SGLang 更新 Qwen4-35B-A3B 的 16GB 配方：常駐 experts 30→32、decode CUDA graph 打開，單請求 decode 從 16.9 變約 99 tok/s",
+      "summary": "#56240（12/9 12:09 台北合併）只改 cookbook 第 2.8 節：16GB 卡把一部分 routed experts 放 GPU、其餘從 host RAM 換頁。原本只留 30 個常駐 experts，但 NEXTN 3/1/4 一步要驗 4 個位置、每層最多用到 32 個 experts，只好關掉 decode CUDA graph；改成 32 個後 graph 可以開，作者實測中位數從 16.9 tok/s 變 98–99 tok/s，GPU 記憶體 12,549 MiB。注意：這是在 96GB RTX PRO 6000 上跑「16GB 指令」、host 有 499GiB RAM，不是真的 16GB 卡、也沒驗 64GB host，作者也沒跑 accuracy。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "Qwen4",
+        "paged experts",
+        "CUDA graph",
+        "16GB VRAM"
+      ],
+      "url": null,
+      "source": "GitHub PR",
+      "sourceUrl": "https://github.com/sgl-project/sglang/pull/56240",
+      "price": null,
+      "vram": "quantize-ok（NVFP4＋experts 放 host RAM；約 12.5GB GPU，未在真 16GB 卡驗證）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261210-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "AmphionLive：開源全雙工語音 agent，邊講話邊叫 tool，直接接 Claude Code／Codex CLI／Pi（Apache-2.0）",
+      "summary": "Amphion 團隊（12/9 arXiv）放出資料、模型和 agent harness：前面是一直在聽的語音 Thinker-Talker，每 80ms 判斷要不要接話或被打斷，後面把工作交給非同步的 LLM agent，你可以聽進度、中途插話改方向。模型 1.7B／4B／9B 是用單機 LoRA 從 Qwen3 改的，另外開源 55.8k 小時的雙聲道對話資料 EmiliaDuplex。README 寫 1.7B＋NF4 Talker 峰值 13.3GiB、建議 16GiB 空閒 VRAM 起跳（在 A100 上量的，不是 5070 Ti）；9B 要 24–32GiB。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "ai_devtools",
+        "full-duplex",
+        "voice agent",
+        "Claude Code"
+      ],
+      "url": "https://github.com/AmphionTeam/AmphionLive",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.13684",
+      "price": null,
+      "vram": "local-ready（1.7B＋NF4 Talker 峰值 13.3GiB，A100 量測）；9B 需 cloud",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261210-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "台語 ASR 新論文 LSCoT-ASR：在逐字稿前加一小段固定標籤，Qwen3-ASR-0.6B＋LoRA 在 TAT-MOE 拿到 CER 12.48%",
+      "summary": "Wei-Jun Mao、Berlin Chen 等人（ISCSLP 2026 錄取，12/7 上 arXiv）：不靠 LLM 生成 chain-of-thought，而是在轉寫前加一段用規則從逐字稿算出來的短前綴（講話領域、句子長度、有沒有台華混講）。Qwen3-ASR-0.6B 的 audio encoder 和 decoder 都上 LoRA，CER 12.48%，比只調 audio 的 LoRA 相對降 11.4%，和微調過的 Whisper-large-v3 差不多，但參數不到它的 40%。有趣的是連「空的前綴」都比 LLM 生成的 context 好，作者認為前綴其實是在當 decoding regularizer。目前只看到論文，沒看到程式碼或權重。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "Taigi ASR",
+        "Taiwanese Hokkien",
+        "LoRA",
+        "Qwen3-ASR"
+      ],
+      "url": null,
+      "source": "arXiv（X @SoundPapers）",
+      "sourceUrl": "https://arxiv.org/abs/2612.10578",
+      "price": null,
+      "vram": "local-ready（0.6B）",
+      "license": "論文（未見 code／weights）"
+    },
+    {
+      "id": "20261210-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "Magnitude 衝上 GitHub Trending 第一（今天 +1,585⭐）：把 MoE 拆到 GPU／RAM／SSD 的本地推論引擎，12/9 連發 0.3.21–0.3.23",
+      "summary": "Magnitude 把常用的 shared layers 和熱門 experts 放 VRAM、次熱的放 RAM、其他放 NVMe，每個 token 先預測並提前把 experts 搬上來；下載模型時會在你這張卡上自動調 kernel，一鍵接 Pi、OpenCode、Codex、Claude Code 等 agent。12/9 的版本對 Windows 使用者特別重要：0.3.22 改掉 WDDM CUDA 上套用 Linux 那套 75% 雙重保留，把 expert-bank 的 VRAM 讓回來，也修了 WDDM 載入時 panic；0.3.21 修了 Windows WDDM 上 streamed-MoE decode 變慢的問題。README 提醒 Desktop 0.3.21／0.3.22 的 in-app 更新會失敗，要重新下載安裝檔。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "infra_runtime",
+        "expert streaming",
+        "Windows WDDM",
+        "agent"
+      ],
+      "url": "https://github.com/magnitudedev/magnitude",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/magnitudedev/magnitude/releases",
+      "price": null,
+      "vram": "quantize-ok（VRAM 只需裝下 active experts，其餘放 RAM／SSD）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261210-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "Basalt v0.7.2：Qwen4-35B-A3B 多了 8-bit（MXFP8）pack，experts 放 RAM 的單請求變快，對話可以存到磁碟不卡別人",
+      "summary": "12/9 11:27（台北）釋出的 patch 版：在 NVFP4 pack 旁邊多一個 MXFP8 routed experts＋Q8_0 projections 的 8-bit pack。單卡把 experts 放 RAM 時，原本每個 batch window 會把一部分 miss 從 PCIe 送上 GPU 反而更慢，現在全交給 CPU pool 算（Flash-Next 單請求原本慢 8–18%）。新的 disk tier 讓 RAM 放不下的對話直接寫到磁碟、邊寫其他 slot 照樣 decode，對 agent 長對話很實用；另有 DMTP drafter 和 exact speculative sampling。長 context 的加速數字（+16%～+31%）是作者在 RTX 5090 上量的。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "Qwen4",
+        "MXFP8",
+        "conversation cache",
+        "speculative decoding"
+      ],
+      "url": null,
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/jesdga95/basalt/releases/tag/v0.7.2",
+      "price": null,
+      "vram": "quantize-ok（16GB 卡需把 experts 放 RAM）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "Nanbeige4.3-3B：3B 的 looped transformer agent 模型，512K context，官方同步給 GGUF／DFlash2 drafter（Apache-2.0）",
+      "summary": "以 Nanbeige4.2-3B 為底、從 Nanbeige4.3-33B 做 on-policy distillation 再上 RL，專門練 coding、tool use、deep research 這類長任務；訓練資料特別加了 tool 出錯、重複迴圈後怎麼救回來的片段。官方表格：Terminal-Bench 2.1 68.57、Terminal-Bench 4.1 12.15、DeepSWE 21.24，宣稱在 CodeBuddy Code、DeepSeek Harness、Claude Code 三種 harness 都排第一（皆為官方自報）。官方同時放了 GGUF、FP8、INT8、INT4 和 DFlash2 drafter，3B 在 16GB 卡上很寬鬆，適合當本地 subagent。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "ai_devtools",
+        "small agent model",
+        "looped transformer",
+        "GGUF"
+      ],
+      "url": null,
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "price": null,
+      "vram": "local-ready（3B）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261210-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "MoE expert cache 一日兩則：llama.cpp #33963 把 cache 查找搬進 GPU graph；新論文說下一個 token 約 90% 的 expert 可預測",
+      "summary": "llama.cpp #33963（12/10 01:11 台北合併）：開 MoE cache 時，ubatch 1–8 token 不再每層都回 host 查表，查找和補 experts 都在 CUDA graph 裡做（限 CUDA、experts 要載進 pinned memory，如 -lm dio）；作者在 RTX PRO 6000 跑 Qwen3.5-35B-A3B Q8_0，命中率 90% 時 decode 每 token 少 6.0%。另一篇 arXiv（2612.13265）量了 16 個 MoE：下一個 token 約 90% 的 expert 能從過去預測，64 步後只剩約 18%，拿來預取 experts 在慢速連線上可省 12–14% 模擬 decode 時間。同時 #34188 把 web UI 的 MCP 改回預設關閉（要用到設定裡打開，不需要 --agent）。",
+      "priority": "medium",
+      "tags": [
+        "llm_inference",
+        "MoE offload",
+        "expert prefetch",
+        "MCP"
+      ],
+      "url": null,
+      "source": "GitHub PR＋arXiv",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/33963",
+      "price": null,
+      "vram": "quantize-ok（experts 放 RAM，GPU 只放 cache）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "Context Bookmarking（arXiv）：agent 的 context 壓縮可以「還原」，被壓掉的內容留一個指標，一次 load 就拿回原文",
+      "summary": "長任務 agent 的兩派做法各有缺點：直接壓縮（摘要、刪掉）快但原文永遠不見；外接記憶用近似搜尋找回來，拿到的可能不是原文。這篇提出不用訓練的 Context Bookmarking：依「刪掉的語意代價」由小到大逐層壓縮，每段被移掉的 observation 都留下 deterministic pointer，agent 要用時呼叫一次 load 就拿回原文。在 4 個長任務 benchmark 都贏過最強的不可還原壓縮法，尤其是那種「過了就拿不回來」的一次性 observation。跟 llama.cpp 昨天的 auto compaction、context-mode 的 sandbox 思路可以對照看。",
+      "priority": "medium",
+      "tags": [
+        "rag_knowledge",
+        "agent memory",
+        "context compression",
+        "long-horizon agent"
+      ],
+      "url": null,
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.12493",
+      "price": null,
+      "vram": "local-ready（training-free 方法，不吃額外 VRAM）",
+      "license": "論文"
+    },
+    {
+      "id": "20261210-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "agent 記憶／context 工具同上 Trending：Hindsight 今天 +1,563⭐、context-mode +175⭐",
+      "summary": "Hindsight（MIT，68k⭐）做的是「會學習」的 agent memory，分 retain／recall／reflect 三個操作，可以接 ollama、LM Studio、llama.cpp 這類本地 LLM；README 宣稱 LongMemEval SOTA（官方說法）。context-mode（ELv2，35k⭐）把 tool 的大輸出丟到本地 sandbox＋SQLite FTS5，agent 只拿它要的那段，官方 bench 中位數省 99.4% bytes，12/8 發到 v2.2.11。兩個都不是新專案，但今天同時衝 Trending，可以當你在研究的 memory／context compression 的實作參考。",
+      "priority": "low",
+      "tags": [
+        "ai_devtools",
+        "agent memory",
+        "context compression",
+        "MCP"
+      ],
+      "url": null,
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/hindsightai/hindsight",
+      "price": null,
+      "vram": "local-ready（本身不跑模型）",
+      "license": "MIT／ELv2（context-mode）"
+    },
+    {
+      "id": "20261210-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "Google DeepMind Magenta RealTime 3：2.3B 開放權重「即時伴奏」模型，聽你彈唱、40ms 一格跟著出 bass／鼓",
+      "summary": "12/8 發表，是全雙工 audio-to-audio：持續聽輸入音訊、預測 320ms 後的走向來對拍，同時可用文字／音訊指定風格和角色（bass、drums、other 的組合），輸出 48kHz 立體聲。模型是 2.3B 的 streaming encoder-decoder，搭配 SpectroStream 和 MusicCoCa；code 是 Apache-2.0、權重 CC-BY-4.0。要注意：即時串流目前只支援 Apple Silicon 的 Pro／Max 晶片（M2 Max、M4 Pro 以上）；NVIDIA GPU 只能用 Python 做離線（非即時）推論。",
+      "priority": "high",
+      "tags": [
+        "audio_music_ai",
+        "live accompaniment",
+        "audio-to-audio",
+        "music generation"
+      ],
+      "url": "https://huggingface.co/google/magenta-realtime-3",
+      "source": "Magenta Blog",
+      "sourceUrl": "https://magenta.withgoogle.com/magenta-realtime-3",
+      "price": null,
+      "vram": "local-ready（2.3B；但 NVIDIA 只能離線、即時要 Mac Pro/Max）",
+      "license": "Apache-2.0（code）／CC-BY-4.0（weights）"
+    },
+    {
+      "id": "20261210-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "Theta：直接拿「模型權重」當訓練資料的 3B foundation model，能把一個網路編成 embedding 再解回權重（HN 349 分，MIT）",
+      "summary": "Weight Space Labs 與 St.Gallen 大學 12/8 發表：從 320 萬個 HF 模型挑 5 萬個、共 170B 個權重 token 來訓練 3B 的 VAE。官方展示三件事：94% 的模型在 latent 裡最近的鄰居是同領域；重建沒看過的 ResNet-50（壓 2 倍）top-1 60.4%，latent 裡 refine 10 步到 67.4%（原版 76.3%）；在 latent 裡「訓練」小 CNN，比直接用 Adam 少 2.8 倍步數到 66%。離實用還遠，但 HN 討論很熱，值得知道這個方向。",
+      "priority": "medium",
+      "tags": [
+        "llm_training",
+        "weight space learning",
+        "model embedding"
+      ],
+      "url": "https://github.com/weightspacelabs/theta",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50823377",
+      "price": null,
+      "vram": "local-ready（3B，官方說單張 GPU 就能做 latent 最佳化）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261210-ai-012",
+      "radar": "ai-infra",
+      "date": "2026-12-10",
+      "cycle": "morning",
+      "title": "HN 熱議「本地 LLM 開發時代來了？」：Qwen4-35B-A3B 對上 GPT Terra 6.1 做同一個真實工作任務（475 分、414 則留言）",
+      "summary": "作者拿一個前後端都要改、估 1–2 小時的工作任務，同樣的 prompt 給 Qwen4-35B-A3B（本地）和 Copilot auto（解析成 GPT Terra 6.1）。規劃階段 Qwen4 4 分 30 秒、GPT 5 分鐘，計畫品質接近但 Qwen4 漏了一些 security 部分；實作 Qwen4 89 分鐘、要糾正 10 次，GPT 58 分鐘、4 次。作者的結論是生成速度差不多，差在需要人介入的次數——這是單人單任務的體驗文，不是 benchmark。",
+      "priority": "medium",
+      "tags": [
+        "llm_inference",
+        "local coding agent",
+        "Qwen4"
+      ],
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50806994",
+      "price": null,
+      "vram": "quantize-ok（Qwen4-35B-A3B 在 16GB 需量化＋experts offload）",
+      "license": "Blog（Qwen4 權重 Apache-2.0）"
     }
   ],
-  "lastUpdated": "2026-12-10T03:08:53+08:00",
-  "updatedAt": "2026-12-10T03:08:53+08:00"
+  "lastUpdated": "2026-12-09T19:28:27Z",
+  "updatedAt": "2026-12-09T19:28:27Z"
 }
