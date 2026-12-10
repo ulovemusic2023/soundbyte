@@ -143153,8 +143153,246 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261211-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "台語語音前處理新模型 tw-lid-cmn-nan-hak：先判斷一段音檔是華語、台語還是客語，再分給對應的 ASR（FireRedLID＋LoRA）",
+      "summary": "twmht 在 HF 放出的語言辨識 adapter：在 FireRedLID 的 723M conformer encoder 上加 rank-16 LoRA（2.6M 參數）和 3 類 head，把音檔切成 30 秒 window 投票，路由到「純華語」「華台混」「華客混」三種 ASR；台華混講會歸到 nan，因為後面的台語 ASR 也聽得懂華語。訓練資料是台語／客語電視節目（57k／36k 片段）加 Common Voice nan-tw、zh-TW；作者自報檔案層級 99/99 全對（前一版 ECAPA 只有 78/99，錄音室台語廣告從 2/18 變 18/18），3–8 秒片段平衡準確率 97.3%。限制：沒有 VAD，音樂或靜音也會被切成 window；LoRA scale 是在測試集上挑的，數字偏樂觀。repo 需同意條款才能下載，沒標授權。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "Taiwanese Hokkien",
+        "language ID",
+        "ASR routing",
+        "LoRA"
+      ],
+      "url": "https://huggingface.co/twmht/tw-lid-cmn-nan-hak",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/twmht/tw-lid-cmn-nan-hak",
+      "price": null,
+      "vram": "local-ready（723M encoder，base 權重下載約 3.5GB）",
+      "license": "未標示（gated，需同意條款）"
+    },
+    {
+      "id": "20261211-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "Unsloth v0.1.932-beta：Qwen4-35B-A3B 的 DFlash2 drafter 快 12–35%、MoE 長 prompt 讀取 1.4–2.7 倍；Magnitude 同日兩版修 tight-VRAM",
+      "summary": "12/10 22:00（台北）釋出。Qwen4 換上新的 fused decode kernel；DFlash2 drafter 修正成吃到它訓練時的輸入，回覆快 12–35%；MTP drafter 跳過英文和 code 的罕見 token 再快約 5%，Auto 模式預設 draft 2 個 token，8K 以內才用 3。GPU 有剩餘記憶體時，MoE 讀長 prompt 快 1.4–2.7 倍；長 tool 對話保留更多 prompt cache。官方寫的 400–450 tok/s 是 5090／≥32GB 卡，不是 16GB。注意：KV Cache Dtype 多了 Auto，之前選 f16 的要重選一次。同一天 Magnitude 也發 0.3.24／0.3.25：修 Linux CUDA 重複扣掉其他程式的 GPU 記憶體（VRAM 用不滿），以及 8GB 這類 tight-VRAM 卡的 decode 速度和多輪對話 KV prefix cache 被清掉的問題，0.3.20–0.3.23 寫壞的 kernel tuning cache 升級後會自動失效。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "Qwen4",
+        "DFlash2",
+        "MTP",
+        "MoE prefill"
+      ],
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.932-beta",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.932-beta",
+      "price": null,
+      "vram": "quantize-ok（Qwen4-35B-A3B 在 16GB 需量化＋experts 放 RAM）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261211-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "MoE offload 一天四篇（arXiv）：Ferry 在 RTX 4090D 上 decode 快 1.18–2.95 倍、Myla 比調好的 llama.cpp 快 1.35 倍，還有 Strata 的 SSD expert tier",
+      "summary": "Ferry（無損）：batch 裡每個 request 用到的 experts 不同，batch 越大越容易塞爆 GPU cache、PCIe 搬不完。它結合 lookahead cache、依實測 overlap window 調整的 prefetch，和「壓縮傳輸＋GPU 解壓」，在 RTX 4090D／A40 跑 Qwen3-30B-A3B、Mixtral-8x7B（batch 1–32）比 vLLM、llama.cpp、MoE-Infinity 等最快者快 1.18–2.95 倍，TTFT 平均少 34%。Myla：把 CPU 當正式運算單元，依硬體決定哪些 expert 留 GPU、prefill 時算還是搬，七台舊卡系統平均比調好的 llama.cpp 快 1.35 倍。Expert Tiering（在 Strata 引擎實作）：DGX Spark 128GB 跑 188GB 的 Qwen3.8-Flash-Next 8-bit，60% experts 常駐＋MTP 30.0 tok/s（Strata 0.2.6 是 11.6、llama.cpp 8.8）。MoEWeaver 則把 experts 拆成共用 Base（GPU）＋稀疏 Delta（CPU）。四篇都還只看到論文。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "MoE offload",
+        "expert prefetch",
+        "CPU-GPU co-execution"
+      ],
+      "url": "https://arxiv.org/abs/2612.14885",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.14885",
+      "price": null,
+      "vram": "quantize-ok（GPU 只放常駐 experts，其餘在 RAM／SSD）",
+      "license": "論文（未見 code）"
+    },
+    {
+      "id": "20261211-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "HiDraft（陽明交大＋中研院＋Cornell）：讓 sliding-window drafter 也讀得到遠處 context，DFlash2 平均加速從 2.82 倍拉到 4.04 倍",
+      "summary": "DFlash2 這類 drafter 為了省 KV 記憶體改用 sliding window，結果在 256K context 看不到遠處內容，接受長度最多掉 43%。HiDraft 不用訓練、輸出無損：每次驗證時用 target model 的 attention 挑出 drafter 下一輪該讀的遠端頁面，沒選到的 drafter KV 放主機 DRAM，選到的趁驗證時搬回來。在 11 組 drafter／target 上比單純 sliding window 最快 2.6 倍；MTP head 2.17→2.58 倍、DSpark 2.35→3.26 倍、DFlash2 2.82→4.04 倍（相對 target 單跑）；併發服務可多撐 2.2 倍 request。你在 16GB 卡上跑 Qwen4＋DFlash2 長 context，這正好是會碰到的瓶頸。repo 目前只有論文，code 寫「coming soon」。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "speculative decoding",
+        "DFlash2",
+        "long context",
+        "KV offload"
+      ],
+      "url": "https://github.com/sharar-project/HiDraft",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.14420",
+      "price": null,
+      "vram": "local-ready（training-free，drafter KV 放主機 DRAM）",
+      "license": "論文（code coming soon）"
+    },
+    {
+      "id": "20261211-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "語音 agent 邊講邊做事兩篇：X-Live 把「說話」和「叫 tool」拆成兩個平行分支；另一篇只用 3.15GB 在 Mac 本地跑全雙工 tool-calling 語音 agent",
+      "summary": "X-Live（Apache-2.0）：以 Qwen3-30B-A3B-Instruct-2507 做 SFT＋RL，第 1–44 層共用，最上面 4 層拆成 Dialogue 分支（馬上回話給串流 TTS）和 Tool 分支（需要時才發 tool call），背景長任務照跑。作者新做的 AsyncVoiceBench 上 Pass@1 0.470 對最強對手 0.230，Full-Duplex-Bench v3 自稱開源最佳、追平或超過 GPT-Realtime；參考部署串 Qwen3-ASR、Breeze TTS 2、Smart Turn，X-Live Dual 本身用 4 張 GPU。另一篇〈Mid-Layer Speech Alignment〉：把語音特徵注入凍結 4-bit LLM 的第 3 層而不是輸入層，閉式 Ridge 迴歸在筆電 2.42 秒就到 76.7% 口語 QA；再訓 17.68M 的 bridge（一張 L4 約 2.5 小時、約 2 美元），Spoken BFCL-v3 Pass@1 52.5%，整個 MLX agent 本地只吃 3.15GB、不需要 ASR decoder。可以跟昨天的 AmphionLive 對照看。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "full-duplex",
+        "voice agent",
+        "tool calling",
+        "async"
+      ],
+      "url": "https://github.com/HengtaoWu/xlive",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.14829",
+      "price": null,
+      "vram": "X-Live：cloud-only（官方部署 4 張 GPU 跑 30.5B）；Mid-Layer：local-ready（3.15GB MLX）",
+      "license": "Apache-2.0（X-Live）；Mid-Layer 為論文"
+    },
+    {
+      "id": "20261211-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "VoxNexus-ASR-v1：28M 參數的中文串流 ASR，0.96 秒延遲，作者稱贏過 Whisper large-v3-turbo，2GB 手機也能即時跑",
+      "summary": "VoxNexus 放出 zh-28M 和 en-24M 兩個 Zipformer transducer，同一份權重可做 0.96 秒 causal streaming 和離線辨識。另外開源 Open VN benchmark（華語＋英文 47 個子集、1,246 小時），涵蓋吵雜、遠場、口音、混語、兒童／長者語音。作者自報：串流華語 CER 12.76%、英文 WER 13.09%，贏過 154M X-ASR、809M Whisper large-v3-turbo；離線 11.35%／11.81%，在 6 支手機（最低到 2GB、32-bit 入門機）用開源 runtime 量化後都跑得比即時快。權重是 ONNX 和 8-bit MNN，HF 上需同意條款、授權標 other；最快的那套 runtime 是他們自家閉源引擎。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "ASR",
+        "streaming",
+        "on-device",
+        "Zipformer"
+      ],
+      "url": "https://huggingface.co/collections/voxnexusai/voxnexus-asr-6b08ec1606e083c253dbb4c6",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.14803",
+      "price": null,
+      "vram": "local-ready（28M，CPU／手機即可）",
+      "license": "權重 other（gated）"
+    },
+    {
+      "id": "20261211-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "CARTA（arXiv）：agent serving 先算好「之後會壓掉哪些 tool 結果」，再決定收幾個 session、踢誰的 KV cache，vLLM 上 throughput +14–32%",
+      "summary": "同時跑很多多步驟 agent session 時，prefix cache 會吃光 GPU 記憶體；收太多 session 就會一直 evict 再重算。做 context compaction 雖然省記憶體，但改過的 context 對不上已 cache 的 prefix，又得重算 KV。CARTA 讓 harness 對閒置 session 先產生 compaction 計畫（選擇性遮掉舊的 tool 結果，權衡之後省下的 token 和需要時找回的成本），admission control 依「壓完後」的記憶體調整併發上限，eviction 也一起考慮；只有不破壞可重用 cached tokens 時才真的套用。在 vLLM 上用 SWE-bench replay，throughput 比 Concur 高 14–32%；49 個 SWE-bench Verified 任務的 106 次延續中，context tokens 少 36%，解題率 71.7% 對不壓縮的 72.6%。跟你在研究的 context compression 直接相關。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "agent serving",
+        "context compaction",
+        "KV cache eviction",
+        "vLLM"
+      ],
+      "url": "https://arxiv.org/abs/2612.14381",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.14381",
+      "price": null,
+      "vram": "local-ready（serving 排程方法，不增加模型 VRAM）",
+      "license": "論文（未見 code）"
+    },
+    {
+      "id": "20261211-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "KTransformers-FineTune 論文上 arXiv：CPU 一起算的 MoE 微調，671B DeepSeek BF16 只用 10GB VRAM，throughput 是舊 offload 系統的 4–16 倍",
+      "summary": "不把 CPU 當單純的 offload 倉庫，而是讓主機 CPU 一起算 MoE：layout-aware 記憶體引擎省掉重新打包、能容忍負載不均的排程避免長 context OOM，另外用剩下的 VRAM 放「LoRA Experts」加快收斂。論文說比之前的 offload 系統快 4.0–16.1 倍、128K context 不 OOM，671B DeepSeek 在 2K context、BF16 下只用 10GB VRAM（搭配主機 CPU）。這套已經在 KTransformers 的 SFT 功能裡（可接 LlamaFactory），作者預印本 10/8 就放了，這次是正式上 arXiv。注意 VRAM 很省，但大模型的主機 RAM 需求很大，你的 64GB 比較適合拿中小型 MoE 試（估計）。",
+      "priority": "medium",
+      "tags": [
+        "llm_training",
+        "MoE fine-tuning",
+        "LoRA",
+        "CPU-GPU co-compute"
+      ],
+      "url": "https://github.com/kvcache-ai/ktransformers",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.13730",
+      "price": null,
+      "vram": "quantize-ok（VRAM 約 10GB 起，但需大量主機 RAM）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261211-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "ComfyUI v0.48.0：Sparse attention 節點 NVIDIA／AMD 都能用、Ideogram 4.6，還收了 YuE2 歌曲生成的 4.6B finetune",
+      "summary": "12/10 04:37（台北）釋出。重點：新的「Model Sparse Attention」節點讓 NVIDIA 和 AMD 都能用 Spark attention；支援 Ideogram 4.6、Fast PAN2、Direct3D-V3；highlights 裡列了 38 層的 YuE2 finetune（goldhub/YuE2-RS-FTW-4.6B），跟你的音樂方向有關；另外合併了「Dynamic VRAM KV caches part II」，可以在 ComfyUI 裡跟 Qwen LLM 聊天，KV cache 依 VRAM 動態配置。其餘多是 Partner Nodes（雲端付費 API）更新。",
+      "priority": "medium",
+      "tags": [
+        "image_gen",
+        "audio_music_ai",
+        "sparse attention",
+        "ComfyUI",
+        "YuE2"
+      ],
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+      "price": null,
+      "vram": "local-ready（依所選模型而定）",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261211-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "美國 TRACE Act 提案：Hugging Face、GitHub 上下載或上傳「特定」AI 模型可能要先驗證身分（H.R. 11301，尚無條文）",
+      "summary": "Gottheimer（D）和 Moolenaar（R）12/9 提出，已送眾議院能源與商業委員會。依提案人說法和 Semafor 報導：平台要對上傳／下載某些模型的人做 KYC，範圍包括中國、伊朗、北韓等「受關注國家」開發的模型、agent、hacking 工具，以及商務部依規模或能力門檻劃定的 frontier 模型；罰款上限平台 5 萬、個人 1 萬美元。但截至 12/10 國會還沒公布任何條文，哪些模型算、要什麼證件都不知道，也還不是法律。Gottheimer 的貼文有 1,200 多則反對回覆，HF CEO Clem Delangue 已要求會面；HN 同時在討論另一份 SAFE AI Act 草案（409 分）。你本地跑 Qwen 系列，值得追後續。",
+      "priority": "medium",
+      "tags": [
+        "llm_inference",
+        "open weights",
+        "policy",
+        "Hugging Face"
+      ],
+      "url": "https://www.theneuron.ai/news/trace-act-safe-ai-act-open-weight-models/",
+      "source": "The Neuron • Hacker News",
+      "sourceUrl": "https://www.theneuron.ai/news/trace-act-safe-ai-act-open-weight-models/",
+      "price": null,
+      "vram": "—（政策新聞）",
+      "license": "—"
+    },
+    {
+      "id": "20261211-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "title": "Qwen-SVG（HN 473 分）：用一份 SVG 程式碼同時「畫」圖、做動畫、排字幕、合成聲音",
+      "summary": "Qwen 團隊的新 repo（12/8 建立）：圖像用 <path>、漸層畫，影片用 <animateTransform>／CSS keyframes 動起來，文字用 <text> 和筆畫路徑，聲音則存成量化的 cosine 係數加噪音頻帶，由 JavaScript decoder 還原成語音、音效、音樂，全部放在一個瀏覽器能直接打開的 SVG 裡。主張是把多模態生成從黑盒取樣變成可讀、可改的程式碼。注意：repo 目前只有 README 和技術報告 PDF，沒有權重、沒有推論程式碼，也沒標授權，現在只能看、不能跑。",
+      "priority": "medium",
+      "tags": [
+        "image_gen",
+        "audio_music_ai",
+        "code-as-representation",
+        "Qwen"
+      ],
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "source": "Hacker News • GitHub",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50837516",
+      "price": null,
+      "vram": "—（未釋出權重）",
+      "license": "未標示（只有技術報告）"
     }
   ],
-  "lastUpdated": "2026-12-10T19:06:25.499623+00:00",
-  "updatedAt": "2026-12-10T19:06:25.499623+00:00"
+  "lastUpdated": "2026-12-10T19:23:13.394932+00:00",
+  "updatedAt": "2026-12-10T19:23:13.394932+00:00"
 }
