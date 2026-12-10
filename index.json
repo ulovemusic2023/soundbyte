@@ -143559,8 +143559,309 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261211-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "QwinkleTee/fastsh",
+      "summary": "讓 AI coding agent 在 Windows 上跑出 Linux 速度的單一 Rust .exe：agent 的指令改送進一個常駐的 shell，省掉每次 tool call 重開 PowerShell 的 ~150ms，也解決背景程序沒關 stdout 導致 agent 空等 25–60 秒的 pipe-hang。內建 59 個常用指令（rg、fd、jq、sed…），同時是 MCP server。",
+      "tags": [
+        "coding-agent",
+        "windows",
+        "mcp",
+        "cli tool"
+      ],
+      "url": "https://github.com/QwinkleTee/fastsh",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/QwinkleTee/fastsh",
+      "stars": 1844,
+      "createdDate": "2026-12-06",
+      "license": "MIT"
+    },
+    {
+      "id": "20261211-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "agnogad/ohmyrust",
+      "summary": "專門管 AI agent 寫 Rust 的 guardrail：零依賴 CLI 跑 audit → scaffold → build → gate 流程，抓 RUSTC_WRAPPER 衝突、./target 膨脹到幾十 GB、.unwrap() 上 production，並在 agent 宣稱「tests pass」卻跳過 fmt/clippy 時明確標出來。附 agent skill，適合讓 Claude Code 長時間自動改 Rust 專案。",
+      "tags": [
+        "coding-agent",
+        "agent skill",
+        "rust",
+        "linter"
+      ],
+      "url": "https://github.com/agnogad/ohmyrust",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/agnogad/ohmyrust",
+      "stars": 424,
+      "createdDate": "2026-12-05",
+      "license": "MIT"
+    },
+    {
+      "id": "20261211-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "Butter-Creatives/wrap-anything",
+      "summary": "把 coding agent 變成「Spotify Wrapped 風格」年度回顧影片產生器的 agent skill：丟 CSV/JSON、清單或照片，agent 會規劃場景、寫成單一 p5.js sketch，並輸出 1080x1920 60fps 直式影片。內附 2024–2026 Wrapped 樣式的參考元件，年底做創作者／音樂年度回顧剛好用得上。",
+      "tags": [
+        "agent skill",
+        "claude code",
+        "creator tool",
+        "video"
+      ],
+      "url": "https://github.com/Butter-Creatives/wrap-anything",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/Butter-Creatives/wrap-anything",
+      "stars": 385,
+      "createdDate": "2026-11-30",
+      "license": "MIT"
+    },
+    {
+      "id": "20261211-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "mingzi206-gh/GemBridge",
+      "summary": "本機 MCP server + async task gateway，讓 Gemini Web、Claude Web 這類跑在雲端 VM 的 AI client 透過 HTTPS 直接操作你本機的 repo、test runner 和既有的 stdio MCP servers。內建 OAuth 2.1（PKCE、一次性配對碼）、改檔前自動 snapshot 與一鍵 rollback，是「雲端 agent 碰本機」權限邊界設計的好參考。",
+      "tags": [
+        "mcp",
+        "remote mcp",
+        "agent sandbox",
+        "oauth"
+      ],
+      "url": "https://github.com/mingzi206-gh/GemBridge",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/mingzi206-gh/GemBridge",
+      "stars": 332,
+      "createdDate": "2026-12-06",
+      "license": "MIT"
+    },
+    {
+      "id": "20261211-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "DicSeek/gemlatch",
+      "summary": "單一 Rust binary，把 Gemini Web 變成 Claude Code / Cursor / Antigravity 的 subagent，重度 repo 工作丟給 Gemini 做、host 端等待期間 0 token；也能透過官方 MCP Developer Mode 直接當本機 coding agent。限制不少：需美國地區個人帳號、英文 UI，且要 ngrok/cloudflared HTTPS tunnel。",
+      "tags": [
+        "subagent",
+        "claude-code",
+        "cursor",
+        "mcp"
+      ],
+      "url": "https://github.com/DicSeek/gemlatch",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/DicSeek/gemlatch",
+      "stars": 208,
+      "createdDate": "2026-11-30",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261211-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "ThinkOffApp/tensorfold-iphone",
+      "summary": "在 8GB iPhone 上完全離線跑 Qwen4-35B-A3B（NVFP4）的語音＋文字對話 app，README 附飛航模式下的語音對話 demo，早期 build 實測 5.2–5.8 tok/s。目前只在 iPhone 16 Pro Max 驗證過、屬 preview；app 為 AGPL-3.0，TensorFold engine 為 Apache 2.0。",
+      "tags": [
+        "local-llm",
+        "on-device",
+        "voice",
+        "ios"
+      ],
+      "url": "https://github.com/ThinkOffApp/tensorfold-iphone",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/ThinkOffApp/tensorfold-iphone",
+      "stars": 145,
+      "createdDate": "2026-12-08",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261211-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "seandavi/pi-freehand",
+      "summary": "把 Microsoft Research「Freehand」harness 的極簡哲學（一個 shell、~130 字 prompt、一個用量 meter）做成 pi 的可切換 extension，連 model 自己開的 nested pi runs 都會計入用量。刻意拿掉 Freehand 的可編輯 transcript 以保住 prompt cache，README 對這個取捨有說明，是研究 harness 設計的好教材。",
+      "tags": [
+        "agent harness",
+        "pi",
+        "mcp",
+        "context engineering"
+      ],
+      "url": "https://github.com/seandavi/pi-freehand",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/seandavi/pi-freehand",
+      "stars": 58,
+      "createdDate": "2026-12-05"
+    },
+    {
+      "id": "20261211-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "MiniMax-AI/minimax-code",
+      "summary": "MiniMax 開源的 agentic coding harness（mcode v0.8.5）：terminal TUI、headless CLI、TS/Python SDK、ACP server，加上用 SQLite ledger 做長期工作狀態的「Bunny」多工作線 coordinator，以及保留 dead ends 的 cache-friendly auto-compaction。本週 TypeScript Trending +452，12/10 也上了 Product Hunt（第 9 名）。",
+      "tags": [
+        "coding agent",
+        "agent harness",
+        "acp",
+        "context compaction"
+      ],
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "source": "GitHub Trending / Product Hunt",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "stars": 2927,
+      "createdDate": "2026-06-01",
+      "license": "MIT"
+    },
+    {
+      "id": "20261211-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "fedeya/corte",
+      "summary": "「給 coding agent 一間片廠」：一部片就是一個 TypeScript 檔，畫面、3D、配音、音樂、字幕都用程式寫，agent 可用 corte strip 檢查畫面、corte listen 檢查混音。附 corte skill，需 Bun + FFmpeg；目前是 public alpha，API 會變。",
+      "tags": [
+        "coding agent",
+        "video",
+        "music",
+        "voice"
+      ],
+      "url": "https://github.com/fedeya/corte",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/fedeya/corte",
+      "stars": 33,
+      "createdDate": "2026-11-29",
+      "license": "MIT"
+    },
+    {
+      "id": "20261211-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "nyosegawa/hukikae",
+      "summary": "整部影片自動配音成另一種語言：Gemini 看片寫對齊時長的台詞、為每個角色挑 Gemini TTS 聲音、保留原本音樂與音效重新混音，再用 TBDub 做 lip sync；附瀏覽器 Studio 逐句修，每個操作也是指令、可交給 agent。預設是日式吹替風格，對研究台語配音 pipeline 有參考價值。",
+      "tags": [
+        "dubbing",
+        "text-to-speech",
+        "lip sync",
+        "agent skill"
+      ],
+      "url": "https://github.com/nyosegawa/hukikae",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/nyosegawa/hukikae",
+      "stars": 32,
+      "createdDate": "2026-12-07",
+      "license": "MIT"
+    },
+    {
+      "id": "20261211-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "7etsuo/banger",
+      "summary": "寫歌用的 agent skill：以 hook-first 方法寫歌詞與 style prompt，規則來自 earworm 研究、Billboard 熱門歌數據與 Pat Pattison 的 prosody，並整理出 Suno expert mode 設定，還能用 piano riff 當種子。Claude Code、Codex、Gemini CLI 等都能一行安裝。",
+      "tags": [
+        "music-generation",
+        "suno",
+        "agent skill",
+        "songwriting"
+      ],
+      "url": "https://github.com/7etsuo/banger",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/7etsuo/banger",
+      "stars": 23,
+      "createdDate": "2026-12-02"
+    },
+    {
+      "id": "20261211-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "Krittof/SynapseVault",
+      "summary": "零依賴（純 Python 3.11 標準庫）的 local-first 長期記憶 hub，讓 Cursor、Claude Code、Codex 等多個 agent 共用你的偏好、架構決策與 debug 經驗；提供 21 個 MCP tools、hook 自動注入，daemon 停掉時會 fallback 直接讀 SQLite。跟 agent memory 系統研究直接相關。",
+      "tags": [
+        "agent memory",
+        "mcp",
+        "multi-agent",
+        "local-first"
+      ],
+      "url": "https://github.com/Krittof/SynapseVault",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/Krittof/SynapseVault",
+      "stars": 37,
+      "createdDate": "2026-11-28",
+      "license": "MIT"
+    },
+    {
+      "id": "20261211-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "Kilo Desktop",
+      "summary": "Kilo 推出的桌面版，在同一個視窗裡並排跑多個 coding agents；12/10（PST）Product Hunt 日榜第 1（315 upvotes、58 則留言），標籤含 Open Source。",
+      "tags": [
+        "coding agent",
+        "multi-agent",
+        "open source"
+      ],
+      "url": "https://hunted.space/dashboard/kilocode",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/kilocode"
+    },
+    {
+      "id": "20261211-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "Paranormal Activity Monitor",
+      "summary": "Mac 小工具，專門找出並砍掉 coding agent 跑完後留在背景的程序（dev server、watcher 之類）；12/10（PST）Product Hunt 日榜第 15（84 upvotes）。",
+      "tags": [
+        "vibe coding",
+        "mac",
+        "developer tools"
+      ],
+      "url": "https://hunted.space/dashboard/paranormal-activity-monitor",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/paranormal-activity-monitor"
+    },
+    {
+      "id": "20261211-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-11",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "Crew Chief",
+      "summary": "讓 Claude Code 當「經理」，依每個任務挑最適合的 model 來執行的開源工具；12/10（PST）Product Hunt 日榜第 25（68 upvotes），標籤含 Open Source / Developer Tools。",
+      "tags": [
+        "claude code",
+        "model routing",
+        "open source"
+      ],
+      "url": "https://hunted.space/dashboard/crew-chief-2",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/crew-chief-2"
     }
   ],
-  "lastUpdated": "2026-12-10T19:44:17.211292+00:00",
-  "updatedAt": "2026-12-10T19:44:17.211292+00:00"
+  "lastUpdated": "2026-12-10T19:51:16.156720+00:00",
+  "updatedAt": "2026-12-10T19:51:16.156720+00:00"
 }
