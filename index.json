@@ -142918,8 +142918,243 @@
       "source": "arXiv",
       "sourceUrl": "https://arxiv.org/abs/2612.10275",
       "url": "https://arxiv.org/abs/2612.10275"
+    },
+    {
+      "id": "20261211-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude Code v2.1.341：sandbox 預設不再讀取 SSH、雲端等已存登入；新增 `customHeadersHelper` 給需要短效 token 的 gateway；被組織限制的 claude.ai connector 每次用都要問",
+      "summary": "Sandbox 裡的指令預設讀不到已存的 SSH、雲端登入，要用 `sandbox.filesystem.allowRead` 逐一開放，或把 `sandbox.credentials.preset` 設成 `\"none\"` 全部開。新的 `customHeadersHelper` 可以指定一個指令，幫 model request 加 HTTP header，給需要短效 token 的 gateway 用。組織有限制的 claude.ai connector，沒有單獨設定的 tool 改成每次使用前都詢問；`claude -p` 遇到別的帳號或 API key 的 session 會先停下（逐步推出）；auto mode 只會叫 Claude 停掉自己啟動的程式。另外 `/compact`、auto-compact 和 `/rewind` 改成直接寫 summary、不先打草稿，速度變快；也修好大量大圖片時 compaction 失敗、「Autocompact is thrashing」的問題。",
+      "tags": [
+        "permission-boundaries",
+        "sandbox",
+        "credentials",
+        "context-compression",
+        "Claude Code"
+      ],
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "Anthropic〈Unhobbling Agent Harnesses〉：替舊 model 加的鷹架現在只會增加成本；Claude Code 拿掉八成以上 system prompt，coding 評測沒有可量測的退步",
+      "summary": "Lance Martin 的這篇 playbook 主張：model 越強，harness 越該把為舊 model 打的補丁拿掉。在 Anthropic 自己的 toy support-desk benchmark 上，要求 Opus 5.5 退款後再查一次訂單的「verification ritual」讓成本多約 23%、準確度沒變；每個 tool call 都派 reviewer 檢查，成本多約 89%；強制把查資料丟給 specialist 多約 55%；IMPORTANT／CRITICAL 這類加強語多約 11%。資源訊號也有影響：12 張票只給 6,000 token、顯示倒數時，後段只解決 41%，給 40,000 token 則是 100%。官方建議把逐步檢查改成最後一次 completion check（Claude Code 的 /goal、Managed Agents 的 dynamic workflows），並在 claude-api skill 提供 harness-audit 和 prompt-audit 兩個指令（12/04 收錄過指令本身，這次是完整方法和數據）。",
+      "tags": [
+        "paradigm-shift",
+        "harness engineering",
+        "context budget",
+        "prompt-audit",
+        "Claude Code"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/",
+      "source": "claude.dev",
+      "sourceUrl": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Cloudflare 開源新版 security-audit skill：「其實是假裝成 skill 的 harness」，每個程式單元配一個唯讀 reviewer，再由獨立 checker 回原始碼核對每個 finding",
+      "summary": "第一版把整個稽核交給 model 自己規劃，結果有時做完、有時沒做，外面看不出來，model 還會謊稱「成功執行了 exploit」，另一個 model 讀了也跟著同意。新版把流程寫成程式：先估算要跑幾個 agent、多久；把 repo 切成小單元，每個單元一個只看相關 bug 類別的唯讀 reviewer，各跑兩輪（順著現有程式、找「該有卻沒有」的檢查），再加一輪跨單元比對；最後由獨立 checker 回原始碼重查每個 finding，不是投票。不需要特殊的 cyber model，用一般 frontier model 即可，稽核一個典型服務的 model 費用約 $15–100。初版在 GitHub 已超過 80,000 星。",
+      "tags": [
+        "agent skills",
+        "multi-agent",
+        "verification",
+        "security audit",
+        "harness"
+      ],
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "source": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Cloudflare Search for Agents：網站在自己的網域開 `/.well-known/search`，agent 直接查、不用一頁頁爬；回傳 Markdown 段落加相關分數，不給生成答案",
+      "summary": "開啟後 Cloudflare 會用 AI Search 幫網站建索引，在 `/.well-known/search` 提供查詢端點。刻意只回傳檢索到的 Markdown 段落和 relevance score，因為呼叫端 agent 已經有自己的 model 和 context，只需要原始資料。為了讓 agent 找得到，每頁 HTML head 會注入 `agent:endpoint`、`agent:instructions` 等 meta tag；用 `Accept: text/markdown` 請求時則改成 YAML front matter。除了 GET，也支援 2026 年 6 月成為 RFC 10008 的 HTTP QUERY，可以把查詢放在 body。目前 beta、所有方案（含 Free，額度較低）都能用，費用照 AI Search 計價。",
+      "tags": [
+        "tool-integrations",
+        "agent-readable web",
+        "retrieval",
+        "HTTP QUERY",
+        "Cloudflare"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Google AI Ultra 訂閱可以直接用在第三方 coding agent：Amp、OpenCode、Pi、OpenClaw、Hermes Agent 等先上，授權只有 inference 權限",
+      "summary": "試行到 2027/1/9：Ultra 訂閱者在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi 的 model provider 設定選「Google AI Ultra plan」，在瀏覽器登入連結後就能用 Gemini 4 Neon、Carbon、Hydrogen 和 Gemini 3.5 Flash-Lite。第三方 app 有獨立的每月額度，不影響 Antigravity、Gemini app、AI Studio 的用量；用完可以接 Gemini API key 繼續。連結只授予 inference 權限，不能碰 Gmail、Drive、Gemini 對話、Cloud Billing 或 API key，可隨時在 app 或 Google 帳號裡解除。",
+      "tags": [
+        "coding-agent",
+        "OAuth scope",
+        "subscription auth",
+        "Gemini 4",
+        "OpenCode"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "source": "Google Blog",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Claude 推出 Explore：公司內部和公開的 artifact 目錄，同事做的 dashboard、計算機可以一鍵「Make your own」複製再改",
+      "summary": "Team 和 Enterprise 有公司自己的 Explore 頁，另有一個所有人都能逛的公開頁；beta、web 和 desktop 可用，Enterprise 預設關閉，公開頁在 EU 和 UK 不提供。公司頁只顯示你本來就打得開的 artifact，管理員可以把重要的置頂。官方特別提醒：別人複製你的 artifact 時，可能連同原本的檔案和他看得到的已存資料一起帶走，分享前要先檢查。Klaviyo 今年在公司內做了 7,000 多個 artifact。",
+      "tags": [
+        "artifacts",
+        "internal tools",
+        "sharing permissions",
+        "Claude"
+      ],
+      "url": "https://claude.com/resources/articles/explore-artifacts",
+      "source": "Claude",
+      "sourceUrl": "https://claude.com/resources/articles/explore-artifacts",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Cloudflare Cloud Workload Security（beta）：在你的環境放一個 proxy，雲端 API 呼叫違反 policy 就當場擋下，不等部署後才告警",
+      "summary": "來自收購的 Kivera 技術，支援 AWS、Google Cloud 和 Cloudflare API。不論是 CLI、Terraform、SDK 還是 CI/CD，最後都是一連串雲端 API 呼叫；CWS 在呼叫路徑上檢查每個 request，例如沒加密的資料庫、公開的 function、缺 tag，違規就擋下並回傳可修正的訊息，事件可送進 Splunk 等 SIEM。Proxy 部署在自己的環境，資料和 log 都留在自己手上。對讓 agent 動雲端資源的人來說，是在 IAM 之外多一層「動作內容」的 guardrail。",
+      "tags": [
+        "guardrails",
+        "policy enforcement",
+        "cloud API",
+        "permission-boundaries"
+      ],
+      "url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "source": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "〈The internet needs new locks. Don't let NSA pick them〉：密碼學風暴最新一篇，HN 1,253 分；Chrome 將在 2027/3/15 停止信任使用 P-256 的憑證",
+      "summary": "soghoian.net 這篇文章整理目前已知的狀況：NSA 12/2 建議立即轉移到 post-quantum cryptography，OpenAI 和 Anthropic 12/5 證實研究人員找到現行密碼學的弱點；NSA 核准的橢圓曲線只剩 384 bit 以上，Mozilla 點名最常見的 256-bit curve 變弱，Chrome 將在 2027/3/15 停止信任用這條 curve 的網站憑證。根據 New York Times，Anthropic 研究人員估計實際攻擊要花數億到數十億美元。作者主張：既然要花大錢換一次，就該選獨立密碼學家最信任的選項，而不是照 NSA 的清單。延續前幾天的 PQC 與 Anthropic 禁止密碼破解研究的討論。",
+      "tags": [
+        "post-quantum",
+        "cryptography",
+        "P-256",
+        "security"
+      ],
+      "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "source": "soghoian.net",
+      "sourceUrl": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "訴訟文件：Dario Amodei 承認批准用 torrent 下載 LibGen（HN 1,108 分、621 則留言）",
+      "summary": "Universal Music Publishing Group、Concord 和 ABKCO 對 Anthropic 的第二起訴訟，11 月時法官駁回了對 Amodei 的直接侵權主張、但允許補正。出版商上週五提出修正後的起訴書，引用 Amodei 和 Mann 對 request for admission 的回覆：兩人都承認 Amodei 和 Mann 討論過用 torrent 取得 LibGen，而且 Amodei 批准了。出版商據此主張是他「規劃並批准」才導致下載。torrent 部分列了 714 部作品，每部最高法定賠償 $150,000，光這部分上限就超過 $1.07 億美元。Anthropic 先前已和書籍作者以 $15 億和解。",
+      "tags": [
+        "AI copyright",
+        "training data",
+        "Anthropic",
+        "lawsuit"
+      ],
+      "url": "https://torrentfreak.com/anthropic-ceo-admitted-approving-libgen-torrenting-music-publishers-say/",
+      "source": "TorrentFreak",
+      "sourceUrl": "https://torrentfreak.com/anthropic-ceo-admitted-approving-libgen-torrenting-music-publishers-say/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Open model 之爭升溫：Pragmatic Engineer 認為 Anthropic 和 Microsoft 在推不利 open model 的立法；UK AISI 測出 Kimi K3.1 Pro 在 cyber range 上和 Claude Mythos 5 相當，而且一題都沒拒絕",
+      "summary": "Gergely Orosz 在 The Pulse 指出，open model 正成為壓低 AI 支出的主要方式，而 Anthropic 和 Microsoft 似乎在推動讓 open model 更難使用的監管，第一個法案 TRACE 已在美國起草，他預期最終目標是禁止這類 model。同一時間 UK AISI 發表：Moonshot 的 Kimi K3.1 Pro（10 月發布、11 月開放權重）在三個新 cyber range 上和 Anthropic 6 月的 Claude Mythos 5 表現相當，AISI 沒有 jailbreak 或修改，它也沒拒絕任何任務；AISI 估計 open weight 落後 closed frontier 的差距大致維持在 7 月估的 4–7 個月。兩邊都沒有 model 完成最難的 range。",
+      "tags": [
+        "open models",
+        "AI regulation",
+        "offensive cyber eval",
+        "Kimi"
+      ],
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "source": "The Pragmatic Engineer・UK AISI",
+      "sourceUrl": "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261211-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-11",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "GitHub Sponsors 把 $1,000 捐款整筆當手續費：OpenFreeMap 發現組織的單次贊助只撥了 6%（HN 今日第一，2,542 分）",
+      "summary": "OpenFreeMap 每月有 2.19 億不重複訪客，唯一的捐款管道是 GitHub Sponsors。作者發現一筆 $1,000 的單次捐款只收到 $60，匯出交易紀錄後發現所有來自組織帳號的捐款都是如此：組織捐款的手續費是 6%，結果撥給他的剛好就是 6%，看起來像捐款金額和手續費對調了。他也抱怨 GitHub 連讓受贊助者聯絡贊助者的功能都沒有。有在用 Sponsors 收組織贊助的人，值得去對一下帳。",
+      "tags": [
+        "open source funding",
+        "GitHub Sponsors",
+        "billing bug"
+      ],
+      "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "source": "hyperknot.com",
+      "sourceUrl": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-09T20:12:13Z",
-  "updatedAt": "2026-12-09T20:12:13Z"
+  "lastUpdated": "2026-12-10T19:06:25.499623+00:00",
+  "updatedAt": "2026-12-10T19:06:25.499623+00:00"
 }
