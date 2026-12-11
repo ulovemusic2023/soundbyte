@@ -144384,8 +144384,170 @@
       "price": null,
       "vram": "quantize-ok（27B，Q8_0 29GB；Gavel-1 Nano 約 4.5GB）",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "20261212-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "operational",
+      "title": "Jason Lemkin：SaaStr 的 AI agents 一天完成年度關帳，以前要兩個月——人類改了四筆，四筆都錯",
+      "summary": "SaaStr（約 $20M 營收、3 個人 + 21 個 agents）今年第一次由 agents 做 11 月月結和整個 fiscal year close，一天完成。做法：先讓 Muse 從 Gmail 撈出一整年財務／稅務往來信件交給 10K（AI VP of Revenue），再接上 Brex、QuickBooks、bill.com、Salesforce、Gusto；銀行不給 live 連線，改上傳對帳單。10K 逐筆核信用卡、對 Salesforce 認列營收，跟 Chief AI Officer 一筆筆過 accruals，最後只剩 3 個問題丟給稅務團隊。兩位兼職中階財務改了 4 筆分錄，全錯（沒打開帳單就假設 agent 錯了）；外包 CFO 照舊審核簽核，但底下兩個人不再需要。框架：先給 agent context（一年的信比任何 integration 都有用），每個數字都能追到原始單據時幻覺空間很小；資深的人當 reviewer，agent 做中階的活。",
+      "tags": [
+        "ai-agents",
+        "finance-ops",
+        "human-in-the-loop",
+        "agent-context"
+      ],
+      "url": "https://www.saastr.com/our-ai-agents-closed-our-fiscal-year-books-in-one-day-it-used-to-take-two-months-and-yes-humans-were-still-in-the-loop/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/our-ai-agents-closed-our-fiscal-year-books-in-one-day-it-used-to-take-two-months-and-yes-humans-were-still-in-the-loop/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "a16z〈Charts of the Week: Agents Pay In Cache〉：agents 用掉約 80% 的 tokens，93% 的 input 從 cache 讀——沒有 cache，agent 經濟就不成立",
+      "summary": "Moses Sternstein 引用 OpenRouter《State of AI 2026》：被歸為 agentic 的 API key 每週 token 用量約是人類的 10 倍，7 月底從 3 倍跳到 7 倍；agents 佔約 79% 的 tokens，卻只佔 21% 的 generations、約 50% 的花費。關鍵在 cache：agentic input tokens 約 93% 來自 cache（人類約 28%），今年 agentic 每 token 價格降近 90%，其中約 32 個百分點來自 cached tokens。框架：agent 跑 loop、疊在自己先前的成果上，不可能每次重建 context——cache／memory 是 agent 能規模化的經濟前提，設計 agent 系統時 context 的穩定性（能不能命中 cache）跟正確性一樣是成本問題。",
+      "tags": [
+        "agent-economics",
+        "prompt-caching",
+        "context-management",
+        "token-cost"
+      ],
+      "url": "https://www.a16z.news/p/charts-of-the-week-agents-take-cache",
+      "source": "a16z（The a16z Newsletter）",
+      "sourceUrl": "https://www.a16z.news/p/charts-of-the-week-agents-take-cache",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "Seth Godin〈Voice and the uncanny valley〉：AI 語音已經幾乎沒有改進空間——為「一個聽眾」即時生成的人聲，會帶來全新的互動",
+      "summary": "AI 影片還是讓人覺得怪，但聲音是所有感官裡最久就能「造假」的——音效師、Foley、製作人一直在做，我們也願意接受。Seth 聽完 ElevenLabs 最新語音後認為幾乎沒有改進空間：可怕的一面是別再相信朋友打來的電話，機會則在於「為單一聽眾即時生成的親密人聲」——教學、指引、鼓勵都能規模化。他用電話剛出現時被批評「讓聲音失去人性」、結果正好相反來類比。框架：當一種感官已經跨過 uncanny valley，問題就從「像不像」變成「拿它做什麼」。",
+      "tags": [
+        "voice-ai",
+        "uncanny-valley",
+        "tts",
+        "new-interfaces"
+      ],
+      "url": "https://seths.blog/2026/12/voice-and-the-uncanny-valley/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/voice-and-the-uncanny-valley/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Dan Koe：AI 讓「加工過的思考」變成預設，寫作就像飲食一樣得刻意選擇（2K likes）",
+      "summary": "\"Writing, as a skill, will never go out of style because processed thinking (AI) made the default outcome of your mind stupid, just like processed food made the default outcome of your body fat.\" — Dan Koe。Dan Koe 把 AI 生成的思考比作加工食品：它讓人腦袋的預設結果變笨，就像加工食品讓身體的預設結果變胖，所以寫作這個技能永遠不會過時——聰明人會刻意挑吃的東西，也會刻意挑自己寫的字。很適合《還沒被取代》：被取代的是預設，不是刻意。",
+      "tags": [
+        "writing",
+        "processed-thinking",
+        "ai-and-skills"
+      ],
+      "url": "https://x.com/thedankoe/status/2131422009280151697",
+      "source": "X (@thedankoe)",
+      "sourceUrl": "https://x.com/thedankoe/status/2131422009280151697",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "Nick Alexander〈Attention (Really) Is All You Need〉：專注的人類注意力是世上最強的力量，也是唯一不會被奪走、只會被交出去的東西（HN 790 分）",
+      "summary": "作者以「同時是對照組也是實驗組」的千禧世代視角寫：手機平均每天震動 80 次卻沒人覺得奇怪；智慧型手機是 Orwell 的 telescreen 加上 Huxley 的 soma，而 propaganda 屬於買廣告的人。他引用一份追蹤分析：知識工作者 8 小時裡平均只有約 2 小時 48 分鐘專注，其餘時間都在「保持可聯絡」。框架：productivity 算的是每小時產出，attention 是那個小時本身；一個圍繞專注建立的經濟會做更少、但做得更好的東西。HN 790 分、269 則留言，levelsio 也轉發稱之為「We are in the Attention Age」。",
+      "tags": [
+        "attention",
+        "deep-work",
+        "productivity-vs-attention"
+      ],
+      "url": "https://nickalexander.org/attention-really-is-all-you-need.html",
+      "source": "nickalexander.org（Hacker News 790 分）",
+      "sourceUrl": "https://nickalexander.org/attention-really-is-all-you-need.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "playbook",
+      "title": "Seth Godin〈Wants and needs〉：越接近 need，人越不願意多付錢——溢價來自 wants，而 wants 來自故事和地位",
+      "summary": "Needs 來自自律神經系統（空氣、水、食物、住所），不容爭辯，只想用最直接的方式被滿足；wants 來自文化、故事和行銷，建立在地位與歸屬上，而且永無止境。所以越接近 need，人越不願意多付錢：我們需要熱量，但願意為無籽、有機、放養的蔓越莓多付。另外，一個 want 被重複得夠多次，就會開始感覺像 need。框架：定價和定位時先問自己賣的是 need 還是 want——溢價只存在於 want 那一端。",
+      "tags": [
+        "pricing",
+        "positioning",
+        "marketing"
+      ],
+      "url": "https://seths.blog/2026/12/wants-and-needs-2/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/wants-and-needs-2/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Sahil Bloom：最好的建議常來自講話不客氣的人——別只看語氣而錯過內容（5K likes）",
+      "summary": "\"Never become so focused on their delivery that you miss the truth in what they're saying.\" — Sahil Bloom。直言的導師、老教練、嚴格的老闆——Sahil Bloom 提醒，別因為對方給建議的方式不好聽，就錯過裡面的真話。",
+      "tags": [
+        "feedback",
+        "mentorship"
+      ],
+      "url": "https://x.com/SahilBloom/status/2131374686579593407",
+      "source": "X (@SahilBloom)",
+      "sourceUrl": "https://x.com/SahilBloom/status/2131374686579593407",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Jason Lemkin：你沒辦法用看著公司衰退的同一個團隊重新創業",
+      "summary": "\"You can’t re-found a company with the same team that oversaw its decline.\" — Jason Lemkin。Lemkin 談公司轉型：想「re-found」一家公司，卻留著主導它走下坡的同一批人，最後幾乎走不到任何地方。",
+      "tags": [
+        "turnaround",
+        "leadership",
+        "team"
+      ],
+      "url": "https://x.com/jasonlk/status/2131188153352589676",
+      "source": "X (@jasonlk)",
+      "sourceUrl": "https://x.com/jasonlk/status/2131188153352589676",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-11T19:25:29.011923+00:00",
-  "updatedAt": "2026-12-11T19:25:29.011923+00:00"
+  "lastUpdated": "2026-12-12T03:42:39+08:00",
+  "updatedAt": "2026-12-12T03:42:39+08:00"
 }
