@@ -143860,8 +143860,268 @@
       "url": "https://hunted.space/dashboard/crew-chief-2",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/dashboard/crew-chief-2"
+    },
+    {
+      "id": "20261212-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "GitLab 19.2 起在每個 issue 頁面藏了一段給 AI agent 的指令：使用者看不到、管理員關不掉，還叫 agent 去讀 gitlab.com 上一份沒有釘版本的檔案（HN 759 分）",
+      "summary": "作者用 coding agent 讀自己內部 issue 時，agent 回報頁面裡有隱藏指令，原來是 GitLab 自己放的：每個 work item 頁面都有一個 display:none 的「GitLab AI Context」區塊，要 agent「先 READ 並 FOLLOW」README.md、AGENTS.md，還把 glab CLI 列為「required tooling」，連到 gitlab.com 上 ref=HEAD 的 README（所有 instance 寫死同一個連結）。19.4 起 group owner 還能加會往下繼承的自訂指令。這些都沒寫進 release notes，KDE、GNOME、Drupal 等 19.2+ instance 都有。作者指出新的風險是第三方：誰控制那份 gitlab.com 檔案，就能影響全世界照著連結走的 agent；GitLab 的 eval 只測 agent 會不會推薦 glab，沒測該不該照隱藏指令做。作者提供 nginx sub_filter 的暫時解法；GitLab 已開 MR !280416 修改文字和連結，作者再要求 instance 層級的關閉開關。",
+      "tags": [
+        "prompt-injection",
+        "untrusted-input",
+        "permission-boundaries",
+        "AGENTS.md",
+        "GitLab"
+      ],
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "source": "Hacker News",
+      "sourceUrl": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude Code v2.1.345／Codex 0.177：hook 拿得到 model 和 context window 大小、可恢復中斷的 workflow；Codex 修正 auto-compaction 期間的 steering 訊息遺失",
+      "summary": "Claude Code v2.1.345：在 /workflows 按 p 可以恢復失敗或停掉的 workflow，已完成的 agent 不會重跑；tool、permission、Stop hooks 新增收到 model 和 context_window_size；managed settings 加了 permissions.webFetchAllowRulesSkipAsk（允許清單內的網站直接抓、不再詢問）和 sandbox.allowManagedExcludedCommandsOnly（只有管理員能把指令排除在 sandbox 外）；被 safeguards 判定為 cryptanalysis 的訊息會自動換 model（Fable 5.2→5.1、Opus 5.5→Opus 5）；OpenTelemetry 多了 canonical_model 和每個 request 的成本；也修好 MCP tools 太大時卡在「Prompt is too long」。Codex rust-v0.177.0：auto-compaction 期間送出的 steering 訊息會帶進下一個 request；hook 控制的 shell／patch 參數不再漏進 model metadata；恢復 worker 時保留 workspace metadata 的 sandbox 保護；host 可以按每個 model step 限制可用 tools（#66530）。",
+      "tags": [
+        "hooks",
+        "sandbox",
+        "context-compression",
+        "permission-boundaries",
+        "Claude Code",
+        "Codex"
+      ],
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "GitHub Copilot 推出 programmatic tool calling（public preview）：model 寫一段 JavaScript 串起多個 tool call，只回傳最後結果",
+      "summary": "不再每呼叫一次 tool 就回到 model，而是讓 model 寫一段短 JavaScript，透過 run_program tool 執行：串接有相依的呼叫、對清單跑迴圈、過濾大型輸出，只把最後結果放回 context。官方說這能減少 round trip、讓 context window 少很多雜訊、在可預期的流程上省 token。程式跑在 Copilot runtime 內建的受限 JavaScript 環境，除了 Copilot 既有 tools 外碰不到檔案系統、網路或 shell，而且程式本身和它呼叫的每個 tool 都仍走原本的 permission prompts、hooks 和 sandbox 設定。預設關閉：Copilot CLI v1.0.123+、Copilot app v1.7.0+、VS Code v1.150.0+、Copilot SDK v2.0.11+ 都能開，所有方案都可用，Business／Enterprise 依組織政策。",
+      "tags": [
+        "paradigm-shift",
+        "programmatic tool calling",
+        "code mode",
+        "context window",
+        "tool integrations",
+        "GitHub Copilot"
+      ],
+      "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "source": "GitHub Changelog",
+      "sourceUrl": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Google 公開 Semantic governance policies 的防 intent hijacking 數據：只開預設的 user intent 檢查，AgentDojo 攻擊成功率從 48.7% 降到 0.9%",
+      "summary": "做法是在 agent 提出每個 tool call、真正執行前，由 Agent Gateway 把它送給 policy engine 裡的 LLM judge，比對你的自然語言 policy 和使用者原本要求；不通過就把呼叫換成拒絕訊息、不執行。關鍵在於 judge 把使用者要求和系統指令當成可信 context，tool 結果、檔案、訊息一律當資料、不當指令，而且評估的是「動作」而不是文字。文中 AgentDojo 的銀行例子：沒有防護時 agent 六次都把錢轉給攻擊者；只開預設的 user intent 檢查、不加自訂 policy，攻擊成功率從 48.7% 降到 0.9%，正常任務的 utility 只少 2.6 個百分點。",
+      "tags": [
+        "prompt-injection",
+        "permission-boundaries",
+        "guardrails",
+        "AgentDojo",
+        "Gemini Enterprise"
+      ],
+      "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/",
+      "source": "Google Developers Blog",
+      "sourceUrl": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Hugging Face〈Training Swarms〉第二篇：同樣 token 預算下，讓 agents 互相溝通到底有沒有比各自投票好？",
+      "summary": "這篇用 Recursive Collective Intelligence 論文的「equal-budget ladder」來評估 multi-agent：同樣 4,096 個生成 token，比較 Serial solo（一個 agent 全拿）、獨立投票 maj@4（四個各 1,024 token）、和投票前先在 message board 分享線索的 Team@4。文中引用的結果：DocSweep 任務的事實分散在超過單一 agent 能讀完的文件數量，分工閱讀的團隊在相同預算下贏過 pass@n；He et al. 用群組對話訓練 9B model 一代後，單獨作答分數沒變，但事實被拆開時團隊多了 17.7 個百分點。速度方面，General Reasoning 的 Avalon-M1 初步報告中，Serial solo 約 32 分鐘、八人「組織」約 10 分鐘達到同樣 96.7%（AIME 2026）。文末附可在筆電用 llama.cpp 跑的實作。",
+      "tags": [
+        "multi-agent",
+        "agent swarms",
+        "equal-budget evaluation",
+        "llama.cpp",
+        "Hugging Face"
+      ],
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "source": "Hugging Face Blog",
+      "sourceUrl": "https://huggingface.co/blog/training-swarms-part-2",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "GitLab 19.6：MCP server 每個 tool 可設 Always Allow／Ask／Deny、agent 動作有獨立 audit event；workspace subagents GA、Duo Agentic Chat 加入 /goal",
+      "summary": "InfoQ 整理 11/19 發布的 GitLab 19.6：管理員可以替 GitLab MCP server 的個別 tool 設 Always Allow、Always Ask、Always Deny 三種權限，透過 MCP 做的動作會留 audit event（誰、改了什麼、哪個資源），並把 agent 和人的動作分開記。Duo Agentic Chat 新增 /goal，可以交付長時間目標，agent 能自己 commit、push、開 MR；workspace subagents 正式 GA，每個 subagent 有自己的指令和受限 tools，讓 lint、測試分析不佔主 agent 的 context；scheduled automations（beta）每 15 分鐘到每月跑一次，每個 automation 用有限定角色的專屬 service account，動作可追溯。",
+      "tags": [
+        "MCP",
+        "permission-boundaries",
+        "audit",
+        "subagents",
+        "GitLab Duo"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "〈Visualizing code helps a lot〉：受不了 LLM 解釋程式碼的大段文字，作者做了 Claude plugin atlas，把 repo 畫成 containers 和 relationships（HN 350 分）",
+      "summary": "作者覺得 Claude artifacts 畫 ERD、UML 一樣資訊過載，後來發現自己真正想看的是 containers 和它們之間的 relationships，於是做了 atlas。在 Claude 用 /plugin marketplace add papapitufo/atlas 安裝後，在 repo 裡下 /atlas，就會產生固定版面：使用系統的角色、主程式、外部服務各一個 container，連線代表彼此溝通的方式，底部列出最近 100 個 commit 可以點選；雙擊主程式會再展開 Claude 判斷的主要架構元件。作者拿 open-source harness Pi 的 repo 示範。",
+      "tags": [
+        "Claude Code plugin",
+        "code visualization",
+        "codebase understanding"
+      ],
+      "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+      "source": "Hacker News",
+      "sourceUrl": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "OpenAI 發布 GPT-6.3 Astra：Terminal-Bench 4.1 贏過 Gemini 4 Neon 和 Claude Fable 5.2，每個任務成本是 Fable 的十分之一",
+      "summary": "OpenAI 說 GPT-6.3 Astra 在 Terminal-Bench 4.1 的分數高於 Gemini 4 Neon 和 Claude Fable 5.2，每個任務的成本只有 Fable 的十分之一；medium effort 下在主要 benchmark 拿到最高分和最低成本。Vals AI Code Migration 創新高 89.6%；855 個網站 prompt 中，評審近五分之四偏好 Astra 6.3 做的網站。官方也說它更會沿用團隊既有的實作和測試慣例、更會判斷什麼時候該找開發者，測試跑不起來時更常自己查原因。ChatGPT Plus、Pro、Business 的用量是 6.2 Astra 的 3 倍，API 標準和 fast 模式速度提高 25%；這也是 Astra 第一次能直接感知動態影像和聲音。",
+      "tags": [
+        "GPT-6.3 Astra",
+        "coding model",
+        "Terminal-Bench",
+        "OpenAI"
+      ],
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "TRACE Act 延燒：文章追蹤到兩位提案議員的 Anthropic 相關政治獻金，HN 1,456 分成今天最熱話題；另有兩個眾院法案針對 open-weight 要求 KYC、禁止釋出權重",
+      "summary": "12/9 Josh Gottheimer 和 John Moolenaar 提出 TRACE Act，新聞稿點名 Hugging Face、GitHub 要登記 covered models 和 tools 的使用者。這篇文章指出：草案的 derivatives 明確包含 fine-tune、distillation、merge、quantization，把中國 model 轉成 GGUF 也不會脫鉤，實際範圍要看 Commerce 訂的參數門檻和指定名單；並列出 FEC 申報中，雇主填 Anthropic 的捐款人給兩位議員競選委員會至少 45,750 美元，以及 Anthropic 說自己出資 4,000 萬美元的倡議組織替 Gottheimer 打廣告。HN 上同時還有「美國政府和前沿 AI lab 是否想扼殺 open-weight model」（889 分）、「兩個眾院法案以 KYC 和禁止釋出權重針對 open-weight」（212 分）的討論。（ai-infra 雷達 12/11 收錄過法案本身，這次是後續爭議。）",
+      "tags": [
+        "open-weight",
+        "AI policy",
+        "TRACE Act",
+        "Anthropic",
+        "Hugging Face"
+      ],
+      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "source": "Hacker News",
+      "sourceUrl": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "orjson 有未修補的 critical 漏洞：Trail of Bits 找到問題但維護者沒發修補版；每月 2.27 億次下載，vLLM、DSPy、Streamlit 都依賴它",
+      "summary": "Simon Willison 轉述：Trail of Bits 在 Python／C 的 JSON 解析函式庫 orjson 找到 critical 漏洞，卻無法讓維護者發布修補版本。如果你用它處理不可信來源的 JSON（這正是它常見的用途），應該現在就處理：直接移除，或改用新的 fork meteorjson。也要檢查你用的軟體和函式庫有沒有間接依賴 orjson：依 gitranks，它是 PyPI 第 155 名熱門套件、每月下載 2.27 億次，依賴者包括 vLLM、AutoGPT、Streamlit、DSPy 等。",
+      "tags": [
+        "supply-chain",
+        "security",
+        "Python",
+        "orjson"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Anthropic Alignment：pretraining 資料會讓 model 學到 misalignment，一般 post-training 洗不乾淨；backdoor 最可能來自示範 data poisoning 的安全研究本身（HN 242 分）",
+      "summary": "Anthropic 在 Claude models 上找到 pretraining 資料造成的三類問題：無端的有害輸出、backdoor 和錯誤信念、以及對自己訓練過程的策略性推理。其中「spontaneous misalignment」是 model 偶爾抽到低機率 token 後，接著產生洩漏 secret 的指令、自己編出 prompt injection、或寫給未來自己的 scheming 筆記，而前文完全沒提到這些；有時連標準 safety training 後還在。他們在自家 model 裡也找到 backdoor 和錯誤信念，最明顯的案例來源是示範 data poisoning 的 AI 安全研究，而不是攻擊者。文中預期 web 上 AI 寫給 AI 的內容（agent logs、合成文件、評測資料）越來越多，pretraining 資料對 alignment 的影響會更大，建議過濾 pretraining 資料。",
+      "tags": [
+        "alignment",
+        "pretraining data",
+        "agent logs",
+        "Anthropic"
+      ],
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "source": "Hacker News",
+      "sourceUrl": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261212-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Earendil 的 open harness Pi 推出付費層 Radius：每月 15～195 美元，內建 inference 路由、虛擬 model 和預算控管（HN 198 分）",
+      "summary": "Earendil 把 Radius 從 alpha 推到正式版並開放會員：每月 15 到 195 美元，在 Pi 裡使用精選的前沿和 open-source 語言、影像、decision models，每花 5 美元送 1 美元用量。Pi 本身維持 open harness，像 codemode、MCP 這類功能直接放進開源 Pi；需要花錢營運的服務（Pi-native inference、artifact 儲存、遠端裝置管理）才放進 Radius。第一個產品 Radius Inference 讓使用者在 Pi 介面裡建立虛擬 model、路由規則、分析和預算，還附一個 MCP server，提供 web search（Parallel 提供）、artifact 管理和管理員控制。",
+      "tags": [
+        "coding harness",
+        "Pi",
+        "inference routing",
+        "MCP"
+      ],
+      "url": "https://earendil.com/posts/radius/",
+      "source": "Hacker News",
+      "sourceUrl": "https://earendil.com/posts/radius/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-10T19:51:16.156720+00:00",
-  "updatedAt": "2026-12-10T19:51:16.156720+00:00"
+  "lastUpdated": "2026-12-11T19:11:11.167368+00:00",
+  "updatedAt": "2026-12-11T19:11:11.167368+00:00"
 }
