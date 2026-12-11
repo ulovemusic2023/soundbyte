@@ -144546,8 +144546,262 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261212-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "anomalyco/tear",
+      "summary": "opencode 背後的 anomalyco 新開源的 deterministic simulation + model-based testing 工具：描述使用者/client 能做的動作，tear 以上千種順序對真實 app 執行並在每步檢查 invariant，專抓 concurrency race、lost update 這類 bug；失敗會自動 shrink 並附可重播的 token。支援 TypeScript / Rust / Swift，還附一份 agent skill，可以直接叫 coding agent 幫專案寫第一個 tear 測試。",
+      "tags": [
+        "coding-agent",
+        "agent skill",
+        "testing",
+        "developer tool"
+      ],
+      "url": "https://github.com/anomalyco/tear",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/anomalyco/tear",
+      "stars": 1438,
+      "createdDate": "2026-12-10",
+      "license": "MIT"
+    },
+    {
+      "id": "20261212-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "maobao-ai/banana3-25d-parallax",
+      "summary": "把一張平面圖變成 60fps 2.5D 視差短影音：用 Antigravity 內建的 Nano Banana 3 依景深拆成 3–6 層原生 RGBA PNG（自動補背景），再用 OpenCV + FFmpeg 做 3D 攝影機投影渲染，有 low / medium / high 三檔立體感。對做 Reels / 短影音素材很實用。",
+      "tags": [
+        "creator tool",
+        "video",
+        "agent skill",
+        "nano banana 3"
+      ],
+      "url": "https://github.com/maobao-ai/banana3-25d-parallax",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/maobao-ai/banana3-25d-parallax",
+      "stars": 867,
+      "createdDate": "2026-12-09",
+      "license": "MIT"
+    },
+    {
+      "id": "20261212-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "Jonnyhlkw/muse-xkit",
+      "summary": "給 AI agent 免費讀 X 的 CLI：不用 X API key、不用帳號 cookie，可讀貼文全文、留言、帳號時間線、關鍵字搜尋、趨勢榜，還有中文平台熱榜。每項能力背後是 FxEmbed / Nitter / SearXNG / Exa / RSSHub 多通道 fallback，只用 Python stdlib。對 radar 類 agent 抓 X 訊號有參考價值。",
+      "tags": [
+        "ai-agent",
+        "agent skill",
+        "x",
+        "scraping",
+        "cli tool"
+      ],
+      "url": "https://github.com/Jonnyhlkw/muse-xkit",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/Jonnyhlkw/muse-xkit",
+      "stars": 239,
+      "createdDate": "2026-12-10",
+      "license": "MIT"
+    },
+    {
+      "id": "20261212-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "ACE-Music/ACE-Music-V1-Flash",
+      "summary": "ACE Music v1 專為本機推論訓練的 Flash 版：以 Qwen3.5 2B 改成 looped transformer + DiT + audio decoder，一個 prompt 生成最長 10 分鐘 48 kHz 立體聲整首歌（30 種語言或純音樂），邊生成邊串流播放；README 稱 RTX 5090 首段音訊 4.4 秒、M5 Max 10.7 秒，8 GB 筆電也能跑，支援 Apple silicon / NVIDIA / AMD / Vulkan / CPU。",
+      "tags": [
+        "music generation",
+        "local inference",
+        "mlx",
+        "text-to-music"
+      ],
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "stars": 154,
+      "createdDate": "2026-12-11",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261212-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "murongg/cove",
+      "summary": "純 Go（CGO_ENABLED=0、無 Electron / WebView）的原生桌面工作台，同時跑多個 CLI coding agents（Claude Code、Codex、opencode 等），每個任務各自一個 Git worktree，內建 diff 審閱、tool approval 卡片、PR 建立，還能透過 LAN / Tailscale 同步到 iOS / Android companion app。",
+      "tags": [
+        "coding-agent",
+        "multi-agent",
+        "git worktree",
+        "claude code"
+      ],
+      "url": "https://github.com/murongg/cove",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/murongg/cove",
+      "stars": 75,
+      "createdDate": "2026-12-04",
+      "license": "MIT"
+    },
+    {
+      "id": "20261212-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "different-ai/openwork",
+      "summary": "建在 OpenCode 上的開源 Claude Cowork / Codex 替代品，macOS / Windows / Linux 桌面 app，任何 model 都能接；主打一個 OpenWork MCP 就能在 Codex、Claude Code、Cursor 之間共用同一套 skills 與 MCP 設定，可自架團隊 control plane、從 Claude Cowork 遷移。本週有 push、首次進入雷達。",
+      "tags": [
+        "ai-agent",
+        "mcp",
+        "claude cowork alternative",
+        "opencode"
+      ],
+      "url": "https://github.com/different-ai/openwork",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://github.com/different-ai/openwork",
+      "stars": 24753,
+      "createdDate": "2026-01-14"
+    },
+    {
+      "id": "20261212-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "NanmiCoder/cc-haha",
+      "summary": "本地優先的 Claude Code 桌面 + 手機端工作台：多會話、Git worktree 啟動、Diff 審閱、圖形化權限審批、MCP 與 SubAgent 視覺化管理、Agent Teams 協作與 Workflow 編排，model 可換 Claude / ChatGPT / Grok / 本地端點。License 為自訂 Community Source（非 OSI）。",
+      "tags": [
+        "claude-code",
+        "desktop app",
+        "subagent",
+        "mcp"
+      ],
+      "url": "https://github.com/NanmiCoder/cc-haha",
+      "source": "GitHub API (star-surge)",
+      "sourceUrl": "https://github.com/NanmiCoder/cc-haha",
+      "stars": 15803,
+      "createdDate": "2026-03-31"
+    },
+    {
+      "id": "20261212-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "zed-industries/gpui",
+      "summary": "Zed 團隊的 GPU 加速 Rust UI framework，獨立 repo 本週在 Rust 週榜 +2,131 stars：直接畫在 Metal / DirectX 11 / wgpu 上（120fps），支援 macOS / Windows / Linux 與 WebAssembly，iOS 實驗中；仍是 pre-1.0、API 會變。做原生音訊／創作工具 UI 可以留意。",
+      "tags": [
+        "rust",
+        "gui framework",
+        "gpu",
+        "desktop"
+      ],
+      "url": "https://github.com/zed-industries/gpui",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending?since=weekly",
+      "stars": 5300,
+      "createdDate": "2022-06-20"
+    },
+    {
+      "id": "20261212-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "google-gemini/gemini-skills",
+      "summary": "Google 官方的 Gemini API agent skills 合集（gemini-api-dev、gemini-api-cli…），涵蓋 Interactions API、function calling、Nano Banana 3、TTS / Voice Design / Voice Replication 等最新用法；官方評測加上 skill 後正確 API code 比例 Gemini 3 Flash 87%、Gemini 3.1 Pro 96%。本週 Python 週榜 +216 stars。",
+      "tags": [
+        "agent skill",
+        "gemini api",
+        "coding-agent"
+      ],
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending?since=weekly",
+      "stars": 5271,
+      "createdDate": "2026-02-06",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261212-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Hronika",
+      "summary": "「AI agents 的版本控制」：把每次 inference 與 tool call 存成 checkpoint，agent context 變亂或過長時可以退回較早的 checkpoint。12/11（PST）Product Hunt 日榜第 6（109 upvotes、20 則留言）。",
+      "tags": [
+        "ai-agent",
+        "context management",
+        "version control"
+      ],
+      "url": "https://hunted.space/dashboard/hronika",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/hronika"
+    },
+    {
+      "id": "20261212-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Lumo Code",
+      "summary": "在 terminal 裡寫 code、跑測試、review 變更的開源 coding agent，主打隱私（PH 產品頁歸在 Proton 名下）。12/11（PST）Product Hunt 日榜第 9（92 upvotes）。",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "privacy"
+      ],
+      "url": "https://hunted.space/dashboard/proton-2",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/proton-2"
+    },
+    {
+      "id": "20261212-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Koyal TTS by Plivo",
+      "summary": "Plivo 自研、給即時 voice agent 用的 TTS model，Indic-first（Hindi、Marathi、Tamil…），標榜 14+ 語言、延遲 <200ms；可作為小語種 TTS 產品化的參考。12/11（PST）Product Hunt 日榜第 11（90 upvotes、27 則留言）。",
+      "tags": [
+        "tts",
+        "voice agent",
+        "multilingual"
+      ],
+      "url": "https://hunted.space/dashboard/plivo",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/plivo"
+    },
+    {
+      "id": "20261212-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-12",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "TouchBar Layers",
+      "summary": "在 MacBook Pro Touch Bar 上即時顯示 Claude 與 ChatGPT Codex 的用量剩多少、何時重置，按住 Fn 還有其他 layer（rates、系統狀態）。12/11（PST）Product Hunt 日榜第 17（78 upvotes）。",
+      "tags": [
+        "claude code",
+        "codex",
+        "mac"
+      ],
+      "url": "https://hunted.space/dashboard/touchbar-layers",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/touchbar-layers"
     }
   ],
-  "lastUpdated": "2026-12-12T03:42:39+08:00",
-  "updatedAt": "2026-12-12T03:42:39+08:00"
+  "lastUpdated": "2026-12-12T03:55:05+08:00",
+  "updatedAt": "2026-12-12T03:55:05+08:00"
 }
