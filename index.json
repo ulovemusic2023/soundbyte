@@ -144800,8 +144800,194 @@
       "url": "https://hunted.space/dashboard/touchbar-layers",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/dashboard/touchbar-layers"
+    },
+    {
+      "id": "20261212-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "OpenFormosa BlackBear-ASR（黑熊）：同一個模型聽得懂臺灣國語與臺語的開源語音辨識（Apache-2.0）",
+      "summary": "OpenFormosa 的 BlackBear-ASR 支援串流辨識，可用同一模型處理臺灣國語、臺語與中英夾雜；README 說明臺語（language=\"nan\"）輸出為中文字幕，並可照文字指示調整輸出。推論峰值約 5.4 GB VRAM（bf16），權重約 5.4 GB，Apache-2.0；HF 權重需先填申請表（自動核准）。Repo 11/28 建立、12/9 仍有更新，另有線上 demo。",
+      "tags": [
+        "台語",
+        "taigi",
+        "hokkien",
+        "asr",
+        "openformosa"
+      ],
+      "url": "https://huggingface.co/OpenFormosa/blackbear-asr",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/OpenFormosa/blackbear-asr"
+    },
+    {
+      "id": "20261212-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "數產署 Taiwan Tongues ASR CE 示範語料重新上架：移除 zh-CN 音檔、改採 CC0",
+      "summary": "VOCO News 報導，數產署的開源語音辨識專案（目標支援國語、台語、客語、英語）12/5 晚間在 Hugging Face 重新公開示範語料，補上資料來源與授權標註並移除 zh-CN 樣本。國語、台語、英語語料取自 Common Voice 22.0，客語為自行合成，統一改以 CC0-1.0 釋出；署方稱示範語料未用於模型訓練，實際訓練語料來源與規模仍未交代。",
+      "tags": [
+        "台語",
+        "taiwanese asr",
+        "dataset",
+        "cc0",
+        "common voice"
+      ],
+      "url": "https://news.vocofm.com/%e7%94%a2%e6%a5%ad%e7%a7%91%e6%8a%80/216054/",
+      "source": "VOCO News",
+      "sourceUrl": "https://news.vocofm.com/%e7%94%a2%e6%a5%ad%e7%a7%91%e6%8a%80/216054/"
+    },
+    {
+      "id": "20261212-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Getty Images 在英國上訴法院再敗給 Stability AI，音樂版權方怎麼看？",
+      "summary": "Music Ally 指出，英國 Court of Appeal 判 Stability AI 勝訴，延續 2025 年 11 月 High Court 的結果；英國唱片業組織 BPI 本月（11 月）曾介入此案。文章分析這對音樂權利人在 AI 訓練與著作權官司的影響，結論是「情況複雜」，全文為付費內容，這裡只確認到判決方向與 BPI 介入。",
+      "tags": [
+        "ai training",
+        "copyright",
+        "stability ai",
+        "bpi"
+      ],
+      "url": "https://musically.com/2026/12/11/what-does-the-getty-images-stability-ai-ruling-mean-for-music/",
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/12/11/what-does-the-getty-images-stability-ai-ruling-mean-for-music/"
+    },
+    {
+      "id": "20261212-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Landr 將「Fair Trade AI」開放給使用其他發行商的藝人",
+      "summary": "Landr 2024 年 7 月推出 Fair Trade AI，讓藝人自願授權音樂訓練 AI 並分享未來收益；今年 7 月已有逾 3 萬名藝人加入，但僅限 Landr 自家發行客戶。12/11 起開放給使用其他平台發行的藝人（細節在付費牆後，僅確認開放對象擴大）。",
+      "tags": [
+        "ai training",
+        "opt-in",
+        "licensing",
+        "landr",
+        "fair trade ai"
+      ],
+      "url": "https://musically.com/2026/12/11/landr-opens-up-fair-trade-ai-to-artists-on-other-distributors/",
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/12/11/landr-opens-up-fair-trade-ai-to-artists-on-other-distributors/"
+    },
+    {
+      "id": "20261212-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Neutune 公布新合作：授權 AI remix 工具 MixAudio 納入 RBW 旗下曲目",
+      "summary": "Music Ally 的 AI 日報指出，韓國新創 Neutune 宣布 MixAudio 與 musicDNA 平台的新合作與試點，其中授權 AI remix 工具的曲庫將加入 RBW 及其旗下廠牌的歌曲。其餘項目（IFPI Sweden 調查、美國民意）內文在付費牆後，未能確認細節。",
+      "tags": [
+        "ai remix",
+        "licensing",
+        "neutune",
+        "stem"
+      ],
+      "url": "https://musically.com/2026/12/10/ai-roundup-neutune-deals-ifpi-sweden-survey-us-attitudes/",
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/12/10/ai-roundup-neutune-deals-ifpi-sweden-survey-us-attitudes/"
+    },
+    {
+      "id": "20261212-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Zplane Peel Stems 2.1：即時 stem separation 外掛新增每個 stem 獨立輸出",
+      "summary": "Peel Stems 2.1 可把 Drums、Bass、Vocals、Other 分別路由到 DAW 的不同音訊通道，不增加延遲；支援允許多輸出的 DAW（Ableton Live、FL Studio、Pro Tools、REAPER、Reason、Bitwig）。Peel Stems 2 用戶免費升級；新客戶 12/13 前享 45% 折扣（原價 €59）。格式 VST3／AU／AAX。",
+      "tags": [
+        "stem separation",
+        "plugin",
+        "vst3",
+        "real-time",
+        "zplane"
+      ],
+      "url": "https://rekkerd.org/zplane-updates-peel-stems-real-time-stem-separation-plugin-to-v2-1/",
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/zplane-updates-peel-stems-real-time-stem-separation-plugin-to-v2-1/"
+    },
+    {
+      "id": "20261212-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "One-Class AI-Music Detection：只用 AI 音樂訓練的 normalizing flow 偵測器（arXiv）",
+      "summary": "研究反過來只建模「生成音樂」的分布（以 MusicDET 的 normalizing flow 為基礎），在 SONICS 上 EER 0.71%、95% recall 下 FPR 0.14%，與 class-conditional（0.23% EER）及 SpecTTTra 判別式基線（0.55%）相當。對串流平台標記 AI 曲目的偵測策略有參考價值。",
+      "tags": [
+        "ai music detection",
+        "normalizing flow",
+        "sonics",
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.14491",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.14491"
+    },
+    {
+      "id": "20261212-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "GroovaScore：涵蓋人類創作與 AI 生成的音樂美學評測 benchmark（arXiv）",
+      "summary": "GroovaScore 含 10,532 首標註曲目（人類 5,335、AI 5,197；人聲 7,844、器樂 2,688），並提出歌詞、旋律、編曲、演唱、混音五個面向加整體品質的六維評估框架，補足既有 benchmark 偏重 AI 生成與人聲的缺口。",
+      "tags": [
+        "music aesthetic evaluation",
+        "benchmark",
+        "ai-generated music",
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.11348",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.11348"
+    },
+    {
+      "id": "20261212-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "MFKNE DAW：以 loop 為核心的 macOS DAW，內建離線 stem SEPARATOR",
+      "summary": "MFKNE DAW 讓 loop 或整首歌自動對齊專案速度與調性，SEPARATOR 可在 Mac 上離線把歌曲拆成 drums、bass 與其他；另有 8 個內建效果、可載入 VST3，附 103 個 starter loops。支援 macOS 11+（Apple Silicon／Intel），7 天試用，導入價 €69 至 2027/1/31（原價 €89）。",
+      "tags": [
+        "daw",
+        "stem separation",
+        "loop",
+        "macos",
+        "vst3"
+      ],
+      "url": "https://rekkerd.org/mfkne-launches-loop-based-daw-for-macos/",
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/mfkne-launches-loop-based-daw-for-macos/"
+    },
+    {
+      "id": "20261212-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-12",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "sonicLAB SSNN v2：以 960 個脈衝神經元驅動的 spiking neural network synthesizer",
+      "summary": "SSNN 把 32 層、960 個神經元的 spiking neural network 放在合成路徑中央，會即時從輸入音訊「學習」並重新合成。v2 新增 Layers／Time Control、Neural Buffer FM 與四個獨立 voice 輸出；VST3／AU、Windows／macOS，£89，舊用戶免費升級。",
+      "tags": [
+        "neural audio",
+        "synthesizer",
+        "vst3",
+        "au",
+        "plugin"
+      ],
+      "url": "https://rekkerd.org/soniclab-updates-ssnn-spiking-neural-network-synthesizer-to-v2/",
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/soniclab-updates-ssnn-spiking-neural-network-synthesizer-to-v2/"
     }
   ],
-  "lastUpdated": "2026-12-12T03:55:05+08:00",
-  "updatedAt": "2026-12-12T03:55:05+08:00"
+  "lastUpdated": "2026-12-12T04:08:11+08:00",
+  "updatedAt": "2026-12-12T04:08:11+08:00"
 }
