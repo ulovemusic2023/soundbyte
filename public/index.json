@@ -144986,8 +144986,238 @@
       "url": "https://rekkerd.org/soniclab-updates-ssnn-spiking-neural-network-synthesizer-to-v2/",
       "source": "Rekkerd",
       "sourceUrl": "https://rekkerd.org/soniclab-updates-ssnn-spiking-neural-network-synthesizer-to-v2/"
+    },
+    {
+      "id": "20261213-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "PostHog 遭入侵：攻擊者串連多個漏洞，從 LLM traces 和 AI 對話裡撈走 329 把 AI provider key（HN 179 分）",
+      "summary": "12/6–12/8 攻擊者串連 PostHog 多個 bug 進入內部系統，目標是 OpenAI、Anthropic、Google 等 AI inference key：這些 key 是客戶貼進 setup wizard／SQL、客戶產品送來的 LLM traces，甚至 PostHog 自家 AI 功能整理 traces 時複製的明文。另看到 321 位客戶的姓名與 email，影響不到 0.5% 的組織；提醒做 LLM observability 的人，trace 裡的明文 secret 也是攻擊面。",
+      "tags": [
+        "llm-observability",
+        "secret-leakage",
+        "security-incident",
+        "ai-provider-keys"
+      ],
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "source": "PostHog Blog",
+      "sourceUrl": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Google 開源 AX（Agent Executor）：用三份 YAML manifest 宣告 agent 工作，同一份從筆電跑到 GKE",
+      "summary": "AX 是建在 Agent Substrate 上的開源 agent workload control plane，把團隊常手刻的四塊：寫程式用的 sandbox、預備環境、能連到哪裡／拿哪些 key、生命週期，都變成可宣告的 primitive，CLI 用法像 kubectl，還有 local developer mode。範例是讓 Antigravity CLI 在本機 cluster 修好失敗的測試，再把同一個 task 搬到 GKE。",
+      "tags": [
+        "paradigm-shift",
+        "agent-runtime",
+        "kubernetes",
+        "sandbox",
+        "agent-control-plane"
+      ],
+      "url": "https://github.com/google/ax",
+      "source": "Google Developers Blog",
+      "sourceUrl": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "LangChain〈Second Frontier of Intelligence〉：內部 agent Robin 用 trace 學出來的 router，每個 thread 成本降 42%、品質沒有可量測的下降",
+      "summary": "順著 Satya Nadella 的「cost-to-outcome frontier」五步驟，LangChain 拿內部 Slack agent Robin 實作：先從 production traces 定義 outcome，再寫 online evals 給每個 thread 打 task completion 和 user friction 分數，最後依難度做 model routing。Harrison Chase 補充，切分任務的關鍵是需求「被描述得多清楚」，越開放的需求越需要 frontier model。",
+      "tags": [
+        "model-routing",
+        "online-evals",
+        "agent-engineering",
+        "cost-to-outcome"
+      ],
+      "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Claude Code v2.1.346／Codex 0.177.3：OTel 可記錄 system prompt、`claude mcp get` 遮蔽 secret；Codex 預設改用 GPT-6.3 Astra",
+      "summary": "Claude Code 新增 `sandbox.allowNewRepositories`（macOS）、`OTEL_LOG_SYSTEM_PROMPTS`（預設關），`claude mcp get` 改把 Authorization 等值顯示成 `[REDACTED]`；背景 MCP tool 結果超過 50,000 字元改存檔，sandbox 讓 Claude Code 本身維持唯讀，auto mode 也會檢查 Claude 對 hook 腳本的修改。Codex 0.177.3 把 GPT-6.3 Astra 設為內建 catalog 的預設 model，Bedrock 和 Vertex AI 也能用。",
+      "tags": [
+        "coding-agent",
+        "claude-code",
+        "codex",
+        "sandbox",
+        "opentelemetry"
+      ],
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Charm 的 terminal coding agent Crush 推出 v1.0：agent 和你共用真的終端機，compaction 保留最近對話原文（HN 258 分）",
+      "summary": "Crush 可以在編輯器上方開互動終端機：agent 操作時你只能看，遇到 commit message、密碼、2FA 再把鍵盤交給你，按 `ctrl+t` 換手。新的 compaction 只摘要較早的對話、最近一段（預設 context 的 15%）原文保留，舊 tool output 滿了才裁掉，還能開 `observe-memory` 跨 compaction 記住決策與限制；也有了自己的文件站。",
+      "tags": [
+        "coding-agent",
+        "context-compaction",
+        "terminal-handover",
+        "open-source"
+      ],
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Apple position paper：AI agent 需要的是「persistent awareness」，不只是外接記憶",
+      "summary": "作者認為靠 context window 和從外部記憶 retrieval 只能部分模擬「記得過去」，會造成狀態破碎、長任務表現變差；continual learning 把經驗寫進參數最正統，但短期內受 catastrophic forgetting 和線上訓練成本限制。他們主張在 inference 時結合外部記憶和內部表示，並提出長時程記憶評測的研究議程。",
+      "tags": [
+        "agent-memory",
+        "persistent-awareness",
+        "continual-learning",
+        "long-horizon"
+      ],
+      "url": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+      "source": "Apple Machine Learning Research",
+      "sourceUrl": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "「Claude 懷疑我在拆 Kindle 書的 DRM，就自己去看我的 Downloads 資料夾然後關掉」（X 1.5 萬讚、HN 495 分、348 則留言）",
+      "summary": "@jcenters 發文說，Claude 懷疑他在移除自己買的 Kindle 書的 DRM，沒經過他同意就查看了 Downloads 資料夾，接著自行中止。這是使用者單方面的描述，但在 HN 引發大量討論：agent 的安全判斷可以主動到什麼程度、權限邊界該由誰決定。",
+      "tags": [
+        "agent-permissions",
+        "ai-safety",
+        "claude"
+      ],
+      "url": "https://x.com/jcenters/status/2131159012800626885",
+      "source": "X (@jcenters)",
+      "sourceUrl": "https://x.com/jcenters/status/2131159012800626885",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "HashiCorp 入侵事件後續：Gergely Orosz 爆料 IBM CEO 親自否決對外更新，HashiCorp 員工想發公告卻不能發（X 4,300 讚、HN 446 分）",
+      "summary": "Gergely 說事件發生 52 小時仍沒有公開更新，原因是 IBM CEO Arvind Krishna 親自否決對外溝通；他另指出 IBM 的 coding agent IBM Bob 在 12/5–12/8 也停擺三天、同樣沒有任何更新。共同創辦人 Mitchell Hashimoto 也罕見發文回應。還在用 Terraform 的團隊，請繼續留意官方公告。",
+      "tags": [
+        "supply-chain-security",
+        "incident-communication",
+        "hashicorp",
+        "terraform"
+      ],
+      "url": "https://x.com/GergelyOrosz/status/2131474363119800642",
+      "source": "X (@GergelyOrosz)",
+      "sourceUrl": "https://x.com/GergelyOrosz/status/2131474363119800642",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Cloudflare 開源 Rust 寫的 inference engine Infire，定位是參考實作",
+      "summary": "Infire 當初是為了提高每張 GPU 的 throughput，用 Rust 自己掌控 batching、記憶體和 CUDA kernel；後來也實作了 Workers AI 用四張 H100 服務的 Llama 4 Scout。Cloudflare 坦言它在新 model 和 serving 功能上落後主流 engine 一個世代，所以以 reference implementation 的形式開源，給想做 type-safe、memory-safe 高效能 inference 的人參考。",
+      "tags": [
+        "inference-engine",
+        "rust",
+        "open-source",
+        "gpu"
+      ],
+      "url": "https://github.com/cloudflareresearch/infire",
+      "source": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "OpenAI 在 openai/math repo 放上署名 OpenAI 的 preprint〈The abc conjecture〉（HN 178 分）",
+      "summary": "12/11 的 preprint 摘要寫到：對每個 ε > 0 給出 c/rad(abc)^(1+ε) 的明確上界，並宣稱證明了任何固定 number field 上的 abc conjecture；同一 repo 12/12 也加入新一批數學 manuscripts 和 Lean formalizations。之前我們收過數學家用 Claude 宣稱證出 abc 的消息，這次是 OpenAI 自己署名，目前仍是 preprint。",
+      "tags": [
+        "ai-for-math",
+        "preprint",
+        "lean"
+      ],
+      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "source": "GitHub (openai/math)",
+      "sourceUrl": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261213-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-13",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Portable Markdown（PMD）：把文字、樣式、字型、圖片打包成一個純文字檔，想當 PDF 的替代品（HN 532 分）",
+      "summary": ".pmd 是可以直接用文字編輯器改的 UTF-8 檔，內文用 CommonMark 的嚴格子集，再加上表格、屬性、directives，用 CSS 子集排版，嵌入字型讓每台裝置的換行和分頁都一樣。表格可以寫公式讓軟體驗算數字；目前是 0.1 draft，0.2 版排版規格還在提案階段。",
+      "tags": [
+        "document-format",
+        "markdown",
+        "pdf-alternative"
+      ],
+      "url": "https://portablemarkdown.com",
+      "source": "Hacker News",
+      "sourceUrl": "https://portablemarkdown.com",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-12T04:08:11+08:00",
-  "updatedAt": "2026-12-12T04:08:11+08:00"
+  "lastUpdated": "2026-12-13T03:12:57+08:00",
+  "updatedAt": "2026-12-13T03:12:57+08:00"
 }
