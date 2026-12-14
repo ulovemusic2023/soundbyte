@@ -145905,8 +145905,309 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261215-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "petergpt/cpp-3d-styles",
+      "summary": "示範「coding agent 用 C++ 拍 3D 短片」：630 種風格，每種附 6 秒成片、風格 recipe 和產生它的 C++；另有 15 部較長影片，畫面與配樂都是程式碼，改一個動作的 timing 不會動到其他鏡頭。把 repo 連結和故事丟給 agent，照 AGENTS.md 裡的 Code to Video (C++) skill 就能做片。",
+      "tags": [
+        "coding agent",
+        "agent skill",
+        "3d film",
+        "creator tool"
+      ],
+      "url": "https://github.com/petergpt/cpp-3d-styles",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>50",
+      "stars": 1628,
+      "createdDate": "2026-12-11",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "warpdotdev/open-factory-spec",
+      "summary": "Warp 開源的「software factory as code」規格：用 Markdown + YAML 定義 foreman/worker agents、automations（event、webhook、cron）、sandbox runners、權限與 secret 參照、LLM-as-a-judge scorers，以及可重播舊任務的 benchmarks。Blueprint 用自然語言寫 stage 之間的 transition，加上 human gate 審核點，對多 agent 架構與權限邊界設計很有參考價值。",
+      "tags": [
+        "multi-agent",
+        "agent orchestration",
+        "agent governance",
+        "agent skill"
+      ],
+      "url": "https://github.com/warpdotdev/open-factory-spec",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>50",
+      "stars": 1313,
+      "createdDate": "2026-12-09",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "hejingzhouai/geminidock",
+      "summary": "把 macOS 原生 Gemini.app 的 Task 模式包成背景執行、不跳視窗的 CLI 與 MCP subagent，讓 Claude Code、Codex、Cursor、Antigravity 把單檔修改、寫測試、文件這類獨立任務派給 Gemini，並自動收回 result.md。作者強調不反代、不抓 cookie/token，靠 macOS Accessibility API 操作；限 Apple Silicon + macOS 15 以上，而且帳號要有 Task 模式（目前主要是 Ultra 等高階方案）。",
+      "tags": [
+        "subagent",
+        "mcp",
+        "claude-code",
+        "gemini"
+      ],
+      "url": "https://github.com/hejingzhouai/geminidock",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>20+topic:claude-code",
+      "stars": 768,
+      "createdDate": "2026-12-12",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "doorlessai/explainer-video",
+      "summary": "讓 Claude Code / Codex / Cursor 一句 prompt 產出 1080p 解說影片的 skill：132 個 Three.js、WebGL、Canvas 模板（100+ 款仿 Vox、Kurzgesagt、3Blue1Brown 等頻道風格），在本機 headless Chromium 渲染，再用 FFmpeg 加上程序化音效和免費的 edge-tts 配音，不用付 AI 影片 API 費用。支援 16:9 / 9:16 一起輸出，做短影音素材用得到。",
+      "tags": [
+        "agent skill",
+        "explainer video",
+        "creator tool",
+        "claude code"
+      ],
+      "url": "https://github.com/doorlessai/explainer-video",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>20+topic:claude-code",
+      "stars": 575,
+      "createdDate": "2026-12-06",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "future-agi/omega",
+      "summary": "Future AGI 開源的 TypeScript agent 框架，主打跑幾小時到幾週的 long-running、proactive agent teams：durable workflows 可在 crash 後接續，能被 webhook、Slack/WhatsApp 事件或排程喚醒，內建 Omega Memory（含 sleep-time memory dreaming）與 virtual MCP router；harness 預設每次寫入都要 approval。Python 端可用 omega-client 呼叫。",
+      "tags": [
+        "agent framework",
+        "long-running agent",
+        "agent memory",
+        "multi-agent"
+      ],
+      "url": "https://github.com/future-agi/omega",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>20+topic:mcp",
+      "stars": 336,
+      "createdDate": "2026-12-10",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261215-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "HyunSeob/droidpod",
+      "summary": "一個 APK 把閒置 Android 手機變成 remote MCP server，不用電腦也不用 root：agent 能開 app、讀畫面、讀通知、用 inline reply 回訊息，也能把指定 app 的通知轉送到你的 webhook。透過 Tailscale + HTTPS + OAuth 連線，手機上可一鍵 Pause / Revoke All。仍是早期版本，目前只在一台 POCO X3 Pro 上測過。",
+      "tags": [
+        "remote mcp",
+        "android",
+        "phone agent",
+        "oauth"
+      ],
+      "url": "https://github.com/HyunSeob/droidpod",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>20+topic:ai-agent",
+      "stars": 246,
+      "createdDate": "2026-12-10",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "mirabase/mirabase",
+      "summary": "「Agentic Dropbox」：把有版本的檔案系統、knowledge base、長期記憶和 Context Compiler 放在同一個引擎，Claude Code、Codex 等透過 MCP 或 REST 共用同一個 Space，各自有權限。記憶會標出來源版本與句子，檔案改了會在背景更新。官方 LoCoMo 評測（Claude Haiku）每題 input 從 31,299 降到 5,510 tokens，準確率則從 86.10% 降到 82.92%。",
+      "tags": [
+        "agent memory",
+        "context engineering",
+        "mcp",
+        "multi-agent"
+      ],
+      "url": "https://github.com/mirabase/mirabase",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>20+topic:mcp",
+      "stars": 216,
+      "createdDate": "2026-12-07",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261215-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "worth-trying",
+      "title": "nyosegawa/irodori-cpu",
+      "summary": "日文 TTS 模型 Irodori-TTS v5-Small / v5-Small-MF 的純 CPU runtime，單一 binary，不需 Python 或 CUDA，可用錄音 clone 聲音，也能用文字描述聲音。作者實測 4 vCPU AMD EPYC 上 1 秒生成 2.9 秒音訊（int8 達 9.3 秒），約為 speech.cpp CPU 版的 8 倍；單次上限 60 秒，附 agent skill。作者也是 hukikae 的作者，可當台語 TTS 在 CPU 部署的參考。",
+      "tags": [
+        "text-to-speech",
+        "voice cloning",
+        "cpu inference",
+        "agent skill"
+      ],
+      "url": "https://github.com/nyosegawa/irodori-cpu",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>20+topic:text-to-speech",
+      "stars": 199,
+      "createdDate": "2026-12-12",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261215-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "citrolabs/ego-lite",
+      "summary": "給 AI agent 用的瀏覽器：agent 在同一個瀏覽器裡各自的 Space 跑自動化，你照常在自己的分頁瀏覽，不會被搶走控制權；首次啟動可遷移 Chrome 的登入、cookie 與擴充功能，透過 ego-browser skill 讓 Codex / Claude Code 使用。支援 macOS 與 Windows（Linux 在 roadmap）。12/12 被 X 上的「今日 trending agent repos」清單點名，之前沒收錄過。",
+      "tags": [
+        "browser agent",
+        "claude code",
+        "codex",
+        "agent skill"
+      ],
+      "url": "https://github.com/citrolabs/ego-lite",
+      "source": "X search",
+      "sourceUrl": "https://x.com/i/status/2131691500316536840",
+      "stars": 27891,
+      "createdDate": "2026-04-16",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "anomalyco/blood",
+      "summary": "anomalyco（tear 的同一個 org）新公布的 systems language：完全沒有 unsafe、typed effects、ownership + value semantics，compiler 可 self-host。README 說完整 compiler 與標準函式庫原始碼「下週」才釋出，目前只能先用五個純 Blood 寫的 CLI（bgrep、bfd、bdu、bjq、bawk），官方 benchmark 宣稱 bjq 比 jaq 快 7.28 倍。",
+      "tags": [
+        "programming language",
+        "cli tool",
+        "rust alternative"
+      ],
+      "url": "https://github.com/anomalyco/blood",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>50",
+      "stars": 1811,
+      "createdDate": "2026-12-12",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "LeoStehlik/no-slop-ui",
+      "summary": "給 Codex、Claude Code、OpenClaw、Cursor 的前端設計與 UI review skill，專抓 AI 生成介面的通病：重要操作藏太深、表格難掃讀、手機版沒顧到，附具體設計規則和 review checklist；官網有 before/after 對照可以玩。12/12 上 Show HN（207 分、135 則留言）。",
+      "tags": [
+        "agent skill",
+        "frontend design",
+        "ui review",
+        "claude code"
+      ],
+      "url": "https://github.com/LeoStehlik/no-slop-ui",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50865101",
+      "stars": 189,
+      "createdDate": "2026-03-30",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "on-the-radar",
+      "title": "heynomads/twelve-tts",
+      "summary": "包住 OpenMOSS 開放權重 MOSS-TTS Local v1.5 的長篇語音工具：把長文切段、每段用 ASR 檢查漏字、提早停止或跑掉的聲音，不合格就重生成，讓整本書維持同一個聲音；也能用文字描述設計聲音，支援 31 種語言（含中文、粵語），內建 OpenAI 相容 /v1/audio/speech server。建議 24GB 以上 NVIDIA GPU。",
+      "tags": [
+        "text-to-speech",
+        "voice cloning",
+        "long-form audio",
+        "self-hosted"
+      ],
+      "url": "https://github.com/heynomads/twelve-tts",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-01+stars:>20+topic:voice-cloning",
+      "stars": 48,
+      "createdDate": "2026-12-07",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261215-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "DFIRST",
+      "summary": "「One shared Claude Code agent for marketing teams」：讓整個行銷團隊共用一個由 Claude Code 驅動的創意 agent「Firsty」。截至抓取時（12/15 03:50 台北時間），12/14（PST）Product Hunt 日榜暫列第 3（239 upvotes、51 則留言）。",
+      "tags": [
+        "claude code",
+        "marketing",
+        "shared agent"
+      ],
+      "url": "https://hunted.space/dashboard/dfirst",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261215-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "Filament",
+      "summary": "免費的群組聊天 app，讓朋友和各自的 agents 待在同一個聊天室，不用再在不同 agent 之間複製貼上。截至抓取時（12/15 03:50 台北時間），12/14（PST）Product Hunt 日榜暫列第 6（132 upvotes）。",
+      "tags": [
+        "multi-agent",
+        "group chat"
+      ],
+      "url": "https://hunted.space/dashboard/filament-3",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261215-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "Arcjet",
+      "summary": "「One set of rules for every AI agent your company runs」：PH 介紹把公司裡的 agents 分成員工在筆電上用的 coding agents / assistants 和另一類 agents，主張用同一套規則管理，屬於 agent 權限與治理類工具。截至抓取時（12/15 03:50 台北時間），12/14（PST）Product Hunt 日榜暫列第 8（114 upvotes）。",
+      "tags": [
+        "agent governance",
+        "security",
+        "permissions"
+      ],
+      "url": "https://hunted.space/dashboard/arcjet",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
     }
   ],
-  "lastUpdated": "2026-12-15T03:41:01+08:00",
-  "updatedAt": "2026-12-15T03:41:01+08:00"
+  "lastUpdated": "2026-12-14T19:51:37.878862+00:00",
+  "updatedAt": "2026-12-14T19:51:37.878862+00:00"
 }
