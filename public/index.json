@@ -145476,8 +145476,271 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261215-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "DeepSeek-V4.1-Flash-1214 放出權重（HN 1,429 分）：同架構新 checkpoint，Terminal-Bench 4.1 從 39.2 跳到 61.1，改用平行 tool call 縮短 agent 任務時間（MIT）",
+      "summary": "DeepSeek 12/14 把 V4.1-Flash 更新成 1214 checkpoint，API 名稱 deepseek-flash 和價格不變，HF 同步放出權重（HF 標示 763B 參數，MIT）。官方表上 Terminal-Bench 4.1 39.2→61.1、Terminal-Bench Science 11.3→46.5、OSWorld V2.1 74.9→83.3（coding agent 分數用 Claude Code harness 跑）；輸出長度差不多，但改用 parallel tool calling 減少 tool 來回，整體完成時間大幅縮短。建議 1M context、max_tokens ≥ 256K，另附 Rust 的 deepseek-recipe 處理 prompt 格式。HN 首頁 1,429 分、652 則留言，r/LocalLLaMA 已有人在等小 quant；對 16GB 卡來說只能走 API 或雲端。",
+      "tags": [
+        "llm_inference",
+        "DeepSeek",
+        "open weights",
+        "parallel tool calling",
+        "agent"
+      ],
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "Hacker News • Hugging Face",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50889013",
+      "price": null,
+      "vram": "cloud-only（763B，權重以 I8／FP8 為主，16GB 完全不夠）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "本地 MoE 引擎三連更：Extensa v0.6 在 8GB 卡＋30GB RAM 開到 1M context（冷 KV 丟 NVMe）；exllamav3 v1.7.3 把 Qwen4 的 QSA cache 放系統 RAM；Magnitude 0.3.30 可設 RAM／VRAM 上限",
+      "summary": "Extensa 12/13–12/15 連發 v0.4–v0.7：v0.6 讓 Qwen4-35B-A3B 在 8GB 卡＋30GiB RAM 跑原生 1M context，RAM 不夠時才把冷 KV 頁丟到 NVMe，短任務 VRAM expert slot 不受影響；v0.7 宣稱 8GB RTX 5060 Laptop 冷 8.4K prefill 到 5,659 tok/s。exllamav3 v1.7.3（12/13）新增 QSA／DSA cache 的系統記憶體 offload（Qwen4、DSv4.1）、支援 Nanbeige 和 SenseNova Loop，v1.7.4 修多卡。Magnitude 0.3.30（12/14）加了 RAM／VRAM 上限設定和閒置自動卸載。數字都是作者自測。",
+      "tags": [
+        "llm_inference",
+        "MoE offload",
+        "long context",
+        "kv-cache",
+        "Qwen4"
+      ],
+      "url": "https://github.com/dialectmaterial/extensa/releases/tag/v0.7.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/dialectmaterial/extensa/releases/tag/v0.6.0",
+      "price": null,
+      "vram": "local-ready（作者測試平台是 8GB 卡＋30GiB RAM；16GB 更寬裕）",
+      "license": "Apache-2.0（Extensa、Magnitude）／MIT（exllamav3）"
+    },
+    {
+      "id": "20261215-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 兩個量化合併：CUDA tile kernel 直接讀 q4_0／q8_0 KV cache（#31234），新增 1.75 bpw 三值量化格式 PTQ1_0（#29672）",
+      "summary": "#31234（12/14 合併）讓 FlashAttention 的 tile kernel 直接讀以 q4_0／q8_0 存的 K/V，載入 tile 時才 dequantize，不再先在 host 轉成 FP16；head size 為 32 倍數（64–576）都有編譯，sparse attention 仍只走 FP16，RDNA3／4 也改優先選 tile kernel。#29672（12/14 合併，👍14、40 則討論）新增 PTQ1_0：每 128 個權重共用一個 fp16 scale 的三值格式（1.75 bits/weight），原有 TQ1_0 不變；CUDA 支援還在 #29676，PR 自己也說還缺公開模型的 PPL／KL 和效能比較。對 16GB 卡來說，前者直接讓量化 KV 的長 context 更省、更快。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "kv-cache",
+        "quantization",
+        "ternary"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/29672",
+      "source": "GitHub (llama.cpp merged PRs)",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/31234",
+      "price": null,
+      "vram": "local-ready",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 支援 Gradium Phonon TTS（#34439）：31M／40M 參數的 on-device TTS，12/9 新增日語、韓語、印地語等 10 個單語版",
+      "summary": "llama.cpp 12/13 合併 #34439，mtmd 走既有的 pocket-tts 路徑就能跑 Gradium 的 Phonon（和 Kyutai pocket-tts 同家族：causal flow LM＋flow-matching head、80ms 一格 latent、24kHz Mimi decoder）。Phonon 10 月首發，12/9 Gradium 又在 HF 新增 ar、ja、ko、hi、it、nl、pl、fi、sv、no 等 40M 單語模型。授權要分開看：31M 英文版 Apache-2.0、可商用；40M 多語和各語言版是 CC BY-NC 4.0。目前沒有中文或台語版，但這種 30–40M 的 TTS 很適合當本地語音 agent 的回話層。",
+      "tags": [
+        "tts_speech",
+        "on-device TTS",
+        "llama.cpp",
+        "Phonon",
+        "pocket-tts"
+      ],
+      "url": "https://huggingface.co/collections/gradium/phonon",
+      "source": "GitHub (llama.cpp #34439) • Hugging Face",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/pull/34439",
+      "price": null,
+      "vram": "local-ready（31M–40M 參數，CPU 即可）",
+      "license": "Apache-2.0（phonon-31m-en）／CC BY-NC 4.0（40M 系列）"
+    },
+    {
+      "id": "20261215-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ACE Music V1 Flash：開放權重 text-to-song，Qwen3.5-2B 改成 looped transformer，最低 8GB 筆電 GPU 可跑、邊生成邊播",
+      "summary": "ACE Music 12/11 放出專為本地推論訓練的 V1 Flash：一個 prompt（可附歌詞）生成最長 10 分鐘、48kHz 立體聲歌曲，支援 30 種語言（含中文）或純音樂；官方說 RTX 5090 首段音訊 4.4 秒、3 分 40 秒的歌 55 秒生完，可以先寫 ABC 譜的旋律和和弦再讓你改、也能 cover 你給的歌。支援 Apple silicon、NVIDIA、AMD、Vulkan、CPU，同一個 acemusic 程式有桌面 App、CLI、HTTP API 和 agent skill。注意授權：程式碼 Apache-2.0，權重是自訂的 community license。HN Show 43 分、68 則留言，HF trending 前十。",
+      "tags": [
+        "audio_music_ai",
+        "music generation",
+        "looped transformer",
+        "local inference"
+      ],
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "source": "GitHub • Hugging Face • Hacker News",
+      "sourceUrl": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+      "price": null,
+      "vram": "local-ready（官方稱最低 8GB 筆電 GPU）",
+      "license": "程式碼 Apache-2.0／權重 ACE Music V1 Flash Community License"
+    },
+    {
+      "id": "20261215-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "台語歌詞語料 taigi_lyrics（HF：ntnu-speech-ai）：127,348 段、23,951 首歌的台語漢字＋台羅對照，標為 gold standard",
+      "summary": "ntnu-speech-ai 12/11 在 HF 放出 taigi_lyrics：純文字、單語的台語歌詞語料，每段有台語漢字（HAN）和帶調符台羅（TL）兩欄，同一首歌用編號串起來，共 127,348 筆、來自 23,951 首歌。資料集是 gated（要申請），卡片沒寫授權。對台語 TTS／歌聲合成來說，這是少見的大量「漢字↔台羅」對齊文字，可以拿來練 G2P／正規化，或當台語歌詞生成的語料；它沒有音檔，不能直接訓練聲學模型。",
+      "tags": [
+        "taigi_speech",
+        "Taigi",
+        "Tâi-lô",
+        "dataset",
+        "lyrics"
+      ],
+      "url": "https://huggingface.co/datasets/ntnu-speech-ai/taigi_lyrics",
+      "source": "Hugging Face Datasets",
+      "sourceUrl": "https://huggingface.co/datasets/ntnu-speech-ai/taigi_lyrics",
+      "price": null,
+      "vram": "local-ready（純文字語料，不需 GPU）",
+      "license": "未標示（gated，需申請）"
+    },
+    {
+      "id": "20261215-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ListenMiao v0.7.25：用 Breeze ASR 25／26 在本機把錄音轉成字幕，支援臺灣華語、中英夾雜和臺灣台語，閒置自動釋放 VRAM",
+      "summary": "ListenMiao 是用 MediaTek Research 的 Breeze ASR 25／26 做的本機轉錄 web app（非官方），會加標點、分說話者，網頁上校對後匯出 SRT／Word，CPU、Intel GPU、NVIDIA／AMD 都能跑，還有 CLI、MCP 和 Agent Skill。12/13 的 v0.7.25 讓推論行程閒置後自動結束、把顯示卡記憶體還給系統（Core Ultra 7 上兩個模型都載入時釋出 4.2GB，代價是下一次多等約 4–9 秒載入）；12/14 v0.7.26 加了 Prometheus /metrics。專案還小（5⭐），但是少數直接支援台語的本地轉錄工具。",
+      "tags": [
+        "taigi_speech",
+        "Taiwanese ASR",
+        "Breeze ASR",
+        "local transcription",
+        "MCP"
+      ],
+      "url": "https://github.com/Scorpio-meow/ListenMiao/releases/tag/v0.7.25",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/Scorpio-meow/ListenMiao/releases/tag/v0.7.25",
+      "price": null,
+      "vram": "local-ready",
+      "license": "MIT（程式）；Breeze ASR 模型授權另計"
+    },
+    {
+      "id": "20261215-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "本地推論三篇（arXiv）：Qwen4-35B-A3B 單張 H100 實測 MTP 在 llama.cpp 沒加速；Downshift 讓跑到一半的請求降 KV 精度；PivotDraft 接受長度 16.75–19.57",
+      "summary": "〈Qwen4-35B-A3B on One H100〉比較 vLLM、SGLang、TokenSpeed、llama.cpp：20.5GB n-gram 表放 host 時 GPU 要放 39.7GB 權重；vLLM＋MTP 單人最快（355 tok/s），MTP 在 vLLM／SGLang／TokenSpeed 單人快 15–88%，但在 llama.cpp 沒有幫助。Downshift 用巢狀 INT8 格式，記憶體吃緊時在一個 decode step 內丟掉低位元、就地騰出 KV block，不用 preempt 請求。PivotDraft 在 BF16 驗證前加一段共用 cache 的 FP8 預覽＋重新 draft，Qwen3-4B／8B 上平均接受長度 16.75–19.57，輸出與 BF16 逐 token 一致。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "speculative decoding",
+        "Qwen4",
+        "serving"
+      ],
+      "url": "https://arxiv.org/abs/2612.18060",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.17856",
+      "price": null,
+      "vram": "cloud-only（論文實驗用 H100；方法本身可借鏡到本地）",
+      "license": "arXiv 論文"
+    },
+    {
+      "id": "20261215-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "1.1T 參數的 Amazon Ergo 在 499 美元、16GB RAM 筆電上純 CPU 離線跑（622GB MXFP4 原版權重從 SSD 串流，一頁答案約 90 分鐘）",
+      "summary": "Ken Rheingans（Burritt Center）12/10 發文：用改過的串流引擎，在 Costco 499 美元的 Acer Aspire Go 15（16GB RAM、4 核 Ryzen 5、不用 GPU）上離線跑 Amazon 1.1T 參數的 Ergo，622GB 的 MXFP4 權重沒有再量化或剪枝，靠 3 顆硬碟合計約 3.7GB/s 讀取、126 個 reader thread 提前讀到 3 層之後。代價是一頁專業回答大約 90 分鐘、滿載約 44W，作者自己也說不適合 agent 或 vibe coding，定位是「一個難問題、離線、隱私」。作者有賣相關產品，數字為自測；HN 86 分。",
+      "tags": [
+        "llm_inference",
+        "SSD streaming",
+        "CPU inference",
+        "MoE",
+        "offline"
+      ],
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "source": "Burritt Center 部落格 • Hacker News",
+      "sourceUrl": "https://burrittcenter.com/insights/ergo-on-a-16gb-laptop/",
+      "price": null,
+      "vram": "local-ready（不用 GPU；需約 622GB 磁碟，速度極慢）",
+      "license": "文章（Ergo 權重授權見 HF 模型頁）"
+    },
+    {
+      "id": "20261215-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Unsloth v0.1.934-beta：開 4-bit 時只量化 routed experts，Qwen4-35B-A3B 與 BF16 的 loss 差距從 0.026 降到 0.0065；角色可複製聲音",
+      "summary": "12/12 的修正版：Qwen4-35B-A3B UD-Q4_K_XL 在 Kaggle 兩張 T4 用 offload_layers=\"auto\" 可以訓練，22GB 卡把多出的 VRAM 拿來放原本從 RAM 串流的層，每步 12.6→8.8 秒；load_in_4bit 在 GPU 夠時只量化 routed experts，loss 差距 0.026→0.0065；LoRA 合併進 split GGUF 時直接串流寫成 GGUF。Studio 端新增 Monitor 頁（tok/s、CPU、GPU、記憶體），角色可以選聲音或用短樣本 clone，群聊每個角色用自己的聲音念；Mac 上 Qwen4 搭 DFlash2 最多快 72%。",
+      "tags": [
+        "llm_training",
+        "Unsloth",
+        "QLoRA",
+        "GGUF training",
+        "voice cloning"
+      ],
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.934-beta",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.934-beta",
+      "price": null,
+      "vram": "quantize-ok（Qwen4-35B-A3B 需 4-bit＋offload；官方實測平台是 2×T4 和 22GB 卡）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261215-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Grad（Show HN）：開源 post-training stack，把 production trace 變成 100M–27B 的專用小模型，可 grad local up 本地跑",
+      "summary": "Gradiated 的 grad 12/15（台北時間）上 Show HN：主打把線上 agent／LLM 的 production trace 拿來訓練只做一件事的小模型（100M–27B），像 model routing、safety classifier、decision model、embedding，宣稱成本可降 100–1000 倍（官方說法）。提供 CLI 管理訓練工作和可套用的 recipe，Python／TypeScript／Go／Rust SDK，可以 grad local up 在本機跑，或用 Postgres＋S3＋Redis 自架到 Kubernetes。對 agent 系統來說，這是把「路由器、判斷器」從大模型拆成本地小模型的一條路。",
+      "tags": [
+        "llm_training",
+        "post-training",
+        "fine-tuning",
+        "small models",
+        "self-hosted"
+      ],
+      "url": "https://github.com/gradiated/grad",
+      "source": "Hacker News (Show HN) • GitHub",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50893397",
+      "price": null,
+      "vram": "local-ready（小模型訓練；27B 端需量化或雲端）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261215-ai-012",
+      "radar": "ai-infra",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "pirateface 開放權重模型 BitTorrent 打包標準 v1.0（HN 319 分）：同一個模型資料夾，不同工具都打出同一個 infohash",
+      "summary": "TRACE Act 爭議延燒下，pirateface 公布 Packing Standard v1.0：固定 v1＋v2 hybrid、多檔版面、檔案排序、piece 大小（256KiB–256MiB，只由總大小決定）、BEP 47 padding 和 info 字典的六個 key，讓不同工具對同一個 HF 模型資料夾打出 byte 一樣的 torrent，種子不會因為 infohash 不同而分裂。CLI 用 uv tool install pirateface 安裝，pirateface seed --budget 10GiB 就能幫忙做種。對想長期保存開放權重的人，這是比單一網站備份更分散的做法。",
+      "tags": [
+        "infra_runtime",
+        "open weights",
+        "BitTorrent",
+        "model distribution",
+        "TRACE Act"
+      ],
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "source": "Hacker News • GitHub",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50876782",
+      "price": null,
+      "vram": "local-ready（不涉及推論）",
+      "license": "MIT"
     }
   ],
-  "lastUpdated": "2026-12-13T03:12:57+08:00",
-  "updatedAt": "2026-12-13T03:12:57+08:00"
+  "lastUpdated": "2026-12-15T03:23:45+08:00",
+  "updatedAt": "2026-12-15T03:23:45+08:00"
 }
