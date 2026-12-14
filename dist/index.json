@@ -146206,8 +146206,188 @@
       "url": "https://hunted.space/dashboard/arcjet",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261215-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ACE Music V1 Flash 開源權重：8GB VRAM 就能在本機生成最長 10 分鐘、30 種語言的完整歌曲",
+      "summary": "ACE Music 於 12/11 在 Hugging Face 釋出 v1 的本機版 Flash：8GB GPU 即可跑，可生成最長 10 分鐘、48kHz stereo 的帶人聲歌曲，首段音訊約 4.4 秒（RTX 5090）就開始播放。架構以 Qwen3.5-2B 為骨幹做 looped layers，再接 diffusion transformer 與 decoder；附 macOS／Windows／Linux 安裝程式、桌面 app 與 HTTP API，另有 INT4／MLX 等量化版。官方宣稱其母模型在 Artificial Analysis 人聲榜居冠（為廠商自述）。",
+      "tags": [
+        "music generation",
+        "text to music",
+        "open weights",
+        "music model",
+        "audio generation"
+      ],
+      "url": "https://rits.shanghai.nyu.edu/ai/ace-music-v1-flash-writes-full-songs-on-an-8-gb-laptop-gpu/",
+      "source": "NYU Shanghai RITS AI",
+      "sourceUrl": "https://rits.shanghai.nyu.edu/ai/ace-music-v1-flash-writes-full-songs-on-an-8-gb-laptop-gpu/"
+    },
+    {
+      "id": "20261215-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "OpenFormosa BlueMagpie-TTS V2（藍鵲）：開源 TTS 說臺灣國語、中英夾雜，也能說臺語",
+      "summary": "OpenFormosa 社群釋出 BlueMagpie-TTS V2，讀音、時長、停頓與重音都能直接寫在文字裡指定，不需重新訓練；臺語可輸入漢字或臺羅，國語句中也能夾臺語詞。官方自評國語字錯誤率 1.3%、指定時長誤差 0 ms，但也坦承目前沒有人耳聽測、臺語尚無分數、只有 16 kHz，輸出帶浮水印。",
+      "tags": [
+        "taigi",
+        "taiwanese tts",
+        "hokkien tts",
+        "voice synthesis",
+        "台語"
+      ],
+      "url": "https://github.com/OpenFormosa/BlueMagpie-TTS-v2",
+      "source": "OpenFormosa",
+      "sourceUrl": "https://openformosa.com/blog/2026/12/08/bluemagpie-tts-v2/"
+    },
+    {
+      "id": "20261215-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Nereus Audio Nereid：用 neural note tracker 把吉他即時變成 synth 的 VST3／AU 外掛",
+      "summary": "Nereid 只靠一般吉他與 audio interface，就能追蹤和弦、琶音、推弦、滑音與 hammer-on（最多 8 音、可低至 E1），單音延遲約 13 ms；可驅動內建音色或任何 VST3 synth，也能輸出 MIDI／MPE，後段還有 talk box、卡帶 4-track preamp 與 chorus。售價 $27，附 7 天免費試用。",
+      "tags": [
+        "guitar plugin",
+        "neural audio",
+        "vst3",
+        "guitar",
+        "midi"
+      ],
+      "url": "https://rekkerd.org/nereus-audio-releases-nereid-guitar-synth-plugin-with-a-neural-note-tracker/",
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/nereus-audio-releases-nereid-guitar-synth-plugin-with-a-neural-note-tracker/"
+    },
+    {
+      "id": "20261215-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Tensorpunk VAELIS：把音訊編進 Stable Audio 3.0 latent space 的 neural resampler",
+      "summary": "VAELIS 用 diffusion 模型在 latent space 重塑 sample 或整首歌，可用 LatentFX、文字 prompt、Refine 與可自訂的 Directions 控制；最多載入四個 sample 做 morph，並有雙軌 DJ mode、stem separation、inpainting。完全在本機 GPU 運算，支援 VST3（Win）與 VST3／AU（macOS），售價 $99。",
+      "tags": [
+        "ai audio",
+        "stable audio",
+        "neural audio",
+        "plugin",
+        "stem separation"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/13/tensorpunk-releases-vaelis-neural-resampler-for-sound-design-dj-performance/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/13/tensorpunk-releases-vaelis-neural-resampler-for-sound-design-dj-performance/"
+    },
+    {
+      "id": "20261215-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "VoiceCanvas：免費 Mac app 把哼唱變成可編輯 MIDI",
+      "summary": "對著 Mac 哼唱或唱出旋律，就能在內建 piano roll 檢查並修正偵測到的音符，再匯出標準 MIDI 檔進 DAW。僅支援 Apple Silicon、macOS 14+，免費下載。",
+      "tags": [
+        "midi",
+        "music software",
+        "free plugin",
+        "music production"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/14/free-mac-app-voicecanvas-turns-humming-into-editable-midi/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/14/free-mac-app-voicecanvas-turns-humming-into-editable-midi/"
+    },
+    {
+      "id": "20261215-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "CISAC：AI 之爭的重點是授權；GEMA、Koda／PRS、SOCAN 三國同時與 Suno 對簿公堂",
+      "summary": "CISAC 總幹事 Gadi Oron 接受 Music Week 訪談（12/14）表示業界沒人想阻止 AI，而是要讓科技公司上談判桌。目前 GEMA（德國）、Koda 與 PRS（丹麥）、SOCAN（加拿大）皆在法院對 Suno 提告，同時這些協會也在建立授權機制。",
+      "tags": [
+        "suno",
+        "music industry",
+        "music ai"
+      ],
+      "url": "https://www.aimusicpreneur.com/ai-music-news/cisac-gadi-oron-ai-licensing-negotiating-table-december-2026/",
+      "source": "AI Musicpreneur",
+      "sourceUrl": "https://www.aimusicpreneur.com/ai-music-news/cisac-gadi-oron-ai-licensing-negotiating-table-december-2026/"
+    },
+    {
+      "id": "20261215-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Qwen-Audio-3.1-Captioner：為長音訊輸出含 speaker、聲響事件與背景音樂層的五鍵時間戳 JSON 描述（arXiv）",
+      "summary": "通義千問團隊提出 audio-language model，把長音訊切成交錯 window，生成含語音（含 paralinguistic）、sound event、背景／音樂層、說話者側寫與整體情境的結構化 caption，時間解析度 160 ms。訓練流程為 CPT、SFT 加 GRPO 多重 reward RL；論文稱在五項音訊 benchmark 均居第一。",
+      "tags": [
+        "audio language model",
+        "audio captioning",
+        "audio model"
+      ],
+      "url": "https://arxiv.org/abs/2612.14740",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.14740"
+    },
+    {
+      "id": "20261215-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Guitar overdrive pedal 的 Virtual Analog 建模：神經網路架構與 conditioning 策略的統一 benchmark（arXiv）",
+      "summary": "針對吉他過載踏板的強非線性與旋鈕控制，作者建立同質資料集、實驗流程與評估指標，系統性比較多種 neural 架構與 conditioning 方式，讓 black-box VA modeling 的結果終於能公平比較。",
+      "tags": [
+        "guitar pedal",
+        "guitar modeling",
+        "distortion",
+        "neural audio"
+      ],
+      "url": "https://arxiv.org/abs/2612.17671",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.17671"
+    },
+    {
+      "id": "20261215-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "PianoPoet：單一 checkpoint 同時做鋼琴轉譜與演奏渲染的 autoregressive 框架（arXiv）",
+      "summary": "PianoPoet 用共享 transformer 骨幹與共同的 MIDI tokenizer，統一 audio→MIDI（transcription）與 MIDI→audio（rendering）兩個方向，並把兩端的音訊表示分開處理，以縮小與專用模型的差距。",
+      "tags": [
+        "music transcription",
+        "music transformer",
+        "midi"
+      ],
+      "url": "https://arxiv.org/abs/2612.11981",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.11981"
+    },
+    {
+      "id": "20261215-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-15",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "NeuralSound vs. Moises：在 MUSDB18-HQ 全部 50 首上比較商用 stem separation 服務（arXiv）",
+      "summary": "研究以相同未處理的混音，在 vocals／accompaniment 兩軌設定下，用 SI-SDR、BSS Eval v4、CLAP-based FAD 等指標加上 Wilcoxon 檢定比較兩個商用服務。注意這是開發者自己做的比較，非獨立評測。",
+      "tags": [
+        "stems separation",
+        "music model",
+        "audio tool"
+      ],
+      "url": "https://arxiv.org/abs/2612.13797",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.13797"
     }
   ],
-  "lastUpdated": "2026-12-14T19:51:37.878862+00:00",
-  "updatedAt": "2026-12-14T19:51:37.878862+00:00"
+  "lastUpdated": "2026-12-14T20:05:59.907Z",
+  "updatedAt": "2026-12-14T20:05:59.907Z"
 }
