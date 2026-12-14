@@ -145739,8 +145739,174 @@
       "price": null,
       "vram": "local-ready（不涉及推論）",
       "license": "MIT"
+    },
+    {
+      "id": "20261215-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Kevin Kelly〈Tokens as Commodities〉：token 已經像電一樣按量買，但還不是真正的 commodity——至少有 15 個維度讓一個 token 不等於另一個",
+      "summary": "KK 20 年前就預測 AI 會像電力一樣由 utility 供應，現在員工追蹤每月 token 用量、專案有 token budget，預言大致成真。但 commodity 必須可互換、規格可標準化，token 還差得遠：價格（open-weights 可能便宜 100 倍）、latency、security、推理強度、速度、context、freshness、jurisdiction、character、reliability、reproducibility、permanence、liability、greenness 都在拉開差距。框架：token 像電——成品可存，但「產 token 的能力」不能存，GPU 閒置一小時就永遠消失；所以先出現的是 GPU-hour futures（CME、ICE 都已宣布；11 月底某指數 H100 $3.09、B200 $9.76、B300 $10.81／小時），零售端則仍買 token，除非 agents 24 小時不停跑，屆時我們買的會是時間。",
+      "tags": [
+        "ai-economics",
+        "tokens",
+        "commodity",
+        "compute-market"
+      ],
+      "url": "https://kk.org/thetechnium/tokens-as-commodities/",
+      "source": "The Technium",
+      "sourceUrl": "https://kk.org/thetechnium/tokens-as-commodities/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261215-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Seth Godin〈The selector myth〉：VC、編輯、A&R 拒絕你，告訴你的是他們的 routing，不是你作品的好壞",
+      "summary": "VC、編輯、經紀人、唱片 A&R 都被認為是「挑贏家」的人，但幾乎每個成功的劇本、商業計畫、小說都被至少一個成功的 selector 拒絕過。Seth 的框架：selector 的「眼光」多半來自早期運氣帶來的名聲 → 更好的 deal flow → 強的案子主動找上門 → 名聲更大，是自我強化的系統，不是預知未來。所以 selector 是燈塔，吸引對的流量；taste 不是少數人專屬，創作者靠做、注意、shipping 養出來，而這個系統獎勵堅持，正因為 selector 自己也說不準。",
+      "tags": [
+        "fundraising",
+        "taste",
+        "persistence",
+        "flywheel"
+      ],
+      "url": "https://seths.blog/2026/12/the-selector-myth/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/the-selector-myth/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261215-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Dan Koe〈I'm 30. If you feel lost in your 20s, read this.〉：沒有穩定職涯這回事——先選一個要做的東西，再學做它需要的技能",
+      "summary": "Dan Koe 認為「穩定工作、一個賺錢技能、確定的商業模式」從來不存在，AI 只是把不確定放大到每個年齡層。他借用心理學家 James Marcia 1960 年代的 identity status：Diffusion（沒探索也沒承諾＝迷失）、Foreclosure（沒探索就承諾，被訓練進別人定的位置）、Moratorium（一直探索不承諾，tutorial hell）、Achievement（探索後全心投入）。框架：學習要倒過來——先選一個要 build 的東西，卡關時才學需要的部分；未來重要的不是學哪個技能，而是能不能快速學會任何技能、做出在當下被認為有價值的東西。",
+      "tags": [
+        "one-person-business",
+        "learning",
+        "career",
+        "identity"
+      ],
+      "url": "https://letters.thedankoe.com/p/im-30-if-you-feel-lost-in-your-20s",
+      "source": "Dan Koe Letters",
+      "sourceUrl": "https://letters.thedankoe.com/p/im-30-if-you-feel-lost-in-your-20s",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261215-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "operational",
+      "title": "Jason Lemkin 談 20VC：老公司大概只有 5% 的人做得出真正有用的 agent——Snowflake 成長率從 29% 拉到 45%，只淨增約 19 人",
+      "summary": "Lemkin 把 SaaStr 的 20+ 個 production agents 換到更便宜的 Gemini Neon，一個下午搞定、零 regression——他的結論是：你的客戶也能這麼快換掉你，產品如果底下主要是 model，就要假設客戶會在更便宜的 model 通過 evals 那天離開。組織面：Snowflake 四季內 product revenue 成長從 29% 到 45%，依他估算只淨增約 19 人；老公司裡能做出 move the needle agent 的人大概只有 5%。他的建議：批 2027 招募計畫前，先問團隊為什麼需要更多人才能長得更快；本季就點名你的 5%，給預算和權限，其他人負責讓核心業務照常運轉。",
+      "tags": [
+        "ai-agents",
+        "hiring",
+        "org-design",
+        "model-switching"
+      ],
+      "url": "https://www.saastr.com/jasons-takes-on-this-weeks-20vc-painless-model-swaps-flat-renewals-and-the-5-who-build-the-agents/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/jasons-takes-on-this-weeks-20vc-painless-model-swaps-flat-renewals-and-the-5-who-build-the-agents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261215-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "operational",
+      "title": "Lenny × Jeff Patton（《User Story Mapping》作者）：聊 AI「沒有」改變什麼——AI 常常只是讓團隊更快做蠢事",
+      "summary": "在一片「AI 改變一切」的討論中，這集反過來談不變的部分：Jeff Patton 主張打造好產品的基本功沒變，而 AI 常常只是讓團隊更快做蠢事。重點包括：多數產品團隊活在「third-world product culture」；output、outcome、impact 的差別；他看好產品團隊的兩個特質；為什麼很多 AI 產品是「dancing bearware」；以及別再用「As a user, I want...」的 user story 模板。框架：先問 outcome 和 impact，再談速度（完整內容需付費訂閱，以上依節目公開介紹整理）。",
+      "tags": [
+        "product-management",
+        "outcome-over-output",
+        "ai-products",
+        "fundamentals"
+      ],
+      "url": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
+      "source": "Lenny's Podcast",
+      "sourceUrl": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261215-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "playbook",
+      "title": "Steve Blank：MVP 已死——學生第一天就帶著 vibe-coded 成品來，改叫它 IUP（Initial Untested Product），pivot-or-proceed 提前到第 4 週",
+      "summary": "Lean LaunchPad 的教學者發現，今年團隊第一堂課就帶著看似完成的產品出現，覺得「產品都有了，還做什麼 customer discovery」。Blank 的修正：這個 day-one artifact 沒有累積任何客戶回饋，所以叫 IUP——不是說他們沒做事，而是「初始且未經驗證」；discovery 時把 IUP 藏起來，只秀 snippets（截圖、草圖、一個能動的硬體）。課程改成兩半：第 1–4 週用 AI 加速 discovery，第 4 週設「Pivot or Proceed」關卡（拿不出 stakeholder 在乎的證據就 pivot），第 5–9 週去找 design partner——不是 LOI，而是投入人力和資料、實際使用、願意轉介並最終付費的人，當作 PMF 的第一個 proxy。93 位教育者從 80 個機構到場（原本報名 280 人）。",
+      "tags": [
+        "lean-startup",
+        "customer-discovery",
+        "pmf",
+        "design-partner"
+      ],
+      "url": "https://steveblank.com/2026/12/14/what-we-learned-at-the-lean-educator-conference/",
+      "source": "Steve Blank",
+      "sourceUrl": "https://steveblank.com/2026/12/14/what-we-learned-at-the-lean-educator-conference/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261215-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Paul Graham：AI 揭穿偽科學論文只是開始——人文社科論文至今受到的唯一保護，是根本沒人讀（9K likes）",
+      "summary": "\"Uncovering bogus science papers is just the beginning. Wait till AI turns its attention to papers in the humanities and social sciences. The only thing that has protected them so far is that no one reads them. That is about to change.\" — Paul Graham。AI 讓「讀完每一篇」變得近乎免費，過去靠沒人仔細看而存活的低品質內容，即將失去掩護。",
+      "tags": [
+        "ai-future",
+        "research-quality",
+        "scrutiny"
+      ],
+      "url": "https://x.com/paulg/status/2132515722815316160",
+      "source": "X (@paulg)",
+      "sourceUrl": "https://x.com/paulg/status/2132515722815316160",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261215-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-15",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Paul Graham 給做論壇的創業者：你因為對方是混蛋而封鎖的人，100% 都會說是因為你在審查他們的爭議觀點",
+      "summary": "\"Something I told a founder whose idea includes a forum: 100% of the people you ban for being assholes will say it was to censor their controversial opinions.\" — Paul Graham。做社群產品前先預期：moderation 一定會被包裝成言論審查，規則和溝通要事先設計好。",
+      "tags": [
+        "community",
+        "moderation",
+        "founder-advice"
+      ],
+      "url": "https://x.com/paulg/status/2132481461798260943",
+      "source": "X (@paulg)",
+      "sourceUrl": "https://x.com/paulg/status/2132481461798260943",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-15T03:23:45+08:00",
-  "updatedAt": "2026-12-15T03:23:45+08:00"
+  "lastUpdated": "2026-12-15T03:41:01+08:00",
+  "updatedAt": "2026-12-15T03:41:01+08:00"
 }
