@@ -146652,8 +146652,223 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261216-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Unsloth v0.1.935-beta：DeepSeek-V4.1-Flash-1214 可以本地跑了，64GB RAM＋VRAM 就夠，110GB 的 Engram 表直接從 SSD 串流",
+      "summary": "Unsloth 新版支援 DeepSeek-V4.1-Flash-1214 的自動 MoE＋Engram offloading：用 unsloth/DeepSeek-V4.1-Flash-1214-GGUF，RAM＋VRAM 合計 64GB、SSD 233GB 就能跑（110GB Engram 表從磁碟串流）。同版還加了 QAT distillation、DSpark drafter、Assistants 頁面和 multi-model 群組聊天。",
+      "tags": [
+        "llm_inference",
+        "DeepSeek-V4.1",
+        "gguf",
+        "MoE offload",
+        "Unsloth"
+      ],
+      "url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.935-beta",
+      "price": null,
+      "vram": "16GB VRAM＋64GB RAM 可試（RAM＋VRAM ≥64GB、SSD 233GB）",
+      "license": "Apache-2.0（Unsloth）"
+    },
+    {
+      "id": "20261216-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Strata 0.2.32：ISTA-DASLab 四個 K-quant 版 Qwen4-35B-A3B 上架，Q3_K_XXS 模型檔 14.46GB、標明給 16GB 卡",
+      "summary": "Strata 收進 ISTA-DASLab 新做的四個 GSQ-RCO K-quant builds（Q3_K_XXS／Q3_K／Q3_K_XL／Q4_K_S），每個都帶 MTP draft layer，NVIDIA、AMD、Intel Arc、Mac 都能跑。官方 golden set 上 Q3_K_XXS 與原模型 top answer 一致率 94.2%（KL 0.086），Q4_K_S 97.1%；對照 Unsloth UD-Q4_K_XL 97.7%。",
+      "tags": [
+        "llm_inference",
+        "Qwen4-35B-A3B",
+        "gguf",
+        "quantization",
+        "GSQ-RCO"
+      ],
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/Niko1221/Strata/releases/tag/v0.2.32",
+      "price": null,
+      "vram": "Q3_K_XXS 模型檔 14.46GB，RAM＋VRAM 約 36.2GB，官方標示 16GB 卡",
+      "license": "MIT（Strata）"
+    },
+    {
+      "id": "20261216-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Basalt v0.8.0：直接從 DeepSeek 官方 checkpoint 做 V4.1 native pack（511GB 分檔），5090＋5060 Ti、176GiB experts 走 SSD 也能跑",
+      "summary": "Basalt 新增 DeepSeek-V4.1 native packs，MXFP8／BF16 在 tensor core 上算；因 HF 單檔上限 500GB，pack 可以切成多檔。官方實測 5090＋5060 Ti、176GiB experts 從 SSD 串流：prefill 215 tok/s（16K tokens），decode 7–31 tok/s。另外 basalt serve 可同時載多個模型，新增 basalt doctor 和 --gpu-plan 先預估記憶體。",
+      "tags": [
+        "llm_inference",
+        "DeepSeek-V4.1",
+        "MoE offload",
+        "MXFP8"
+      ],
+      "url": "https://github.com/jesdga95/basalt/releases/tag/v0.8.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/jesdga95/basalt/releases/tag/v0.8.0",
+      "price": null,
+      "vram": "官方 DeepSeek-V4.1 實測為 5090（32GB）＋5060 Ti（16GB），單張 16GB 未提供數據",
+      "license": "MIT"
+    },
+    {
+      "id": "20261216-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Agent 的 KV cache 三篇（arXiv）：Interlace 讓 tool 等待中的 KV 不被踢、cached history 每 1K tokens 約 6J、ScaleShift 加速 NVFP4 KV decode",
+      "summary": "Interlace：caller 知道自己何時停止呼叫，用這個「事件」決定回收 host KV，48 個 workflow 全部準時完成（平均 19.3 秒），vLLM APC 與原版 LMCache 只準時 4 個。另一篇在 2×H100＋vLLM 量測：讀 cached history 只要重讀的 0–3% 能耗，但每 1K tokens 歷史讓每次呼叫多約 6J。ScaleShift 則讓 B200 上 NVFP4 KV 的 decode attention 快到 1.5 倍。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "agent",
+        "vLLM",
+        "NVFP4"
+      ],
+      "url": "https://arxiv.org/abs/2612.20381",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.20381",
+      "price": null,
+      "vram": "論文（非可直接部署工具）",
+      "license": "arXiv 論文"
+    },
+    {
+      "id": "20261216-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "SpecSched（arXiv）：多個 agent workflow 共用一張 GPU 時，speculative decoding 的驗證預算按「整個 workflow」來分，基於 llama.cpp",
+      "summary": "把 agent workflow 看成 DAG，每一步問「多驗證一個 token 對整體完成時間值多少」，再分配 speculative decoding 的 verification budget。在 RTX 5090 和 DGX Spark 上平均 workflow 完成時間比 EAGLE-3 快 1.22–1.24 倍，離事後最佳排程差 4.8%，高優先與最差情況的 slowdown 最多降 54%。",
+      "tags": [
+        "llm_inference",
+        "speculative decoding",
+        "llama.cpp",
+        "agent",
+        "on-device"
+      ],
+      "url": "https://arxiv.org/abs/2612.19820",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.19820",
+      "price": null,
+      "vram": "實測於 RTX 5090／DGX Spark（論文）",
+      "license": "arXiv 論文"
+    },
+    {
+      "id": "20261216-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Hojo-TTS-Light V2：157M 參數的串流 zero-shot voice cloning TTS，首包約 12ms，權重 Apache-2.0；同團隊 Hojo-ASR 技術報告也上 arXiv",
+      "summary": "Hojo-TTS-Light V2 用連續 VAE latent 做 autoregressive diffusion，不走離散 speech token，支援英文和華語，Seed-ZH CER 1.19%、Seed-EN WER 1.85%；蒸餾後 RTX 4090 首包 11.9ms、RTF 0.032，CPU 上 RTF 0.71。Hojo-ASR 報告則是 Qwen3-4B 為底，涵蓋 10 種外語和 10 種中文方言。",
+      "tags": [
+        "tts_speech",
+        "voice cloning",
+        "zero-shot tts",
+        "asr",
+        "streaming"
+      ],
+      "url": "https://huggingface.co/HojoAI/Hojo-TTS-Light-V2",
+      "source": "arXiv eess.AS",
+      "sourceUrl": "https://arxiv.org/abs/2612.20795",
+      "price": null,
+      "vram": "157M 參數，16GB 卡輕鬆跑",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261216-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Paradee-Hokkien：8MB 的新加坡閩南語 TTS，CPU 上 ONNX 就能跑，附 漢字→POJ→IPA 的 G2P（CC-BY-NC-4.0）",
+      "summary": "從 MERaLiON OmniVoice-Hokkien 一路蒸餾到 Kokoro 架構、約 7.9M 參數的學生模型，int8 ONNX 只有 8.1MB，輸入漢字輸出 24kHz 閩南語。125 句評測整體 CER 0.234，接近 OmniVoice teacher 的 0.217。注意是新加坡口語腔，不是台灣台語；授權為非商用。",
+      "tags": [
+        "taigi_speech",
+        "Hokkien TTS",
+        "POJ",
+        "on-device",
+        "onnx"
+      ],
+      "url": "https://huggingface.co/sivasub987/paradee-hokkien-tts",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/sivasub987/paradee-hokkien-tts",
+      "price": null,
+      "vram": "CPU-only，8.1MB",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "20261216-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ComfyUI v0.49.0：支援 ACE Music V1 Flash，加 Seamless Tiling 節點，sparse attention 連 20／16 系列老卡都能用",
+      "summary": "ComfyUI 正式支援昨天開源的 ACE Music V1 Flash text-to-song；新增 Seamless Tiling 節點，可在 Flux、Ideogram、Qwen Image 等模型上做無縫貼圖；sparse attention 擴展到 RTX 20／GTX 16 系列，另加 LTXAV、Qwen Image 2.1 的 CUDA graphs。",
+      "tags": [
+        "audio_music_ai",
+        "music generation",
+        "image_gen",
+        "ComfyUI"
+      ],
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0",
+      "price": null,
+      "vram": "視模型而定，ACE Music V1 Flash 為 2B 級",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261216-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Sebastian Raschka 的 LLM Memory Calculator（HN 150 分）：選模型、精度、context 和 batch，估 weights＋KV cache 記憶體和生成速度",
+      "summary": "Raschka 在 LLM Architecture Gallery 加了記憶體計算器，公式公開：weights = 參數量 × bits ÷ 8，KV cache = 每 token 快取元素 × context × batch × bits ÷ 8，也能依 GPU 預算列出能塞下的高分模型，並用頻寬估 tok/s。拿來對 16GB 卡做選型很順手。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "quantization",
+        "VRAM"
+      ],
+      "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50891904",
+      "price": null,
+      "vram": "工具（瀏覽器內）",
+      "license": "免費網頁工具"
+    },
+    {
+      "id": "20261216-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-16",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "ngrok 長文〈3 million open-weight models, and what’s inside one〉（HN 85 分）：HF 公開模型破 300 萬，兩年成長約 3 倍",
+      "summary": "ngrok 部落格整理 open-weight 生態：截至 2026 年 12 月 Hugging Face 公開模型超過 300 萬個，約為兩年前的 3 倍；作者估計最好的 open-weight 模型大約落後 closed-weight 8 個月，並拆解一個模型資料夾裡到底有什麼。適合當入門科普。",
+      "tags": [
+        "infra_runtime",
+        "open-weight",
+        "Hugging Face"
+      ],
+      "url": "https://ngrok.com/blog/open-weight-models",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50893372",
+      "price": null,
+      "vram": "",
+      "license": "部落格文章"
     }
   ],
-  "lastUpdated": "2026-12-15T19:05:35.315817+00:00",
-  "updatedAt": "2026-12-15T19:05:35.315817+00:00"
+  "lastUpdated": "2026-12-15T19:18:53.623418+00:00",
+  "updatedAt": "2026-12-15T19:18:53.623418+00:00"
 }
