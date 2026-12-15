@@ -147034,8 +147034,309 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261216-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "walidboulanouar/freefall",
+      "summary": "OpenAI 發表 Skydive 後幾小時內就建立的開源替代品，X 上被大量轉傳：macOS 14+ 的 voice + screen agent，邊串流畫面和語音邊動手，快速判斷交給小的 decision model、大模型只負責規劃，可接 OpenAI / Anthropic / Gemini / OpenRouter 或本機模型。每個動作都過 safety gate，傳送、刪除、付款、輸入密碼前會先問，Esc 連按兩下急停、CLI 不加 --live 只做 dry run；freefall mcp 還能讓 Claude Code / Codex / Cursor 透過同一道 gate 操作螢幕。",
+      "tags": [
+        "computer use",
+        "voice agent",
+        "mcp",
+        "agent sandbox"
+      ],
+      "url": "https://github.com/walidboulanouar/freefall",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>50",
+      "stars": 5233,
+      "createdDate": "2026-12-15",
+      "license": "MIT"
+    },
+    {
+      "id": "20261216-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "zhenbai123/GPT-code-video-skills",
+      "summary": "中文 Agent Skill 包（主技能 video-code-studio）：丟一支參考影片，零依賴腳本 reverse_video_probe.py 用 ffmpeg 自動切鏡、產出 storyboard 和逐鏡關鍵幀，再生成 VIDEO.md 拆片骨架，反推 AI 生影片 prompt 或純程式動畫（Canvas / Remotion / Manim / Three.js）的復刻規格。另收錄 662 個開源 AI 影片 skill 的分類索引與 SAFE / CAUTION 安全評級，Claude Code、Codex、Gemini CLI、Cursor 都能用。",
+      "tags": [
+        "agent skill",
+        "code-to-video",
+        "creator tool",
+        "video reverse-engineering"
+      ],
+      "url": "https://github.com/zhenbai123/GPT-code-video-skills",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>50",
+      "stars": 920,
+      "createdDate": "2026-12-12",
+      "license": "MIT"
+    },
+    {
+      "id": "20261216-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "Jaksenc/icon-design",
+      "summary": "給 Claude Code / Codex / Cursor 的單一 icon skill：比對專案現有的 icon 風格（Lucide、Heroicons、SF Symbols、Phosphor 等）補畫新 icon、修 toolbar icon 偏心、稽核整個 SVG 資料夾，或從零畫一整套。交付前會用 UI 實際尺寸、在亮暗背景上搭配文字檢查；npx skills add 一行就能裝，Cursor 也能在 Settings → Plugins 貼 URL 安裝。",
+      "tags": [
+        "agent skill",
+        "claude code",
+        "cursor",
+        "design"
+      ],
+      "url": "https://github.com/Jaksenc/icon-design",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>50",
+      "stars": 871,
+      "createdDate": "2026-12-09",
+      "license": "MIT"
+    },
+    {
+      "id": "20261216-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "gogoymh/ontology-anything",
+      "summary": "一個 stateless 的 Rust microservice，把文字、PDF、Office、圖片、音訊、影片轉成 schema-grounded 的 entities / relations，每條 fact 都附 provenance。產出可直接當 knowledge graph、agent 的長期記憶或 RAG 的 grounded context，一行指令跑或掛成服務都行（repo topics 有 MCP、gRPC）。",
+      "tags": [
+        "agent memory",
+        "knowledge graph",
+        "rag",
+        "mcp"
+      ],
+      "url": "https://github.com/gogoymh/ontology-anything",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>20+topic:mcp",
+      "stars": 709,
+      "createdDate": "2026-12-06",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261216-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "JJordan0C/owlr-ai",
+      "summary": "VS Code 擴充，讓你即時看 Claude Code、Codex、Gemini CLI 改檔：每次編輯都用標了 agent 名字的游標重播（可暫停、加速），一個 prompt 一組變更並連到對應 commit，agent 的 shell 指令也會在看得到的 terminal 分頁執行。hooks 只走 127.0.0.1 + HMAC、不對外連網；Open VSX 版可裝在 Cursor / Windsurf。",
+      "tags": [
+        "claude code",
+        "codex",
+        "developer tool",
+        "code review"
+      ],
+      "url": "https://github.com/JJordan0C/owlr-ai",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>20+topic:claude-code",
+      "stars": 560,
+      "createdDate": "2026-12-07",
+      "license": "MIT"
+    },
+    {
+      "id": "20261216-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "EschatiaLabs/localdive",
+      "summary": "另一個 Skydive 開源替代，主打全部跑在本機（Ollama），macOS / Windows / Linux 都支援（Linux 需 X11）。每一步截圖並讀 OS accessibility tree，由 decision model（可選 Deem-4B 這類 4B 模型，預設沿用 brain model）一次 forward pass 替候選動作打分、讀第一個 token 的 logprobs，信心夠才動手、不夠就問你；也能只從 CLI 或 MCP client 跑「點擊器」部分。",
+      "tags": [
+        "computer use",
+        "local llm",
+        "ollama",
+        "decision model"
+      ],
+      "url": "https://github.com/EschatiaLabs/localdive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>20+topic:text-to-speech",
+      "stars": 166,
+      "createdDate": "2026-12-15",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261216-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "snowfluke/snowgate",
+      "summary": "讓 Gemini 網頁版或 Google AI Studio 在你電腦上的單一資料夾裡讀寫檔、跑 build / test：每個指令執行前先檢查，部分指令要你在 Gemini 裡核准。網頁版透過 ngrok 或自己的 Cloudflare 網域連進來，AI Studio 則靠瀏覽器擴充在本機跑；README 自己警告這是 safety net 而不是 sandbox。",
+      "tags": [
+        "coding agent",
+        "gemini",
+        "mcp",
+        "permission boundary"
+      ],
+      "url": "https://github.com/snowfluke/snowgate",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>20+topic:coding-agent",
+      "stars": 95,
+      "createdDate": "2026-12-09",
+      "license": "MIT"
+    },
+    {
+      "id": "20261216-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "zach0028/oxil",
+      "summary": "Rust + C++20 建在 libmlx 上、手寫 Metal kernels 的 Apple Silicon 推論引擎，專為在本機跑長 context 的 coding agent（OpenCode、Claude Code）設計。作者在 M1 Max 64GB 上量到 102–135 tok/s decode、717 tok/s prefill，約 986K live tokens 放進 43.2GB RAM；v0.1 只支援 Qwen4-35B-A3B。",
+      "tags": [
+        "local llm",
+        "mlx",
+        "llm inference",
+        "coding agent"
+      ],
+      "url": "https://github.com/zach0028/oxil",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>20+topic:local-llm",
+      "stars": 54,
+      "createdDate": "2026-12-12",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261216-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "gnawbit/tabretake",
+      "summary": "Show HN（52 分）：在瀏覽器裡把你的 web app 操作一次，存成 story JSON，就能產出 README GIF 和 9:16 直式影片；UI 改版後用 Playwright + FFmpeg 重播同一組步驟重錄，不用重拍 demo。也附給 Claude Code / Codex / Cursor 用的 agent skill。",
+      "tags": [
+        "product demo",
+        "screen recording",
+        "playwright",
+        "creator tool"
+      ],
+      "url": "https://github.com/gnawbit/tabretake",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50890206",
+      "stars": 150,
+      "createdDate": "2026-11-04",
+      "license": "MIT"
+    },
+    {
+      "id": "20261216-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "shino369/echan",
+      "summary": "給 coding agent（Claude Code、Codex 等）的本機語音 + Live2D 桌面角色：用 speech.cpp 跑 Drama-3-Japanese 或 Irodori-TTS 把 agent 的回覆念出來，透明置頂的 Live2D 角色會對嘴，agent 跑工具或結束回合時也會有反應。角色模型要另外依個人使用條款下載。",
+      "tags": [
+        "tts",
+        "live2d",
+        "claude code",
+        "voice"
+      ],
+      "url": "https://github.com/shino369/echan",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>20+topic:coding-agent",
+      "stars": 26,
+      "createdDate": "2026-12-14"
+    },
+    {
+      "id": "20261216-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "kunci115/sanggar",
+      "summary": "本機優先的「一句話 → 完成的直式短片」工作室：自動寫故事、畫圖、配音、上字幕，還會檢查成片瑕疵，等你看過才發布，不收每支影片的費用。作者只在 16GB 的 Apple M5 上建置與實測，目前限 Apple silicon macOS；部分模組已拆成 Rust crates 上 crates.io。",
+      "tags": [
+        "text-to-video",
+        "tts",
+        "creator tool",
+        "local-first"
+      ],
+      "url": "https://github.com/kunci115/sanggar",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>20+topic:text-to-speech",
+      "stars": 33,
+      "createdDate": "2026-12-07",
+      "license": "MIT"
+    },
+    {
+      "id": "20261216-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "OrbiqLabs/orbiq-audio-engine",
+      "summary": "C++20 / CUDA runtime，把 Fish Audio Drama-3（35.9B、256-expert MoE 的 TTS，支援 zero-shot voice cloning）塞進 6GB 顯卡：README 稱在 RTX 2060 上最高 3.4× real-time，不需要 PyTorch 和 CUDA Toolkit，裝 NVIDIA driver 就能跑。提供 Python SDK、CLI、OpenAI 相容 HTTP server 和 C library。",
+      "tags": [
+        "tts",
+        "voice cloning",
+        "local inference",
+        "cuda"
+      ],
+      "url": "https://github.com/OrbiqLabs/orbiq-audio-engine",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-02+stars:>20+topic:voice-cloning",
+      "stars": 21,
+      "createdDate": "2026-12-04"
+    },
+    {
+      "id": "20261216-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "Krisp Voice Isolation API",
+      "summary": "在送進 STT 之前，把主要說話者從背景人聲和噪音中分離出來，讓 voice agent 的逐字稿和 turn detection 更準；官方引用自家公開 benchmark，稱 WER 比原始音訊低 75%，提供 $30 免費額度。截至抓取時（12/16 03:55 台北時間），12/15（PST）Product Hunt 日榜暫列第 2。",
+      "tags": [
+        "voice agent",
+        "speech isolation",
+        "stt"
+      ],
+      "url": "https://hunted.space/dashboard/krisp",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261216-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "Agent Max by Animaker",
+      "summary": "Animaker 的 AI 動畫 agent：丟一份 brief 就出整支影片（白板、3D 到寫實 Gen AI 風格），之後直接在聊天裡改，例如「重做第 5 場」「加個 hook」，宣稱角色保持一致、不用剪輯時間軸。截至抓取時 12/15（PST）PH 日榜暫列第 5。",
+      "tags": [
+        "ai video",
+        "animation agent",
+        "creator tool"
+      ],
+      "url": "https://hunted.space/dashboard/animaker",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261216-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "Claude Widgets",
+      "summary": "用描述的方式請 Claude 幫你做手機桌面 widget（例如下一場會議的筆記、計分板），可以抓一個已連結 app 的資料，Claude app 關著也會持續更新；目前在 iPhone / iPad / Android beta，限 Pro、Max、Ultra 方案。截至抓取時 12/15（PST）PH 日榜暫列第 9。",
+      "tags": [
+        "claude",
+        "mobile widget",
+        "personal tool"
+      ],
+      "url": "https://hunted.space/dashboard/claude",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
     }
   ],
-  "lastUpdated": "2026-12-15T19:18:53.623418+00:00",
-  "updatedAt": "2026-12-15T19:18:53.623418+00:00"
+  "lastUpdated": "2026-12-15T19:55:55.704016+00:00",
+  "updatedAt": "2026-12-15T19:55:55.704016+00:00"
 }
