@@ -146867,6 +146867,173 @@
       "price": null,
       "vram": "",
       "license": "部落格文章"
+    },
+    {
+      "id": "20261216-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Seth Godin〈The leverage ladder〉：最後一步通常最貴，但不是最重要的——高槓桿的選擇靠的是洞察，不是錢",
+      "summary": "想做好番茄醬，先別買電磁爐和好刀，多花五毛錢換一個更好的番茄罐頭牌子。氣派總部、自動咖啡機、更大的引擎，都是我們用完高槓桿選項後才去砸錢的地方。框架：把投入依槓桿排成梯子，從需要 insight、effort、wisdom 的那幾格先做，現金能買到的通常在最底層。",
+      "tags": [
+        "leverage",
+        "resource-allocation",
+        "first-principles"
+      ],
+      "url": "https://seths.blog/2026/12/the-leverage-ladder/",
+      "source": "Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/the-leverage-ladder/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261216-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "〈Force people to form models〉：沒先形成模型，就沒辦法更新模型——好老師先讓你猜錯",
+      "summary": "作者當電子學助教、旁聽教職面試試教時發現，最好的候選人講完原理 X 後會問「那 Y 情境會怎樣？」，讓半個教室答錯再討論。框架：先逼人建一個自己的 mental model、測試、再修正，比直接傳授完整概念更有效，也能看出對方錯在哪一步。用在帶團隊、寫 onboarding、甚至設計給 AI 的 prompt 都通。",
+      "tags": [
+        "mental-model",
+        "learning",
+        "teaching",
+        "feedback-loop"
+      ],
+      "url": "https://bugsingrass.substack.com/p/some-things-i-noticed-taing",
+      "source": "bugs in astroturf (Substack) • Hacker News",
+      "sourceUrl": "https://bugsingrass.substack.com/p/some-things-i-noticed-taing",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261216-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "operational",
+      "title": "Oxide RFD 801〈Technical Review at Oxide〉：在 LLM 時代堅持「artifact 至上」——code 仍然值得人逐行 review",
+      "summary": "Bryan Cantrill 寫下 Oxide 怎麼做 review：從早期想法、RFD、架構圖到逐行 code review，不搞單一機制，而是回到價值觀（rigor、empathy）。他直接反駁「artifact 不值得人看」的風潮，並點出 LLM 往往沒有誘因把 complexity 降到本質，所以有 LLM 參與時，作者自己先做 self-review 減少複雜度格外重要，comprehensibility 也成了檢查複雜度的關鍵。（HN 490 分）",
+      "tags": [
+        "code-review",
+        "complexity",
+        "llm-assisted-dev",
+        "engineering-culture"
+      ],
+      "url": "https://rfd.shared.oxide.computer/rfd/0801",
+      "source": "Oxide RFD",
+      "sourceUrl": "https://rfd.shared.oxide.computer/rfd/0801",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261216-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "operational",
+      "title": "Modal CEO Erik Bernhardsson：「Crazy is the only source of alpha」——還有「一小時測試」：明顯的 bug 一小時內沒上 production，團隊就太慢了",
+      "summary": "Erik（Spotify 推薦系統初版作者、前 Better CTO）說 Modal 某種程度是「spite startup」：工具都爛、沒人做，只好自己做給大家看。大家問為什麼要自己寫 file system，他的回答是「因為可以」——需要一點 disrespect for reality。營運上他用一個問題檢查團隊速度：按鈕顏色錯了，多久能上線？超過一小時代表至少有兩個問題；他也偏好不設 Chief of Staff。",
+      "tags": [
+        "fast-feedback-loops",
+        "founder-mindset",
+        "developer-productivity",
+        "spite-startup"
+      ],
+      "url": "https://www.generalist.com/p/modal-ceo-erik-bernhardsson-you-need",
+      "source": "The Generalist",
+      "sourceUrl": "https://www.generalist.com/p/modal-ceo-erik-bernhardsson-you-need",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261216-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "operational",
+      "title": "How I AI：Claire Vo 用 70 個 subagents 一晚刪掉 117,000 行 code——AI 開始幫你清 prototype 欠下的技術債",
+      "summary": "Claire 把 GPT-6.3 Astra 和 Codex Persistent Mode 拿去跑 72 小時真實工作。Persistent Mode 給 Codex 數小時到整晚的時間跨度，讓她睡前就能交出更大的問題；她在 ChatPRD、cxo.dev、JibJob 共刪了近 25 萬行，其中一晚 70 個 subagents 刪 117K 行、加 64K 行、集中重複邏輯。啟示：快速 prototype 的債，現在可以排程給 agent 夜班還。同集也談 Metaview 如何做到全公司 90% AI adoption。",
+      "tags": [
+        "long-running-agents",
+        "subagents",
+        "tech-debt",
+        "ai-adoption"
+      ],
+      "url": "https://www.lennysnewsletter.com/p/how-i-ai-gpt-63-astra-review-how",
+      "source": "Lenny's Newsletter • How I AI",
+      "sourceUrl": "https://www.lennysnewsletter.com/p/how-i-ai-gpt-63-astra-review-how",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261216-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "playbook",
+      "title": "SaaS「已死」但 B2B software 正火？Lemkin 拿 Gartner 數據唱多，levelsio 用 ChartMogul 數據回嗆：小型 SaaS 成長率崩到 2%",
+      "summary": "Jason Lemkin：Claude Cowork 上市後軟體股大跌，但 Gartner 預估 2025→2027 軟體支出多出約 $435B，錢沒少，只是在搬家——死的是「按 seat 收費、十年不變的產品」。同一週 levelsio 貼出 ChartMogul 數據：ARR <$300k 的 SaaS 年成長中位數從 21.6% 掉到 2.0%、$300k–$1M 從 29.6% 掉到 9.7%，直說 SaaSpocalypse 是真的。兩邊合起來看：總餅在長，但成長集中在少數 AI-native 領先者，小型 seat-based SaaS 正在被擠出。",
+      "tags": [
+        "saaspocalypse",
+        "seat-pricing",
+        "b2b-software",
+        "one-person-company"
+      ],
+      "url": "https://www.saastr.com/saas-may-be-dead-but-b2b-software-is-on-fire/",
+      "source": "SaaStr • X @levelsio",
+      "sourceUrl": "https://www.saastr.com/saas-may-be-dead-but-b2b-software-is-on-fire/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261216-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "quotable",
+      "title": "levelsio：經濟學現在被簡化成一條式子——Token cost + your direction < revenue",
+      "summary": "Pieter Levels 認為，只要你花幾百萬 token 讓 AGI swarm 去做東西、你只負責方向，最後賺的錢比成本多，就成立。這是一人公司在 agent 時代的單位經濟學：你的價值是 direction，不是勞力。（約 1K likes）",
+      "tags": [
+        "unit-economics",
+        "one-person-company",
+        "token-cost",
+        "agent-swarm"
+      ],
+      "url": "https://x.com/levelsio/status/2132817758643531840",
+      "source": "X @levelsio",
+      "sourceUrl": "https://x.com/levelsio/status/2132817758643531840",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261216-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-16",
+      "cycle": "wednesday",
+      "priority": "quotable",
+      "title": "Simon Willison 回 Ask HN〈How do I stop getting dumber〉：如果你在擔心沒在學習，代表你已經站在好位置",
+      "summary": "回應 HN 熱門提問（333 分、266 則留言），Simon 引 Brad Fitzpatrick：往 stack 更底層學總會有回報；AI 能加速學習，前提是有意識地拿它當學習工具（他最近讓 AI 做互動式 explainer），還去社區大學上踢踏舞課保持謙卑。",
+      "tags": [
+        "learning",
+        "ai-anxiety",
+        "leaky-abstractions",
+        "growth"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
+      "source": "Simon Willison's Weblog • Hacker News",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
   "lastUpdated": "2026-12-15T19:18:53.623418+00:00",
