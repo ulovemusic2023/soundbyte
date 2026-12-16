@@ -148296,8 +148296,192 @@
       "url": "https://hunted.space/dashboard/google",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261217-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Taigir：台語語音辨識＋語音合成研究 demo 上線 Hugging Face，TTS 可先改台羅再合成",
+      "summary": "SaMuEl0516 在 Hugging Face 釋出 Taigir 台語語音 demo（12/15 更新），分「聽 thiann」與「講 kóng」兩部分。Taigir-ASR 以 Qwen3-ASR-1.7B 微調，輸入台語語音同時輸出漢字與台羅；Taigir-TTS 先用微調的 Gemma 4 E4B 把漢字轉成台羅（可手動修改），再由微調的 VoxCPM2 合成語音，不提供聲音複製。標示 Apache-2.0，範例取自 Mozilla Common Voice 台語語料（CC0）。",
+      "tags": [
+        "taigi",
+        "台語",
+        "taiwanese tts",
+        "hokkien tts",
+        "taigi asr",
+        "voice synthesis"
+      ],
+      "url": "https://huggingface.co/spaces/SaMuEl0516/taigir-asr",
+      "source": "Hugging Face Spaces",
+      "sourceUrl": "https://huggingface.co/spaces/SaMuEl0516/taigir-tts"
+    },
+    {
+      "id": "20261217-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "taiwan-tts-collection：把 Guā-hâng（外行）台語 TTS 包成本機 HTTP API 的開源伺服器",
+      "summary": "wcAmon 於 12/16 在 GitHub 公開 taiwan-tts-collection，是一個只聽 127.0.0.1:8000 的本機 FastAPI 伺服器，目前接上 Ryanjelly 的 Guā-hâng 台語 TTS，之後可用同一套介面加入客語、華語或其他台語模型。Guā-hâng 輸入台語漢字、輸出 24 kHz，聲學模型 1,830 萬參數加 1,350 萬參數 Vocos vocoder，CPU 即可跑，變調可選 learned 或 rules。包裝程式為 MIT，但 Guā-hâng 權重與合成出的語音是 CC BY-SA 4.0。",
+      "tags": [
+        "taigi",
+        "台語",
+        "taiwanese tts",
+        "hokkien tts",
+        "voice synthesis",
+        "open source"
+      ],
+      "url": "https://github.com/wcAmon/taiwan-tts-collection",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/wcAmon/taiwan-tts-collection"
+    },
+    {
+      "id": "20261217-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Cockatiel Singer：用 Attention-Anchored Policy Optimization 做長篇歌曲生成的 song foundation model（arXiv）",
+      "summary": "論文指出歌曲生成面臨兩難：frame rate 高能保留細節，但預測鏈變長、誤差容易累積。Cockatiel Singer 保留 25 Hz 的 mixed-music 表示與單一 pretrained instruct backbone，改用 post-training 處理長篇生成；作者發現 on-policy self-distillation 會打亂正常續寫，因此提出 AAPO，在 decoded song 的 reward 之外加上 attention anchor，約束模型如何取用歌詞、指示與音樂歷史。論文稱在 SongEval、SongBench、Audiobox 上優於 supervised training。",
+      "tags": [
+        "music generation",
+        "song generation",
+        "music model",
+        "music ai"
+      ],
+      "url": "https://arxiv.org/abs/2612.24481",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.24481"
+    },
+    {
+      "id": "20261217-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Pitch-RoPE：讓 audio language model 聽懂音程與和弦的 relative pitch 側支路（arXiv）",
+      "summary": "研究發現 audio language model 能辨認單音、判斷兩音高低，但對音程與和弦這類 relative pitch 明顯落後，並認為原因是 audio token 沒有呈現 log-frequency 的平移對稱性。Pitch-RoPE 是輕量側支路，把 RoPE 用在 pitch 上，讓音程對移調保持不變，另用三階 chroma bispectrum 區分大、小三和弦。論文稱在 Qwen2.5-Omni-7B 上把 PitchBench relative-pitch 從 36.3% 提升到 51.9%、harmony 從 23.2% 提升到 53.5%，程式碼已公開。",
+      "tags": [
+        "audio language model",
+        "music understanding",
+        "audio model",
+        "pitch"
+      ],
+      "url": "https://github.com/Haochen-Luo/pitch-rope",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.25128"
+    },
+    {
+      "id": "20261217-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ACE Studio 2.2.0：新增 8 種 AI 樂器與可控制演奏強弱的 Dynamic 參數",
+      "summary": "Timedomain 更新 AI 人聲與樂器工作站 ACE Studio 至 2.2.0，新增兩種長笛、雙簧管、短笛、大提琴，以及尺八、嗩吶、二胡三種世界樂器。新的 Dynamic 參數可調整樂句的強弱表情，例如保持輕柔、漸強或做漸進的 swell。此次為免費更新，修正已知問題。",
+      "tags": [
+        "ai audio",
+        "music ai",
+        "virtual instrument",
+        "music production"
+      ],
+      "url": "https://rekkerd.org/timedomain-updates-ace-studio-to-v2-2-0-incl-8-new-ai-instruments/",
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/timedomain-updates-ace-studio-to-v2-2-0-incl-8-new-ai-instruments/"
+    },
+    {
+      "id": "20261217-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Baby Audio BA-Connect：51 個模組的開放式 modular 音樂創作環境，public beta 期間免費",
+      "summary": "BA-Connect 讓使用者在共用工作區串接虛擬模組，組成自訂 synth 或多軌編曲，可當 DAW 內的 instrument plugin，也可 standalone 使用。內含 7 個音源、25 個效果、9 個 modulation 工具與 10 個 MIDI／utility 模組；sequencer 類似 piano-roll，多軌之間可共用音源、效果與 modulator，並有 8 軌 mixer。支援 AU／VST3／AAX，目前 v0.9 beta 到 2027/2/23 免費，1.0 定價 $129。",
+      "tags": [
+        "modular synthesis",
+        "synthesizer",
+        "daw",
+        "midi",
+        "music production"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/16/baby-audio-ba-connect-modular-music-making-environment/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/16/baby-audio-ba-connect-modular-music-making-environment/"
+    },
+    {
+      "id": "20261217-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Akai MPC OS 3.11：新增即時 Pitch to MIDI、Auto Sampled Kits 與 Euclidean 節奏產生器",
+      "summary": "Akai 推出免費更新 MPC OS 3.11，Pitch to MIDI 可把輸入的音訊即時轉成可編輯的 MIDI，也能轉錄既有 sample，分單音與多音模式；Auto Sampled Kits 可把取樣的音軌變成可演奏的鼓組。另加入類比鼓機模型、Supersaw oscillator、Euclidean Event Generator 與 Event Mute。支援 MPC XL、Live III、One Gen 2 等多款 MPC，Force 僅支援 standalone 模式。",
+      "tags": [
+        "midi",
+        "daw",
+        "music production",
+        "sampler"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/16/akai-mpc-os-3-11-pitch-to-midi-new-synthesis-euclidean-sequencing/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/16/akai-mpc-os-3-11-pitch-to-midi-new-synthesis-euclidean-sequencing/"
+    },
+    {
+      "id": "20261217-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Loudly 推出 AI Music Agents：Rae、Savia、Jaxon 三位分眾類型的對話式 co-producer",
+      "summary": "柏林 AI 音樂公司 Loudly 於 12/16 推出三個對話式 AI co-producer：Rae 偏 singer-songwriter、indie、ambient，Savia 專攻 reggaetón、Latin trap 等拉丁曲風，Jaxon 負責 808 與 beat。使用者可描述想法或上傳 loop、demo，由 SongDNA 分析調性、速度、結構後，用自然語言要求修改，並在同一對話中分 stem、混音與 mastering。Agent 透過 MCP 串接 Loudly 的音訊工具，免費帳號即可開始使用。",
+      "tags": [
+        "music ai",
+        "music generation",
+        "ai agent",
+        "music production"
+      ],
+      "url": "https://www.loudly.com/agent/",
+      "source": "EIN Presswire",
+      "sourceUrl": "https://www.einpresswire.com/article/962963679/loudly-launches-ai-music-agents-genre-specialist-co-producers-that-make-music-with-you-in-a-conversation"
+    },
+    {
+      "id": "20261217-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Prvctice NOTE：開源（GPL-3.0）的 Mac 音樂 app，附 VST3／AU 樂器 plugin（Show HN）",
+      "summary": "NOTE 是用 Rust 寫的 Mac 音樂 app，有 12 個隨演奏變化的視覺場景、11 個內建樂器，可用 Auto Chords 單指彈和弦，Recall 能把錄音前最多三分鐘的演奏救回成可編輯 MIDI。Mac app 最多可疊六軌加鼓，匯出 WAV、MP3、MIDI；另有 NOTE Instruments preview，把樂器帶進 VST3（Mac／Windows）與 AU（Mac）。Show HN 於 12/15 發布，原始碼在 GitHub。",
+      "tags": [
+        "open source music",
+        "music software",
+        "midi",
+        "synthesizer"
+      ],
+      "url": "https://github.com/prvctice/note-mac",
+      "source": "Hacker News",
+      "sourceUrl": "https://prvctice.com/"
+    },
+    {
+      "id": "20261217-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Suno 使用者反過來提告：指 RIAA、A2IM、Recording Academy 等聯手標記、取消營利並排除 AI 音樂",
+      "summary": "Suno 創作者 Mark Grissom 以公司 Grissom Music Group 名義提告，被告包括 RIAA、A2IM、Recording Academy，以及 Suno、Tidal、Apple、YouTube 與工會 SAG-Aftra。訴狀指控存在「持續進行的商業標記、取消營利與市場排除計畫」，威脅他用 Suno 製作並商業發行的約 400 首歌被永久下架或無法營利。這讓 AI 音樂爭議從唱片業告 AI 公司，延伸到 AI 音樂創作者反告產業方。",
+      "tags": [
+        "suno",
+        "music industry",
+        "music ai"
+      ],
+      "url": "https://musically.com/2026/12/15/suno-user-sues-the-music-industry-over-ai-music-labels-and-bans/",
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/12/15/suno-user-sues-the-music-industry-over-ai-music-labels-and-bans/"
     }
   ],
-  "lastUpdated": "2026-12-16T19:59:34.324971+00:00",
-  "updatedAt": "2026-12-16T19:59:34.324971+00:00"
+  "lastUpdated": "2026-12-16T20:10:37.684184+00:00",
+  "updatedAt": "2026-12-16T20:10:37.684184+00:00"
 }
