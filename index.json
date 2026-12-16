@@ -148001,8 +148001,303 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261217-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "saadkamal/opensky",
+      "summary": "Skydive 開源替代裡目前星數最高的一個：macOS / Windows / Linux 都有已簽章的安裝檔，用語音或文字叫它開 app、指按鈕、點擊、捲動、打字。可以透過 Codex 用 ChatGPT、用 Gemini Live 串流螢幕，或用 Ollama + Whisper 完全離線跑；不登入也能先用 label / open 這類本機指令試玩。注意 Gemini Live 模式即使你沒說話也會持續分享麥克風和主螢幕。",
+      "tags": [
+        "computer use",
+        "voice agent",
+        "desktop agent",
+        "ollama"
+      ],
+      "url": "https://github.com/saadkamal/opensky",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>50",
+      "stars": 2468,
+      "createdDate": "2026-12-14",
+      "license": "MIT"
+    },
+    {
+      "id": "20261217-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "cayden970207/nb3-pixel-character-craft",
+      "summary": "Nano Banana 3 的 Agent Skill，把 2D 遊戲角色 sprite 做成流水線：選 studio style starter → 用 NB3 換成你的角色 → 套到 CC0 的 2-Bone IK 人偶 → 自動抽出像素並鏡像成 sprite sheet，可直接進 Godot 4 / Unity / Phaser 3 / RPG Maker。V2 支援 isometric 8 方向、top-down 4 方向和楓之谷風橫向 Q 版，橫向版一次 1×4 生圖就能產左右完整走路動畫。",
+      "tags": [
+        "agent skill",
+        "creator tool",
+        "pixel art",
+        "gamedev"
+      ],
+      "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>50",
+      "stars": 933,
+      "createdDate": "2026-12-13"
+    },
+    {
+      "id": "20261217-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "lymvista/DeskDive",
+      "summary": "另一個 Skydive 替代，走「小而快」路線：單一 16.3 MB Rust native binary、沒有 Electron，README 自測 1080p 截圖 p50 5.74 ms、真實點擊與緊急停止約 10–15 ms。模型可接 DeepSeek、Gemini 4 Live、Ollama 或任何 OpenAI 相容 endpoint，內建 deskdive mcp stdio server 給 Claude Code / Codex / Cursor 用；動滑鼠或按鍵就能立刻搶回控制權（也上了 Show HN）。",
+      "tags": [
+        "computer use",
+        "rust",
+        "mcp",
+        "claude code"
+      ],
+      "url": "https://github.com/lymvista/DeskDive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>50",
+      "stars": 914,
+      "createdDate": "2026-12-15",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "anomalyco/baku",
+      "summary": "給 agent 用的 headless Blender：常駐的 warm daemon + CLI + MCP，agent 寫的是受限語言 Psychoscript（用 JavaScript 操作 bpy API），不裝 add-on、不跑任意 Python，還有精確 rollback 和 snapshot。Linux x86_64、Apple silicon、Windows x64 都能跑，README 附一段直接貼給 agent 的安裝 prompt。對「讓 coding agent 碰創作工具但不給它全權」很有參考價值。",
+      "tags": [
+        "mcp",
+        "agent sandbox",
+        "blender",
+        "creator tool"
+      ],
+      "url": "https://github.com/anomalyco/baku",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>50",
+      "stars": 892,
+      "createdDate": "2026-12-08"
+    },
+    {
+      "id": "20261217-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "vercel-labs/tui",
+      "summary": "Vercel Labs 的 TypeScript terminal app 函式庫：用一個 view function 從 state 畫整個畫面，按鍵、貼上、滑鼠、Unicode 寬度和 screen diffing 都幫你處理。同一支檔案能在 Node.js 24+ 直接跑，也能用 npx tui build 編成單一 native 執行檔（需要 clang）；npx tui 就能先逛範例。適合把自己的 agent / radar 小工具包成好用的 CLI。",
+      "tags": [
+        "developer tool",
+        "cli",
+        "typescript"
+      ],
+      "url": "https://github.com/vercel-labs/tui",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>50",
+      "stars": 891,
+      "createdDate": "2026-12-05",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "O2eg/prompt-and-agent-engineering",
+      "summary": "一本免費的 prompt engineering + agentic 軟體開發教科書（英、俄、西、簡中等多語版），從寫需求、spec、專案指令一路講到獨立 review 與驗收，也談怎麼用相同任務在新 session 比較，判斷新 skill / harness 是否真的省力。另附 16 個可直接複製的 agent skill（如 project-onboarding、test-audit）。",
+      "tags": [
+        "agentic coding",
+        "agent skill",
+        "prompt engineering",
+        "context engineering"
+      ],
+      "url": "https://github.com/O2eg/prompt-and-agent-engineering",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>50",
+      "stars": 851,
+      "createdDate": "2026-12-10",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "rising-fast",
+      "title": "nexu-io/opendesign-tv",
+      "summary": "定位成 Higgsfield / LibTV 開源替代的短劇、動態漫畫工作台：local-first 的 Electron app，內建 210+ 可一鍵 remix 的短劇 / 動漫 / lip-sync 廣告模板，能用 Claude Code、Codex 等 coding agent 直接驅動拆劇本、infinite canvas、keyframe、對嘴和 FFmpeg 後製，也能 BYOK 不登入使用。行銷用語很重，實際品質要自己試。",
+      "tags": [
+        "ai video",
+        "creator tool",
+        "mcp",
+        "agent skill"
+      ],
+      "url": "https://github.com/nexu-io/opendesign-tv",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>20+topic:mcp",
+      "stars": 275,
+      "createdDate": "2026-12-14",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "huizhi-ai/AI-IAM",
+      "summary": "把人和 AI agent 的身分權限分開管的自架 IAM：人登入拿 aud=portal 的 JWT，要給 LLM、workflow 或 MCP tool server 用時走 Token Exchange 換成 scope 縮小的 aud=ai / aud=mcp token，再經 Apache APISIX 和可稽核的 MCP Gateway 做轉發驗證與限流，避免整包 user session 或寫死共用 API key 外流。Java 17 + Spring Boot + Vue 3，多租戶 RBAC，昨天才建立。",
+      "tags": [
+        "permission boundary",
+        "mcp",
+        "iam",
+        "ai agent"
+      ],
+      "url": "https://github.com/huizhi-ai/AI-IAM",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>20+topic:ai-agent",
+      "stars": 187,
+      "createdDate": "2026-12-16",
+      "license": "MIT"
+    },
+    {
+      "id": "20261217-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "worth-trying",
+      "title": "ethanplusai/resonance",
+      "summary": "「用講的來設計聲音」的開源 voice studio：Apple Silicon 為主（Windows 實驗中），語音合成在本機用 Qwen3-TTS + MLX 跑。可以從文字描述生成講者、盲聽比較不同 take、混三個內建聲音，或戴耳機直接口頭指導下一次怎麼念；複製自己的聲音前要先念同意句。成品可匯出 WAV、可重用的 voice ZIP，或從其他 app 呼叫本機 speech endpoint。",
+      "tags": [
+        "tts",
+        "voice design",
+        "voice cloning",
+        "mlx"
+      ],
+      "url": "https://github.com/ethanplusai/resonance",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-03+stars:>20+topic:voice-cloning",
+      "stars": 62,
+      "createdDate": "2026-12-15",
+      "license": "MIT"
+    },
+    {
+      "id": "20261217-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "on-the-radar",
+      "title": "googlecolab/colab-mcp",
+      "summary": "Google Colab 官方的 MCP server，把本機的 agent 接到瀏覽器裡開著的 Colab session，等於讓 Claude Code / Gemini CLI 借用 Colab 的 GPU 跑 notebook。repo 去年就有，這週又上了 Python 週榜（+225 stars）；用 uv 安裝，client 需要支援 notifications/tools/list_changed 而且要跑在自己電腦上。",
+      "tags": [
+        "mcp",
+        "claude code",
+        "gpu notebook"
+      ],
+      "url": "https://github.com/googlecolab/colab-mcp",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/python?since=weekly",
+      "stars": 1960,
+      "createdDate": "2025-10-24",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "on-the-radar",
+      "title": "skillland-io/skill-validator",
+      "summary": "SKILL.md 的 linter，每條規則都逐字引用它依據的官方文件（Agent Skills spec、Anthropic / Claude Code、OpenAI、Cursor 的文件）。npx -p @skillland/validator skillland check --installed 一次檢查 ~/.claude/skills、~/.codex/skills、~/.cursor/skills 等所有已裝 skill，也有 GitHub Action 可在 PR 上擋。維護 awesome skill 清單或自己寫 skill 時很實用（Show HN 34 分）。",
+      "tags": [
+        "agent skill",
+        "claude code",
+        "linter",
+        "cli"
+      ],
+      "url": "https://github.com/skillland-io/skill-validator",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50889337",
+      "stars": 62,
+      "createdDate": "2026-11-20",
+      "license": "MIT"
+    },
+    {
+      "id": "20261217-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "on-the-radar",
+      "title": "sparkyniner/undertone",
+      "summary": "用聲音傳訊息的瀏覽器 app：靠近超音波（near-ultrasonic）在手機、筆電之間傳加密文字，不用 Wi-Fi、行動網路、藍牙或裝 app，作者說戶外最遠約 20 公尺。還能把加密訊息藏進你選的歌裡匯出 WAV，或在超音波不穩時改用聽得到的 ringtone 旋律。速度慢、仍是實驗性質，但聲音當資料通道的玩法很有梗（Show HN 115 分）。",
+      "tags": [
+        "audio",
+        "web audio",
+        "acoustic modem",
+        "encryption"
+      ],
+      "url": "https://github.com/sparkyniner/undertone",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50914988",
+      "stars": 26,
+      "createdDate": "2026-12-15"
+    },
+    {
+      "id": "20261217-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "product-hunt",
+      "title": "Kea by Heard Labs",
+      "summary": "能講話、看、聽的 AI 隊友：每個 agent 給一份工作、一個聲音和團隊工具，然後直接帶進下一場會議，你還在講它就開始做事。12/16 PH 日榜第 2。",
+      "tags": [
+        "voice agent",
+        "meeting agent"
+      ],
+      "url": "https://hunted.space/dashboard/kea-by-heard-labs",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261217-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "product-hunt",
+      "title": "Willow Notetaker",
+      "summary": "不用讓 bot 進會議的會議筆記：自動產 transcript、摘要和 action items，可以問錯過了什麼，筆記還能透過 MCP 帶進 Claude、ChatGPT、Codex；Scribe 會照你的口吻寫 follow-up email。12/16 PH 日榜第 3。",
+      "tags": [
+        "meeting notes",
+        "mcp"
+      ],
+      "url": "https://hunted.space/dashboard/willow-voice",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261217-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-17",
+      "cycle": "thursday",
+      "priority": "product-hunt",
+      "title": "Google Lyria 4",
+      "summary": "Google DeepMind 的 co-producing 音樂模型：先寫 song plan（段落、BPM、樂器、歌詞），再生 45 秒到 5 分鐘、48kHz 的曲子；可以從 stem、哼的旋律或風格片段開始，單獨改某段或某個樂器、換 stem，歌詞能在六種語言間翻譯。已在 Flow Music、Gemini API、AI Studio 上線，輸出帶 SynthID。12/16 PH 日榜第 9。",
+      "tags": [
+        "music generation",
+        "stems"
+      ],
+      "url": "https://hunted.space/dashboard/google",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
     }
   ],
-  "lastUpdated": "2026-12-17T03:45:08+08:00",
-  "updatedAt": "2026-12-17T03:45:08+08:00"
+  "lastUpdated": "2026-12-16T19:59:34.324971+00:00",
+  "updatedAt": "2026-12-16T19:59:34.324971+00:00"
 }
