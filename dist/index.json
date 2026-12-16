@@ -147599,8 +147599,243 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261217-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp v1.2.0：新增 Cohere Transcribe 2.0 ASR 和 Reverb／Phonon／Fish Audio TTS，llama-server 加 service mode，MoE cache 再提速",
+      "summary": "正式版 v1.2.0（ggml 同步升到 v1.3.0）：模型面新增 Cohere Transcribe 2.0（encoder-decoder ASR）、Cloudflare clef-2、NVIDIA Nemotron 3.5 Decision 8B，多模態加入 Reverb、Phonon、Fish Audio TTS。Runtime 面 llama-server 多了 service mode（.sock 控制端點＋llama service 指令）、/models/unload?wait=1，MoE cache 改成 in-graph expert lookup＋pipelined direct I/O，decode 時重用 prefill scratch；draft context 和 target 共用 compute buffer，Llama Chat 內建 MCP 與 tool permission modes。",
+      "tags": [
+        "llm_inference",
+        "tts_speech",
+        "asr",
+        "MoE cache",
+        "speculative decoding"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "price": null,
+      "vram": "依模型而定；16GB 跑 MoE＋expert offload 更省",
+      "license": "MIT"
+    },
+    {
+      "id": "20261217-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "audio.cpp v0.9.8-mr3-acemusic：「audio 版 llama.cpp」加入 Magenta RealTime 3 串流、YuE2 4.6B，Cohere Transcribe 2.0 支援 batching",
+      "summary": "純 C++／ggml 的音訊推理引擎，TTS、ASR、VAD、voice conversion（含 Seed-VC）、音樂生成、分軌都包，不需 Python。12/13 新版加入 Magenta RealTime 3（串流＋live audio input、WebGPU）、YuE2 RS-FTW 4.6B 歌詞生成、DBS-BSRNN／TIGER 分軌，Qwen3-TTS voice cloning 對齊 Python 版。開發者在 RTX 5090 實測：ACE Music V1 Flash 最高快 2.46 倍、Magenta RT3 VRAM 從 16.55 降到 3.92 GiB（作者自測數據）。",
+      "tags": [
+        "audio_music_ai",
+        "tts_speech",
+        "svc_voice",
+        "seed-vc",
+        "ggml"
+      ],
+      "url": "https://github.com/0xShug0/audio.cpp",
+      "source": "GitHub Releases / X",
+      "sourceUrl": "https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.8-mr3-acemusic",
+      "price": null,
+      "vram": "多數模型 <8GB；Magenta RT3 約 4GB",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Fish Audio Realtime1-Mini-Thinker：開源 35B-A3B 語音進、文字出的 full-duplex voice agent 推理模型",
+      "summary": "Fish Audio 把自家 Realtime1-Mini 語音 agent 背後的 thinker 開權重：直接聽原始音訊（causal streaming audio encoder，不經 ASR 轉文字），在 <think> 裡推理後輸出可說出口的回覆或 tool call。Hybrid MoE（30 層 Gated DeltaNet＋10 層 full attention，256 experts top-8）、262K context，內建 MTP 做 3-token 投機解碼；搭配 320ms 的 ATD turn detector 和 Fish S2-Pro 等 streaming TTS，可組成 OpenAI Realtime 相容的全雙工語音 agent。",
+      "tags": [
+        "tts_speech",
+        "voice agent",
+        "full-duplex",
+        "MoE",
+        "fish-speech"
+      ],
+      "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+      "price": null,
+      "vram": "BF16 約 70GB；需量化＋expert offload",
+      "license": "Fish Audio Community License 1.1（非 OSI）"
+    },
+    {
+      "id": "20261217-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Ego AI Gemma-4-31B-Persona-Voice＋open-cascade：全本地 speech-to-speech，盲測 17:9 勝 GPT-Live，TTS 用 Breeze TTS 2",
+      "summary": "open-cascade 把 LiveKit（房間）、NVIDIA Parakeet（STT）、這個 Gemma 4 31B 微調（回覆）和 Breeze TTS 2（語音）串成可替換的本地語音管線。官方稱 31 人盲測 hosted 版 17 比 9 勝 GPT-Live，M5 Ultra 全本地中位延遲 2.02s。GGUF 從 IQ4_XS 16.7GB 到 Q8_0 32.6GB，Q4_K_M 在 24GB 卡上用約 20.6GiB（16K context）。注意試玩頁的通話會被 Ego 錄音保存。",
+      "tags": [
+        "tts_speech",
+        "speech-to-speech",
+        "voice agent",
+        "gguf",
+        "Breeze TTS"
+      ],
+      "url": "https://github.com/egotv/open-cascade",
+      "source": "Hugging Face / X",
+      "sourceUrl": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+      "price": null,
+      "vram": "Q4_K_M 約 20.6GiB；16GB 需 IQ3 以下或部分 offload",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "QUASAR-QAT 版 Qwen4-35B-A3B GGUF：9.74–38.61GB 共 12 種量化，Q4_K_M（21.54GB）GPQA 追平 BF16，內建 12/7 新 MTP",
+      "summary": "用 quantization-aware training 做的 Qwen4-35B-A3B GGUF，全是標準 GGML quant type，llama.cpp／LM Studio／Ollama 直接跑。官方數據：Q4_K_M 21.54GB 在 GPQA-Diamond 81.8%（與 BF16 相同）、AIME 2025 79.2%（BF16 75.0%）；每個 quant 都帶 12/7 更新的 MTP draft head（宣稱接受率 83.1%、176.3 tok/s）和 vision mmproj，另附放在 SSD 的 n-gram PLE 分檔（0GB VRAM）。",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "gguf",
+        "Qwen4",
+        "MTP"
+      ],
+      "url": "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+      "source": "Hugging Face / X",
+      "sourceUrl": "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+      "price": null,
+      "vram": "最小 9.74GB 可全進 16GB；Q4_K_M 需部分 offload",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "騰訊 Hy ASR 3.0：LLM-based ASR 支援九大漢語方言區，智東西實測含潮汕話（閩南語系），目前只有雲端 API",
+      "summary": "騰訊混元 12/14 發表 Hy ASR 3.0，主打方言識別、上下文辨別同音詞（hotword／QA／摘要當 context），還針對長錄音、老人小孩、耳語和噪音做專項訓練。技術報告稱支援普通話、英語和 13 個方言組，公開 benchmark 的普通話／英語／粵語錯誤率最低。智東西實測粵語、潮汕話能轉寫但人名和地方詞仍會錯。沒有開放權重，已上線騰訊雲、元寶；台語能力需自己測。",
+      "tags": [
+        "taigi_speech",
+        "asr",
+        "Hokkien",
+        "dialect ASR"
+      ],
+      "url": "https://arxiv.org/abs/2611.14908",
+      "source": "智東西（鳳凰網）",
+      "sourceUrl": "https://tech.ifeng.com/c/8yrD44eQTYE",
+      "price": null,
+      "vram": "雲端 API，無本地版",
+      "license": "Proprietary（Tencent Cloud API）"
+    },
+    {
+      "id": "20261217-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Show HN: localGPT——用 iOS／Android 連你自己電腦上的 Ollama、llama.cpp、LM Studio 或 vLLM",
+      "summary": "MIT 授權的手機聊天 app＋桌面 gateway：模型跑在自家電腦，手機掃 QR code 或填 server URL 連上，iPhone 走 TestFlight、Android 直接裝 APK。適合把家裡 5070 Ti 上的本地模型變成隨身 ChatGPT。",
+      "tags": [
+        "llm_inference",
+        "ollama",
+        "llama.cpp",
+        "vllm"
+      ],
+      "url": "https://github.com/yazinsai/localgpt",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50914919",
+      "price": null,
+      "vram": "看你接的模型",
+      "license": "MIT"
+    },
+    {
+      "id": "20261217-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Hugging Face Diffusers.js：瀏覽器裡用 WebGPU 跑 FLUX.3 Klein、Qwen-Image 2.1、Wan 2.1 和 ACE-Step 1.5",
+      "summary": "把 Diffusers API 搬到 JavaScript，靠 @huggingface/kernels 的自訂 WebGPU kernels 在本機 GPU 生成，不用 server 和 API key，直接從 Hub 讀 checkpoint。首發支援 FLUX.2／FLUX.3 Klein、Ideogram 4.6、Qwen-Image 2.1、Wan 2.1 影片、ACE-Step 1.5 音樂和 Kandinsky 超解析。目前是 npm preview（@huggingface/diffusers@preview），需要 Chrome／Edge 這類支援 WebGPU 的瀏覽器。",
+      "tags": [
+        "image_gen",
+        "WebGPU",
+        "diffusers",
+        "ACE-Step"
+      ],
+      "url": "https://github.com/huggingface/diffusers.js",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/huggingface/diffusers.js",
+      "price": null,
+      "vram": "依模型；首次下載權重數 GB",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Perplexity Hydra 1 Flash：321B MoE 開權重，多 agent 非同步 RL 訓練的 deep-research 模型，MIT 授權",
+      "summary": "從 GLM-5.3-Flash（321B、288 experts 取 8）用純 RL 後訓練，多個共享權重的 peer 在 JS sandbox 裡搜尋、跑程式，透過共享留言板協作。官方稱單 agent 版在 WANDR 比 base 高 35 個百分點以上，K=1→4 時 reward 65.5%→80.6%、延遲 97→69.3 分鐘。附開源 harness＋CLI，權重是 FP8-GPTQ。",
+      "tags": [
+        "rag_knowledge",
+        "multi-agent",
+        "deep research",
+        "MoE"
+      ],
+      "url": "https://github.com/perplexityai/hydra",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "price": null,
+      "vram": "FP8 權重約 320GB+，多卡伺服器",
+      "license": "MIT（模型）／Apache-2.0（harness）"
+    },
+    {
+      "id": "20261217-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Voyage AI ilogs：小型 LM＋壓縮引擎做無損文字壓縮，比 paq8px 快 26 倍、壓縮率高 1.4 倍（HN 184 分）",
+      "summary": "針對暴增的 agent logs，Voyage 把 model pruning 和「speculative unzipping」跟壓縮引擎一起最佳化，在 agent logs＋Wikipedia 上宣稱比 paq8px -8 快 26 倍、壓縮率好 1.4 倍，Linux／Mac 都測過並有無損檢查。測速條件是 8 核 CPU＋H100，code 已開源。",
+      "tags": [
+        "infra_runtime",
+        "compression",
+        "small LM"
+      ],
+      "url": "https://github.com/voyage-ai/ilogs",
+      "source": "Hacker News",
+      "sourceUrl": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "price": null,
+      "vram": "小型 LM，消費級 GPU 可跑（官方測速用 H100）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261217-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Show HN: AMDA——不裝 ROCm 就在 AMD GPU 上跑未修改的 CUDA binary（純 Rust、核心 12MB，HN 189 分）",
+      "summary": "Clean-room 的 Rust GPU runtime，透過 LD_LIBRARY_PATH 頂替 libcuda／cuBLAS／NCCL，直接對 Linux kernel 的 /dev/kfd 講話，現成 sm_61–sm_90 fatbin（例如 llama.cpp）不用重編。作者在 MI300X 上的 benchmark 有些贏 ROCm（小 AllReduce 快 7–9 倍），但 Qwen4-35B-A3B Q8_0 只有 ROCm 的 0.81–0.85 倍。對你的 NVIDIA 卡沒直接用處，算 AMD 生態的觀察指標。",
+      "tags": [
+        "infra_runtime",
+        "CUDA",
+        "AMD",
+        "ROCm"
+      ],
+      "url": "https://github.com/cleett/amda",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50906026",
+      "price": null,
+      "vram": "N/A（AMD GPU runtime）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2026-12-16T19:04:44.574572+00:00",
-  "updatedAt": "2026-12-16T19:04:44.574572+00:00"
+  "lastUpdated": "2026-12-17T03:21:09+08:00",
+  "updatedAt": "2026-12-17T03:21:09+08:00"
 }
