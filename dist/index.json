@@ -149128,8 +149128,310 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261218-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "nexu-io/opentv",
+      "summary": "標榜 Higgsfield／LibTV 的開源 local-first 替代品，專做短劇和動態漫畫：內建 210+ 個可一鍵 remix 的短劇／motion comic／lip-sync 廣告模板，可以直接讓 Claude Code、Codex、DeepSeek 等 coding agent 跑劇本拆解、無限畫布 DAG、keyframe、配音對嘴到 FFmpeg 輸出。有 Electron 桌面版，BYOK 不登入也能用。",
+      "tags": [
+        "claude-code",
+        "coding agent",
+        "video generation",
+        "lip-sync",
+        "creator tool"
+      ],
+      "url": "https://github.com/nexu-io/opentv",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:claude-code",
+      "stars": 975,
+      "createdDate": "2026-12-14",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261218-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "TiElixir/blender-anything",
+      "summary": "一個 agent skill：丟一段手機拍的實景影片給 coding agent，它會解出相機路徑、用磁磚或門高推真實尺寸（公尺），在 Blender 重建場景並對光，最後列出每個物件是「量到／估計／猜的」和誤差。Claude Code 用 /plugin marketplace add 安裝，需要 Blender 5、ffmpeg、Python 3.10+；目前只在 Claude Code 測過。",
+      "tags": [
+        "agent skill",
+        "claude-code",
+        "blender",
+        "3d"
+      ],
+      "url": "https://github.com/TiElixir/blender-anything",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:claude-code",
+      "stars": 547,
+      "createdDate": "2026-12-16",
+      "license": "MIT"
+    },
+    {
+      "id": "20261218-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "clipy-recorder/claude-code-screen-recorder",
+      "summary": "一行指令幫 Claude Code 加上「● Record with Clipy」按鈕和 /record、/watch：錄螢幕邊點邊講，Claude 會拿到你說的話、點擊和關鍵畫面截圖再開工；/watch 還能讓它看 YouTube、Loom 或影片檔。支援 terminal、桌面版和 VS Code（macOS／Windows），錄影預設留在本機。同團隊另有 video-to-markdown（影片轉含時間戳的 Markdown）和 Codex 版。",
+      "tags": [
+        "claude-code",
+        "screen recording",
+        "video to markdown",
+        "plugin"
+      ],
+      "url": "https://github.com/clipy-recorder/claude-code-screen-recorder",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:claude-code",
+      "stars": 489,
+      "createdDate": "2026-12-06",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261218-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "wiseaser/qwen4-35b-on-8gb-vram-80toks",
+      "summary": "一份實測紀錄（不是工具）：Qwen4-35B-A3B（Unsloth UD-IQ4_XS GGUF）在單張 RTX 3060 8GB + 32GB RAM 上用 Strata 0.1.74 跑，日常 decode 約 70 tok/s、峰值 87.1 tok/s、15K prompt prefill 1483 tok/s。做法是 256 個 experts 全放 host RAM、只在 VRAM cache working set，完整設定和數據都附上。repo 沒有標 license。",
+      "tags": [
+        "local llm",
+        "gguf",
+        "moe",
+        "llm inference"
+      ],
+      "url": "https://github.com/wiseaser/qwen4-35b-on-8gb-vram-80toks",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:local-llm",
+      "stars": 479,
+      "createdDate": "2026-12-05"
+    },
+    {
+      "id": "20261218-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "openwaka/openwaka",
+      "summary": "「AI 員工」型的團隊 agent（自稱 Viktor 的開源替代）：一個團隊共用一個 Waka，skills、文件和接好的 app 設一次全員可用，但每個成員的對話彼此隔離，Slack 同一串也不互通；寄信、發文、刪除、付款這類難回頭的動作都要成員在聊天裡核准。可以 Docker Compose 自架或部署到 Vercel；license 是自訂的 OpenWaka License（單一自架團隊免授權費）。",
+      "tags": [
+        "ai agent",
+        "slack",
+        "self-hosted",
+        "approval"
+      ],
+      "url": "https://github.com/openwaka/openwaka",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:ai-agent",
+      "stars": 235,
+      "createdDate": "2026-12-14",
+      "license": "OpenWaka License"
+    },
+    {
+      "id": "20261218-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "rising-fast",
+      "title": "DanielOu1208/stardive",
+      "summary": "跑在 iPhone 本機上的語音 agent，類似 iPhone 版 Skydive：說「打開計算機算 12 乘 12」，它就即時點擊、打字、滑動，Dynamic Island 顯示進度；句子講到兩個字就開始動，發送／發文／付款／刪除前有 3 秒倒數可取消。需要 Mac + Xcode 自己簽章安裝，iOS 27 開 Developer Mode，用你自己的 OpenRouter 和 Soniox key。",
+      "tags": [
+        "voice agent",
+        "computer use",
+        "ios",
+        "on-device"
+      ],
+      "url": "https://github.com/DanielOu1208/stardive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:ai-agent",
+      "stars": 229,
+      "createdDate": "2026-12-16",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261218-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "Fanzy27/AnywhereAI",
+      "summary": "自架的個人 AI「chief」：盯著你選的 email 和聊天來源，把真正的工作派給對應專案的 Claude Code／Codex（含 28+ 個本機或 SSH coding agent）session；agent 不能自己把 to-do 打勾，做完的成果會帶報告、截圖和檔案回到統一 Inbox 讓你審。資料存在同步的 Markdown vault，桌面／網頁／手機都能用。",
+      "tags": [
+        "multi-agent",
+        "claude-code",
+        "codex",
+        "self-hosted"
+      ],
+      "url": "https://github.com/Fanzy27/AnywhereAI",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:ai-agent",
+      "stars": 193,
+      "createdDate": "2026-12-05",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261218-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "ATtacK030130/CrossNode",
+      "summary": "把 Claude Code、Codex、DeepSeek Harness、Antigravity、MiniMax Code、Grok、ZCode 七個 coding agent 收進同一個桌面 workbench：最多四個對話並排、看 context 用量、排隊訊息，Swarm 看板可看每個 agent 的 worktree branch 和測試結果；本機或 SSH 都能用。網站有免安裝的互動 demo。",
+      "tags": [
+        "coding agent",
+        "multi-agent",
+        "worktree",
+        "desktop"
+      ],
+      "url": "https://github.com/ATtacK030130/CrossNode",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:coding-agent",
+      "stars": 64,
+      "createdDate": "2026-12-06",
+      "license": "MIT"
+    },
+    {
+      "id": "20261218-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "worth-trying",
+      "title": "off-grid-ai/qwen4-phone",
+      "summary": "把抽屜裡的舊 Android 手機變成私人 AI：在 repo 裡開 coding agent 說「這是我的手機，幫我把 Qwen4 跑起來」，它會幫你把 2-bit 的 Qwen4-35B-A3B 裝上去。作者在 2020 年的 OnePlus Nord 上量到 8 experts 寫 code 7.7–8.8 tok/s、約 8GB RAM，GSM8K／MMLU／HumanEval 等分數和完整 Q8_0 對照都附原始結果。repo 沒有標 license。",
+      "tags": [
+        "local llm",
+        "on-device",
+        "quantization",
+        "android"
+      ],
+      "url": "https://github.com/off-grid-ai/qwen4-phone",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-04+stars:>20+topic:coding-agent",
+      "stars": 60,
+      "createdDate": "2026-12-13"
+    },
+    {
+      "id": "20261218-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "Leonxlnx/cinetic",
+      "summary": "給 coding agent 用的 motion design skill，v3 的 Cinetic Studio 會幫 agent 寫腳本、做動畫、配樂剪輯並檢查輸出，做產品發表片、feature demo、explainer。npx skills add 安裝，也有 Codex 和 Claude Code plugin（內含 Remotion kit）。本週 TypeScript 週榜 +829⭐。",
+      "tags": [
+        "agent skill",
+        "remotion",
+        "motion design",
+        "video"
+      ],
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "stars": 2897,
+      "createdDate": "2026-09-28",
+      "license": "MIT"
+    },
+    {
+      "id": "20261218-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "monid-ai/monid",
+      "summary": "「agent tools 版的 OpenRouter」：一個 base URL、一把 key，讓 agent 用到 72+ 家供應商的 2,000+ 個工具（搜尋爬蟲、人與公司資料、社群、市場資料、影像／語音生成），按次計費。這個 repo 是開源的 connector 層，connector 是宣告式的，可以叫 coding agent 讀你的 API 文件直接寫一個發 PR。本週 TypeScript 週榜 +623⭐。",
+      "tags": [
+        "mcp",
+        "tool use",
+        "agent tools",
+        "api gateway"
+      ],
+      "url": "https://github.com/monid-ai/monid",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "stars": 6177,
+      "createdDate": "2026-08-26",
+      "license": "MIT"
+    },
+    {
+      "id": "20261218-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "on-the-radar",
+      "title": "Marker-Inc-Korea/AutoRAG",
+      "summary": "老牌 RAG AutoML 工具 AutoRAG 整個改版成 2.0「個人圖書館員 agent」：local-first、不用 Docker 的 agentic RAG harness + CLI + MCP server，原地搜尋本機檔案、PDF、Office、email、聊天和 Claude Code／Codex 等過去的 coding-agent session，回答附出處；官方桌面 app 叫 Dazzi。原本的 Python 版 AutoRAG 移到同 repo 的 legacy/ 目錄。本週 TypeScript 週榜 +536⭐。",
+      "tags": [
+        "rag",
+        "mcp",
+        "local search",
+        "coding-agent sessions"
+      ],
+      "url": "https://github.com/Marker-Inc-Korea/AutoRAG",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "stars": 6337,
+      "createdDate": "2024-01-10",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261218-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "Ateve",
+      "summary": "專為 AI agent 設計的搜尋 API，主打比 Exa 便宜很多，提供 Web Search 找最新資訊並取回原始來源。由 Chris Messina hunt，12/17 PH 日榜目前第 2。",
+      "tags": [
+        "search api",
+        "ai agent"
+      ],
+      "url": "https://hunted.space/dashboard/ateve",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261218-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "Vocci",
+      "summary": "把真實對話和線上會議變成 Claude 或 Codex 的任務：Vocci Ring（戒指）錄下口頭想法和面對面對話，手機 app 同步，Vocci Desktop 不用會議 bot 就能收線上會議；打開 to-do 能看到當時說了什麼，再把任務丟給 agent。12/17 PH 日榜目前第 3。",
+      "tags": [
+        "wearable",
+        "voice capture",
+        "claude",
+        "codex"
+      ],
+      "url": "https://hunted.space/dashboard/vocci",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261218-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "product-hunt",
+      "title": "Bug Scouts (QA.tech)",
+      "summary": "QA.tech 用一群 scouting agents 把 web app 的每個頁面、流程、動作畫成 live knowledge graph，再挑最容易壞的地方跑真實瀏覽器測試；另一組 agent 會重現每個 bug，讓你的 coding agent 直接拉地圖和重現步驟去修。12/17 PH 日榜目前第 9。",
+      "tags": [
+        "qa",
+        "browser testing",
+        "coding agent"
+      ],
+      "url": "https://hunted.space/dashboard/qa-tech",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
     }
   ],
-  "lastUpdated": "2026-12-18T03:39:49+08:00",
-  "updatedAt": "2026-12-18T03:39:49+08:00"
+  "lastUpdated": "2026-12-18T03:59:06+08:00",
+  "updatedAt": "2026-12-18T03:59:06+08:00"
 }
