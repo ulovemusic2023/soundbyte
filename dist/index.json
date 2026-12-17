@@ -148964,8 +148964,172 @@
       "price": null,
       "vram": "local-ready（本地模式依所選模型而定）",
       "license": "Opensky：MIT；localdive：Apache-2.0"
+    },
+    {
+      "id": "20261218-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "mental-model",
+      "title": "Paul Graham：年輕時覺得父親需要整潔辦公室是軟弱，現在自己需要整潔才能思考——但想法比以前好（1.4K likes）",
+      "summary": "Paul Graham 回顧：青少年時期他以為自己在混亂中也能做得很好，事後看其實當時的想法很爛；現在需要整潔才能思考，但思考品質更好。反思點：環境上的「需要」不一定是弱點，可能是對思考品質要求變高後的必要條件。",
+      "tags": [
+        "thinking-environment",
+        "clarity",
+        "self-awareness"
+      ],
+      "url": "https://x.com/paulg/status/2133494877996339204",
+      "source": "X @paulg",
+      "sourceUrl": "https://x.com/paulg/status/2133494877996339204",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "mental-model",
+      "title": "Jason Lemkin〈Criteo Is Selling for 0.7x Revenue〉：16,700 個客戶、年賺 3 億 EBITDA，不成長就只值 0.7 倍營收",
+      "summary": "AppLovin 以約 12 億美元（扣現金）收購 Criteo，相當於 0.7x revenue、3.7x adjusted EBITDA，比 2013 年 IPO 價還低 11%。Criteo 營收 2017 年後就停在原地，即使獲利穩定、客戶眾多，市場還是用「不成長」來定價。Lemkin 的結論：成長停滯的代價，比多數 founder 想像的更重。",
+      "tags": [
+        "growth",
+        "valuation",
+        "stagnation"
+      ],
+      "url": "https://www.saastr.com/criteo-is-selling-for-0-7x-revenue-and-3-7x-ebitda-with-16700-customers-thats-the-price-of-not-growing/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/criteo-is-selling-for-0-7x-revenue-and-3-7x-ebitda-with-16700-customers-thats-the-price-of-not-growing/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "operational",
+      "title": "a16z〈Stripe & the APIs of the Future〉：Stripe 照著「startups will inherit the Earth」來建公司——一個客戶出包，就是新產品的訊號",
+      "summary": "a16z 拆解 Stripe 為什麼一再搭上技術浪潮：堅持先服務 startup，因為快速成長、開拓新市場的公司最早撞到問題；Patrick Collison 說聽到單一出包案例就該豎起耳朵，Stripe Connect 就是這樣來的。現在 agents 成了沒人預料到的新用戶，「Agents want a good developer experience, even more than humans do」，API 品質變成經濟上的主戰場。",
+      "tags": [
+        "stripe",
+        "customer-signal",
+        "agent-developer-experience",
+        "startup-first"
+      ],
+      "url": "https://www.a16z.news/p/stripe-and-the-apis-of-the-future",
+      "source": "a16z",
+      "sourceUrl": "https://www.a16z.news/p/stripe-and-the-apis-of-the-future",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "operational",
+      "title": "Jason Lemkin 談 20VC：2027 年不再投「需要人類登入」的軟體——SaaStr 現在是 21 個 agents、3 個人",
+      "summary": "Lemkin 說他六週前做了最後一筆 human-centric 投資：很多 agentic 產品只是從上一代搶市佔，沒有把 TAM 放大。SaaStr 自己 21 個 agents 配 3 個人類，他不想再為那三個人買軟體。Rory 補了一句判斷框架：方向對、規模估錯還活得下去；方向錯是致命的。",
+      "tags": [
+        "agent-first",
+        "tam",
+        "investing",
+        "direction-vs-size"
+      ],
+      "url": "https://www.saastr.com/20vc-x-saastr-meta-locks-out-instinct-openai-misses-by-42-and-why-i-wont-invest-in-human-centric-software-in-2027/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/20vc-x-saastr-meta-locks-out-instinct-openai-misses-by-42-and-why-i-wont-invest-in-human-centric-software-in-2027/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "operational",
+      "title": "Ask HN〈I don't want your Claude output〉：別再把一整頁 AI 輸出丟給同事要他幫你驗證（HN 1,762 分、786 則留言）",
+      "summary": "發文者抱怨同事不斷丟來大段 Claude 產出，還問「這合理嗎？」「有要處理的嗎？」——等於讓你的 AI 指派工作給別人。高票留言指出：大家都想像把 LLM 用在別人身上，卻沒意識到這傳達了多少輕蔑；也有人分享公司裡用 agent 代回 Slack 造成的寒蟬效應。團隊用 AI 的禮儀：先自己讀懂、負責，再交出去。",
+      "tags": [
+        "ai-etiquette",
+        "team-communication",
+        "ai-output",
+        "accountability"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50927814",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50927814",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "playbook",
+      "title": "SaaStr：Stripe 上成長最快的 100 家 AI 公司——中位數成長 378%，新客比擴充更重要，訂閱之外再收 usage",
+      "summary": "Stripe 資料顯示 top 100 AI 公司 payment volume 中位數一年成長 378%，廣泛 AI 公司只有 22%。可直接拿來用的打法：2027 計畫先押 net new 客戶；從第一天就讓 142 國的人能用在地付款方式買（每加一種在地付款約 +7%）；用 base plan + usage 收費，避免重度用戶在固定方案上讓你賠錢。另外 18 家並非一開始就做 AI，是後來轉型進來的。",
+      "tags": [
+        "pricing",
+        "usage-based-pricing",
+        "international",
+        "net-new-growth"
+      ],
+      "url": "https://www.saastr.com/top-5-learnings-from-the-100-fastest-growing-ai-companies-on-stripe-378-growth-142-countries-and-18-that-didnt-start-in-ai/",
+      "source": "SaaStr",
+      "sourceUrl": "https://www.saastr.com/top-5-learnings-from-the-100-fastest-growing-ai-companies-on-stripe-378-growth-142-countries-and-18-that-didnt-start-in-ai/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "quotable",
+      "title": "Sahil Lavingia：50% of product is onboarding（1.2K likes）",
+      "summary": "Gumroad 創辦人 Sahil Lavingia 的一句話：產品有一半是 onboarding——使用者第一次上手的體驗，決定了其他功能有沒有機會被看見。",
+      "tags": [
+        "onboarding",
+        "product",
+        "activation"
+      ],
+      "url": "https://x.com/shl/status/2133521388459720964",
+      "source": "X @shl",
+      "sourceUrl": "https://x.com/shl/status/2133521388459720964",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-18",
+      "cycle": "friday",
+      "priority": "quotable",
+      "title": "Jack Butcher：your customer is now your competitor（498 likes）",
+      "summary": "Visualize Value 的 Jack Butcher 一句話點出 AI 時代的新競爭：客戶自己用 AI 就能做出你賣的東西。",
+      "tags": [
+        "ai-competition",
+        "build-vs-buy",
+        "moat"
+      ],
+      "url": "https://x.com/jackbutcher/status/2133549863766008145",
+      "source": "X @jackbutcher",
+      "sourceUrl": "https://x.com/jackbutcher/status/2133549863766008145",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-17T19:23:08.296253+00:00",
-  "updatedAt": "2026-12-17T19:23:08.296253+00:00"
+  "lastUpdated": "2026-12-18T03:39:49+08:00",
+  "updatedAt": "2026-12-18T03:39:49+08:00"
 }
