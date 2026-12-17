@@ -148296,8 +148296,449 @@
       "url": "https://hunted.space/dashboard/google",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261217-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Taigir：台語語音辨識＋語音合成研究 demo 上線 Hugging Face，TTS 可先改台羅再合成",
+      "summary": "SaMuEl0516 在 Hugging Face 釋出 Taigir 台語語音 demo（12/15 更新），分「聽 thiann」與「講 kóng」兩部分。Taigir-ASR 以 Qwen3-ASR-1.7B 微調，輸入台語語音同時輸出漢字與台羅；Taigir-TTS 先用微調的 Gemma 4 E4B 把漢字轉成台羅（可手動修改），再由微調的 VoxCPM2 合成語音，不提供聲音複製。標示 Apache-2.0，範例取自 Mozilla Common Voice 台語語料（CC0）。",
+      "tags": [
+        "taigi",
+        "台語",
+        "taiwanese tts",
+        "hokkien tts",
+        "taigi asr",
+        "voice synthesis"
+      ],
+      "url": "https://huggingface.co/spaces/SaMuEl0516/taigir-asr",
+      "source": "Hugging Face Spaces",
+      "sourceUrl": "https://huggingface.co/spaces/SaMuEl0516/taigir-tts"
+    },
+    {
+      "id": "20261217-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "taiwan-tts-collection：把 Guā-hâng（外行）台語 TTS 包成本機 HTTP API 的開源伺服器",
+      "summary": "wcAmon 於 12/16 在 GitHub 公開 taiwan-tts-collection，是一個只聽 127.0.0.1:8000 的本機 FastAPI 伺服器，目前接上 Ryanjelly 的 Guā-hâng 台語 TTS，之後可用同一套介面加入客語、華語或其他台語模型。Guā-hâng 輸入台語漢字、輸出 24 kHz，聲學模型 1,830 萬參數加 1,350 萬參數 Vocos vocoder，CPU 即可跑，變調可選 learned 或 rules。包裝程式為 MIT，但 Guā-hâng 權重與合成出的語音是 CC BY-SA 4.0。",
+      "tags": [
+        "taigi",
+        "台語",
+        "taiwanese tts",
+        "hokkien tts",
+        "voice synthesis",
+        "open source"
+      ],
+      "url": "https://github.com/wcAmon/taiwan-tts-collection",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/wcAmon/taiwan-tts-collection"
+    },
+    {
+      "id": "20261217-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Cockatiel Singer：用 Attention-Anchored Policy Optimization 做長篇歌曲生成的 song foundation model（arXiv）",
+      "summary": "論文指出歌曲生成面臨兩難：frame rate 高能保留細節，但預測鏈變長、誤差容易累積。Cockatiel Singer 保留 25 Hz 的 mixed-music 表示與單一 pretrained instruct backbone，改用 post-training 處理長篇生成；作者發現 on-policy self-distillation 會打亂正常續寫，因此提出 AAPO，在 decoded song 的 reward 之外加上 attention anchor，約束模型如何取用歌詞、指示與音樂歷史。論文稱在 SongEval、SongBench、Audiobox 上優於 supervised training。",
+      "tags": [
+        "music generation",
+        "song generation",
+        "music model",
+        "music ai"
+      ],
+      "url": "https://arxiv.org/abs/2612.24481",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.24481"
+    },
+    {
+      "id": "20261217-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Pitch-RoPE：讓 audio language model 聽懂音程與和弦的 relative pitch 側支路（arXiv）",
+      "summary": "研究發現 audio language model 能辨認單音、判斷兩音高低，但對音程與和弦這類 relative pitch 明顯落後，並認為原因是 audio token 沒有呈現 log-frequency 的平移對稱性。Pitch-RoPE 是輕量側支路，把 RoPE 用在 pitch 上，讓音程對移調保持不變，另用三階 chroma bispectrum 區分大、小三和弦。論文稱在 Qwen2.5-Omni-7B 上把 PitchBench relative-pitch 從 36.3% 提升到 51.9%、harmony 從 23.2% 提升到 53.5%，程式碼已公開。",
+      "tags": [
+        "audio language model",
+        "music understanding",
+        "audio model",
+        "pitch"
+      ],
+      "url": "https://github.com/Haochen-Luo/pitch-rope",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.25128"
+    },
+    {
+      "id": "20261217-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ACE Studio 2.2.0：新增 8 種 AI 樂器與可控制演奏強弱的 Dynamic 參數",
+      "summary": "Timedomain 更新 AI 人聲與樂器工作站 ACE Studio 至 2.2.0，新增兩種長笛、雙簧管、短笛、大提琴，以及尺八、嗩吶、二胡三種世界樂器。新的 Dynamic 參數可調整樂句的強弱表情，例如保持輕柔、漸強或做漸進的 swell。此次為免費更新，修正已知問題。",
+      "tags": [
+        "ai audio",
+        "music ai",
+        "virtual instrument",
+        "music production"
+      ],
+      "url": "https://rekkerd.org/timedomain-updates-ace-studio-to-v2-2-0-incl-8-new-ai-instruments/",
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/timedomain-updates-ace-studio-to-v2-2-0-incl-8-new-ai-instruments/"
+    },
+    {
+      "id": "20261217-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Baby Audio BA-Connect：51 個模組的開放式 modular 音樂創作環境，public beta 期間免費",
+      "summary": "BA-Connect 讓使用者在共用工作區串接虛擬模組，組成自訂 synth 或多軌編曲，可當 DAW 內的 instrument plugin，也可 standalone 使用。內含 7 個音源、25 個效果、9 個 modulation 工具與 10 個 MIDI／utility 模組；sequencer 類似 piano-roll，多軌之間可共用音源、效果與 modulator，並有 8 軌 mixer。支援 AU／VST3／AAX，目前 v0.9 beta 到 2027/2/23 免費，1.0 定價 $129。",
+      "tags": [
+        "modular synthesis",
+        "synthesizer",
+        "daw",
+        "midi",
+        "music production"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/16/baby-audio-ba-connect-modular-music-making-environment/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/16/baby-audio-ba-connect-modular-music-making-environment/"
+    },
+    {
+      "id": "20261217-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Akai MPC OS 3.11：新增即時 Pitch to MIDI、Auto Sampled Kits 與 Euclidean 節奏產生器",
+      "summary": "Akai 推出免費更新 MPC OS 3.11，Pitch to MIDI 可把輸入的音訊即時轉成可編輯的 MIDI，也能轉錄既有 sample，分單音與多音模式；Auto Sampled Kits 可把取樣的音軌變成可演奏的鼓組。另加入類比鼓機模型、Supersaw oscillator、Euclidean Event Generator 與 Event Mute。支援 MPC XL、Live III、One Gen 2 等多款 MPC，Force 僅支援 standalone 模式。",
+      "tags": [
+        "midi",
+        "daw",
+        "music production",
+        "sampler"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/16/akai-mpc-os-3-11-pitch-to-midi-new-synthesis-euclidean-sequencing/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/16/akai-mpc-os-3-11-pitch-to-midi-new-synthesis-euclidean-sequencing/"
+    },
+    {
+      "id": "20261217-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Loudly 推出 AI Music Agents：Rae、Savia、Jaxon 三位分眾類型的對話式 co-producer",
+      "summary": "柏林 AI 音樂公司 Loudly 於 12/16 推出三個對話式 AI co-producer：Rae 偏 singer-songwriter、indie、ambient，Savia 專攻 reggaetón、Latin trap 等拉丁曲風，Jaxon 負責 808 與 beat。使用者可描述想法或上傳 loop、demo，由 SongDNA 分析調性、速度、結構後，用自然語言要求修改，並在同一對話中分 stem、混音與 mastering。Agent 透過 MCP 串接 Loudly 的音訊工具，免費帳號即可開始使用。",
+      "tags": [
+        "music ai",
+        "music generation",
+        "ai agent",
+        "music production"
+      ],
+      "url": "https://www.loudly.com/agent/",
+      "source": "EIN Presswire",
+      "sourceUrl": "https://www.einpresswire.com/article/962963679/loudly-launches-ai-music-agents-genre-specialist-co-producers-that-make-music-with-you-in-a-conversation"
+    },
+    {
+      "id": "20261217-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Prvctice NOTE：開源（GPL-3.0）的 Mac 音樂 app，附 VST3／AU 樂器 plugin（Show HN）",
+      "summary": "NOTE 是用 Rust 寫的 Mac 音樂 app，有 12 個隨演奏變化的視覺場景、11 個內建樂器，可用 Auto Chords 單指彈和弦，Recall 能把錄音前最多三分鐘的演奏救回成可編輯 MIDI。Mac app 最多可疊六軌加鼓，匯出 WAV、MP3、MIDI；另有 NOTE Instruments preview，把樂器帶進 VST3（Mac／Windows）與 AU（Mac）。Show HN 於 12/15 發布，原始碼在 GitHub。",
+      "tags": [
+        "open source music",
+        "music software",
+        "midi",
+        "synthesizer"
+      ],
+      "url": "https://github.com/prvctice/note-mac",
+      "source": "Hacker News",
+      "sourceUrl": "https://prvctice.com/"
+    },
+    {
+      "id": "20261217-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-17",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Suno 使用者反過來提告：指 RIAA、A2IM、Recording Academy 等聯手標記、取消營利並排除 AI 音樂",
+      "summary": "Suno 創作者 Mark Grissom 以公司 Grissom Music Group 名義提告，被告包括 RIAA、A2IM、Recording Academy，以及 Suno、Tidal、Apple、YouTube 與工會 SAG-Aftra。訴狀指控存在「持續進行的商業標記、取消營利與市場排除計畫」，威脅他用 Suno 製作並商業發行的約 400 首歌被永久下架或無法營利。這讓 AI 音樂爭議從唱片業告 AI 公司，延伸到 AI 音樂創作者反告產業方。",
+      "tags": [
+        "suno",
+        "music industry",
+        "music ai"
+      ],
+      "url": "https://musically.com/2026/12/15/suno-user-sues-the-music-industry-over-ai-music-labels-and-bans/",
+      "source": "Music Ally",
+      "sourceUrl": "https://musically.com/2026/12/15/suno-user-sues-the-music-industry-over-ai-music-labels-and-bans/"
+    },
+    {
+      "id": "20261218-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude Code v2.1.352：MCP tool 可以針對單一參數設 deny／ask 規則、/code-review --stack 一次審整串 stacked branch；修正按 Esc 後 Claude 以為被拒絕而重做、workflow agent 撞到額度上限後從頭開始",
+      "summary": "v2.1.352 新增：settings 裡可以對 MCP tool 的單一參數下 deny／ask 規則（例如 `mcp__github__create_pull_request(repo:acme*)`）；`/code-review --stack` 一次審一個 branch 和它疊在上面的 branch，加 `--comment` 時每個 finding 會留在各自 branch 的 PR；managed setting `pluginRedirects` 讓組織把使用者從某個 plugin 導到自家 marketplace 的審核版；`OTEL_LOG_TOOL_NAMES` 只記 MCP／skill／plugin 名稱、不記 tool 輸入。跟 agent 系統設計相關的修正：按 Esc 時 Claude 不再被告知「指令被拒絕」而把事情做兩次；workflow agents 在額度重置或 resume 後能從停下的地方繼續；長 session 每次 compaction 都多存一份 tool call 清單、transcript 膨脹到 GB 級；用 `CLAUDE_CODE_DISABLE_AUTO_MEMORY` 關掉 auto-memory 後 resume 仍會存記憶；被新訊息打斷時重複執行 connector 動作（例如寄信）。v2.1.350／351 只標 bug fixes。",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "permission-boundaries",
+        "memory",
+        "context-compression"
+      ],
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "paradigm-shift",
+      "title": "Agent Plugins 1.1 加入 portable hooks：同一個 hook 打包進 plugin，就能在 Codex、GitHub Copilot、Antigravity、Grok Build、Kiro 上跑",
+      "summary": "Agent Plugins 是跨 agent client 的共用 plugin 格式（skills＋MCP server 設定），1.1 新增 hooks：plugin 根目錄放 `hooks.json`，在 PostToolUse 等時點執行 handler，例如 agent 改完檔就跑 linter，再用 `additional_context` 把結果塞回 agent 的 context。關鍵設計是 portable tool profiles：各家 client 的編輯工具輸入格式不同，1.1 用 `file.modify` 等 profile 給 handler 統一的視角，涵蓋 MCP call、shell、檔案讀寫、web fetch／search。hook 也能在 session 開始或使用者送出 prompt 時補 context、核准或拒絕待執行的 tool call，以及在 agent 交回控制權前要求它多做一步。首發支援 ChatGPT／Codex、GitHub Copilot、Google Antigravity、Grok Build（前身 Cursor）、Kiro，Google DeepMind 加入技術指導委員會。",
+      "tags": [
+        "paradigm-shift",
+        "Agent Plugins",
+        "hooks",
+        "tool-integrations",
+        "permission-boundaries",
+        "MCP"
+      ],
+      "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+      "source": "Vercel Changelog",
+      "sourceUrl": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Perplexity for Engineering：Perplexity 變成跨本機、遠端機器、雲端的 coding agent，可以匯入 Claude Code／Codex／Cursor 的 session、skills 和 MCP",
+      "summary": "12/17 推出（台北時間 12/18 凌晨），Pro、Max 用戶可在 Mac app 和 Perplexity CLI 使用。同一個 task 可以在訊息之間換 frontier model 而不丟歷史，也能讓兩個 model 配對，一個寫 code、一個 review；Connected Devices 匯入 SSH 設定，把筆電、工作站、遠端 Linux／GPU server 接進來。Teammates 是持久的 agent，會保留活動紀錄，重大動作前要人核准。Aravind Srinivas 說 harness 已用 Code Mode 重寫（每個 task 都是 code），12 月第一週 80% 的 PR 由 Perplexity 產生，近 3 個月 incident 降 11%、revert rate 降超過 55%。Artificial Analysis 的數據：Perplexity CLI 用 Gemini 4 Carbon 寫 code、Claude Opus 5.5 當 critic，Coding Agent Index 拿 60，和 GitHub Copilot Fusion 並列第一，但每個 task 成本約為後者 2.6 倍（$10.92，其中 critic 佔 $2.79）。",
+      "tags": [
+        "coding-agent",
+        "multi-model",
+        "multi-agent",
+        "human-in-the-loop",
+        "Perplexity"
+      ],
+      "url": "https://x.com/AravSrinivas/status/2133618590335094924",
+      "source": "Unite.AI",
+      "sourceUrl": "https://www.unite.ai/perplexity-launches-multi-model-coding-agent-for-engineers/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Google：註冊在 Gemini Enterprise 的 agent 自動有 A2A 端點，其他系統不用另外架 A2A server 就能呼叫，per-agent 分享權限照樣生效",
+      "summary": "自訂 ADK、remote A2A、Dialogflow agent 和 Workflow Builder chat agent 預設都相容 A2A：Gemini Enterprise 在每個註冊的 agent 前面放一個 managed A2A proxy（A2A 0.3.0、HTTP+JSON），提供 `message:send`（同步）、`message:stream`（串流）和自動產生的 AgentCard。文章點出一個坑：headless 呼叫者用 v1 streamAssist 指定 custom agent 時，planner 會在交接時停住、回 HTTP 200「Confirmation is required to execute the agent」，沒有人能按確認，agent 根本沒執行。改走 A2A proxy 則原樣轉發 agent 的回應（JSON、表格不會被摘要層改寫），沒被分享的受限 agent 會回 403。文中附 least-privilege IAM 設定。",
+      "tags": [
+        "A2A",
+        "multi-agent",
+        "agent-governance",
+        "IAM",
+        "Gemini Enterprise"
+      ],
+      "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+      "source": "Google Developers Blog",
+      "sourceUrl": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Hugging Face SmolSwarm：拿自己成功的協作紀錄做 self-distillation，4 個訓練過的 agent 打平 16 個原始 agent",
+      "summary": "讓 agent 透過 message board 協作，把 Qwen3.5-9B 拿自己成功協作的範例 fine-tune，在最多 16 個 agent 的 swarm 上測兩個數學 benchmark。4 個 post-trained agent 的準確率和 16 個 base agent 相當，token 少很多；只用 4 人團隊訓練，擴到 16 人效益仍在，最難的 AoPS 題差距擴大到 11.2 個百分點；同樣 token 預算下，4 個協作 agent 勝過單一 agent，推算延遲快 2.4 倍以上。最有意思的一點：只拿個人解題紀錄 fine-tune 會提高單打準確率、卻拉低團隊表現，用協作軌跡訓練才兩者都升。完整 recipe 開源。",
+      "tags": [
+        "multi-agent",
+        "agent-swarm",
+        "self-distillation",
+        "token-efficiency"
+      ],
+      "url": "https://huggingface.co/blog/smolswarm",
+      "source": "Hugging Face Blog",
+      "sourceUrl": "https://huggingface.co/blog/smolswarm",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "GitHub CLI 2.108 起，新的 gh auth login 預設拿短效 OAuth token；腳本要在用的當下呼叫 gh auth token，不要自己快取",
+      "summary": "用瀏覽器 device flow 登入時，gh 預設請求會自動 refresh 的短效 token，縮短外洩 token 能被利用的時間。既有憑證不會自動換，官方建議 `gh auth logout` 再登入；`--expiring` 已 deprecated，需要長效 token 就用 `--no-expiring` 或把 `expiring_credentials` 設成 disabled。Git 走 HTTPS 的話要跑 `gh auth setup-git`，讓 gh 當 credential helper 去 refresh（建議 Git 2.46+，讓 cache 類 helper 不存短效 token）。要注意：gh 只能 refresh 自己管的那份 token，腳本存下來的副本會過期。你在共用機器上用 `gh auth token -u …` 即時取 token 的做法剛好符合官方建議。",
+      "tags": [
+        "GitHub CLI",
+        "credentials",
+        "permission-boundaries",
+        "agent-security"
+      ],
+      "url": "https://github.blog/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
+      "source": "GitHub Changelog",
+      "sourceUrl": "https://github.blog/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Boris Cherny 提出「Tech Credit」：團隊開始把工作往後延，等下一代 model 來做得更快更好（X 近 1 萬讚、735 則回覆）",
+      "summary": "他觀察到 model 變強之後，團隊成員會把某個功能延後一兩個月，等更強的 model 出來再做。正面的解讀是進步在加速、人的時間機會成本變高：product overhang 很大的時候，一小時拿去出貨，比花在未來 model 很快就能解決的問題上更有價值。比較不客氣的解讀是工程師變懶了，越來越排斥 model 沒辦法自主完成的工作。他把這叫 Tech Credit，跟 tech debt（現在做、之後付代價）相反。",
+      "tags": [
+        "AI-coding",
+        "engineering-culture",
+        "Tech Credit",
+        "Claude Code"
+      ],
+      "url": "https://x.com/bcherny/status/2133385146942529738",
+      "source": "X",
+      "sourceUrl": "https://x.com/bcherny/status/2133385146942529738",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "〈I don't want your Claude output〉：同事一直丟 Claude 生成的長文、還問「這合理嗎？」，等於把驗證工作派給別人（HN 1,753 分、785 則留言）",
+      "summary": "這則 Tell HN 是過去 24 小時 HN 第三高分的貼文，作者受不了別人把 Claude 寫的大段文字丟過來，再問「有什麼要處理的嗎？」。高票留言：有公司很多人把 Claude／Codex 接上 Slack，@ 他們都是 agent 在回，對整個組織造成很強的寒蟬效應；也有人反問：Claude 說同事的 code 有 bug，自己沒時間查證，該轉給對方還是放掉？另一則說 LLM 最醜的地方，是大家只想著拿它對付別人，卻沒想到這傳達了多少輕蔑。",
+      "tags": [
+        "AI-etiquette",
+        "AI-slop",
+        "team-communication"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50927814",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50927814",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Opus 5.5 的 safeguard 在問「用 Huawei GPU 跑本地 model」時觸發，被標「Frontier AI」改由 Opus 5 回答（HN 593 分、291 則留言）",
+      "summary": "發文者請 Claude 研究怎麼用兩張 Huawei Atlas 300I（合計 192GB VRAM）跑本地 model，以及 Linux driver 和速度，結果被以「Frontier AI」為由攔下、轉給 Opus 5；另一位用同樣 prompt 收到「An automated safety check stopped my response」。留言裡多人回報類似經驗：memory 裡有 pentesting 背景會讓 Opus 5.5 隨機降級到 4.8，問 bytenode 打包 Electron app 被標成 cybersecurity risk。有人推測跟 Huawei 在出口管制名單上有關，也有人認為 192GB 已經是在「做 frontier AI」。",
+      "tags": [
+        "Claude",
+        "safeguards",
+        "model-downgrade",
+        "local-llm"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50933107",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50933107",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "OpenCode v2.6.0 拋棄 Electron 改用 Rust（Rune）：號稱最快 100 倍、Windows 上最低只用 40 MB CPU 記憶體（HN 563 分）",
+      "summary": "Desktop 和內嵌 Web UI 從 Electron＋SolidJS 改跑在 Rune 上，啟動時不載 Chromium，安裝檔最多小 40%，會自動從 v2.5.1 遷移。跟 agent 設計相關的變更：1M context 的 Claude model 改在約 367k token 就 auto-compact（對齊 Anthropic 預設，原本是 850k），直連 OpenAI key 時 GPT-6.1+ Sol／Terra 上限設為 Codex 的 500k；subagent 預設可以再派自己的 subagent（巢狀從 1 層提到 2 層）；新的實驗性 Psychoscript GUI plugin 用 `plugin.toml` manifest，安裝時要核准權限。舊的 Electron GUI plugin 需要更新。",
+      "tags": [
+        "OpenCode",
+        "Rust",
+        "Electron",
+        "context-compression",
+        "subagents"
+      ],
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
+      "source": "OpenCode Changelog",
+      "sourceUrl": "https://opencode.ai/changelog/v2.6.0",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Mistral 5 Flash 和 Nano 開權重 preview：Nano 95B（7B active）單張 Hopper 就能跑，Flash 422B（24B active）",
+      "summary": "和 NVIDIA（Nemotron Coalition）合作 pretrain、Mistral 自己做 post-train。Mistral 說 Flash 在 Artificial Analysis Intelligence Index 拿 40.4，追平 DeepSeek、GLM、Qwen 的最新模型，兩款在開權重模型中佔前五名的兩席；Nano 主打 agentic cyber defense、漏洞修補測試和對惡意任務的高拒答率。API 價格：Flash 輸入 $0.21／M、cached $0.025、輸出 $0.60，Nano 是一半。授權是 Mistral Ecosystem Open-Weight 5（修改版 MIT），用它賺大錢的託管商或大公司不在免費範圍。Hugging Face、OpenRouter 已可用。",
+      "tags": [
+        "open-weight",
+        "MoE",
+        "Mistral",
+        "cost-efficiency"
+      ],
+      "url": "https://mistral.ai/news/mistral-5/",
+      "source": "Mistral AI",
+      "sourceUrl": "https://mistral.ai/news/mistral-5/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261218-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-18",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Redis 公布入侵細節：攻擊者用外洩的 GitHub token 在 public／internal repo 塞惡意 workflow 偷憑證，還拿走 26 個資料庫共 8.4 MB 備份（HN 416 分）",
+      "summary": "12/13 攻擊者先進到 Redis 用來管理測試結果的服務，再用外洩的 access key 讀出存放的憑證；12/14 透過 GitHub Actions 在 build／test 系統跑未授權程式，惡意 workflow 把憑證印進 job log 或寫進暫時 branch，受影響的包括 RedisJSON、Redis Search、Redis Time Series 等 9 個 public repo。Redis 已在 208 個 repo 停用 GitHub Actions、換掉三把 release 用的 GitHub App key，目前沒發現 package 或 container image 被竄改；APT／RPM 換了新簽章金鑰，改在 AWS KMS 產生簽章，私鑰不再進 GitHub Actions。從 packages.redis.io 安裝的人要先換 key，官方 client library 不受影響。",
+      "tags": [
+        "supply-chain-security",
+        "GitHub Actions",
+        "credentials",
+        "incident"
+      ],
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "source": "Redis Blog",
+      "sourceUrl": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-16T19:59:34.324971+00:00",
-  "updatedAt": "2026-12-16T19:59:34.324971+00:00"
+  "lastUpdated": "2026-12-17T19:12:21.083974+00:00",
+  "updatedAt": "2026-12-17T19:12:21.083974+00:00"
 }
