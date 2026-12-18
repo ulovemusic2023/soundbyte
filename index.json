@@ -149685,8 +149685,261 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261219-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "OpenFormosa/BlueMagpie-TTS-v2：台灣華語、中英夾雜與台語開源 TTS，讀音、時長、停頓、重音都能在文字裡直接指定",
+      "summary": "「藍鵲」V2 把讀音與口音交給文字端決定、聲學模型專注音色，換聲音不會跑口音（例如台灣常見「垃圾」唸 ㄌㄜˋ ㄙㄜˋ），並由時長模型先排好時間表一次生成整段。不需重新訓練就能控制讀音、時長、停頓與重音，提供 Docker 容器與線上試用；HF 權重總計約 2.58GB（renderer 1.56GB＋codec32 VAE 470MB＋voice prior 224MB），Apache-2.0 可商用。",
+      "tags": [
+        "tts_speech",
+        "taigi",
+        "hokkien",
+        "taiwanese",
+        "open-source tts"
+      ],
+      "url": "https://github.com/OpenFormosa/BlueMagpie-TTS-v2",
+      "source": "GitHub • Hugging Face",
+      "price": null,
+      "vram": "local-ready（HF 權重合計約 2.58GB，16GB 卡輕鬆跑）",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://huggingface.co/OpenFormosa/BlueMagpie-TTS-v2"
+    },
+    {
+      "id": "20261219-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "mrfakename/overtone：2 步 Flow-Matching 把壓縮音檔（MP3/AAC/Opus）還原成 48kHz 立體聲，僅 30.8M 參數",
+      "summary": "專做音訊頻寬延伸（bandwidth extension）與音樂／編碼失真修復的開源模型，直接在 Mid/Side 複數 STFT 空間用 2D Conv U-Net＋Axial DiT 處理，不需額外 neural vocoder。提供 overtone-base（30.8M，61.6MB FP16，MPS ~1.4x 即時）與 overtone-small（18.7M，37.4MB FP16，~4.2x 即時），作者提醒目前為實驗版偶有雜訊，Apache-2.0 可商用。",
+      "tags": [
+        "audio_music_ai",
+        "bandwidth-extension",
+        "music-restoration",
+        "flow-matching",
+        "dit"
+      ],
+      "url": "https://github.com/fakerybakery/overtone",
+      "source": "Hugging Face • GitHub",
+      "price": null,
+      "vram": "local-ready（base FP16 僅 61.6MB，16GB 卡無壓力）",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://huggingface.co/mrfakename/overtone"
+    },
+    {
+      "id": "20261219-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Trelis/speaker-separation-1：原生 48kHz 多人語音分離（1 到 N 人），支援中英日等 9 語且免預先註冊聲音",
+      "summary": "不需事前提供 speaker enrollment 音檔或手動標記時間戳，直接把混音拆成無損 48kHz 單人音軌且無啟發式 noise gate。架構以 24 層 w2v-bert-2.0 前 12 層共享編碼、後 12 層分枝並在第 18 層加入 Cross-Speaker Self-Attention，權重純 safetensors 打包（model 2.55GB＋audiovae 377MB），適合人聲資料集清洗與 SVC 前處理，Apache-2.0。",
+      "tags": [
+        "svc_voice",
+        "audio_music_ai",
+        "speaker-separation",
+        "48khz",
+        "vocal dataset"
+      ],
+      "url": "https://huggingface.co/Trelis/speaker-separation-1",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "local-ready（權重合計約 2.93GB，16GB 卡可跑）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261219-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp 新增 --moe-cache-fit（PR #34318 / b13435）：自動挑 MoE 卸載與快取參數，避開手動亂設慢 1.8–3.1 倍的坑",
+      "summary": "12/17 合併的新旗標會讀取可用 VRAM、系統 RAM、CPU 核心數與裝置類型，自動決定要放 CPU 的 experts、--moe-cache-mib、--load-mode、執行緒數與 batch/ubatch 大小。官方實測單純下 -cmoe --moe-cache-mib N 比調校過的參數慢 1.8 到 3.1 倍；現在載入時會自動選好並印出等效指令，對 16GB 卡＋64GB RAM 跑大 MoE 非常實用。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "moe",
+        "quantization",
+        "local-inference"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34318",
+      "source": "GitHub Releases • llama.cpp",
+      "price": null,
+      "vram": "quantize-ok（專為 16GB VRAM＋系統 RAM 混合跑量化 MoE 設計）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261219-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Mistral 5 Nano & Flash 正式發布（HN 1,616 分）＋ Unsloth GGUF：與 NVIDIA 合作、Flash 達 AA Index 40.4、改版 MIT 授權",
+      "summary": "昨日 HF 搶先上架預覽權重後，Mistral 正式公開技術公告（HN 1,616 分）：確認與 NVIDIA Nemotron Coalition 共同預訓練，Flash（422B / 24B active）在 Artificial Analysis Intelligence Index 拿 40.4，Nano（95B / 7B active）單張 Hopper 可跑；授權為 Mistral Ecosystem Open-Weight 5（modified MIT，高營收商業託管有條款限制）。Unsloth 同步釋出 Nano GGUF（UD-Q4_K_XL 約 49.5GB、UD-Q8_K_XL 約 58GB），社群在 128GB Mac 用 llama.cpp 跑出 28 tok/s。",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "gguf",
+        "open-weights",
+        "mistral"
+      ],
+      "url": "https://mistral.ai/news/mistral-5/",
+      "source": "Hacker News • Mistral • Hugging Face",
+      "price": null,
+      "vram": "cloud-only（Nano UD-Q4_K_XL 約 49.5GB，需 >24GB VRAM 或大量系統 RAM 卸載）",
+      "license": "Mistral Ecosystem Open-Weight 5（modified MIT）",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50940325"
+    },
+    {
+      "id": "20261219-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "nyosegawa/irodori-cpu：Irodori-TTS v5 純 CPU 單檔執行環境，4 核 EPYC 達 12x 即時、比 speech.cpp 快 9.8 倍",
+      "summary": "免 Python、免 CUDA 的單一執行檔，支援 Irodori-TTS v5-Small／v5-Small-MF 與 DeNA 的 PDD 蒸餾版日語語音合成（含語音複製與文字描述音色）。4-vCPU AMD EPYC 上 v5-Small-MF 每秒可生成 12 秒語音（f32 仍達 3.7x，約為 speech.cpp CPU 版 9.8 倍），並相容 speech.cpp worker JSON Lines 協定，Apache-2.0。",
+      "tags": [
+        "tts_speech",
+        "voice cloning",
+        "cpu-inference",
+        "irodori-tts"
+      ],
+      "url": "https://github.com/nyosegawa/irodori-cpu",
+      "source": "GitHub",
+      "price": null,
+      "vram": "local-ready（純 CPU 即可 12x 即時，免 GPU）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261219-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "software-mansion/Reverb-TTS：297M 參數 7 語 zero-shot 聲音複製 TTS，RTX 5090 batch 32 達 164.9x 即時",
+      "summary": "基於 k2-fsa/OmniVoice 微調的輕量級邊緣裝置語音複製模型，支援英／德／法／西／義／波／葡 7 語，只需幾秒參考音檔加逐字稿即可 clone 聲音。官方數據顯示 MiniMax WER 0.96%，H200 232.3x、RTX 5090 164.9x（batch 32）、M4 Pro 21.6x、iPhone 17 20.6x 即時，且已有 ggml-org GGUF。注意程式碼為 Apache-2.0，但 HF 權重為 CC-BY-NC-4.0（非商用）。",
+      "tags": [
+        "svc_voice",
+        "tts_speech",
+        "voice cloning",
+        "zero-shot",
+        "gguf"
+      ],
+      "url": "https://github.com/software-mansion-labs/Reverb-TTS",
+      "source": "X • Hugging Face • GitHub",
+      "price": null,
+      "vram": "local-ready（297M 參數，16GB 卡與邊緣裝置皆可高速跑）",
+      "license": "Apache-2.0（程式碼）；CC-BY-NC-4.0（HF 權重，非商用）",
+      "sourceUrl": "https://huggingface.co/software-mansion/Reverb-TTS"
+    },
+    {
+      "id": "20261219-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Kartoffel-TinyVoca-v0.4：31.5M Conformer-RoPE＋2 步 Rectified Flow 德語 TTS，單核 CPU 10.6x 即時",
+      "summary": "12/17 上架的架構重寫版（較 v0.1–v0.3 的 6.8M 放大 4.6 倍）：6 層 Conformer-RoPE-SwiGLU 文字編碼器＋ConvNeXt-v2 時長預測＋2 步 Rectified Flow，內建 73 個乾淨聲線，FP16 safetensors 僅 60.1MB，支援 ONNX 匯出與 CPU 單執行緒 10.6x 即時推論，CC-BY-4.0 可商用。",
+      "tags": [
+        "tts_speech",
+        "flow-matching",
+        "onnx",
+        "cpu-tts"
+      ],
+      "url": "https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.4",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "local-ready（FP16 僅 60.1MB，單核 CPU 即可 10.6x 即時）",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "20261219-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ethanplusai/resonance：用 Qwen3-TTS＋MLX 在 Apple Silicon 本地「用講的設計聲音」與複製音色",
+      "summary": "主打對話式 voice design 與本地語音合成工作室，內建 26 個合成聲線並可切換空間聲學／麥克風質感（乾聲錄音室、咖啡廳暖麥等），同時提供本地 loopback speech API。MIT 授權；目前限定 Apple Silicon MLX，尚未支援 NVIDIA CUDA。",
+      "tags": [
+        "svc_voice",
+        "tts_speech",
+        "voice cloning",
+        "mlx",
+        "qwen3-tts"
+      ],
+      "url": "https://github.com/ethanplusai/resonance",
+      "source": "GitHub",
+      "price": null,
+      "vram": "local-ready（Apple Silicon MLX 專用，非 NVIDIA CUDA）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261219-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Ollama v0.40.24：原生支援 Ai2 MolmoWeb2 開源瀏覽器 Agent（2B–27B），並新增 Windows/Linux Clef 2 支援",
+      "summary": "12/18 晨釋出的更新加入 Ai2 的 MolmoWeb2 家族（2B／4B／9B／27B），透過截圖理解網頁並搭配 Chrome 擴充套件完成任務；同時讓 Clef 2 支援 Windows／Linux、`ollama launch pi` 一鍵設定 Pi 外掛，並改善 OpenAI-compatible API 的 tool calling 穩定度。",
+      "tags": [
+        "llm_inference",
+        "ollama",
+        "browser-agent",
+        "tool-calling"
+      ],
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "local-ready（MolmoWeb2 2B/4B/9B 皆可在 16GB 跑；27B 需量化）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261219-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "apple/FLiTo：Apple 一步式 Image-to-3D Gaussian Splatting 模型，B200 0.2 秒／M5 Max 3.2 秒出圖",
+      "summary": "Apple AI/ML Research 釋出的單步圖生 3D 模型（HF 363 讚、GitHub 281 星），支援 GPU 與 MLX 推論，單步 checkpoint（flito_1step.ckpt）約 4.06GB。授權為 Apple AMLR（研究／非商用條款為主，商用前需檢視 LICENSE）。",
+      "tags": [
+        "image_gen",
+        "image-to-3d",
+        "gaussian-splatting",
+        "mlx"
+      ],
+      "url": "https://github.com/apple-aiml-research/ml-flito",
+      "source": "Hugging Face • GitHub",
+      "price": null,
+      "vram": "local-ready（1-step checkpoint 約 4.06GB，16GB 卡可跑）",
+      "license": "Apple AMLR",
+      "sourceUrl": "https://huggingface.co/apple/FLiTo"
+    },
+    {
+      "id": "20261219-ai-012",
+      "radar": "ai-infra",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "web-casa/divemakeup（HN 240 分）：僅 ~30MB 的 Go 開源 OpenAI Skydive 替代品，支援即時語音、Ollama 與 MCP",
+      "summary": "跨 macOS／Windows／Linux 的輕量 Go 實作（12/17 建立已破 680 星），提供即時語音互動、可穿透點擊的螢幕標註，預設唯讀更安全，並支援 BYOK（Ollama、Qwen、Gemini Live、OpenAI）與 MCP 串接，Apache-2.0。",
+      "tags": [
+        "ai_devtools",
+        "voice agent",
+        "ollama",
+        "mcp",
+        "computer use"
+      ],
+      "url": "https://github.com/web-casa/divemakeup",
+      "source": "Hacker News • GitHub",
+      "price": null,
+      "vram": "local-ready（用戶端僅 ~30MB；本地模型依 Ollama 所選模型而定）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2026-12-18T19:11:05.823Z",
-  "updatedAt": "2026-12-18T19:11:05.823Z"
+  "lastUpdated": "2026-12-18T19:31:08Z",
+  "updatedAt": "2026-12-18T19:31:08Z"
 }
