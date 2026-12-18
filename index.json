@@ -150102,8 +150102,288 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261219-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "Misakago/langcore-live2d-studio",
+      "summary": "開源 WebGL2 Live2D 動畫與本地面捕工作台，單張設定圖拆 47 個圖層，開攝影機就能即時轉頭、眨眼、微笑驅動角色，支援瀏覽器直接跑，對創作者／虛擬主播工具鏈很有參考價值（官方提醒勿下載第三方冒充的 Windows `.7z` 安裝包）。",
+      "tags": [
+        "live2d",
+        "webgl2",
+        "face-tracking",
+        "creator-tool"
+      ],
+      "url": "https://github.com/Misakago/langcore-live2d-studio",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>50",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261219-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "QwenLM/Qwen-SVG",
+      "summary": "Qwen 團隊開源的多模態研究專案，提出以 SVG 作為跨模態的顯式統一語意表徵，試圖在單一可解釋架構下同時生成視覺、語言與音訊訊號，直接切中多模態語意對齊與音視創作者工具研究。",
+      "tags": [
+        "multimodal",
+        "svg",
+        "audio",
+        "vision",
+        "qwen"
+      ],
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>50"
+    },
+    {
+      "id": "20261219-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "azakhary/humanoit",
+      "summary": "MIT 開源瀏覽器端 3D 角色編輯器，內建身體與臉部雕刻、髮絲級 hair grooming、服裝設計與角色動畫，可直接在瀏覽器（humanoit.dev）或本機啟動並匯出，創作者工具鏈的高完成度新作。",
+      "tags": [
+        "3d",
+        "character-editor",
+        "webgl",
+        "creator-tool"
+      ],
+      "url": "https://github.com/azakhary/humanoit",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>50",
+      "license": "MIT"
+    },
+    {
+      "id": "20261219-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "SirilLM/siri-llm",
+      "summary": "透過 Surge / Loon / Quantumult X / Stash / Shadowrocket 模組，把 iOS Siri 通用問答、寫作工具「撰寫」、視覺智能與畫圖改接到自選大模型（Grok、Claude、GPT、Gemini、DeepSeek 及自訂中轉），免自建伺服器、可開聯網搜尋。",
+      "tags": [
+        "ios",
+        "siri",
+        "llm",
+        "productivity"
+      ],
+      "url": "https://github.com/SirilLM/siri-llm",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>50",
+      "license": "MIT"
+    },
+    {
+      "id": "20261219-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "A7s-AI/a7s-builder",
+      "summary": "面向 Cloudflare 生態（Workers、D1、R2、金流與 A7s Analytics）的 agent-native 全端開發框架，主打一句需求即可由 coding agent 端到端產出可上線的產品與成長分析架構。",
+      "tags": [
+        "coding-agent",
+        "cloudflare",
+        "full-stack",
+        "ai-agent"
+      ],
+      "url": "https://github.com/A7s-AI/a7s-builder",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>20+topic:ai-agent",
+      "license": "MIT"
+    },
+    {
+      "id": "20261219-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "cr545l/offidia",
+      "summary": "登板 Show HN 的單一 HTML 檔離線 Notion 替代品：筆記、檢視器與編輯器全打包在同一檔案裡，免伺服器、免安裝、免帳號，直接用瀏覽器打開就能寫，極致 local-first。",
+      "tags": [
+        "local-first",
+        "notes",
+        "single-file",
+        "show-hn"
+      ],
+      "url": "https://github.com/cr545l/offidia",
+      "source": "Show HN",
+      "sourceUrl": "https://hn.algolia.com/api/v1/search?tags=show_hn",
+      "license": "MIT"
+    },
+    {
+      "id": "20261219-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "rising-fast",
+      "title": "Valen-Team/open-skydive",
+      "summary": "跨平台（macOS、Windows、Linux）開源 OpenAI Skydive 替代品，支援中英文語音或文字操控與標註桌面，語音辨識在本機執行、每次點擊皆需人工審核，並內建 MCP 整合（昨日釋出 v0.6.1 離線 demo）。",
+      "tags": [
+        "computer-use",
+        "voice",
+        "mcp",
+        "local-first"
+      ],
+      "url": "https://github.com/Valen-Team/open-skydive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>20+topic:mcp",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261219-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "ftooling/fcode",
+      "summary": "純 Rust 打造的 coding-agent harness，單一 event-sourced daemon 管 append-only SQLite 日誌，讓 CLI、Ratatui TUI、Tauri v2 桌面端、ACP 編輯器客戶端與 MCP server 全部同步，還內建多 agent `/swarm`；冷啟動僅 2.45 ms、常駐記憶體 13.2 MiB。",
+      "tags": [
+        "rust",
+        "coding-agent",
+        "mcp",
+        "acp",
+        "multi-agent"
+      ],
+      "url": "https://github.com/ftooling/fcode",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>20+topic:coding-agent",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261219-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "chang416/Qwen4-Max-Astra",
+      "summary": "專為繁體中文打造的「Formosa Edition 🇹🇼」8GB 顯卡本地推理專案（基於 Qwen4-35B-A3B，v2.0 採 STQ-2.85-Apex 量化），主打 8.2 GiB RAM 零 SSD 換頁、393K Elastic KV 與 5.8×–9.5× 解碼加速，消費級顯卡即可流暢跑。",
+      "tags": [
+        "local-llm",
+        "zh-tw",
+        "qwen4",
+        "quantization"
+      ],
+      "url": "https://github.com/chang416/Qwen4-Max-Astra",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>20+topic:local-llm"
+    },
+    {
+      "id": "20261219-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "Joker-x-dev/DeftHand",
+      "summary": "開源 Android 全能手機 agent（Kotlin）：用自然語言描述目標即可自動操作手機，並能把重複流程轉成規則與巨集（rules & macros），適合研究行動端自動化與低成本重複任務代理。",
+      "tags": [
+        "phone-agent",
+        "android",
+        "automation",
+        "ai-agent"
+      ],
+      "url": "https://github.com/Joker-x-dev/DeftHand",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>20+topic:ai-agent",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261219-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "AutonomOps/OpenDevv",
+      "summary": "開源個人 AI 軟體工程師工作台（Chrome / Electron），把 AI coding、可搜尋的 code graph 與 PR review 整合在單一介面，可直接在預覽中追蹤函式呼叫與審查修改提案。",
+      "tags": [
+        "coding-agent",
+        "code-graph",
+        "pr-review",
+        "electron"
+      ],
+      "url": "https://github.com/AutonomOps/OpenDevv",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>20+topic:coding-agent"
+    },
+    {
+      "id": "20261219-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "worth-trying",
+      "title": "kareem-g/swooplet",
+      "summary": "單一小型多模態模型（Swooplet-Omni-2B，權重已上 Hugging Face）驅動的完全離線 computer-use 桌面代理，聽得懂語音、看得見畫面並能點擊、打字、繪圖，作者實測在 8GB M1 Mac mini 上可全離線運作（macOS / Linux 測試版）。",
+      "tags": [
+        "computer-use",
+        "local-llm",
+        "voice",
+        "rust",
+        "offline"
+      ],
+      "url": "https://github.com/kareem-g/swooplet",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-05+stars:>20+topic:local-llm"
+    },
+    {
+      "id": "20261219-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "on-the-radar",
+      "title": "JustDashboard/Just-Dashboard",
+      "summary": "Show HN 焦點（41 pts）：Go 寫的單一 Linux 主機自架控制面板，一站整合應用部署、Docker、資料庫、Reverse Proxy & TLS、Web 終端機、檔案管理、Git 與備份，適合輕量開發機或個人伺服器管理。",
+      "tags": [
+        "self-hosted",
+        "devops",
+        "go",
+        "show-hn"
+      ],
+      "url": "https://github.com/JustDashboard/Just-Dashboard",
+      "source": "Show HN",
+      "sourceUrl": "https://hn.algolia.com/api/v1/search?tags=show_hn",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261219-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "Revolte 2.0",
+      "summary": "12/18 PH 日榜目前第 1 名：主打「always-on software factory」，讓 AI 開發團隊全天候持續撰寫、測試與準備變更，開發者只需負責審核要上線（ship）的內容。",
+      "tags": [
+        "coding-agent",
+        "software-factory",
+        "dev-tools"
+      ],
+      "url": "https://hunted.space/dashboard/revolte",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261219-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "product-hunt",
+      "title": "OpenQodex",
+      "summary": "12/18 PH 日榜目前第 8 名：開源 AI code review 工具，支援直接使用你現有的 AI 訂閱額度來跑程式碼審查，不用額外買一套企業級審查訂閱。",
+      "tags": [
+        "code-review",
+        "open-source",
+        "dev-tools"
+      ],
+      "url": "https://hunted.space/dashboard/openqodex",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
     }
   ],
-  "lastUpdated": "2026-12-18T19:36:20Z",
-  "updatedAt": "2026-12-18T19:36:20Z"
+  "lastUpdated": "2026-12-18T19:54:05Z",
+  "updatedAt": "2026-12-18T19:54:05Z"
 }
