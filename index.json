@@ -150382,8 +150382,193 @@
       "url": "https://hunted.space/dashboard/openqodex",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261219-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "LFM3-Omni-2B-Taigi：以 LFM3-Omni-2B 微調的台語全模態模型，台語 ASR＋雙聲線 24 kHz TTS，附 GGUF 量化版",
+      "summary": "justin0711 於 12/18 在 Hugging Face 釋出 LFM3-Omni-2B-Taigi（v1），以 LFM3-Omni-2B-TW（衍生自 LiquidAI 約 2.2B 參數的 LFM3-Omni-2B）做純臺灣台語語音專精微調，支援台語 ASR（輸出教育部台語漢字）與女聲／男聲 24 kHz TTS，可用純漢字或臺羅（數字／標調）引導，並保留繁中對話與 Tool Calling。作者稱在 200 句說話者不重疊的真人台語測試集上 ASR 平均 CER 由基線 1.0875 降到 0.2945；純漢字 TTS 女聲 SER 0.2839、男聲 0.2945，加臺羅引導後女聲 SER 降至約 0.209。授權為 lfm1.0，另有 BF16 到 Q4_0 的 GGUF 版可在 llama.cpp 執行。",
+      "tags": [
+        "taigi",
+        "台語",
+        "taiwanese hokkien",
+        "taigi tts",
+        "taigi asr",
+        "omni model",
+        "gguf"
+      ],
+      "url": "https://huggingface.co/justin0711/LFM3-Omni-2B-Taigi",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/justin0711/LFM3-Omni-2B-Taigi"
+    },
+    {
+      "id": "20261219-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Suno 推出行動版 Spin：不用寫 prompt，用 preset 與 slider 即時調整連續生成的 AI 歌曲",
+      "summary": "Suno 於 12/17 在 iOS／Android app 推出 Spin，使用者從 mood、曲風等 preset 或既有歌曲、playlist 開始，就能聽到連續生成的歌曲串流，再透過「ingredients」加入或調整樂器、曲風、速度、情緒、歌詞主題與人聲，部分還能用 slider 調整強度。TechCrunch 指出 Spin 底層用 Suno v6 模型，依選擇產生 prompt；Suno CPO Jack Brody 說這能解決不知道怎麼開始的「blank canvas」問題。Spin 有獨立於生成額度的使用配額，依訂閱方案而定；Music Ally 12/18 也報導此事並提到 v6.1 模型更新。",
+      "tags": [
+        "suno",
+        "music ai",
+        "music generation",
+        "mobile app"
+      ],
+      "url": "https://help.suno.com/en/articles/15345601",
+      "source": "TechCrunch",
+      "sourceUrl": "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/"
+    },
+    {
+      "id": "20261219-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "DeFormer：Meta 的 latent-based 音樂 source separation，一次把混音拆成 12 個樂器 stem（arXiv）",
+      "summary": "多數音樂分軌系統沿用 drums、bass、vocals、other 的四 stem 慣例，DeFormer 則把一首立體聲混音分成 12 個樂器群組 stem。論文以延伸 cross-source interaction 的架構，搭配針對稀疏、偏斜監督資料調整的訓練方式，在共享 latent 中做分離。作者稱在 held-out set 上 12 個目標的平均 cSDR 為 6.59 dB，比同樣在 12 stem 重訓的四個 baseline 中最接近者高 1.06 dB，專業音樂製作背景的聽測也偏好其音質與串音表現；程式碼已公開在 GitHub。",
+      "tags": [
+        "source separation",
+        "stem separation",
+        "music ai",
+        "audio model"
+      ],
+      "url": "https://github.com/facebookresearch/DeFormer",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.27220"
+    },
+    {
+      "id": "20261219-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Stem Fission：用自監督 music foundation model PupuM2D 的 embedding 做分軌，稱 MUSDB18-HQ 四 stem 創新高（arXiv）",
+      "summary": "高品質的多軌分軌資料遠少於可做自監督表徵學習的混音音樂，Stem Fission 因此讓 separator 以 PupuM2D 抽出的特徵為條件；PupuM2D 是在數百萬首歌上、沒有接觸分離 stem 的情況下預訓練的模型。作者並針對 conditioning backbone、encoder 規模、頻譜前端、band 數等做單變因 ablation。論文稱在 MUSDB18-HQ 四 stem benchmark 達到平均 14.97 dB cSDR（vocals 15.30、drums 16.84、bass 15.68、other 12.05），超過先前公開的學術 baseline 與商用產品。",
+      "tags": [
+        "source separation",
+        "stem separation",
+        "music foundation model",
+        "self-supervised"
+      ],
+      "url": "https://arxiv.org/abs/2612.27694",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.27694"
+    },
+    {
+      "id": "20261219-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "SheetSage-A2LS：定義 audio-to-lead-sheet 轉譜任務，一次從音訊產出旋律譜、和弦與對齊歌詞（arXiv）",
+      "summary": "Lead sheet 以精簡方式記錄歌曲的旋律、和弦與歌詞，但目前沒有系統能完整轉出。論文提出 Audio-to-Lead-Sheet（A2LS）任務，並釋出 SheetSage-A2LS 資料集，含 5,919 段流行音樂片段（37.5 小時）的真實錄音與對應 lead sheet。作者比較兩種做法：結合 audio-to-score、歌詞轉寫、forced alignment 與音節對音符映射的 modular pipeline，以及直接輸出完整 lead sheet 的 end-to-end 模型；最佳的 modular pipeline 總 Symbol Error Rate 為 19.81%，成為完整 A2LS 的第一個 benchmark，論文稱 inference code 與 demo 已公開。",
+      "tags": [
+        "music transcription",
+        "lead sheet",
+        "chord recognition",
+        "music understanding"
+      ],
+      "url": "https://arxiv.org/abs/2612.28192",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.28192"
+    },
+    {
+      "id": "20261219-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Native Instruments Maschine+ 2.4：開放自訂 Lua 腳本、第三方 Linux VST2／VST3、SDK、SSH root 存取與官方 MCP server",
+      "summary": "NI 推出 Maschine+ OS 2.4 免費更新，MusicRadar 稱這是這台 standalone groovebox 史上最大的軟體更新。使用者可用 Lua 腳本與 display skin 改造 UI、加入 sequencer 模式，並載入第三方 Linux VST2／VST3 plugin（示範載入 Airwindows）；隨附的 Maschine+ SDK 可開發自己的 app 與 plugin，最深一層則開放 SSH root 存取，也能從 USB 開機執行自訂 firmware。NI 另做了官方 MCP server，讓 Claude 等 AI agent 透過 WiFi 以文字指令操作 Maschine+，例如載入專案與 plugin、調整設定。不想嘗試的使用者可在 Advanced Settings 保持關閉。",
+      "tags": [
+        "maschine",
+        "mcp",
+        "custom firmware",
+        "music production",
+        "plugin sdk"
+      ],
+      "url": "https://www.musicradar.com/music-tech/native-instruments-opens-up-maschine-to-custom-firmware-third-party-plugins-and-ai-control",
+      "source": "MusicRadar",
+      "sourceUrl": "https://www.musicradar.com/music-tech/native-instruments-opens-up-maschine-to-custom-firmware-third-party-plugins-and-ai-control"
+    },
+    {
+      "id": "20261219-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Delphos Studio 公開上線：作曲家可用自己的 MIDI 訓練私人 AI 模型 Soundworld，隨時可關閉",
+      "summary": "倫敦的 Delphos 於 12/17 將 Delphos Studio 開放給大眾，作曲家、詞曲作者、製作人與權利人可提供參考 MIDI，透過對話修正，訓練出 Delphos 稱為 Soundworld 的個人風格模型。它處理的是音符而非音訊，可依個人風格寫變奏、替代版本與配器，適合本來就在寫曲的人；模型只屬於擁有者，並可隨時關閉。Delphos 共同創辦人 Ilya Tolchenov 對 Music Week 表示，產業多在討論 AI 公司如何使用受版權保護的音樂，較少討論版權擁有者如何自己運用這項技術。",
+      "tags": [
+        "music ai",
+        "midi",
+        "private ai model",
+        "copyright",
+        "music industry"
+      ],
+      "url": "https://musically.com/2026/12/17/aiode-and-delphos-open-up-their-ai-music-tech-to-more-creators/",
+      "source": "AI Music Preneur",
+      "sourceUrl": "https://www.aimusicpreneur.com/ai-tools-news/delphos-studio-public-launch-private-soundworld-models-midi/"
+    },
+    {
+      "id": "20261219-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "SpaceKidLabs 釋出兩款免費開源 plugin：以 aliasing 為音色核心的 ALIAS synth 與模擬傳真的 FAX 效果器",
+      "summary": "SpaceKidLabs 推出 ALIAS 與 FAX 兩款 0.1.0 版本的 plugin，皆採 GPL-3.0-or-later。ALIAS 從 sawtooth 波出發，模擬以刻意調低的虛擬取樣率播放，讓高於該頻率一半的泛音折回可聽範圍，虛擬取樣率改變時泛音會移動、交錯，音色從和諧到金屬感都有，並提供 Fixed 與 Tracked 兩種模式及 MTS-ESP microtuning。FAX 把輸入音訊轉成 1-bit 黑白影像，逐行經模擬電話線路以傳真音傳送，再把熱感紙輸出重建成聲音。ALIAS 有 macOS VST3／CLAP／AU，Windows 與 Linux 為 public beta；FAX 另有免費 VCV Rack 模組。",
+      "tags": [
+        "open source audio",
+        "synthesizer",
+        "audio effect",
+        "free plugin"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/17/spacekidlabs-releases-alias-synth-and-fax-audio-effect-as-free-open-source-plugins/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/17/spacekidlabs-releases-alias-synth-and-fax-audio-effect-as-free-open-source-plugins/"
+    },
+    {
+      "id": "20261219-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Musicful Agent：用自然語言生成音樂與音效、剪輯音訊並替換歌詞的對話式 AI 音樂 agent",
+      "summary": "Musicful 於 12/18 宣布推出 Musicful Agent，把音樂生成與音訊編輯整合在對話式工作區。它可生成純音樂、有歌詞的歌曲與音效，支援歌詞替換及 Custom mode 的所有功能；音訊編輯包含裁剪、去背景噪音、stem separation、淡入淡出、倒轉，以及音量、速度、音高調整。工作區最多可放入 10 個音訊檔、5 張圖片與 1 支影片作為參考，並支援最多 5 個同時進行的對話。",
+      "tags": [
+        "music ai",
+        "ai agent",
+        "music generation",
+        "audio editing"
+      ],
+      "url": "https://enewschannels.com/news-musicful-launches-new-ai-music-agent-for-music-generation-and-audio-editing/",
+      "source": "eNewsChannels",
+      "sourceUrl": "https://enewschannels.com/news-musicful-launches-new-ai-music-agent-for-music-generation-and-audio-editing/"
+    },
+    {
+      "id": "20261219-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Slate Digital Sirocco Rack：以吉他效果器踏板為概念的 15 模組 multi-effect plugin",
+      "summary": "Slate Digital 推出 Sirocco Rack，以吉他 pedalboard 的配置與直覺操作為設計概念，整合 15 個效果模組，每個模組只保留精簡的控制項。模組可串聯或分成 parallel 路徑，不需額外在 DAW 裡繞線，並內含以 Rotary SD-147 為基礎的 rotary speaker 模組；支援 MIDI Learn、MIDI mapping 與 automation。Slate 稱它是可擴充平台，未來會加入更多模組；目前永久授權限時 $24.50（原價 $49），也包含在 Complete Access 訂閱中。",
+      "tags": [
+        "multi-effect",
+        "audio effect",
+        "plugin release",
+        "music production"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/18/slate-digital-introduces-sirocco-rack-creative-effects-plug-in/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/18/slate-digital-introduces-sirocco-rack-creative-effects-plug-in/"
     }
   ],
-  "lastUpdated": "2026-12-18T19:54:05Z",
-  "updatedAt": "2026-12-18T19:54:05Z"
+  "lastUpdated": "2026-12-18T20:13:54Z",
+  "updatedAt": "2026-12-18T20:13:54Z"
 }
