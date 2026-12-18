@@ -149938,8 +149938,172 @@
       "price": null,
       "vram": "local-ready（用戶端僅 ~30MB；本地模型依 Ollama 所選模型而定）",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "20261219-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "Patrick Collison：別再拿「西洋棋在電腦超車後更受歡迎」當 AI 時代的樂觀比喻",
+      "summary": "Stripe 共同創辦人指出，西洋棋能保有人類意義，是因為比賽可以靠「實體對弈」排除電腦作弊，且本質上是零和競賽；但科學與藝術無法證明你沒用 AI。更關鍵的是，西洋棋的「人機協作（centaur）」黃金期很短，之後人類介入反而拖累表現——若正和探索失去動機、只剩零和地位戰，前景並不樂觀。",
+      "tags": [
+        "ai-impact",
+        "centaur-era",
+        "meaning",
+        "mental-model"
+      ],
+      "url": "https://x.com/patrickc/status/2133992942901813277",
+      "source": "X @patrickc",
+      "sourceUrl": "https://x.com/patrickc/status/2133992942901813277",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "mental-model",
+      "title": "Simon Willison 引述 Hang Xu：AI 讓設計師從「建造者」變成「拆解者（de-constructors）」",
+      "summary": "過去做產品是從極簡 MVP 逐步往上加功能；但 AI 設計與 coding agents 一出手就又廣又複雜，設計師的工作反而變成「主動縮減」——決定該拿掉哪些 AI 生成的功能。核心轉換：當生成成本趨近於零，稀缺的能力從「把東西做出來」變成「有品味地做減法」。",
+      "tags": [
+        "product-design",
+        "coding-agents",
+        "subtraction",
+        "taste"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+      "source": "Simon Willison's Weblog",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "operational",
+      "title": "Hamel Husain〈Lies, Damned Lies, and AI Benchmarks〉：別拿別人的跑分幫自己選模型（HN 393 分）",
+      "summary": "公開排行榜（如多指標加權總分）常左右企業的 AI 採購決策，但實測一再揭露嚴重瑕疵：補上未明說的需求能讓 Terminal-Bench 4 從 63% 跳到 89%，同一 agent 跑 23 次 LiveMCPBench 竟在 58%～77% 間劇烈震盪，甚至拿掉圖片也不影響多模態跑分。決策原則：永遠用自己業務場景的 eval 選模型。",
+      "tags": [
+        "ai-evals",
+        "benchmarks",
+        "model-selection",
+        "decision-making"
+      ],
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "source": "Hamel's Blog • Hacker News",
+      "sourceUrl": "https://hamel.dev/blog/posts/benchmarks/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "operational",
+      "title": "DHH：不到 $1,000/月的個人 AI 訂閱給你昔日中階科技 CEO 的生產力——但地端與前沿差距正在拉大（2.4K likes）",
+      "summary": "DHH 一週內就把 Gemini Ultra 額度用到見底，直呼現在不到 $1,000/月的個人訂閱就能換到過去中型科技公司 CEO 等級的執行槓桿。同一天他也提醒（另篇 1.7K likes）：地端 AI 確實又快又免費，但別自欺欺人——前沿模型的領先幅度正在擴大，只要不淪為壟斷，兩者都能善用。",
+      "tags": [
+        "ai-leverage",
+        "personal-productivity",
+        "local-vs-frontier"
+      ],
+      "url": "https://x.com/dhh/status/2133883801097162935",
+      "source": "X @dhh",
+      "sourceUrl": "https://x.com/dhh/status/2133883801097162935",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "operational",
+      "title": "DeepMind Post-Training 負責人：一位 YouTuber 的 30 分鐘毒舌批評，直接改寫了 Gemini 的訓練方向（1.2K likes）",
+      "summary": "Lenny Rachitsky 引述 Google DeepMind post-training 負責人 Melvin Johnson：當開發者 Theo 發布嚴厲批評 Gemini 的影片時，「我知道會很殘酷，但我花完整 30 分鐘把他的每一支影片都看完」，並據此調整了後續訓練路線。營運啟示：大團隊容易被內部指標麻痺，能直面重度使用者的刺耳回饋才是縮短產品差距的捷徑。",
+      "tags": [
+        "customer-feedback",
+        "product-iteration",
+        "leadership"
+      ],
+      "url": "https://x.com/lennysan/status/2133693576567738752",
+      "source": "X @lennysan",
+      "sourceUrl": "https://x.com/lennysan/status/2133693576567738752",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "playbook",
+      "title": "Pieter Levels：小型 SaaS 營收下滑與 Google AI 搜尋改版重疊——解法是轉向內容與分發",
+      "summary": "levelsio 指出小型 SaaS 營收下滑的時間點，正好與 Google 搜尋改版重疊——當 Gemini 直接在搜尋結果裡幫用戶解答甚至「直接把事做完」，原本靠 SEO 導流的網站與小工具流量就被攔截走。實戰因應：純靠搜尋流量的工具型產品護城河正在消失，獨立開發者必須主動往自有內容與 distribution 轉型。",
+      "tags": [
+        "saas",
+        "seo",
+        "distribution",
+        "solo-founder"
+      ],
+      "url": "https://x.com/levelsio/status/2133913942204219679",
+      "source": "X @levelsio",
+      "sourceUrl": "https://x.com/levelsio/status/2133913942204219679",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Dan Koe：你會分心不是因為專注力差，而是不敢承諾所以淹沒在選項裡（6.2K likes）",
+      "summary": "分心往往不是時間管理問題，而是缺乏重要到「沒得選」的責任與目標——因為害怕做出承諾，只好讓自己淹沒在無止盡的選項裡。",
+      "tags": [
+        "focus",
+        "commitment",
+        "clarity"
+      ],
+      "url": "https://x.com/thedankoe/status/2133959884995498338",
+      "source": "X @thedankoe",
+      "sourceUrl": "https://x.com/thedankoe/status/2133959884995498338",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-19",
+      "cycle": "saturday",
+      "priority": "quotable",
+      "title": "Jack Butcher：社群媒體是不對稱市場——挑釁你的成本是零，你注意力的價值是無限（474 likes）",
+      "summary": "在社群媒體上激怒你的成本趨近於零，但你付出的注意力價值卻是無限的——看穿這個不對稱結構，才不會輕易替別人的流量買單。",
+      "tags": [
+        "attention",
+        "social-media",
+        "asymmetry"
+      ],
+      "url": "https://x.com/jackbutcher/status/2133889751438790892",
+      "source": "X @jackbutcher",
+      "sourceUrl": "https://x.com/jackbutcher/status/2133889751438790892",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-18T19:31:08Z",
-  "updatedAt": "2026-12-18T19:31:08Z"
+  "lastUpdated": "2026-12-18T19:36:20Z",
+  "updatedAt": "2026-12-18T19:36:20Z"
 }
