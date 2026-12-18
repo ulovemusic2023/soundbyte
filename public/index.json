@@ -149430,8 +149430,263 @@
       "url": "https://hunted.space/dashboard/qa-tech",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261219-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Anthropic 開源實驗語言 Rattle：為「LLM 寫大多數程式碼」時代設計的端到端形式化驗證系統語言",
+      "summary": "Anthropic 釋出 research preview 語言 Rattle（類 Rust、dependent types），目標是把程式正確性從原始碼一路驗證到處理器執行的機器碼位元組，並內建自舉驗證的 O3 backend 與 <100ms 增量編譯。設計初衷直指未來「由 LLM 撰寫絕大多數程式碼」的開發典範，讓更強的模型協助自動化機械證明，HN 305 分、231 則留言（GitHub 3.8k stars）。",
+      "tags": [
+        "paradigm-shift",
+        "formal-verification",
+        "rust",
+        "new-languages",
+        "ai-coding"
+      ],
+      "url": "https://github.com/anthropics/rattle",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/anthropics/rattle",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "QCon AI NY 2026 — OpenAI 談生產環境 Agent 的身分與授權：「Authentication 不難，Authorization 才是難題」",
+      "summary": "OpenAI Cyber Products 負責人 Nancy Wang 在 QCon AI NY 開場指出，現行身分系統假設每組憑證背後是單一人類，但 agent 會代理多位使用者、衍生 subagent 並無人值守跑上數小時。核心難題在於精細授權——agent 能做什麼、在誰的授權下、用哪把憑證、有效期多久；她舉 Greg Brockman 讓 ChatGPT 修復網站安全問題、結果 agent 順手把站從 AWS 搬到 Cloudflare Pages 的例子，點出「修好它」背後授權邊界的模糊。",
+      "tags": [
+        "paradigm-shift",
+        "ai-agent",
+        "permission-boundaries",
+        "authorization",
+        "multi-agent"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/agent-identity-authorization/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "LangChain〈Building a CLI for coding agents〉：為 agent 重造 LangSmith CLI，單一指令省下 30–78% token",
+      "summary": "LangSmith CLI 目前絕大多數流量已來自 coding agents，五週內暴增近 4 倍。團隊為此全面重寫 CLI：把每個 exit code 對應到單一錯誤類型、錯誤訊息直接寫明該執行的修復指令（避免 agent 猜錯重試燒掉整段 conversation context），並新增 `langsmith investigate` 等單次呼叫完成常見除錯的指令，在自家 benchmark 上比直接呼叫 raw API 減少 30–78% token 消耗。",
+      "tags": [
+        "ai-agent",
+        "coding-agent",
+        "tool-use",
+        "agent-cli-design",
+        "context-compression"
+      ],
+      "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Hugging Face 發表 Qwen4 Harness Adapters：單一 LoRA 讓 agentic coding 在 high 推理下反而比 base low 省 21% token",
+      "summary": "Hugging Face 公開 `Qwen4-35B-A3B-pi-adapted` 與完整 TRL 訓練配方：凍結 base model，在 Pi coding agent harness 內以 RL 訓練單一 LoRA adapter 覆蓋 `low`／`high`／`xhigh` 三檔推理強度。在 SWE-bench Pro Hard 上，該 adapter 開 `high` 推理的解題率維持 69.3%，但平均 output token 反而比 base model 開 `low` 還少 21%，並可直接下載 merged GGUF 用 llama.cpp 本機執行。",
+      "tags": [
+        "ai-agent",
+        "coding-agent",
+        "harness-adapter",
+        "lora",
+        "rl"
+      ],
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "source": "Hugging Face Blog",
+      "sourceUrl": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "MCP TypeScript SDK v2.6.0 釋出：實驗性支援 Events（SEP-3415）、非同步 Tasks 與 Skills 擴充",
+      "summary": "`@modelcontextprotocol/typescript-sdk` v2.6.0 新增三項關鍵實驗能力：Events（SEP-3415）讓 client 可透過 polling、push 或 webhook 訂閱 MCP server 事件；Tasks 允許長耗時 tool 回傳可輪詢的 task 物件，不必卡死單次呼叫；Skills 改用 `extensions: [skills]` 掛載（舊版 `attach()` 標記棄用）。補齊了 MCP 從同步請求走向事件驅動與長任務協作的最後一塊拼圖。",
+      "tags": [
+        "mcp",
+        "tool-use",
+        "ai-agent",
+        "event-driven"
+      ],
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Google 發布 Gemini Helium：主打高吞吐與低延遲，output token 少逾 40%、即時 coding 成本降最高 30%",
+      "summary": "Google DeepMind 推出新一代高效模型 Gemini Helium，鎖定高流量與多步驟工作流；官方指出其輸出 token 數比 Gemini Hydrogen 少超過 40%，即時 coding 任務成本最高可省 30%，同時強化安全程式碼生成。即日起已在 Gemini API、Google AI Studio、Gemini App 與 Search 全面上線（HN 342 分、293 則留言）。",
+      "tags": [
+        "ai-models",
+        "coding-agent",
+        "latency",
+        "cost-optimization"
+      ],
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source": "Google Blog",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Anthropic 推出 Claude Conjectures：多組 Claude agent 挖掘公開基因體資料，釋出數百項科學假說與 1 億美元研究補助",
+      "summary": "Anthropic 分子生物團隊過去兩個月動員多組 Claude agents 分析公開基因體資料庫，產出數萬筆候選發現，今公開精選數百項的開放目錄 Claude Conjectures（含八鹼基遺傳密碼、人腦被忽略的活性基因等），並設立最高 1 億美元補助計畫供全球科學家驗證，HN 657 分、391 則留言。",
+      "tags": [
+        "multi-agent",
+        "ai-agent",
+        "scientific-discovery"
+      ],
+      "url": "https://www.anthropic.com/conjectures",
+      "source": "Anthropic",
+      "sourceUrl": "https://www.anthropic.com/conjectures",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "OpenAI 發表 GPT-Live-1.2：原生支援全雙工即時視訊與螢幕分享，同步導入 Codex 語音模式",
+      "summary": "OpenAI 推出新一代語音模型 GPT-Live-1.2，支援邊聽、邊說、邊看即時影像與手機螢幕分享的全雙工互動，目前已成為 ChatGPT Plus/Pro/Business/Enterprise 預設語音模型，並同時驅動 Codex 語音功能。HN 259 分、102 則留言。",
+      "tags": [
+        "ai-models",
+        "multimodal",
+        "realtime",
+        "codex"
+      ],
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "source": "OpenAI Blog",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Hamel Husain〈Lies, Damned Lies, and AI Benchmarks〉：拆解公開 AI 評測的結構性缺陷，別拿別人的榜單選模型",
+      "summary": "Hamel Husain 與 Antaripa Saha 系統性檢視主流公開 AI benchmark（如 Artificial Analysis 綜合指標），並引述 Anthropic 研究員 Eugene Yan 檢查約 20 個熱門 evals 的發現：充斥無解題目、評分器錯誤、甚至懲罰模型做重構與驗證等良好工程習慣。文章強調工程團隊應建立貼近自身場景的私有 evals，HN 387 分、149 則留言。",
+      "tags": [
+        "evals",
+        "benchmark",
+        "llm-evaluation"
+      ],
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "source": "Hamel's Blog",
+      "sourceUrl": "https://hamel.dev/blog/posts/benchmarks/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "LinkedIn 用 Database Pin 在 Oracle→MySQL 即時遷移中保住 read-after-write 一致性",
+      "summary": "LinkedIn 商務平台在將支付、計費與訂單系統從 Oracle 線上遷移至 MySQL 時，評估了 dual writes、CDC shadow reads、分散式鎖等五種方案皆有取捨，最終設計出 Database Pin：透過與每個 entity 綁定的短生命週期 KV 紀錄控制讀寫路由，消除非同步複寫延遲導致的髒讀或訂單狀態錯亂，達成零停機且維持交易正確性。",
+      "tags": [
+        "architecture",
+        "distributed-systems",
+        "consistency",
+        "database-pin"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/linkedin-database-pin-migration/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/linkedin-database-pin-migration/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "Linux 核心爆「Dirty Wrap」（CVE-2026-145930）：橫跨 v4.20 至 v7.4-rc6 的 kTLS 提權漏洞，可從容器逃逸至主機 root",
+      "summary": "安全研究員揭露存在長達八年的 Linux kTLS 漏洞 CVE-2026-145930（Dirty Wrap），任何低權限使用者皆可覆寫唯讀檔案的 page cache 並提權至 host root；在 AWS 上預設載入 kTLS 的 Ubuntu 22.04/24.04 與 SLES 16.1 等六大主流發行版均已驗證可從容器提權或橫向移動，各穩定分支已於 12/14 釋出修補，建議儘速更新核心（HN 662 分、290 則留言）。",
+      "tags": [
+        "security",
+        "linux",
+        "kernel",
+        "containers",
+        "cve"
+      ],
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "source": "oss-security",
+      "sourceUrl": "https://seclists.org/oss-sec/2026/q4/1214",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261219-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-19",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "1Password 瀏覽器自動填入側信道漏洞：任意網頁透過選單高度即可竊取姓名、Email 與卡號前後四碼",
+      "summary": "Terra Security 發現只要 1Password vault 處於解鎖狀態，任何網頁都能在隱藏輸入欄中利用 autofill 選單高度變化的側信道，逐字推導出使用者的姓名、Email 與信用卡前後四碼。1Password 已在 8.12.48.25／8.12.50.20 修補卡號與姓名外洩，但預設設定下 Email 仍會暴露，建議立即更新並關閉「在自動填入建議中顯示 Email 與使用者名稱」（HN 553 分、271 則留言）。",
+      "tags": [
+        "security",
+        "browser-extension",
+        "side-channel",
+        "credentials"
+      ],
+      "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+      "source": "Terra Security",
+      "sourceUrl": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-18T03:59:06+08:00",
-  "updatedAt": "2026-12-18T03:59:06+08:00"
+  "lastUpdated": "2026-12-18T19:11:05.823Z",
+  "updatedAt": "2026-12-18T19:11:05.823Z"
 }
