@@ -151371,6 +151371,26 @@
       "date": "2026-12-20",
       "cycle": "sunday",
       "priority": "worth-trying",
+      "title": "HarukiExplorer/tsubunova",
+      "summary": "離線在瀏覽器跑的開源 3D 遊戲特效編輯器：組合火花、煙霧和 shader，可匯出到 Unreal Engine、Unity、Godot 或透明 PNG sprite sheet。音效面可以對畫面混音、輸出 WAV，也能用離線的 Stable Audio 3 Small SFX 或 ElevenLabs SFX v3 生成 0.5–30 秒音效，影片輸出可附上立體聲音效；另有 MCP 讓 Codex／Claude 操作。",
+      "tags": [
+        "vfx",
+        "sound-effects",
+        "game-audio",
+        "mcp",
+        "creator-tools"
+      ],
+      "url": "https://github.com/HarukiExplorer/tsubunova",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>15+audio",
+      "license": "MIT"
+    },
+    {
+      "id": "20261220-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "worth-trying",
       "title": "qiao/openpiano",
       "summary": "瀏覽器裡的 WebGL 直立鋼琴 MIDI 播放器：丟入 .mid 或從內建 332 首古典鋼琴曲挑選，88 鍵、擊弦機、琴槌和雙手彈奏都跟著 48 kHz 音訊時鐘；用動態規劃自動安排雙手指法。音色來自 Accurate-Salamander Grand Piano V6.3 的 550 個無損取樣（16 層力度），可在本機用 WebCodecs 匯出 720p～4K 影片；也透過 WebMCP／MCP 開放 8 個工具讓 AI agent 現場彈奏。對做鋼琴視覺化影片、音樂教學內容很實用。",
       "tags": [
@@ -151384,26 +151404,6 @@
       "url": "https://github.com/qiao/openpiano",
       "source": "GitHub API",
       "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>15+midi",
-      "license": "MIT"
-    },
-    {
-      "id": "20261220-ts-008",
-      "radar": "tool-scout",
-      "date": "2026-12-20",
-      "cycle": "sunday",
-      "priority": "worth-trying",
-      "title": "HarukiExplorer/tsubunova",
-      "summary": "離線在瀏覽器跑的開源 3D 遊戲特效編輯器：組合火花、煙霧和 shader，可匯出到 Unreal Engine、Unity、Godot 或透明 PNG sprite sheet。音效面可以對畫面混音、輸出 WAV，也能用離線的 Stable Audio 3 Small SFX 或 ElevenLabs SFX v3 生成 0.5–30 秒音效，影片輸出可附上立體聲音效；另有 MCP 讓 Codex／Claude 操作。",
-      "tags": [
-        "vfx",
-        "sound-effects",
-        "game-audio",
-        "mcp",
-        "creator-tools"
-      ],
-      "url": "https://github.com/HarukiExplorer/tsubunova",
-      "source": "GitHub API",
-      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>15+audio",
       "license": "MIT"
     },
     {
@@ -151451,40 +151451,6 @@
       "date": "2026-12-20",
       "cycle": "sunday",
       "priority": "product-hunt",
-      "title": "ulpaso",
-      "summary": "12/18 PH 日榜第 20 名：用 AI 做一首歌，並且可以一軌一軌分開編輯。",
-      "tags": [
-        "music-generation",
-        "ai-music",
-        "audio"
-      ],
-      "url": "https://hunted.space/dashboard/ulpaso-2",
-      "source": "Product Hunt",
-      "sourceUrl": "https://hunted.space/all-products/2026/December/18"
-    },
-    {
-      "id": "20261220-ts-012",
-      "radar": "tool-scout",
-      "date": "2026-12-20",
-      "cycle": "sunday",
-      "priority": "product-hunt",
-      "title": "ElevenLabs Voice Changer v2",
-      "summary": "12/19 PH 日榜目前第 7 名（進行中的即時數字）：換掉你的聲音，但保留原本的情緒和時間點。",
-      "tags": [
-        "voice-conversion",
-        "audio",
-        "music"
-      ],
-      "url": "https://hunted.space/dashboard/elevenlabs",
-      "source": "Product Hunt",
-      "sourceUrl": "https://hunted.space/all-products/2026/December/19"
-    },
-    {
-      "id": "20261220-ts-013",
-      "radar": "tool-scout",
-      "date": "2026-12-20",
-      "cycle": "sunday",
-      "priority": "product-hunt",
       "title": "Agentcall",
       "summary": "12/18 PH 日榜第 2 名：讓你的 AI agents 加入會議，並能說 90+ 種語言。",
       "tags": [
@@ -151497,7 +151463,7 @@
       "sourceUrl": "https://hunted.space/all-products/2026/December/18"
     },
     {
-      "id": "20261220-ts-014",
+      "id": "20261220-ts-012",
       "radar": "tool-scout",
       "date": "2026-12-20",
       "cycle": "sunday",
@@ -151512,6 +151478,40 @@
       "url": "https://hunted.space/dashboard/b8grid",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/all-products/2026/December/18"
+    },
+    {
+      "id": "20261220-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "ulpaso",
+      "summary": "12/18 PH 日榜第 20 名：用 AI 做一首歌，並且可以一軌一軌分開編輯。",
+      "tags": [
+        "music-generation",
+        "ai-music",
+        "audio"
+      ],
+      "url": "https://hunted.space/dashboard/ulpaso-2",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/18"
+    },
+    {
+      "id": "20261220-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "ElevenLabs Voice Changer v2",
+      "summary": "12/19 PH 日榜目前第 7 名（進行中的即時數字）：換掉你的聲音，但保留原本的情緒和時間點。",
+      "tags": [
+        "voice-conversion",
+        "audio",
+        "music"
+      ],
+      "url": "https://hunted.space/dashboard/elevenlabs",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/19"
     },
     {
       "id": "20261220-ts-015",
@@ -151531,6 +151531,6 @@
       "sourceUrl": "https://hunted.space/all-products/2026/December/18"
     }
   ],
-  "lastUpdated": "2026-12-20T03:54:45+08:00",
-  "updatedAt": "2026-12-20T03:54:45+08:00"
+  "lastUpdated": "2026-12-20T03:55:41+08:00",
+  "updatedAt": "2026-12-20T03:55:41+08:00"
 }
