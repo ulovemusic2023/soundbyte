@@ -150826,8 +150826,264 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261220-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "zx90316/taiwanese-tts-vc-lab：讓只有日文錄音的聲音在本機講出台灣腔華語，台灣腔 TTS 決定讀音、Seed-VC 只換音色",
+      "summary": "12/17 建立的實驗 repo（繁中報告），解決「直接拿日文錄音做聲音複製，講華語會帶日本腔」的問題：先用台灣腔 TTS 決定讀音與節奏，再用 Seed-VC v1 換成目標音色。比較 Breeze TTS 2、BlueMagpie-TTS、Fish Audio Drama 3 當第一段，最佳組合 Drama 3（台灣腔參考）→ Seed-VC 的音色相似度 0.82（真實錄音 0.83）、CER 0%、台灣讀音比例 64%；Seed-VC 可在 CPU 跑（每句約 7.5 秒），把 GPU 留給本地 LLM。",
+      "tags": [
+        "tts_speech",
+        "svc_voice",
+        "taiwanese",
+        "seed-vc",
+        "voice conversion"
+      ],
+      "url": "https://github.com/zx90316/taiwanese-tts-vc-lab",
+      "source": "GitHub",
+      "price": null,
+      "vram": "local-ready（Seed-VC 可在 CPU 跑，每句約 7.5 秒）",
+      "license": "GPL-3.0（因直接 import Seed-VC；各模型另有授權）"
+    },
+    {
+      "id": "20261220-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "V3sr/chonk.cpp（Show HN 400 分）：llama.cpp 的 CUDA 擴充，把 MoE experts 快取在 VRAM 並讓 PCIe 搬運與運算重疊，16GB 卡可跑 95B Mistral 5 Nano",
+      "summary": "針對權重大於 GPU 記憶體的稀疏 MoE：常用 experts 留在 VRAM、冷門的單一 miss 交給 CPU 算而不踢掉熱門 expert，並搭配 MTP-2 與 exact-span 推測解碼。README 列出 16GB（RTX A4000）搭配 64GB+ 系統 RAM 的配置；v1.1 在 RTX A4000 16GB 上跑 NemoChonk-Nano-95B 的 diverse 4K decode 為 54.4 tok/s。RTX 3090 24GB 預設 v1.1 模式為 108.2 tok/s，opt-in v2.0 在重複的程式碼修改情境最高 327.86 tok/s。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "moe",
+        "expert-cache",
+        "cuda"
+      ],
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "source": "Hacker News • GitHub",
+      "price": null,
+      "vram": "quantize-ok（16GB 卡＋64GB+ RAM，以 GPU expert cache＋RAM offload 跑量化後的 95B MoE）",
+      "license": "MIT",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50956530"
+    },
+    {
+      "id": "20261220-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Maxkuo/Qwen3-ASR-1.7B-zh-TW-draft：給台灣華語 Qwen3-ASR 用的 71.3M 推測解碼 draft model，NVIDIA 卡上解碼快 2.1～3.4 倍",
+      "summary": "搭配 Maxkuo 的 Qwen3-ASR-1.7B-zh-TW（台灣華語與中英夾雜 ASR，Common Voice 19 zh-TW 錯誤率 3.17%）使用的小模型：先猜接下來的字，再由 Qwen 一次驗證，只有猜對的會保留。這一版讀 Qwen 第 21 層在音訊位置的狀態；作者稱單段轉錄時 NVIDIA 顯示卡解碼快 2.1～3.4 倍，錯誤率差異在數值精度範圍內。它本身不能轉錄，也不能直接當 transformers／vLLM 的 assistant_model；訓練與試用程式在 maxkuo-gc/qwen3-asr-draft。",
+      "tags": [
+        "tts_speech",
+        "asr",
+        "speculative decoding",
+        "taiwan-mandarin",
+        "draft-model"
+      ],
+      "url": "https://huggingface.co/Maxkuo/Qwen3-ASR-1.7B-zh-TW-draft",
+      "source": "Hugging Face • GitHub",
+      "price": null,
+      "vram": "local-ready（draft 71.3M 參數 FP16，約 143MB；搭配 1.7B ASR）",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "id": "20261220-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "JetBrains：Qwen4-35B-A3B 在 12GB GPU 上保持完整 coding 品質（HN 31 分），RTX 5070 Ti 16GB 最高 6,869／324 tok/s",
+      "summary": "Junie Local 團隊把 Qwen4-35B-A3B 與 Inkling-2-Mini 壓到 12GB NVIDIA 卡，context 最長 500K，並以 Strata fork 做 adaptive expert cache：量測顯示 10% 的 experts 就涵蓋過半查詢，16GB（約 70% experts）命中率 98.4%。他們用 67 個量化版本在 50 個 Terminal-Bench 2.1 coding session 上評測，預設選 Unsloth UD-Q3_K_XL（18.6GB）；另加入背景備份冷 experts、提前一層預取 sparse KV blocks、縮小 DFlash2 drafter 佔用等優化。",
+      "tags": [
+        "llm_inference",
+        "qwen",
+        "moe",
+        "expert-cache",
+        "quantization"
+      ],
+      "url": "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/",
+      "source": "JetBrains Blog • Hacker News",
+      "price": null,
+      "vram": "quantize-ok（3-bit 級量化＋experts 部分放系統 RAM；文章實測 RTX 5070 Ti 16GB）",
+      "license": "不適用（部落格文章）",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50964502"
+    },
+    {
+      "id": "20261220-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Trelis/streaming-multispeaker-transcription-1：480ms 串流、最多同時追蹤 14 位講者的多人 ASR，Apache-2.0 開放權重",
+      "summary": "因果式串流多人語音辨識模型，以 480ms chunk 即時轉錄並標註講者，可在執行時切換 verbatim（保留「嗯、呃」等語氣詞）與 clean 模式。作者在 NOTSOFAR-1、AMI+ICSI、AppTek-28 的加權 cpWER 為 19.89%，對照 ElevenLabs Scribe v3 Live 的 24.60%；多人串流支援英文、西文、葡文、法文、德文、阿拉伯文、印地文、日文與中文。model.safetensors 約 4.08GB，另有 Trelis 託管 API。",
+      "tags": [
+        "tts_speech",
+        "asr",
+        "streaming-asr",
+        "diarization",
+        "multi-speaker"
+      ],
+      "url": "https://huggingface.co/Trelis/streaming-multispeaker-transcription-1",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "local-ready（權重約 4.1GB，16GB 卡可跑）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261220-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "audio.cpp 連三更：新增 Beat This! 節拍／downbeat 偵測、批次聲音複製可依 speaker similarity 篩選，Kokoro 等共用華語拼音讀音",
+      "summary": "「audio 版 llama.cpp」在 12/18–12/19 合併多個 commit：#1781 把 Beat This!（CPJKU，程式與權重 MIT）做成 community model，離線輸出 JSON 格式的 beats 與 downbeats 時間戳；#1788 讓離線批次聲音複製流程依講者相似度評分、過濾複製結果（每段只比對前 30 秒）；#1779 讓 Kokoro、MagpieTTS、YingMusic 共用 pypinyin 相容的華語讀音與變調規則。另加入 Chotu-TTS v0.3 原生 CPU 模型與日文形態素分析。",
+      "tags": [
+        "audio_music_ai",
+        "music_understanding",
+        "beat tracking",
+        "audio.cpp",
+        "voice cloning"
+      ],
+      "url": "https://github.com/0xShug0/audio.cpp",
+      "source": "GitHub Commits",
+      "price": null,
+      "vram": "local-ready（Beat This! 範例以 CPU 執行；GGUF F32）",
+      "license": "Apache-2.0（audio.cpp 本體；Beat This! 權重 MIT）"
+    },
+    {
+      "id": "20261220-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "NVIDIA Nemotron-Labs-Cascade-3-30B-A3B：主打 agentic coding 的 30B MoE（3B active），社群已出 llama.cpp GGUF",
+      "summary": "NVIDIA 12/18 在 HF 釋出的開放模型，以近 100 萬個 agentic coding 環境與任務訓練（SWE、terminal、前端、資安、3D），採 Cascade RL 與多領域 on-policy distillation；官方表格列出 SWE Verified 75.7、Terminal Bench 2.1 85.3。架構為 52 層 NemotronH（23 Mamba、23 MoE、6 attention），設定 context 上限 1,048,576 tokens。社群 Jpluethe 的 GGUF：Q4_K_M 22.83 GiB，混合精度版（experts Q4_0）17.60 GiB。",
+      "tags": [
+        "llm_inference",
+        "nemotron",
+        "moe",
+        "agentic-coding",
+        "gguf"
+      ],
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "source": "Hugging Face Trending",
+      "price": null,
+      "vram": "quantize-ok（最小社群 GGUF 17.60 GiB，16GB 卡需把部分層／experts 放系統 RAM）",
+      "license": "OpenMDW-1.1"
+    },
+    {
+      "id": "20261220-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ICTNLP/LiveAct：基於 MiniCPM-o 4.5 的 agentic full-duplex 語音對話模型，會非同步委派工具、被插話可立即中止",
+      "summary": "釋出 LiveAct 的 adapter 權重（LoRA＋audio projection，合計約 411MB），以 1,082 小時語音做兩階段適配並用 WiSE-FT 合併，讓語音對話模型能一邊聽一邊說、非同步把任務交給工具，並抵抗干擾語音、被使用者插話時立即停止。作者在 Full-Duplex-Bench v3.0 端到端 agentic 評測回報 62.0% Pass@1、97.7% Tool F1、100.0% Turn-Taking；GitHub 提供 CLI 與 Gradio demo。",
+      "tags": [
+        "tts_speech",
+        "full-duplex",
+        "speech-to-speech",
+        "voice agent",
+        "lora"
+      ],
+      "url": "https://huggingface.co/ICTNLP/LiveAct",
+      "source": "Hugging Face • GitHub",
+      "price": null,
+      "vram": "quantize-ok（base MiniCPM-o 4.5 權重檔合計約 18.7GB，16GB 卡需量化或搭配 offload）",
+      "license": "Apache-2.0（adapter；base model 依其自身授權）",
+      "sourceUrl": "https://github.com/ictnlp/LiveAct"
+    },
+    {
+      "id": "20261220-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Basalt v0.10.0：Blackwell 本地推論引擎支援 Muse Glimmer 1.5 30B（NVFP4 pack 17.98 GiB），並加速 Mistral 5 Nano",
+      "summary": "12/19 發布：可直接用 Meta NVFP4 版本逐位元轉出的 pack 跑 Muse Glimmer 1.5 30B，支援文字、圖片、影片、工具與 DFlash 2 drafter，並可用 --kv nvfp4 的 4-bit KV cache。Mistral 5 Nano 的 sparse attention 與 MTP drafter 加速、長 prompt 分段處理，peer 模式最多 6 張卡。官方速度數據是在 RTX 5090 上測的。",
+      "tags": [
+        "llm_inference",
+        "basalt",
+        "nvfp4",
+        "blackwell",
+        "kv-cache"
+      ],
+      "url": "https://github.com/jesdga95/basalt/releases/tag/v0.10.0",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "quantize-ok（Muse Glimmer NVFP4 pack 17.98 GiB，略大於 16GB；5070 Ti 屬 Blackwell）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261220-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp b13502／b13524：CUDA 新增 MXFP4 少行 MMQ，並在載入時把 Q2_K 轉成 Q8_0 走 MMQ 路徑",
+      "summary": "12/19 的兩個 CUDA 更新：b13502 為 MXFP4 加入 few-row MMQ kernel；b13524（#35103）在載入時把 Q2_K 重量化為 Q8_0 供 MMQ MMA 路徑使用，HIP 端也調整 Q2_K 的 tile 載入。兩者的 release notes 未附速度數字。同日 Vulkan 後端也加入 fused MoE expert kernels（b13522）等更新。",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "cuda",
+        "quantization",
+        "mxfp4"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "local-ready（runtime 更新，實際 VRAM 依所載入模型而定）",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13502"
+    },
+    {
+      "id": "20261220-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Unsloth v0.1.939-beta：本地支援 Meta Muse Glimmer 1.5（30B 視覺模型）與 Mistral 5 Nano，推論加速最高 2x",
+      "summary": "12/19 發布：可在 Unsloth 本地跑 Muse Glimmer 1.5（官方寫 17GB RAM，附 GGUF）與 NemoChonk Nano（95B MoE、6.7B active）。Release notes 列出 DeepSeek V4、Qwen4 推論最高快 2 倍、Muse 1.3 倍、Mistral 5 1.4 倍，以及 250 多項修正；另可連接 26 個 app、在對話中用 @ 呼叫 skills、從 Train 頁跑 GRPO。",
+      "tags": [
+        "llm_training",
+        "unsloth",
+        "llm_inference",
+        "gguf",
+        "grpo"
+      ],
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.939-beta",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "quantize-ok（Muse Glimmer 1.5 官方寫 17GB RAM；Nano 需量化並搭配系統 RAM）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261220-ai-012",
+      "radar": "ai-infra",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "AlibabaResearch/SparkDiffusion 重新開源：影片生成加速框架，並含串流影音生成的 SparkStreamer",
+      "summary": "阿里 12/17 重新公開 repo（先前為整理 commit 紀錄暫時轉為 private，期間 stars 被清空）。SparkDiffusion 結合 sparse low-rank attention（RoLa）、few-step distillation（CrossDistill）與自製算子，針對 Wan 2.1／2.2，主打 200× 以上端到端加速；SparkStreamer 把 33B MiniMax-H3 變成逐 chunk 生成影片＋立體聲，官方稱也能在消費級 RTX 5090 上跑，並有社群 ComfyUI 節點。",
+      "tags": [
+        "image_gen",
+        "video generation",
+        "diffusion",
+        "comfyui",
+        "acceleration"
+      ],
+      "url": "https://github.com/AlibabaResearch/SparkDiffusion",
+      "source": "GitHub",
+      "price": null,
+      "vram": "cloud-only（SparkStreamer 為 33B，官方提及的消費級卡是 RTX 5090；16GB 卡未見支援說明）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2026-12-19T19:06:55Z",
-  "updatedAt": "2026-12-19T19:06:55Z"
+  "lastUpdated": "2026-12-19T19:25:09Z",
+  "updatedAt": "2026-12-19T19:25:09Z"
 }
