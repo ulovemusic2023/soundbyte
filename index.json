@@ -150567,8 +150567,267 @@
       "url": "https://www.synthtopia.com/content/2026/12/18/slate-digital-introduces-sirocco-rack-creative-effects-plug-in/",
       "source": "Synthtopia",
       "sourceUrl": "https://www.synthtopia.com/content/2026/12/18/slate-digital-introduces-sirocco-rack-creative-effects-plug-in/"
+    },
+    {
+      "id": "20261220-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Claude Code v2.1.353：MCP server 提供的 Skills 正式 GA；修正 idle compaction 反覆空轉、MCP tool call 可能被執行兩次、`find -prune -delete` 誤刪檔案",
+      "summary": "v2.1.353 把 MCP servers 提供的 Skills 轉為 generally available，`claude -p --output-format json` 新增 `earlier_results`，記錄背景工作觸發後續 turn 時前幾輪的回答；另新增 `ctrl+x d` 拒絕被擋的網站或指令並繼續。和 agent 系統設計相關的修正不少：工具很多或 instruction 檔很大的 session，idle compaction 會每次暫停都重跑卻幾乎沒釋放空間；HTTP MCP server 拒絕另一個 request 的憑證時，某個 MCP tool call 可能被執行兩次；你只對一個 tool call 說 No，Claude 卻被告知你拒絕了所有排隊中的 tool call。另外修正 macOS 上 managed `sandbox` 值無效（如 `false`）反而打開 sandbox、擋掉所有網站（2.1.352 的 regression），以及 `/rewind` 可能覆寫或刪除只有前一段對話改過的檔案。",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "skills",
+        "context-compression",
+        "permission-boundaries"
+      ],
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Google 開源 SpannerCG：在 Spanner 上建 code graph 並以 MCP 接給 coding agent，內部 A/B 測試 token 最多省 50%、tool call 最多少 65%",
+      "summary": "Spanner code graph（SpannerCG）是開源的 code-graph indexer 加 MCP tool，會索引 repo 的語法結構、symbol 定義、call path 和跨 repo 依賴，存成 Spanner 裡可查詢的 graph。coding agent 改用 graph query 取得精準的 code slice、caller chain 和影響範圍，不必多輪 grep、讀整檔找程式碼；Google 指出 agent 常把 40–60% 的對話輪數和 token 花在找程式碼上。原始碼留在客戶環境，graph metadata 存在客戶自己管理的 Spanner；可選擇匯入 SCIP 檔以取得 compiler 驗證過的綁定。可透過 MCP 接 Claude Code、Google Antigravity、OpenAI Codex（HN 51 分）。",
+      "tags": [
+        "coding-agent",
+        "MCP",
+        "code-graph",
+        "context-compression",
+        "token-efficiency"
+      ],
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "source": "Google Cloud Blog",
+      "sourceUrl": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "OpenAI 在 QCon AI NY 談 software factory：瓶頸從寫程式移到需求、review、source control 和測試，「傳統 IDE 已死」、「PR 已死」",
+      "summary": "OpenAI 的 Jason Zhou 指出，OpenAI 花了約六年達到第一個一百萬個 pull request，第二個百萬只用了約六個月；agent 流量讓 merge 成功率掉到 90% 以下，一個小團隊花十週重做 source control，改成以 branch 為單位協調 push。Review 方面，團隊自訂哪些變更需要人審，內部工具 Flow 負責排隊，review agent 先以 shadow mode 和人類 reviewer 並行，直到判斷可信。測試因為算力不夠，merge 前只跑精選的最小測試集、merge 後才跑完整套件，並接受 main 更容易壞；持續部署中的人工核准「正在消失」，由 performance agent 調查 regression、另一個 adversarial agent 挑戰它的結論。Zhou 也說 context engineering「仍是最大的未解問題之一」。",
+      "tags": [
+        "paradigm-shift",
+        "ai-coding",
+        "code-review",
+        "software-factory",
+        "context-engineering"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/openai-software-factory/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/openai-software-factory/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "MCP Python SDK v2.4.0：內建 client OAuth（`mcp.client.oauth`）、Agent Skills 擴充（SEP-2640，provisional）與 middleware",
+      "summary": "新的 `mcp.client.oauth` 提供 `BrowserAuth`（CLI 和桌面 app）、`OAuthApp`（多使用者 web app）、`ClientCredentialsAuth`（服務）和 `BearerAuth`，內建 token 儲存、瀏覽器登入、token refresh 和 scope step-up；舊的 `OAuthClientProvider` 改為 deprecated。Skills 擴充可以從磁碟或 `SkillDefinition` 提供 Agent Skills，client 端下載時會驗證檔案大小和 SHA-256。另開放自訂 JSON-RPC method 的 extension point（SEP-3371），client 可加 `middleware=[...]` 檢查、修改或拒絕送出的呼叫，server 端則有 typed per-method hooks。",
+      "tags": [
+        "MCP",
+        "tool-integrations",
+        "oauth",
+        "skills",
+        "middleware"
+      ],
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "LangChain〈Patterns for building persistent agents〉：Watch mode、Goals、Skills、Heartbeat、Dreaming、Agent swarms 六種常駐 agent 模式",
+      "summary": "文章以 LangSmith Managed Agents 為例整理 persistent agent 的六個 primitive：Watch mode 讓 agent 監看 Slack 頻道、自己判斷何時插話，不需要時回 `[quiet]`；Goals 把長期任務和進度記在 user memory；Heartbeat 定期喚醒 agent、補 context、避免漏掉 thread；Dreaming 把工作中隨手記下的筆記整理進長期記憶；Agent swarms 把工作交給非同步 subagent，同時繼續和使用者對話。每個模式都附設定或程式碼。",
+      "tags": [
+        "ai-agent",
+        "persistent-agents",
+        "memory",
+        "multi-agent",
+        "heartbeat"
+      ],
+      "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "GitHub Apps 支援以 Actions workflow 作為 federated credential（public preview）：workflow 用 OIDC token 換短效 installation token，不必再存 App private key",
+      "summary": "以前 workflow 要用 GitHub App 存取組織資源或其他 repo，得在 Actions secrets 存 App private key 並定期輪替。現在組織 owner 可在 App 上建立 workload federation policy，指定信任的 repo、workflow 檔、branch 和 event type；workflow 用 `actions/create-github-app-token` v3.5.0 以上，帶 client-id、不帶 private-key，即可用 OIDC token 換取短效 installation access token。每個 App 最多 10 條 policy，每條只信任一個 repo 裡的一個 workflow 檔和一個 branch；preview 目前只支援同組織內的 private GitHub App。",
+      "tags": [
+        "GitHub Actions",
+        "OIDC",
+        "workload-federation",
+        "credentials",
+        "security"
+      ],
+      "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
+      "source": "GitHub Changelog",
+      "sourceUrl": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Grafana Cloud Agent Observability 正式 GA：接收 OpenTelemetry GenAI 語意慣例的 span，自動偵測 agent 版本，guards 可在 LLM 呼叫前攔截",
+      "summary": "Grafana Cloud 的 Agent Observability 正式可用，不需要專有 SDK，只要送符合 OpenTelemetry generative AI semantic conventions 的 span。它依 agent、model、conversation 追蹤延遲、錯誤、token 用量和成本；system prompt 一改就自動視為新的 agent 版本，方便比較各版本的品質、成本和延遲。評估可混用 LLM judge 和 regex、JSON schema 等 deterministic 檢查，離線實驗可當作 CI/CD 部署 gate；guards 在每次 LLM 呼叫前套用 regex 和 PII 偵測，也能擋下有風險的 tool call。",
+      "tags": [
+        "observability",
+        "ai-agent",
+        "opentelemetry",
+        "evals",
+        "guardrails"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/grafana-ai-agent-observability/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Anthropic〈Expanding our safeguards on AI research〉：下一代 Opus 起預設封鎖所有使用者的 LLM pretraining 研究，被擋時改由較早的 Claude 回答（HN 654 分、704 則留言）",
+      "summary": "Anthropic 共同創辦人、Responsible Scaling Officer Sam McCandlish 說明，從下一代 Opus model 開始，會封鎖 LLM pretraining data、tokenizer、model architecture、optimizer 和 scaling 相關工作，不分 model 大小；封鎖會讓使用者看見，app 內自動 fallback 到較早的 Claude model，API 開發者可選擇啟用。另一項是訓練層面的調整，限制每個新 model 在開發 pretraining 方法、AI architecture 和 kernel 上的進步。Anthropic 也承認自家內部研究 model 沒有這些限制，理由是內部發現的 compute multiplier 可以控管。",
+      "tags": [
+        "safety",
+        "safeguards",
+        "ai-research",
+        "model-fallback"
+      ],
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "Anthropic",
+      "sourceUrl": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Mitnc：MIT 條款但排除 Anthropic 的授權「MIT + NO CLAUDE」，回應 Anthropic 的 AI 研究限制（HN 794 分、240 則留言）",
+      "summary": "Mitnc（MITNC-1.0）對其他人給予 MIT 式的寬鬆權限，但明確排除 Anthropic, PBC 及其關係企業、代為行動的人員、crawler、訓練／評估 pipeline、產品和內部研究 model，並保留所有 text-and-data-mining 權利。README 直接引用 12/18 的 safeguards 公告，認為公開開發者不該把程式碼、研究、benchmark 或文字提供給一個限制公眾 AI R&D、自家內部 model 卻不受限的實驗室。",
+      "tags": [
+        "license",
+        "open-source",
+        "safeguards"
+      ],
+      "url": "https://github.com/the-shop/mitnc",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/the-shop/mitnc",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "〈Three bugs in Anthropic's verified Rattle parser〉：parser 的形式化證明成立，但它對照的 grammar 規格拒絕了三類可能本該接受的程式（HN 546 分）",
+      "summary": "Modestas Valauskas 找到 Rattle parser 的三個問題：match arm 裡 char literal 前面放 `#[allow(...)]` 這類 hint 會被誤拒；supertrait 取名 `spec` 會讓 trait 宣告失敗；bounds 後面的 target clause `for \"x86-64-v3\"` 會被當成另一個 bound。作者的重點是：形式化驗證能證明 parser 符合規格，卻不能證明規格寫的就是作者原本的意思。HN 上有使用者表示自己建了 Rattle compiler 並重現這三個錯誤。",
+      "tags": [
+        "formal-verification",
+        "parser",
+        "rattle",
+        "specification"
+      ],
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "source": "Modulovalue",
+      "sourceUrl": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "OpenAI〈Staying in the loop〉：分析 15 萬個內部 context window，11 月 Codex 做出的設計決策是 4 月的 16 倍",
+      "summary": "OpenAI 用 prompted classifier 分析 4/1 到 11/30 的 15 萬個內部 context window，把 agent 做的設計決策分成五級，從單一超參數（L1）到決定研究什麼問題（L5）。研究人員中有 20% 的對話至少包含一個 agent 主導的設計決策；成長集中在 L1–L3，最高層級的判斷仍少見。多數決策不太會改變研究結論，但也有代價較高的例子，例如 agent 決定從 pretraining dataset 拿掉所有 multimodal data，或改變 RL run 的 reward 形狀。",
+      "tags": [
+        "human-oversight",
+        "coding-agent",
+        "ai-research",
+        "evals"
+      ],
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI",
+      "sourceUrl": "https://openai.com/index/human-oversight-of-ai-research",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261220-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-20",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Meta 發布 Muse Glimmer 1.5：30B dense 多模態開源 model，主打單張消費級 GPU 或 Mac 上的 agentic 與 coding 能力（HN 704 分）",
+      "summary": "Muse Glimmer 1.5 沿用 1.0 的架構，原生支援圖片和影片輸入，reasoning effort 可從 low 調到 xhigh；Meta 稱它推理更精簡、tool call 更少。權重以 Apache 2.0 釋出，另有 INT4 和 NVFP4 兩個量化版本，Meta 表示搭配 4-bit KV-cache 量化，32 GB RAM 就能放一百萬 token 的 context；同時開源本地推論套件 muse-inference，支援 llama.cpp、ExecuTorch、vLLM、SGLang。",
+      "tags": [
+        "ai-models",
+        "open-weights",
+        "local-llm",
+        "agentic",
+        "coding"
+      ],
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "source": "Meta AI Research",
+      "sourceUrl": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-18T20:13:54Z",
-  "updatedAt": "2026-12-18T20:13:54Z"
+  "lastUpdated": "2026-12-19T19:06:55Z",
+  "updatedAt": "2026-12-19T19:06:55Z"
 }
