@@ -151247,8 +151247,290 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261220-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "Bndrwe/bob",
+      "summary": "給 AI agent 用的 3D 建模、打光、渲染引擎：單一 binary 約 1.03 MB、零依賴，內建 CPU path tracer（HDRI、金屬、玻璃、景深）。agent 寫簡短的 Bob script，每個零件會回報是否封閉實體、孔洞、體積、零件是否「幾乎碰到但沒接上」，讓 agent 自己抓錯修正；可從 shell 或 MCP server 操作，輸出 PNG、GIF／影片、GLB、STL、OBJ。README 自家 benchmark 寫平均比 Blender 快 220 倍、比 Sculta 快 2.0 倍。上線不到兩天就近千星。",
+      "tags": [
+        "3d",
+        "mcp",
+        "ai-agent",
+        "rendering",
+        "creator-tools"
+      ],
+      "url": "https://github.com/Bndrwe/bob",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>20+topic:mcp",
+      "license": "MIT"
+    },
+    {
+      "id": "20261220-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "PostHog/tastelab",
+      "summary": "PostHog 開源的本地 web 介面 + MCP server，用來校正 UI、motion 和文案的「品味」：coding agent 把 HTML 草圖、文案版本或校準問題送到 TasteLab，你在瀏覽器裡審閱、直接改文案或在畫布上圈畫，結構化回饋再交回 agent，之後才寫正式 code。repo 未標 license。",
+      "tags": [
+        "mcp",
+        "ui-design",
+        "coding-agent",
+        "design-review"
+      ],
+      "url": "https://github.com/PostHog/tastelab",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>15+mcp"
+    },
+    {
+      "id": "20261220-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "ZSeven-W/craft-flow",
+      "summary": "Google Antigravity 的 AI-native 創作工作室（OpenPencil 同一團隊）：用你自己的 Google Flow credits 產圖和影片，不用 API key 或 Chrome 擴充；人和 AI 助理改同一個專案，Scene Builder 可排鏡頭、調 crossfade。音訊面有 Audio Studio → Flow Music（Lyria 4，實驗性），Mac 上測過自動把新歌匯入時間軸；另有分層 SVG 編輯、4 層 RGBA 3D Explode。Mac 0.5.7 穩定版、Windows x64 為 preview 且 helper 未簽章；repo license 為 NOASSERTION。",
+      "tags": [
+        "music-generation",
+        "lyria",
+        "video-generation",
+        "antigravity",
+        "mcp",
+        "creator-tools"
+      ],
+      "url": "https://github.com/ZSeven-W/craft-flow",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>20+topic:music-generation",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "20261220-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "current/matter",
+      "summary": "一個工作區同時管你已經付費的 coding agents：Claude Code、Codex、Cursor、OpenCode、Antigravity、Kiro 等（以及任何 ACP agent）都用各自的 CLI 和登入跑，支援 Mac app、瀏覽器與手機。側欄把「需要你處理」的 thread（問題、核准、plan、失敗）排最前面；要求平行 subagent 時會依各帳號剩餘額度分配到不同訂閱帳號，不送 telemetry。",
+      "tags": [
+        "coding-agent",
+        "multi-agent",
+        "agent-orchestration",
+        "acp"
+      ],
+      "url": "https://github.com/current/matter",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>15+coding+agent",
+      "license": "MIT"
+    },
+    {
+      "id": "20261220-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "SakanaAI/SakanaCode",
+      "summary": "Sakana AI 開源（Apache-2.0）的 coding agent，主打開源可擴充：repo 含 `sakana` CLI 和 `sakanacode-core` Rust library，macOS／Linux 可一行安裝，也能 `cargo install sakanacode`；Linux 上可用 Landlock（kernel 6.2+）sandbox。X 上討論多提到它和 Fugu Max v2 一起釋出。",
+      "tags": [
+        "coding-agent",
+        "cli",
+        "rust",
+        "tui"
+      ],
+      "url": "https://github.com/SakanaAI/SakanaCode",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>15+coding+agent",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261220-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "rising-fast",
+      "title": "lurkar/just-add-z",
+      "summary": "Claude Code plugin：輸入 `/3d` 開一個本地 3D 工作室，由 Claude 從對話驅動。圖片（單張或前／側／後視圖）轉成貼圖 3D 模型（Pixal3D、TRELLIS.2 免費，或付費 Tripo），自動綁骨（Mixamo 骨名）、套 Mixamo／mocap 動作或用一句話生成動作，Claude 會逐格檢查穿模，最後輸出 GLB、FBX、USDZ。主要支援 Windows + NVIDIA 顯卡跑免費引擎，Mac 為 beta 且不含免費引擎。",
+      "tags": [
+        "claude-code",
+        "3d",
+        "image-to-3d",
+        "rigging",
+        "gamedev"
+      ],
+      "url": "https://github.com/lurkar/just-add-z",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>20+topic:claude-code",
+      "license": "MIT"
+    },
+    {
+      "id": "20261220-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "worth-trying",
+      "title": "qiao/openpiano",
+      "summary": "瀏覽器裡的 WebGL 直立鋼琴 MIDI 播放器：丟入 .mid 或從內建 332 首古典鋼琴曲挑選，88 鍵、擊弦機、琴槌和雙手彈奏都跟著 48 kHz 音訊時鐘；用動態規劃自動安排雙手指法。音色來自 Accurate-Salamander Grand Piano V6.3 的 550 個無損取樣（16 層力度），可在本機用 WebCodecs 匯出 720p～4K 影片；也透過 WebMCP／MCP 開放 8 個工具讓 AI agent 現場彈奏。對做鋼琴視覺化影片、音樂教學內容很實用。",
+      "tags": [
+        "midi",
+        "piano",
+        "web-audio",
+        "webgl",
+        "mcp",
+        "music"
+      ],
+      "url": "https://github.com/qiao/openpiano",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>15+midi",
+      "license": "MIT"
+    },
+    {
+      "id": "20261220-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "worth-trying",
+      "title": "HarukiExplorer/tsubunova",
+      "summary": "離線在瀏覽器跑的開源 3D 遊戲特效編輯器：組合火花、煙霧和 shader，可匯出到 Unreal Engine、Unity、Godot 或透明 PNG sprite sheet。音效面可以對畫面混音、輸出 WAV，也能用離線的 Stable Audio 3 Small SFX 或 ElevenLabs SFX v3 生成 0.5–30 秒音效，影片輸出可附上立體聲音效；另有 MCP 讓 Codex／Claude 操作。",
+      "tags": [
+        "vfx",
+        "sound-effects",
+        "game-audio",
+        "mcp",
+        "creator-tools"
+      ],
+      "url": "https://github.com/HarukiExplorer/tsubunova",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-06+stars:>15+audio",
+      "license": "MIT"
+    },
+    {
+      "id": "20261220-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "fastrepl/anarlog",
+      "summary": "Rust 週榜（本週 +692⭐）。開源、local-first 的 AI 會議筆記，定位為 Granola 替代品：不派 bot 進會議，直接聽裝置音訊，可在本機轉錄，筆記存在本地 SQLite，支援 BYOK，另有 MCP。macOS 15+ 可用 brew 安裝，Windows／Linux 為 beta。",
+      "tags": [
+        "meeting-notes",
+        "transcription",
+        "local-first",
+        "rust",
+        "mcp"
+      ],
+      "url": "https://github.com/fastrepl/anarlog",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/rust?since=weekly",
+      "license": "MIT"
+    },
+    {
+      "id": "20261220-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "on-the-radar",
+      "title": "davidondrej/cloudroom",
+      "summary": "TypeScript 週榜（本週 +337⭐）。讓任何 coding agent harness 在雲端跑：Claude Code、Codex、Pi、OpenCode 等各自在隔離 sandbox、各自的 Git branch 執行；core 是 Rust 服務，負責 sandbox、佇列、歷史紀錄與復原。進行中的 session 可以用「Teleport」在 Mac 和雲端之間搬移並接續，core 可自架（Ubuntu 24.04）。",
+      "tags": [
+        "cloud-agents",
+        "coding-agent",
+        "sandbox",
+        "self-hosted"
+      ],
+      "url": "https://github.com/davidondrej/cloudroom",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/typescript?since=weekly",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261220-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "ulpaso",
+      "summary": "12/18 PH 日榜第 20 名：用 AI 做一首歌，並且可以一軌一軌分開編輯。",
+      "tags": [
+        "music-generation",
+        "ai-music",
+        "audio"
+      ],
+      "url": "https://hunted.space/dashboard/ulpaso-2",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/18"
+    },
+    {
+      "id": "20261220-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "ElevenLabs Voice Changer v2",
+      "summary": "12/19 PH 日榜目前第 7 名（進行中的即時數字）：換掉你的聲音，但保留原本的情緒和時間點。",
+      "tags": [
+        "voice-conversion",
+        "audio",
+        "music"
+      ],
+      "url": "https://hunted.space/dashboard/elevenlabs",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/19"
+    },
+    {
+      "id": "20261220-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "Agentcall",
+      "summary": "12/18 PH 日榜第 2 名：讓你的 AI agents 加入會議，並能說 90+ 種語言。",
+      "tags": [
+        "ai-agent",
+        "meetings",
+        "voice"
+      ],
+      "url": "https://hunted.space/dashboard/agentcall-3",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/18"
+    },
+    {
+      "id": "20261220-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "B8Grid",
+      "summary": "12/18 PH 日榜第 15 名：給平行運作的 AI coding agents 用的 source control。",
+      "tags": [
+        "coding-agent",
+        "source-control",
+        "dev-tools"
+      ],
+      "url": "https://hunted.space/dashboard/b8grid",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/18"
+    },
+    {
+      "id": "20261220-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-20",
+      "cycle": "sunday",
+      "priority": "product-hunt",
+      "title": "Suzu Transcribe",
+      "summary": "12/18 PH 日榜第 46 名：把一首歌轉成每個樂器各自的樂譜。",
+      "tags": [
+        "music-transcription",
+        "sheet-music",
+        "music-ai"
+      ],
+      "url": "https://hunted.space/dashboard/suzu-transcribe",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/18"
     }
   ],
-  "lastUpdated": "2026-12-20T03:41:48+08:00",
-  "updatedAt": "2026-12-20T03:41:48+08:00"
+  "lastUpdated": "2026-12-20T03:54:45+08:00",
+  "updatedAt": "2026-12-20T03:54:45+08:00"
 }
