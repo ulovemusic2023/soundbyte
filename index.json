@@ -151529,8 +151529,264 @@
       "url": "https://hunted.space/dashboard/suzu-transcribe",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/all-products/2026/December/18"
+    },
+    {
+      "id": "20261221-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "論文〈Self-Induced Livelock in LLM Agent Harnesses〉：compaction 丟掉 agent 需要的檔案、重讀又觸發 compaction，六個已發布 harness 在特定設定下陷入無限迴圈",
+      "summary": "論文指出，coding agent 的 harness 為了縮短對話會把舊訊息換成摘要，compaction 可能丟掉 model 需要的檔案；agent 重讀該檔又觸發下一次 compaction，改丟掉另一個檔案。作者用「只會重讀缺漏檔案」的 script 取代 model，把連這種 script 都會被困住的循環稱為 self-induced livelock，並在六個已發布 harness 的特定設定下重現；其中一次 Hermes harness 送出 1.32 億個 input token 仍沒有結果。作者提出的 monitor 在 held-out 設定下攔下全部 48 個 scripted loop，且不影響 48 個對照 run；另外在 20 個 harness 的 6,011 則 issue 中，被分類為 loop 相關的比例從 2025Q1 到 2026Q3 增加一倍以上。",
+      "priority": "high",
+      "tags": [
+        "context-compression",
+        "compaction",
+        "agent-harness",
+        "coding-agent",
+        "livelock"
+      ],
+      "url": "https://arxiv.org/abs/2612.29384",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.29384",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "Claude Code 自架 Agent Proxy 開放 beta：自架 runner 上的 session 能用內部 API 和工具，但不會拿到這些服務的憑證",
+      "summary": "這個 Linux 程式部署在你自己的網路中，位於自架的 Claude Code session 和它呼叫的服務之間；它會先向 Anthropic 伺服器確認每個 request，只在允許的 request 上加上你的憑證。Anthropic 也提醒兩個限制：部分 session 資料仍會送到 Anthropic，包括可能含 cookie 或 API key 的 request 細節；如果沒有用網路規則把 runner 限制為只能經過 proxy，session 仍可直接連到其他主機。目前僅開放給在自架 runner 上執行 Claude Code、且已設定 Claude Tag 的合格 Team 和 Enterprise 組織。",
+      "priority": "high",
+      "tags": [
+        "Claude Code",
+        "permission-boundaries",
+        "credentials",
+        "proxy",
+        "self-hosted"
+      ],
+      "url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+      "source": "Claude changelog",
+      "sourceUrl": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "Google〈Self evolving AI in practice〉：整理六種企業 self-evolving 模式，harness evolution 讓 skills、memory、guardrails 在固定 model 權重下自動演進",
+      "summary": "這是 Project Chrysalis 系列第二篇，延續把「執行工作的 runtime agent」和「受治理的離線迴圈」分開的架構：離線迴圈提出修改、用嚴格檢查離線評分，只晉升驗證過的改進。第一種模式 harness evolution 把 SKILL.md 和控制迴圈當成可演化的程式；文中提到 AlphaEvolve 和 Harbor skill optimizer 讓 Terminal-Bench 2.0 pass rate 比手寫 baseline 高約 5%，也整理 WikiSkill 用 append-only wiki 記錄失敗模式以避免「optimization amnesia」、MemEvolve 和 ACE 等 memory 做法，以及用 fail-closed admission gate 和人工審查防止 prompt injection 跨世代留存。",
+      "priority": "medium",
+      "tags": [
+        "agent-harness",
+        "memory",
+        "skills",
+        "self-evolving",
+        "guardrails"
+      ],
+      "url": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+      "source": "Google Developers Blog",
+      "sourceUrl": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "LangChain 推出 raven-1「Trajectory Model」：評估長達數百萬 token 的 agent trajectory，稱為有 Opus 5.5 九成準確度、成本低 450 倍",
+      "summary": "raven-1 專門評估 agent trajectory，可一次回答多個評估問題，並回傳 evidence span，直接跳到支持評估結果的訊息和 tool call。LangChain 指出長時間執行的 agent 產生的 trajectory 常超過數十萬 token，用 frontier LLM 評估每一條成本太高，多數團隊只能抽樣；通用 decision model 則把 trajectory 當純文字讀，截斷時可能漏掉關鍵段落。raven-1 定價為每次 request $0.00075 加每百萬 input token $0.0025，發布時在 LangSmith Online Evaluators 和 OpenRouter 免費提供。",
+      "priority": "medium",
+      "tags": [
+        "evals",
+        "agent-trajectory",
+        "observability",
+        "LangSmith"
+      ],
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "SSHush：macOS 上的 policy-aware SSH agent，每次簽章前顯示是哪個程式（包含 Claude Code、Codex、Cursor Agent）在要求使用金鑰（HN 90 分）",
+      "summary": "任何以你的身分執行的程式都能請 SSH agent 簽章，包括 coding agent、編輯器擴充或剛安裝套件的 install script。SSHush 在核准前顯示呼叫的 app、完整 process chain 與簽章者、伺服器（比對 pinned host key）和 repo；一次 Touch ID 可涵蓋一個 terminal session 或 app 直到鎖定 Mac，也可限定單一 repo，VM 或 container 內的請求則一律詢問。Claude Code、Codex 和 Cursor Agent 即使透過 shell 執行 git 也會被辨識，可設定成每次都詢問；金鑰可由 Secure Enclave 或 YubiKey 保護。目前是 open source 的 early preview，需要 macOS 26。",
+      "priority": "medium",
+      "tags": [
+        "permission-boundaries",
+        "ssh",
+        "credentials",
+        "coding-agent",
+        "security"
+      ],
+      "url": "https://sshu.sh/",
+      "source": "SSHush",
+      "sourceUrl": "https://sshu.sh/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "Patchbay：即時顯示本機 Claude Code、Codex、OpenCode agent 在做什麼的開源 dashboard，可回放每次 prompt 並標出 compaction、被擋的呼叫",
+      "summary": "Patchbay 讀取本機的 Claude Code 和 Codex transcript，並透過 OpenCode CLI 讀取 session，不會啟動、停止或修改 agent，資料也不離開電腦。它把一個 session 畫成圖：你的 prompt、主 agent、它啟動的 subagent，以及各 agent 用到的工具和 MCP server；停在 permission prompt 的 session 會標為 needs you。每次 prompt 可以像動畫一樣回放，時間軸上標出 compaction、被擋或拒絕的呼叫、cache miss、skill 載入等事件，Session report 則列出成本、token、context 大小和每次 compaction。",
+      "priority": "low",
+      "tags": [
+        "observability",
+        "coding-agent",
+        "multi-agent",
+        "subagents",
+        "open-source"
+      ],
+      "url": "https://github.com/ktataa/patchbay",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/ktataa/patchbay",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "Claude Messages API 的 MCP connector 支援 tool 回傳圖片（beta）：遠端 MCP server 的 tool 回傳圖片時，Claude 能直接看到圖片",
+      "summary": "以前遠端 MCP server 的 tool 在結果中回傳圖片時，Claude 看不到圖片，只會收到一行說明 tool 回傳了圖片的文字。現在 MCP connector 會把圖片傳給 Claude，回應的 mcp_tool_result block 也會包含圖片。此功能為 beta，適用於直接從 Messages API 連接遠端 MCP server 的開發者，啟用方式是只送 mcp-client-2026-11-21 這一個 MCP beta header。",
+      "priority": "low",
+      "tags": [
+        "MCP",
+        "tool-integrations",
+        "multimodal",
+        "API"
+      ],
+      "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api",
+      "source": "Claude changelog",
+      "sourceUrl": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "Tell HN：Opus 5.5 拒絕處理任何「biology-adjacent」的程式碼，生醫研究 postdoc 的機器學習分析被標為 [bio] 擋下（HN 1,752 分、519 則留言）",
+      "summary": "一位做人類血球計算分析的生醫 postdoc 表示，使用 Claude For Science 方案約兩個月後，幾天前品質大幅下降，Opus 5.5 拒絕碰他的任何程式碼，只回覆 session 被 safeguard 標記，細節為 [bio]。他說自己只是分析健康捐贈者的 steady-state 資料，沒有 biosafety 上的理由；請 Opus 5.5 協助研究一份申請運算資源的補助計畫時也失敗。他提到 Fable 5.2 目前仍可正常使用。這篇發生在 Anthropic 12/18 宣布擴大 AI 研究限制之後。",
+      "priority": "high",
+      "tags": [
+        "safeguards",
+        "false-positive",
+        "biology",
+        "Claude"
+      ],
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50968353",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "robotic：用 nftables 或 Cloudflare WAF 擋掉已知的 Anthropic 來源網段，回應 Anthropic 的 AI 研究限制（HN 1,172 分、456 則留言）",
+      "summary": "robotic 提供封鎖 Anthropic 已知來源網路的設定，範圍是登記的 ASN 和公開的 crawler／服務位址，可用 nftables 或 Cloudflare WAF 自訂規則套用。README 引用 mitnc 的說明，重述 12/18 Anthropic 宣布從下一代 Opus 起封鎖公眾的 LLM pretraining 研究、自家內部研究 model 卻不受限。repo 附更新腳本 data/update.py，只更新位址資料、不會自動套用防火牆變更。",
+      "priority": "medium",
+      "tags": [
+        "safeguards",
+        "blocking",
+        "network-policy",
+        "open-source"
+      ],
+      "url": "https://github.com/LEXUGE/robotic",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/LEXUGE/robotic",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "〈Don't pay Claude API rates〉：以 Artificial Analysis Intelligence Index 換算每個任務成本，認為 Anthropic API 的性價比落後（HN 944 分、421 則留言）",
+      "summary": "作者 Lukas Schwab 把 Intelligence Index 的成本改成每個任務計算並改用線性座標，指出預算在每個任務 $0.25 到 $25 之間時，OpenAI 的 model 性價比最高；超過之後 Claude Fable 5.2 多 0.74 int，但價格是 GPT-6.3 Astra 的 4.3 倍。他指出兩家每個 token 的價格相同（Fable 和 Astra 都是每百萬 input $8、output $40），每個任務成本的差異來自 Claude 完成同樣工作用了多很多 token。作者也說自己的 benchmark 分析因 Anthropic API 太貴而整個拿掉 Claude，結論部分自嘲為「Dubious」。",
+      "priority": "medium",
+      "tags": [
+        "pricing",
+        "cost-per-task",
+        "benchmarks",
+        "Claude API"
+      ],
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "source": "Lukas Schwab",
+      "sourceUrl": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "Nokogiri 維護者〈Semantic Versioning is Dead〉：AI agent 讓升級變便宜，Nokogiri 在下次安全性 release 後改用遞增版本號（HN 66 分、80 則留言）",
+      "summary": "Mike Dalessio 認為 SemVer 成立的前提是延後升級成本低、升級並修改程式的成本中高，但在 AI 時代這三項成本都反轉了：AI agent 讓升級變得非常便宜，而維護者收到的 bug 修正和安全回報暴增。他舉例自己兩年前重寫的 Nokogiri CSS query parser 因修正被歸類為 breaking change 而一直沒發布，Nokogiri v1.19 也仍使用落後兩個 minor 版的 libxml2。他宣布 v1.19 安全性 release 之後改用單調遞增的版本號（可能是 DateVer，例如 v2026.12.31），不再 backport 或維護舊分支，並打算把同樣政策推到 sqlite3、loofah、mechanize。",
+      "priority": "medium",
+      "tags": [
+        "semantic-versioning",
+        "dependencies",
+        "maintenance",
+        "ai-coding"
+      ],
+      "url": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+      "source": "mike.daless.io",
+      "sourceUrl": "https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261221-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "title": "〈Ruby 4.1 Is the Most Memory Efficient Version of Ruby〉：railsbench 上 4.1.0-preview2 只需 96MB，比 4.0 省 18.4MB",
+      "summary": "Shopify 的 Peter Zhu 說明，AI 熱潮帶動記憶體短缺、價格上漲（文中稱 RAMpocalypse），Ruby 4.1 因此把記憶體效率列為重點。在 railsbench 上，Ruby 4.1.0-preview2 使用 96MB，是 railsbench 支援的最早版本 Ruby 3.2 以來最省記憶體的版本。和 4.0 相比省下的 18.4MB 中，最大一項是 instruction sequence 縮小省下 13MB，其次是更細的 GC slot size 省 1.5MB。",
+      "priority": "low",
+      "tags": [
+        "ruby",
+        "memory-efficiency",
+        "performance"
+      ],
+      "url": "https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/",
+      "source": "Rails at Scale",
+      "sourceUrl": "https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-20T03:55:41+08:00",
-  "updatedAt": "2026-12-20T03:55:41+08:00"
+  "lastUpdated": "2026-12-21T03:14:21+08:00",
+  "updatedAt": "2026-12-21T03:14:21+08:00"
 }
