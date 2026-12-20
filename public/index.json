@@ -151785,8 +151785,239 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261221-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "justin0711/LFM3-Omni-2B-Taigi：2.2B 純臺灣台語語音專精微調全模態模型，支援台語 ASR／雙聲線 24 kHz TTS 與 llama.cpp GGUF",
+      "summary": "12/18 更新：基於 LiquidAI LFM3-Omni-2B（約 2.2B 參數）進行純臺灣台語聲學與教育部標準漢字對齊微調，處理入聲韻尾（-p/-t/-k/-h）、鼻化韻與連讀變調，同時保留繁體中文／台語對話與 Tool Calling（8/8 觸發）。在 200 句、52 位語者隔離的真人台語測試集上，ASR 平均 CER 從零樣本 1.0875 降至 0.2945；雙聲線 24 kHz 純漢字直念 TTS 的 SER 約 0.28–0.29，加上 [Tâi-lô] 發音引導後女聲 SER 可再降至 0.2090，且同步釋出全系列 GGUF（Q4_0 至 BF16 與 mmproj）。",
+      "tags": [
+        "tts_speech",
+        "svc_voice",
+        "taigi_speech",
+        "hokkien",
+        "asr",
+        "gguf"
+      ],
+      "url": "https://huggingface.co/justin0711/LFM3-Omni-2B-Taigi",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "local-ready（2.2B 參數，FP16／BF16 與 GGUF 皆可輕鬆直跑於 16GB 卡）",
+      "license": "LFM 1.0 (lfm1.0)"
+    },
+    {
+      "id": "20261221-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "zhu-j-faceonlive/Chotu-TTS：僅 0.99 MB 的單檔 ONNX 串流英文 TTS，單核 CPU 約 100x 即時、首音延遲 ~5 ms",
+      "summary": "12/20 公開的極輕量神經網路英文 TTS（v0.3，含 vocoder 整個模型打包成單一 0.99 MB ONNX 檔），完全不需 GPU 即可在單一 CPU 核心跑出約 100x 即時速度，支援串流輸出且首音延遲約 5 ms。除了 Python 離線推理，也支援 ONNX + WebAssembly 直接在瀏覽器本機執行，定位鎖定 LLM voice agents、邊緣裝置與離線助理，並釋出 Hugging Face 模型權重與線上試玩 Space。",
+      "tags": [
+        "tts_speech",
+        "llm_inference",
+        "infra_runtime",
+        "onnx",
+        "streaming-tts"
+      ],
+      "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
+      "source": "GitHub",
+      "price": null,
+      "vram": "local-ready（0.99 MB ONNX，純單核 CPU 即可 ~100x 即時執行）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261221-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "debpalash/VoiceStudio v0.6.2-beta.1：開源全本地 ElevenLabs 替代方案，支援 646 語言聲音複製、配音與有聲書製作",
+      "summary": "登上 12/20 GitHub Trending Daily：主打全離線本地執行的語音工作站，整合 voice cloning、voice design、影片配音、聽寫轉錄與有聲書生成，涵蓋 646 種語言並支援桌機、筆電與伺服器。12/19 釋出 v0.6.2-beta.1（附 Windows x64 安裝檔），12/20 持續合併自動化工作流設計與語音設定檔編輯介面修正，讓聲音設定與儲存流程更獨立穩定。",
+      "tags": [
+        "svc_voice",
+        "tts_speech",
+        "voice-cloning",
+        "dubbing",
+        "local-first"
+      ],
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "source": "GitHub Trending",
+      "price": null,
+      "vram": "local-ready（依所選本地語音模型而定，16GB GPU 可流暢運行）",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261221-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "fashffffffff/flact：零依賴 Rust + CUDA + AVX-VNNI 稀疏 MoE 推論引擎，8GB 顯卡跑 Qwen4-35B 達 117.5 tok/s",
+      "summary": "12/15 釋出 v0.1.0，整套引擎僅靠 Rust 2021 std（Cargo.lock 零第三方 crate）、手寫 CUDA SM 8.0+ kernel 與 x86_64 AVX-VNNI 實作。官方實測在 8GB 45W 筆電上跑 Qwen4-35B-A3B 滿 128K context 達 106–117.5 tok/s（比一般 CPU-offload 引擎快 2.6x–3.8x），並可在 8GB VRAM + 32GB RAM + NVMe 下零 OS swap 掛載 320B GLM-5.3-Flash；內建 GGUF／Safetensors 載入器、CUDA Graphs、原生 MTP 推測解碼與 OpenAI SSE 伺服器。",
+      "tags": [
+        "llm_inference",
+        "infra_runtime",
+        "moe",
+        "rust",
+        "cuda"
+      ],
+      "url": "https://github.com/fashffffffff/flact",
+      "source": "GitHub",
+      "price": null,
+      "vram": "local-ready（專為 8GB 顯卡設計，RTX 5070 Ti 16GB 跑 35B MoE 綽綽有餘；320B 需搭配 RAM + NVMe）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261221-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "antirez/ds4（DwarfStar）：Redis 作者打造的原生消費級硬體推論引擎，近期強化 Mistral 5 CUDA Decode Graph 與串流 Tool Calls",
+      "summary": "登上 12/20 GitHub Trending Daily：由 antirez 撰寫、刻意保持精簡的自包含本地推論引擎，支援 Metal、CUDA 與 ROCm，專門針對 DeepSeek V4 / V4.1 Flash、Mistral 5 Nano/Flash、GLM 5.2/5.3 與 Qwen4-35B-A3B（含視覺）做底層最佳化。12/18–19 連續更新包含 Mistral 5 串流顯示 tool calls、預設改用 min-p 0.05、修正 expert scratch 擴張時的 CUDA decode graph 失效與影像 attention 排程。",
+      "tags": [
+        "llm_inference",
+        "infra_runtime",
+        "cuda",
+        "deepseek",
+        "mistral"
+      ],
+      "url": "https://github.com/antirez/ds4",
+      "source": "GitHub Trending",
+      "price": null,
+      "vram": "quantize-ok（Qwen4-35B-A3B 與 Mistral 5 Nano 可量化搭配 16GB VRAM + 64GB RAM 執行）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261221-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "ollama/ollama v0.40.25：新增 Meta Muse Glimmer 1.5 與 Mistral 5（NemoChonk）支援，底層 llama.cpp 升版至 b13494",
+      "summary": "繼前一日 v0.40.24 後於 12/19 釋出的新版本：原生加入 muse-glimmer-1.5 模型支援，並在 mlxrunner 中新增 NemoChonk（Mistral 5）量化 trunk 匯入、單次驗證期間預先背景 draft 下一個 block，以及修正訊息內含 control token 字串的切詞問題。此外也將底層 llama.cpp 推進至 b13494，並修正無頭（headless）Linux 環境登入時誤觸發開啟瀏覽器的問題。",
+      "tags": [
+        "llm_inference",
+        "ollama",
+        "llama.cpp",
+        "mistral",
+        "muse-glimmer"
+      ],
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "quantize-ok（依拉取模型而定；Muse Glimmer 1.5 30B 需量化或搭配系統 RAM）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261221-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview：Mistral 5 Flash 開放權重多模態 MoE，總參 422.1B／啟用 24.1B",
+      "summary": "12/16 釋出於 Hugging Face Trending：屬於 Mistral 5（NemoChonk）家族的旗艦級速度／成本平衡版本，採稀疏 MoE 架構（422.1B 總參數、每次推論啟用 24.1B 參數），支援圖文輸入（image-text-to-text）與多語言，主打 agentic 與 coding 工作負載並原生支援 vLLM 部署。體量遠超單張消費級顯卡，適合多卡伺服器或雲端自架推論評估。",
+      "tags": [
+        "llm_inference",
+        "moe",
+        "mistral",
+        "vllm",
+        "multimodal"
+      ],
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "cloud-only（422.1B 總參數，即使量化亦遠超 24GB，需多卡伺服器）",
+      "license": "Mistral 5 Ecosystem Open Weight License"
+    },
+    {
+      "id": "20261221-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "PluralisResearch/lampas：透過公網把多國租用 GPU 串成環狀 Pipeline，分散推論 1T+ 參數超大模型",
+      "summary": "12/16 釋出 v0.1.0 研究預覽版：將 1T+ 參數模型的連續層切分到多個透過公開網際網路相連的租用 GPU 節點（例如 vast.ai）組成環狀 pipeline，只在節點間傳送當前 token 與 K 個 draft token 的 activation，並由尾端節點統一做 verifier／drafter 後僅回傳 committed token ID 給頭端。提供 lampas reproduce 指令可直接重現 DeepSeek V4 Flash 的跨區分散式推論。",
+      "tags": [
+        "llm_inference",
+        "distributed-inference",
+        "pipeline-parallelism",
+        "speculative-decoding"
+      ],
+      "url": "https://github.com/PluralisResearch/lampas",
+      "source": "GitHub",
+      "price": null,
+      "vram": "cloud-only（多節點分散式 GPU 推論架構，針對 1T+ 參數模型）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261221-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "論文〈AFTER〉：免微調利用預訓練 AR TTS 內在注意力對齊回饋，提升全雙工語音對話穩定度與打斷進度追蹤",
+      "summary": "12/14 發表於 arXiv（2612.21839v1）：針對全雙工（full-duplex）語音對話中自回歸（AR）TTS 的兩大痛點——長句／困難句容易合成失真，以及被使用者插話打斷時系統不知道究竟唸到哪個字——提出免重訓、免微調的 AFTER 框架。直接抽取預訓練 TTS 模型既有的 attention 權重作為內在對齊回饋，在不改動原模型參數的前提下同時提升生成穩健度與精準回報已播報文本位置。",
+      "tags": [
+        "tts_speech",
+        "llm_training",
+        "full-duplex",
+        "autoregressive-tts",
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.21839v1",
+      "source": "arXiv",
+      "price": null,
+      "vram": "local-ready（推論端外掛框架，VRAM 需求取決於底層 AR TTS 模型）",
+      "license": "Research Paper (arXiv)"
+    },
+    {
+      "id": "20261221-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "論文〈Observation-Only Spatial Voice Conversion〉：免 Steering Vector 的 GNN 多麥克風空間語音轉換",
+      "summary": "12/15 發表於 arXiv（2612.23586v1）：空間語音轉換（Spatial VC）要求在多聲源環境下只轉換目標說話者的音色，同時保留聲源空間方位與其他非目標環境音。傳統級聯做法依賴已知 steering vector；本論文將多麥克風場景建模為圖（聲源為節點、聲學傳播為邊），讓圖神經網路（GNN）僅憑多聲道觀測訊號在單次前向傳播內同步估計乾淨語者表徵與傳播特性，並在 MUSHRA 聽測中驗證效果。",
+      "tags": [
+        "svc_voice",
+        "voice-conversion",
+        "spatial-audio",
+        "gnn",
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.23586v1",
+      "source": "arXiv",
+      "price": null,
+      "vram": "local-ready（研究論文，單次前向傳播 GNN 架構）",
+      "license": "Research Paper (arXiv)"
+    },
+    {
+      "id": "20261221-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-21",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "mistralai/mistral-vibe v3.2.7：Mistral 開源終端機 Coding Agent，新增 /scratchpad 筆記面板與子代理一鍵中止",
+      "summary": "登上 12/20 GitHub Trending Python：Mistral 官方維護的極簡 CLI coding agent（Python 3.12+），12/18 連續推進至 v3.2.5–v3.2.7。重點新功能包括：/scratchpad 面板可直接檢視或在編輯器唯讀開啟 agent 筆記而不消耗模型呼叫、subagents 視窗支援按 s 停掉單一子代理或按 a 全部中止、Ctrl+X 後按空白鍵可即時展開查看執行中的 bash 輸出，以及更多 Vim 快捷鍵與 MCP 登入列表滾輪捲動。",
+      "tags": [
+        "ai_devtools",
+        "llm_inference",
+        "coding-agent",
+        "cli",
+        "mistral"
+      ],
+      "url": "https://github.com/mistralai/mistral-vibe",
+      "source": "GitHub Trending",
+      "price": null,
+      "vram": "local-ready（CLI 客戶端，可串接本地推論伺服器或雲端 API）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2026-12-21T03:14:21+08:00",
-  "updatedAt": "2026-12-21T03:14:21+08:00"
+  "lastUpdated": "2026-12-21T03:26:46+08:00",
+  "updatedAt": "2026-12-21T03:26:46+08:00"
 }
