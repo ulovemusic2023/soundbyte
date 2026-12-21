@@ -152808,8 +152808,310 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261222-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "rustyardorg/rustyard",
+      "summary": "Rust 軟體的開源 app store 與套件管理工具。輸入你正在用的程式名稱（例如 VS Code、grep、TeamViewer），它會列出對應的 Rust 替代品（Zed、ripgrep、RustDesk），說明是直接替代還是部分替代、目前還做不到什麼。一鍵安裝到 Windows、macOS 或 Linux，下載會對照公開 checksum。也提供本機與遠端 MCP server、REST API，以及整份 registry 的 JSON。",
+      "tags": [
+        "rust",
+        "package-manager",
+        "mcp",
+        "developer-tools"
+      ],
+      "url": "https://github.com/rustyardorg/rustyard",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>20+topic:mcp",
+      "license": "MIT",
+      "stars": 1050
+    },
+    {
+      "id": "20261222-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "xzx34/PaperDraw",
+      "summary": "給 Claude Code、Codex 這類 agent 用的論文圖表 harness，涵蓋 LaTeX 論文的 Figure 1、實驗圖、實驗表與 appendix。多個模型各自獨立畫同一張圖，由人挑選其中一版，再修改、校對並放進論文。主對話只負責跟作者溝通與分派，畫圖、校對、安裝由各自精簡 context 的呼叫完成。",
+      "tags": [
+        "paper-figures",
+        "coding-agent",
+        "latex",
+        "creator-tools"
+      ],
+      "url": "https://github.com/xzx34/PaperDraw",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>50",
+      "license": "Apache-2.0",
+      "stars": 1049
+    },
+    {
+      "id": "20261222-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "facebookincubator/origami-oss",
+      "summary": "Meta 把 macOS 原型工具 Origami Studio 的原始碼開源，包含編輯器、Core Animation renderer 與跨平台 C++ engine，以及可在 iPhone／iPad 播放原型、並從 Studio 即時鏡像的 Origami Viewer。授權 Apache-2.0。只想使用的話，仍可從 origami.design 下載免費 app，不必自己編譯。",
+      "tags": [
+        "origami",
+        "prototyping",
+        "design-tools",
+        "creator-tools",
+        "open-source"
+      ],
+      "url": "https://github.com/facebookincubator/origami-oss",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>50",
+      "license": "Apache-2.0",
+      "stars": 656
+    },
+    {
+      "id": "20261222-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "githubnext/pdd-kit",
+      "summary": "GitHub Next 的 Proof-Driven Development Kit：讓 coding agent 協助描述程式應該做什麼、轉成邏輯規則、寫出證明，再用 verifier 檢查。也能把這些檢查加進 CI，之後改程式時持續驗證。新專案若沒指定目標語言，預設用 Lean。安裝可指定 claude、codex、copilot、gemini、opencode 等 agent。",
+      "tags": [
+        "formal-verification",
+        "coding-agent",
+        "lean",
+        "github-next"
+      ],
+      "url": "https://github.com/githubnext/pdd-kit",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>50",
+      "license": "MIT",
+      "stars": 616
+    },
+    {
+      "id": "20261222-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "voyager-so/physika",
+      "summary": "給 AI agent 用的開源物理引擎，先從 Blender 開始。可在 Blender 或 Python 裡 bake cloth、液體、剛體與破碎；煙與火仍是 Preview。可以用 agent／CLI、Blender extension，或純 Python 建立場景，並匯出 USD、Alembic、glTF 或 VAT。repo 描述寫最高可比 Blender bake 快 15 倍且更正確。",
+      "tags": [
+        "physics",
+        "blender",
+        "ai-agent",
+        "creator-tools",
+        "3d"
+      ],
+      "url": "https://github.com/voyager-so/physika",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>50",
+      "stars": 608
+    },
+    {
+      "id": "20261222-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "challmy/Sharkode",
+      "summary": "讓你用手機或平板接手電腦上正在跑的 Codex 或 Cursor session。程式與工具仍留在 Mac 或 Windows PC。可以點通知打開 Codex 提問的視窗、用語音回覆、核准請求，並在完成時收到通知。授權僅限個人、非商業使用；遠端連線需要自己的服務與簽署設定。",
+      "tags": [
+        "codex",
+        "cursor",
+        "coding-agent",
+        "mobile",
+        "remote"
+      ],
+      "url": "https://github.com/challmy/Sharkode",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>50",
+      "stars": 492
+    },
+    {
+      "id": "20261222-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "codejunkie99/zerochrome",
+      "summary": "實驗性的程式化影片引擎，README 寫成用 Rattle 從頭重寫 Remotion：不靠 Chromium、不靠 Node.js runtime。原生版本是 337 KB 的 Linux x86-64 ELF。macOS 要改用附帶的 Skia engine 做 TSX 圖片、影片與 PNG 序列。Tier A 以外的任意 DOM／CSS 仍不完整。",
+      "tags": [
+        "video",
+        "remotion",
+        "rattle",
+        "creator-tools"
+      ],
+      "url": "https://github.com/codejunkie99/zerochrome",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:2026-12-19..2026-12-22+stars:>20",
+      "stars": 295
+    },
+    {
+      "id": "20261222-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "tonyzedginidze/svgdiagram",
+      "summary": "1,073 個出版等級 SVG 圖表模板，coding agent 只要選模板並寫 JSON，本機用真實字型度量排版並輸出嵌入字型的 SVG。提供 CLI、stdio MCP server、Agent Skill 與 JS SDK，不需 API key、不開瀏覽器、不連網。",
+      "tags": [
+        "svg",
+        "diagram",
+        "mcp",
+        "coding-agent",
+        "creator-tools"
+      ],
+      "url": "https://github.com/tonyzedginidze/svgdiagram",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>20+topic:mcp",
+      "stars": 231
+    },
+    {
+      "id": "20261222-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "rising-fast",
+      "title": "tt-a1i/html-canvas",
+      "summary": "在本機畫布上並排比較互動式 HTML prototype，並把釘選的 feedback 交給 coding agent。可用 npx 對一個資料夾啟動，viewer 沒有 build step，也能離線開啟範例 HTML。介面是簡體中文。",
+      "tags": [
+        "html",
+        "prototype",
+        "design-review",
+        "coding-agent"
+      ],
+      "url": "https://github.com/tt-a1i/html-canvas",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:2026-12-19..2026-12-22+stars:>20",
+      "license": "MIT",
+      "stars": 224
+    },
+    {
+      "id": "20261222-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "worth-trying",
+      "title": "mahiatlinux/LiquidLilly-stack",
+      "summary": "本機 full-duplex 語音通話 stack，搭配 Hugging Face 上的 LiquidLilly1。可以在模型講話時打斷、修正細節，或一邊聽一邊繼續說。作者寫明 v1 仍是實驗性質，可能漏掉短問候、重複問題或切掉字尾。附瀏覽器 client、推論與 INT8 量化程式，訓練程式尚未公開。Apple silicon 建議先用 INT8／MLX；Linux 需要 NVIDIA GPU。",
+      "tags": [
+        "voice",
+        "full-duplex",
+        "speech-to-speech",
+        "local-ai",
+        "audio"
+      ],
+      "url": "https://github.com/mahiatlinux/LiquidLilly-stack",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:2026-12-19..2026-12-22+stars:>20",
+      "license": "MIT",
+      "stars": 147
+    },
+    {
+      "id": "20261222-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "worth-trying",
+      "title": "ethanplusai/tempu",
+      "summary": "macOS 上的開源 arrangement editor，旁邊有對話欄，可用 Local AI、Codex 或 Claude Code 做音樂。可以哼一段旋律，讓它估成可編輯的旋律放到軌道上，也能錄系統輸入成 mono 24-bit WAV，在 piano roll 修改後把 session 帶進 Logic。口述 prompt 的語音留在 Mac 上。Local AI 可透過 Ollama 跑 qwen3:8b，不必訂閱。MIT。",
+      "tags": [
+        "daw",
+        "music",
+        "macos",
+        "coding-agent",
+        "midi"
+      ],
+      "url": "https://github.com/ethanplusai/tempu",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>10+music",
+      "license": "MIT",
+      "stars": 126
+    },
+    {
+      "id": "20261222-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "worth-trying",
+      "title": "nasa8x/voice-studio",
+      "summary": "開源、local-first 的 ElevenLabs 替代方案。可 clone 聲音、用文字設計 persona、幫影片配音、做分章有聲書，並轉錄超過 2 小時的媒體，也能在本機跑 Hugging Face 語音模型。Tauri v2 + Rust 外殼，附 OpenAI-compatible REST API 與原生 MCP server。支援 Apple Silicon、NVIDIA、AMD 與 CPU。",
+      "tags": [
+        "voice-cloning",
+        "tts",
+        "dubbing",
+        "mcp",
+        "local-ai",
+        "audio"
+      ],
+      "url": "https://github.com/nasa8x/voice-studio",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-08+stars:>20+topic:voice-cloning",
+      "license": "Apache-2.0",
+      "stars": 70
+    },
+    {
+      "id": "20261222-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "Raycast Agents",
+      "summary": "Raycast 的新 Mac app，用來一起操作 Claude Code 和 Codex。可以把 Linear issue 做成 pull request、從資料做出 dashboard，或讓 agent 每天早上檢查 inbox。可連接工具並分享做出來的東西。個人使用免費，搭配你既有的 Claude 或 Codex。12/21 PST 當日第 3 名，153 upvotes。",
+      "tags": [
+        "raycast",
+        "claude-code",
+        "codex",
+        "coding-agent",
+        "macos"
+      ],
+      "url": "https://hunted.space/dashboard/raycast",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/21"
+    },
+    {
+      "id": "20261222-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "WhatsUp",
+      "summary": "找出是哪個 AI agent 讓 Mac 風扇轉起來。選單列工具會顯示每個 process 是哪個 agent 啟動的、正在做什麼，以及 CPU 與 RAM 用量；可以暫停 build 而不結束 session。支援 Claude Code、Codex、Cursor、Gemini CLI、Copilot 等。免費且開源。12/21 PST 當日第 17 名，80 upvotes。",
+      "tags": [
+        "macos",
+        "menu-bar",
+        "coding-agent",
+        "monitoring",
+        "open-source"
+      ],
+      "url": "https://hunted.space/dashboard/whatsup",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/21"
+    },
+    {
+      "id": "20261222-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "product-hunt",
+      "title": "Lomra",
+      "summary": "開源、local-first 的桌面 canvas，把圖片、影片和 3D 模型放在同一個工作區。可用浮動 chat 驅動生成，來源可以是本機模型、BYOK provider 或 CLI agent。12/21 PST 當日第 23 名，70 upvotes。",
+      "tags": [
+        "canvas",
+        "image",
+        "video",
+        "3d",
+        "local-first",
+        "creator-tools"
+      ],
+      "url": "https://hunted.space/dashboard/lomra",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/all-products/2026/December/21"
     }
   ],
-  "lastUpdated": "2026-12-22T03:35:21+08:00",
-  "updatedAt": "2026-12-22T03:35:21+08:00"
+  "lastUpdated": "2026-12-22T03:57:27+08:00",
+  "updatedAt": "2026-12-22T03:57:27+08:00"
 }
