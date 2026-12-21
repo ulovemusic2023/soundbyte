@@ -152651,8 +152651,165 @@
       "price": null,
       "vram": "local-ready（主打 8 GB 筆電 GPU 跑 Qwen4-35B-A3B，16GB 卡可直接用）",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "20261222-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Seth Godin〈Inarticulate pushback〉：既有系統的擁護者，反對理由常常模糊、前後不一——那不是論點錯，而是出於難以命名的恐懼",
+      "summary": "Seth 說，dominant 的系統會自己創造「正常」，並悄悄嵌入讓它得以延續的文化。當科技、命令或 network effects 迫使它改變時，系統裡的人往往會為 status quo 奮戰。這種防衛的症狀是：論點模糊、說法多變、偶爾自相矛盾。他提醒，這些大聲卻說不清楚的反對不是「錯的」，而是建立在恐懼上，而且通常是一種很難被說出口的恐懼。",
+      "tags": [
+        "status-quo",
+        "resistance-to-change",
+        "fear",
+        "systems"
+      ],
+      "url": "https://seths.blog/2026/12/inarticulate-pushback/",
+      "source": "Seth Godin • Seth's Blog",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261222-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "mental-model",
+      "title": "Hiten Shah：今年做了很多一年前會說服自己不要做的東西——與其先避開做錯的成本，不如用「做出來」找出什麼值得做",
+      "summary": "Hiten 說，他今年做的一些軟體只解決他自己工作方式裡非常特定的問題，甚至不知道還有誰會用。過去他會先找有同樣問題的人；現在他可以先做出來，再看它對自己有多有用，也開始好奇有多少問題只是因為「解決它賺不到足夠的錢」而被大家默默忍受。他多年給創業者的建議多半是避免做出錯東西的成本，如今則更願意把「動手做」當成判斷什麼值得做的一部分。他也提到，省下一個月的開發時間，他想把那一個月交給第一個客戶，因為有些事只有讓人用一段時間才知道。",
+      "tags": [
+        "cost-of-building",
+        "software-for-one",
+        "learning-by-building",
+        "judgment"
+      ],
+      "url": "https://x.com/hnshah/status/2135092188212232627",
+      "source": "X @hnshah",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261222-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "operational",
+      "title": "Aaron Levie：You can't automate what you can't eval——企業自動化幾乎都建立在「有沒有對的 evals」之上（810 likes）",
+      "summary": "Box CEO 認為，AI 還是員工臨時問答的聊天工具時，evals 不太重要，因為互動多半是一次性的、沒有穩定流程可比較。但當 background agents 被放進貸款審核、保險理賠、客戶 onboarding、行銷活動等業務流程後，就能長期觀察 agent 在特定 workflow 的表現。evals 一方面用來持續往上爬坡，一方面在模型、harness 或工具更換後確認沒有 regression。他預測，evals 很快會成為任何導入 agents 的企業的關鍵能力，認真做的公司在規模化自動化上會大幅領先。",
+      "tags": [
+        "evals",
+        "enterprise-automation",
+        "agents",
+        "regression"
+      ],
+      "url": "https://x.com/levie/status/2134856154924863991",
+      "source": "Aaron Levie • X",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261222-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "operational",
+      "title": "Paul Graham：大公司官僚體系裡的員工，主要動機是「不想看起來很糟」——所以賣給他們的方法之一，是讓「不買」也可能看起來很糟（4.3K likes）",
+      "summary": "PG 指出，大型官僚公司的員工主要被「不想 look bad」驅動。因此對他們銷售的一個做法，是把情境設計成「不買」也可能讓他們看起來很糟；他舉的例子是 auctions。這是一個從買家誘因出發的銷售框架：與其只證明產品有多好，不如理解對方真正害怕的是什麼。",
+      "tags": [
+        "enterprise-sales",
+        "incentives",
+        "bureaucracy",
+        "buyer-psychology"
+      ],
+      "url": "https://x.com/paulg/status/2134965303528550427",
+      "source": "X @paulg",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261222-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "playbook",
+      "title": "SaaStr〈Nothing in B2B Is Inevitable Anymore〉：以前磨到 $1M 就能一路磨到 $20M，現在有 coding startup 做到 $20M–$30M 就收掉",
+      "summary": "Lemkin 在 Granola HQ 的現場活動中說，他想收回的建議是「From Impossible to Inevitable」：過去 B2B 產品四、五年才會過時，做到一定規模的團隊幾乎不會失敗；現在公司成長比以往都快，營收卻遠不如以前耐久。CIO 仍願意簽 $500K 合約，但只簽一年，因為不知道之後會想要什麼；SaaStr 自己 21 個 agents 裡至少有 3 個外包產品不會續約，原因分別是產品一年內進步不夠、被其他 agents 接手、以及自己做了。他的結論是，多數 B2B 銷售假設不必把同一個客戶再賣一次，但現在應該假設每年 100% 的 deals 都有風險。他也提到，AI-native sales teams 大約精簡 30%、OTE 高約 30%，而 agents 甚至會在漲價後主動提醒他們該離開某個 vendor。",
+      "tags": [
+        "revenue-durability",
+        "annual-contracts",
+        "agent-buyers",
+        "retention"
+      ],
+      "url": "https://www.saastr.com/nothing-in-b2b-is-inevitable-anymore-live-from-granola-hq-on-agents-that-fire-vendors-million-dollar-aes-and-one-year-contracts/",
+      "source": "Jason Lemkin • SaaStr",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261222-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Sahil Bloom：Just pay the damn toll——你想要的每件事，都藏在你一直在逃避的那件事後面（2.6K likes）",
+      "summary": "Sahil 說，人們浪費好幾年尋找繞過「過路費」的捷徑，而不是直接付掉它。那段掙扎本身就是入場成本，應該帶著驕傲去付。",
+      "tags": [
+        "paying-the-toll",
+        "avoidance",
+        "discipline"
+      ],
+      "url": "https://x.com/SahilBloom/status/2134999197296271591",
+      "source": "X @SahilBloom",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261222-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Naval：AI 是史上最大的一次「把 commons 私有化」的嘗試（13.9K likes）",
+      "summary": "Naval 用一句話把 AI 描述成對公共知識與創作的大規模私有化，引發大量討論（約 13.9K likes）。",
+      "tags": [
+        "ai-commons",
+        "privatization",
+        "ownership"
+      ],
+      "url": "https://x.com/naval/status/2135018330360844609",
+      "source": "X @naval",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261222-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-22",
+      "cycle": "tuesday",
+      "priority": "quotable",
+      "title": "Hiten Shah：世界以前會給我們更多理由去睡覺——如今更難的，是決定自己已經做得夠多了",
+      "summary": "Hiten 回憶，電視台會停播、報紙有最後一頁、太晚就不能打電話，每個時段能接觸的世界是有限的。現在他可以躺在床上學任何東西、半夜開始寫軟體。身為極度好奇的人他很享受，但沒料到在一個很少叫你停下來的世界裡，需要這麼多紀律；有些晚上，決定「已經夠了」比繼續做下去更難。",
+      "tags": [
+        "stopping-discipline",
+        "curiosity",
+        "attention"
+      ],
+      "url": "https://x.com/hnshah/status/2134902185599103435",
+      "source": "X @hnshah",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-22T03:23:33+08:00",
-  "updatedAt": "2026-12-22T03:23:33+08:00"
+  "lastUpdated": "2026-12-22T03:35:21+08:00",
+  "updatedAt": "2026-12-22T03:35:21+08:00"
 }
