@@ -153110,8 +153110,192 @@
       "url": "https://hunted.space/dashboard/lomra",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/all-products/2026/December/21"
+    },
+    {
+      "id": "20261222-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Wise Music 控告 Suno 與 Anthropic，求償最高約 10.4 億美元",
+      "summary": "「Tainted Love」的出版商 Wise Music Group 於 12/18 在加州北區聯邦法院分別對 Suno 與 Anthropic 提起訴訟，主張 Suno 涉及 3,071 首已註冊作品、Anthropic 涉及 2,764 首作品的歌詞。以故意侵權每首最高 15 萬美元加上兩項 DMCA 請求計算，對 Suno 最高求償約 5.476 億美元、對 Anthropic 約 4.922 億美元，合計約 10.4 億美元；這些是法定上限，指控尚未經法院審理。訴狀另稱 Suno 在 2025 年 10 月把 5% 符合條件的歌詞請求經 Amazon Bedrock 送到 Anthropic 的 Claude Haiku；兩案都針對公司，而非 Suno 使用者。",
+      "tags": [
+        "suno",
+        "music ai",
+        "copyright",
+        "music industry",
+        "anthropic"
+      ],
+      "url": "https://culture.org/art-and-culture/music/wise-music-sues-suno-anthropic-ai-copyright/",
+      "source": "AI Music Preneur",
+      "sourceUrl": "https://www.aimusicpreneur.com/ai-music-news/wise-music-suno-anthropic-copyright-lawsuits-december-2026/"
+    },
+    {
+      "id": "20261222-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Deezer 啟用 AI music filter：聽眾可隱藏被判定為完全由 AI 生成的曲目",
+      "summary": "Deezer 於 12/21 啟用 AI music filter，任何聽眾都能在 app 的 Music 設定中以「Manage AI content」排除其偵測器判定為完全由 AI 生成的曲目。這個 filter 依 Deezer 自家 detector 判斷，而不是發行商申報的 AI 標記；Deezer 先前表示，人類製作流程中只有少量 AI 輔助的音樂不會被過濾。Deezer 稱每天收到近 9 萬首完全由 AI 生成的曲目，高峰日超過所有上傳量的 50%。",
+      "tags": [
+        "music ai",
+        "ai music detection",
+        "streaming",
+        "music industry"
+      ],
+      "url": "https://www.aimusicpreneur.com/ai-music-news/deezer-ai-music-filter-live-hide-fully-ai-generated-tracks-december-2026/",
+      "source": "AI Music Preneur",
+      "sourceUrl": "https://www.aimusicpreneur.com/ai-music-news/deezer-ai-music-filter-live-hide-fully-ai-generated-tracks-december-2026/"
+    },
+    {
+      "id": "20261222-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "FM-AI：把訓練好的神經網路裝進 M-VAVE FM-1 口袋合成器的免費自訂 firmware",
+      "summary": "DanZai 推出 FM-AI，這是 M-VAVE FM-1 的自訂 firmware，讓神經網路在演奏當下即時決定鼓、貝斯、和弦、旋律與音色。彈幾小節後，它能模仿這個樂句再加以變化，VARY 控制決定新版本偏離原句的程度；另有 layering、undo/redo、四個 loop slot、匯出 stems 等功能。模型從頭以 6,000 首完整歌曲訓練，是每個 16 分音符處理 224 個輸入、具 160 個記憶單元的 GRU；firmware 免費下載，開發者用的模型資源也免費提供。",
+      "tags": [
+        "music ai",
+        "neural network",
+        "synthesizer",
+        "custom firmware",
+        "music generation"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/20/fm-ai-trained-neural-network-m-vave-fm-1/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/20/fm-ai-trained-neural-network-m-vave-fm-1/"
+    },
+    {
+      "id": "20261222-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Oscilla：給 AI coding agent 用的 music generation MCP server，把 JSON 樂譜 render 成 WAV",
+      "summary": "Oscilla 是 12/20 建立的開源專案（Apache-2.0），讓 Claude Code、Cursor、Codex CLI 等 agent 以 JSON 寫出歌曲與音效，再離線、確定性地 render 成 44.1 kHz WAV。合成全部用 TypeScript 運算，不需 FFmpeg、soundfont 或 sample，提供 chip（NES 8-bit）、retro（16-bit）與 model（物理建模原聲樂器）三種音色風格，共 32 種樂器，包含弦樂、管樂、鋼琴、吉他，以及伽倻琴、玄琴等韓國樂器。另有 8 種程序生成音效與力度、演奏法、速度變化等管弦樂記譜功能。",
+      "tags": [
+        "mcp",
+        "music generation",
+        "synthesizer",
+        "open source music",
+        "ai agent"
+      ],
+      "url": "https://github.com/Oscilla-Sound/Oscilla",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/Oscilla-Sound/Oscilla"
+    },
+    {
+      "id": "20261222-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "SameSet：讓多人遠端即時共同編輯同一個 Ableton Live 專案的 open beta 工具",
+      "summary": "SameSet 被 MusicTech 形容為「Ableton 的 multiplayer」，目前是 Mac 與 Windows 的 open beta。主持人分享專案後會得到一組代碼，合作者輸入代碼即可下載專案與 sample 並在自己的 Live 開啟，之後音量、pan、send、device 參數，以及 clip 的建立、移動、分割都會近乎即時同步。Plugin preset（VST3/AU）、group 與 track 順序、Arrangement automation 這三類變更無法即時同步，要等存檔後才會送出。",
+      "tags": [
+        "ableton",
+        "daw",
+        "collaboration",
+        "music production"
+      ],
+      "url": "https://musictech.com/news/gear/sameset-ableton-live/",
+      "source": "MusicTech",
+      "sourceUrl": "https://musictech.com/news/gear/sameset-ableton-live/"
+    },
+    {
+      "id": "20261222-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Symbolic music LLM 的 latent space 已含可解讀的音樂概念方向（arXiv）",
+      "summary": "這篇論文用少量標記樣本建立一維 anchor 軸的投影方法，比較 musif 手工 symbolic 特徵與預訓練 ARIA、CLaMP3 的 MIDI embedding，評估作曲年代、valence、arousal 與音高四個連續軸。在 ASAP 年代資料上，embedding 的 Spearman 相關達 0.93，手工特徵為 0.72；在 VG-MIDI 上 valence 為 0.76 對 0.50、arousal 為 0.76 對 0.60。作者認為 embedding 空間已存在這些方向，用 2 到 28 個樣本的簡單線性讀出就能找出來；程式碼公開在 GitHub。",
+      "tags": [
+        "music understanding",
+        "music embedding",
+        "music language model",
+        "symbolic music"
+      ],
+      "url": "https://github.com/LaudareProject/music_llm_understanding",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.30933"
+    },
+    {
+      "id": "20261222-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Modular Fiasco：可當 standalone DAW 或 plugin 的 node-based modular 音樂環境（預告）",
+      "summary": "Phase Fiasco 開發的 Modular Fiasco 可組成 synthesizer、drum machine、sampler、slicer、sequencer、效果鏈或它們的組合，使用者以 node 連接模組，在 patch 中傳遞 audio、MIDI 與控制訊號。內建 generative sequencer 可產生音高 pattern、旋律動機、和弦、節奏與 acid 風格貝斯線，也有 LFO、envelope、sample-and-hold 等 modulation 工具。開發者列出 macOS、Windows、Linux standalone，以及 VST3、AU plugin，預計 2026 Q4 推出，價格尚未公布。",
+      "tags": [
+        "daw",
+        "modular",
+        "synthesizer",
+        "plugin",
+        "music production"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/20/modular-fiasco-node-based-modular-daw-plugin/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/20/modular-fiasco-node-based-modular-daw-plugin/"
+    },
+    {
+      "id": "20261222-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "BLEASS Spectral Gate 免費釋出：逐頻段處理的 spectral gate plugin",
+      "summary": "BLEASS 免費提供 Spectral Gate，把頻譜依 block size 切成頻段，再衰減或排除特定頻率，設定溫和時可用於修正、調音與修復，推到底則成為強烈的聲音塑形工具。控制項包括 threshold、tilt slope、sharpness、attack、release，並有 energy compensation、freeze、sidechain 與 delta 選項。目前提供 VST3、AU、AAX，CDM 指出 iOS 版即將推出。",
+      "tags": [
+        "free plugin",
+        "audio effect",
+        "spectral",
+        "vst3"
+      ],
+      "url": "https://www.bleass.com/spectral-gate",
+      "source": "CDM",
+      "sourceUrl": "https://cdm.link/free-bleass-spectral-gate/"
+    },
+    {
+      "id": "20261222-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Monocle Instruments Sors：四聲部、semi-modular 的 West Coast 合成器 plugin",
+      "summary": "Sors 以元件層級的電路建模重現 West Coast 合成器線路，包含兩個 low-pass gate 中光敏電阻的反應：vactrol 亮起時反應快、熄滅時較慢，形成撥弦般的尖銳起音與漸暗衰減。Complex oscillator 的 wavefolding 以至少 352.8 kHz 的內部取樣率運算以減少 aliasing，最多四聲部並支援 MPE。支援 macOS 的 CLAP、VST3、AU 與 Windows 的 CLAP、VST3；2027 年 1 月 4 日前為早鳥價 45 美元，原價 59 美元。",
+      "tags": [
+        "synthesizer",
+        "plugin",
+        "west coast",
+        "mpe"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/21/monocle-instruments-intros-sors-a-semi-modular-west-coast-software-synth/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/21/monocle-instruments-intros-sors-a-semi-modular-west-coast-software-synth/"
+    },
+    {
+      "id": "20261222-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Hertz Instruments Troy Guitar Amp：主打 metal 音色、內建四軌 looper 的吉他音箱 plugin",
+      "summary": "Troy Guitar Amp 是針對 metal 與 rock 的高增益吉他音箱 plugin，包含 5 種音箱與 12 個 preset，由曾與 Behemoth、Decapitated、Vader 合作的製作人 Wojtek Wiesławski 調音，每個音色都是已修好低頻、可直接進混音的音箱、箱體與麥克風組合。內建最多四軌的 standalone looper，可對 WAV/MP3 伴奏錄製，並一鍵匯出每軌的 DI 與處理後音色以便 re-amping，另有效果、調音器與節拍器。支援 Windows、macOS 的 VST3、AU、AAX 與 standalone，售價 69 美元。",
+      "tags": [
+        "guitar amp",
+        "guitar plugin",
+        "metal",
+        "looper"
+      ],
+      "url": "https://rekkerd.org/hertz-instruments-releases-troy-guitar-amp-effect-plugin/",
+      "source": "Rekkerd",
+      "sourceUrl": "https://rekkerd.org/hertz-instruments-releases-troy-guitar-amp-effect-plugin/"
     }
   ],
-  "lastUpdated": "2026-12-22T03:57:27+08:00",
-  "updatedAt": "2026-12-22T03:57:27+08:00"
+  "lastUpdated": "2026-12-22T04:09:38+08:00",
+  "updatedAt": "2026-12-22T04:09:38+08:00"
 }
