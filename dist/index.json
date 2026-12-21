@@ -152441,8 +152441,218 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261222-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "justin0711 公開兩套台語資料集：taigi-tts-24k（58.57 小時、50,677 句 24 kHz 台語合成語音，女聲＋男聲）與 taigi-omni-sft-corpus（台語對話／RAG／工具調用 SFT 文本）",
+      "summary": "12/21 上架 Hugging Face，是 12/21 介紹的 LFM3-Omni-2B-Taigi 的配套訓練資料。taigi-tts-24k 全部音檔由 ga642381/OmniVoice-Taigi-SuiSiann 合成，分 v1_general（短句日常台語）、v2_longform（中長句）與 v5_specialized（數字、台灣地名、日常固定用語），每筆附台語漢字與台羅拼音（數字調／調符），授權 CC-BY-SA-4.0。taigi-omni-sft-corpus 含 6,702 筆台語 LLM 語料（單輪、RAG 有據問答、RAG 拒答、多輪、繁中提問→台語回答等）、5,067 筆繁中與工具調用重放語料、10,200 筆 TTS 專項文本，另附隔離的評測題組；授權標為 other（Gemma terms 與上游授權）。",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "hokkien",
+        "synthetic-speech",
+        "sft"
+      ],
+      "url": "https://huggingface.co/datasets/justin0711/taigi-tts-24k",
+      "source": "Hugging Face Datasets",
+      "price": null,
+      "vram": "local-ready（資料集本身不需 GPU；可用於微調 2B 級台語模型）",
+      "license": "CC-BY-SA-4.0（taigi-tts-24k）／other：Gemma terms + 上游授權（taigi-omni-sft-corpus）"
+    },
+    {
+      "id": "20261222-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "audio.cpp v0.9.9：「audio 版 llama.cpp」新增 DeFormer 12 軌分軌、WebUI 音訊轉字幕，LoRA 支援 ACE Music V1 Flash、Fish Drama 3 與 Irodori-TTS v5",
+      "summary": "12/21 打上 v0.9.9 tag（沒有另外開 GitHub Release）。README 的 v0.9.9 highlights 列出：ACE Music 可用 ABC 樂譜與 semantic codes 控制，並能一個指令先用 ACE Music 作曲、再用 YuE2 渲染；新增 Haru、LongCat-AudioDiT2、Chotu-TTS 等語音模型；verified voice cloning pipeline 用 WeSpeaker 依與參考音色的相似度評分、篩選複製出來的語音。DeFormer（Meta FAIR）可把立體聲歌曲拆成 drums、bass、vocals 等 12 軌，權重為 CC-BY-NC-4.0。選用的 CPU 後端 optimized_v1 在支援的 x86 系統上，官方列出請求時間減少 Piper 57%、Irodori-TTS 35–38%。",
+      "tags": [
+        "audio_music_ai",
+        "tts_speech",
+        "svc_voice",
+        "music-separation",
+        "lora"
+      ],
+      "url": "https://github.com/0xShug0/audio.cpp/tree/v0.9.9",
+      "source": "GitHub",
+      "price": null,
+      "vram": "local-ready（GGUF 音訊模型，16GB 卡可跑）",
+      "license": "Apache-2.0（DeFormer 權重 CC-BY-NC-4.0）"
+    },
+    {
+      "id": "20261222-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Hajimi0721owo/HachiMic（哈基麦）：給 AI Agent 用的本地聲音工作室，Qwen3-TTS 音色複刻、逐句配音與即時語音對話",
+      "summary": "12/20 建立的 repo，在網頁裡複刻音色、逐句配音，也能讓 Agent 透過命令列產生語音。Mac（Apple 晶片）用 MLX 跑 Qwen3-TTS 1.7B（配音模型 4.54 GB），Windows 11 x64 預覽版用 CPU 或 CUDA 跑 0.6B（2.52 GB），已在 RTX 3060 Laptop 6 GiB 上測過。逐句配音可以替每句產生兩個版本 A/B 試聽、只重配其中一句、插入留白，並把「讀音」和「字幕」分開（例如唸「二零二七」、字幕寫「2027」），匯出整段 WAV、分句音檔與 SRT。音色複刻需 3–20 秒已獲授權的單人錄音。",
+      "tags": [
+        "tts_speech",
+        "svc_voice",
+        "voice-cloning",
+        "qwen3-tts",
+        "ai-agents"
+      ],
+      "url": "https://github.com/Hajimi0721owo/HachiMic",
+      "source": "GitHub",
+      "price": null,
+      "vram": "local-ready（0.6B／1.7B Qwen3-TTS，6 GiB 筆電 GPU 已測過 0.6B）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261222-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "llama.cpp b13576（#34174）：新增 --kv-offload-dir，把 sparse attention 層的 K/V 放進記憶體映射檔，長 context 少佔 VRAM；b13563 加入 MoE cache warmup、b13581 讓 Qwen3-ASR 吃 language 參數",
+      "summary": "12/21 合併：--kv-offload-dir <dir> 會把 sparse attention 層的 K/V 寫到 <dir> 裡的 sparse 檔並映射到主記憶體，由 OS page cache 把常用的 row 留在 RAM，indexer cache 與其他層留在 GPU。適用 qwen4exp（QSA）、DSA 模型（deepseek32、glm-dsa 等）與 nemochonk，dense 模型會拒絕。官方 --fit 估算 Qwen4-35B-A3B Q4_K_M（q8_0 K/V）每 128K context 的裝置記憶體從約 1,970 MiB 降到約 760 MiB（-ub 512），代價是 decode 變慢（RTX PRO 6000、32K prompt：5.00→6.98 ms/token）；目前只支援 Linux 與 macOS，Windows 會拒絕。另外 b13563 在載入模型時預熱 MoE cache（預設開啟），b13581 讓 /v1/audio/transcriptions 的 language 欄位對 Qwen3-ASR 生效，1.6 秒短指令在 CPU 上從 700 ms 降到 555 ms。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "sparse-attention",
+        "moe-cache",
+        "qwen3-asr"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13576",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "quantize-ok（Qwen4-35B-A3B Q4_K_M 權重約 19.9 GiB，需搭配系統 RAM；KV 卸載可拉長可用 context）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261222-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Strata 0.2.37：Qwen4-35B-A3B 大改版，RTX 5070 12GB 上 conv prompt 讀取 223→1,431 tok/s（6.41 倍）、生成 47.2→111.5 tok/s",
+      "summary": "12/22 02:16（台北）發布，整合 178 位貢獻者的 340 個社群 PR，涵蓋 NVIDIA CUDA、AMD HIP、Intel Arc SYCL 與 Apple Silicon，不需要設定任何環境變數。官方表格中，Windows 上的 RTX 5070 12GB 跑 Compact-v3 + PLE-Q8_0：conv prompt 讀取 223.4→1,431.2 tok/s、生成 47.2→111.5 tok/s；RTX A4000 16GB 的 4K prompt 讀取 +46.8%。其他模型引擎（NemoChonk-Nano、Hy4-Flash 等）這版沒有程式變更。",
+      "tags": [
+        "llm_inference",
+        "qwen4",
+        "local-llm",
+        "speculative-decoding",
+        "blackwell"
+      ],
+      "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.37",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "local-ready（Compact-v3 等量化版本可在 12–16GB 卡上執行）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261222-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "kaitchup chimachima：Mistral 5 Nano（95B-A7B）的 29.5 GB 量化版，GPQA Diamond 89.4%，接近 MXFP4 的 90.4%",
+      "summary": "12/21 上架 Hugging Face。對 MoE experts 做 per-expert trellis 量化（kaiPTQ），attention、shared experts 與 token embedding 保留高精度，1.61 GB 的 token embedding 放在系統 RAM。作者的 held-out 評估：KL@10 0.0393，優於 unsloth UD-IQ2_XXS（0.1499、26.3 GB）；GPQA Diamond 與官方模型差 -2.0 ± 1.9 分。只能用 kaiLLM 執行，不相容 llama.cpp；官方 X 貼文說可在單張 32 GB GPU 上跑。",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "mistral",
+        "moe",
+        "trellis-quantization"
+      ],
+      "url": "https://huggingface.co/kaitchup/NemoChonk-Nano-95B-A7B-Preview-chimachima-kaiPTQ",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "cloud-only（權重需 29.5 GB VRAM，超過 24 GB，16GB 卡放不下）",
+      "license": "Mistral 5 Ecosystem Open Weight License"
+    },
+    {
+      "id": "20261222-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "論文〈PromptDub〉：用影片、音訊與劇本自動產生可編輯的「導演提示」，讓 LLM-based TTS 配音跟著原演出的情緒起伏走",
+      "summary": "arXiv 2612.29967（12/18 提交，12/21 公告）：由 VLM 讀場景與角色情緒、audio language model 抓語氣線索，再由 LLM 合成結構化的導演提示，描述整體情緒與句子內的情緒變化，而且人可以直接修改。在 MELD-ST 上，整體情緒相似度從 0.87 提升到 0.90，情緒軌跡 DTW 距離最多降低 54%，人類 ABX 評測有 91% 偏好 PromptDub 的情緒與演繹。",
+      "tags": [
+        "tts_speech",
+        "audio_music_ai",
+        "dubbing",
+        "expressive-tts",
+        "arxiv"
+      ],
+      "url": "https://arxiv.org/abs/2612.29967",
+      "source": "arXiv",
+      "price": null,
+      "vram": "local-ready（論文未列硬體需求；流程由 VLM、audio LM 與 LLM-based TTS 組成）",
+      "license": "Research Paper (arXiv)"
+    },
+    {
+      "id": "20261222-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "論文〈Joint Runtime Optimization of Expert Count and Precision for On-Device MoE Inference〉：每個 token 動態決定啟用幾個 expert、各用幾 bit，Jetson Orin Nano 與 Pixel 11 上 decode 加速 2.45–4.15 倍",
+      "summary": "arXiv 2612.31103（12/18 提交，12/21 公告）：針對記憶體受限裝置上 MoE expert offloading 的儲存 I/O 瓶頸，在共用的平均 bit 預算下，同時調整每個 token、每一層的 expert 數量與各 expert 精度；用 calibration-aware error prediction 評估候選組合而不必實際執行，再搭配 phase-aware sensitivity 與線上預算控制分配 bit。以 Qwen3-30B-A3B 在 Jetson Orin Nano 與 Google Pixel 11 上實驗。🟡 MEDIUM PRIORITY",
+      "tags": [
+        "llm_inference",
+        "moe",
+        "quantization",
+        "on-device",
+        "expert-offloading"
+      ],
+      "url": "https://arxiv.org/abs/2612.31103",
+      "source": "arXiv",
+      "price": null,
+      "vram": "local-ready（研究論文，針對記憶體受限的邊緣裝置）",
+      "license": "Research Paper (arXiv)"
+    },
+    {
+      "id": "20261222-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Unsloth v0.1.940-beta：可調整 Auto-compact 門檻，Claude Desktop 可接本地模型；Windows 16GB NVIDIA 卡＋64GB RAM 跑 NemoChonk-Nano 回覆約快 2 倍",
+      "summary": "12/21 發布。新增「Auto-compact at」設定，GGUF 對話在思考、tool call 或長回覆塞滿 context 時會自動壓縮並繼續，不再直接失敗；Claude Desktop 可透過 Settings > Agents 或 unsloth start claude --app 使用已載入的本地模型。效能方面，Windows 的 16 GB NVIDIA GPU 搭配 64 GB 以上 RAM 時，NemoChonk-Nano-95B-A7B 回覆約快 2 倍、context 多 20%；8 GB NVIDIA GPU 上 Inkling-2-Mini 最多快 65%。Mac 上的 MLX 模型也能處理錄音，並支援 LFM3-Audio。",
+      "tags": [
+        "llm_training",
+        "llm_inference",
+        "unsloth",
+        "context-compaction",
+        "claude-desktop"
+      ],
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.940-beta",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "quantize-ok（NemoChonk-Nano 95B 需量化並搭配系統 RAM；16GB 卡為官方測試環境之一）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261222-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-22",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Extensa v0.8.1：本地 MoE 引擎維護版，修 Windows 11／CUDA 13.1 相容性、WDDM 長 prompt prefill OOM，並提供 Blackwell sm_120a 預編譯檔",
+      "summary": "12/21 發布，接在 v0.8.0（8 GB 筆電 GPU 跑 Qwen4-35B-A3B 200+ tok/s）之後。修正 CUDA 13.1 在 sm_90+ 組譯時不合法的 .noftz PTX 修飾詞、Windows 上 cudaMemcpyBatchAsync 的 illegal memory access，以及 Windows WDDM 鎖定記憶體上限造成的長 prompt prefill OOM；tool calling 會修復結構化參數中不合法的 JSON 跳脫字元。預編譯 Linux 檔包含給 RTX 50 系列的 sm_120a Blackwell 版本，Linux CI 也加入 CUDA 13.1 Blackwell 編譯測試。",
+      "tags": [
+        "llm_inference",
+        "moe",
+        "extensa",
+        "windows",
+        "blackwell"
+      ],
+      "url": "https://github.com/dialectmaterial/extensa/releases/tag/v0.8.1",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "local-ready（主打 8 GB 筆電 GPU 跑 Qwen4-35B-A3B，16GB 卡可直接用）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2026-12-22T03:13:50+08:00",
-  "updatedAt": "2026-12-22T03:13:50+08:00"
+  "lastUpdated": "2026-12-22T03:23:33+08:00",
+  "updatedAt": "2026-12-22T03:23:33+08:00"
 }
