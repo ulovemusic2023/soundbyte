@@ -153555,8 +153555,195 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261223-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Pokka 1.0（bgub/pokka）：純 Rust 統一執行環境的 25 語串流 Zero-Shot 聲音複製 TTS（162–497 MB，Apache-2.0）",
+      "summary": "12/22 更新上架 Hugging Face，單一純 Rust runtime 跨 Metal、WebGPU、CPU SIMD 與瀏覽器 WASM，推論零 PyTorch／MLX 依賴。分兩個 Q8 版本：Pokka（421M、25 語、497 MB）與 Pokka Mini（91M／含 vocoder 120M、前 15 語、162 MB／網頁精簡版 143 MB），另附 Kyutai Mimi latents 串流 vocoder（Pokka Vocos）。內建 40 組音色並支援 5 秒音檔跨語 clone（Metal 編碼 ~7.6 ms）；Apple M4 Pro 上 Pokka Mini 達 75.4× 即時（TTFA 15.1 ms、純 CPU 39.7×），Seed-TTS-Eval 英文 WER 1.40%、中文 CER 2.22–2.65%、粵語 CER 2.08%，Apache-2.0 可商用。",
+      "tags": [
+        "tts_speech",
+        "svc_voice",
+        "voice-cloning",
+        "rust",
+        "wasm"
+      ],
+      "url": "https://huggingface.co/bgub/pokka",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "local-ready（Q8 僅 162–497 MB，CPU／瀏覽器／RTX 5070 Ti 16GB 皆輕鬆跑）",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://pokka.bgub.dev"
+    },
+    {
+      "id": "20261223-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "mesmertech/mesm-tts（Heart v3／v4 更新）：0.74 MB 瀏覽器 WASM 串流英文 TTS，單核 CPU 達 1,326× 即時、首音 1.3 ms",
+      "summary": "12/21 更新推出 Heart v3 世代（含 v2g+、sub-1 MB v3 與 0.74 MB v4），主打 10 組極輕量英文聲線，靠自研 56.5 kB WebAssembly 引擎 pdn 直接在瀏覽器跑，免 GPU、免伺服器、也不需 onnxruntime 或 eSpeak NG（內建 250 kB 無損美式音素器）。冷啟動整包僅 0.74–1.62 MB（brotli-11），瀏覽器單核 CPU 速度達 547×–1,326× 即時（relaxed SIMD；SIMD128 為 326×–865×）、首音延遲 1.3–3.0 ms、WASM 堆記憶體僅 4.7–10.7 MB，Apache-2.0 授權。",
+      "tags": [
+        "tts_speech",
+        "wasm",
+        "edge-ai",
+        "streaming"
+      ],
+      "url": "https://huggingface.co/mesmertech/mesm-tts",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "local-ready（純 CPU／瀏覽器 WASM，記憶體僅 4.7–10.7 MB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261223-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "NVIDIA-Nemotron-Labs-Dory2.0-4B（BF16／NVFP4／GGUF）：可調層迴圈次數的 4B 推理模型，不加參數量就能拉高推論算力",
+      "summary": "NVIDIA 12/22 釋出的 4B Looped Language Model，採用 Hybrid Gated DeltaProduct（GDP）＋Attention 架構與 Elastic Latent Recurrence 訓練：14 層輸入區塊＋24 層共享區塊＋14 層輸出區塊，推論時可依需求將中間 24 層重複執行 1–4 次，在不增加參數量的情況下提升推理準確率並減少輸出 token 數，支援最高 256K context。同步上架 BF16、NVFP4 與官方 GGUF 權重，採 OpenMDW-1.1 授權（可商用與非商用）。",
+      "tags": [
+        "llm_inference",
+        "gguf",
+        "nvfp4",
+        "looped-lm"
+      ],
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "local-ready（4B 模型 BF16 約 8 GB、NVFP4／GGUF 約 2.5–3 GB，RTX 5070 Ti 16GB 輕鬆全載）",
+      "license": "OpenMDW-1.1",
+      "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+    },
+    {
+      "id": "20261223-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "SGLang v1.0.1：免轉檔線上 NVFP4 量化（27B 顯存 51→19 GB）、免重訓層迴圈推論，擴散模型直讀社群 GGUF／ComfyUI FP8",
+      "summary": "12/22 發布（彙整 485 位貢獻者、2,256 個 PR），升級 PyTorch 2.15＋CUDA 13.4 並拆分各平台 Docker Hub repo。核心亮點包括：dense 模型新增 --quantization nvfp4_online，免預先轉檔即可把 BF16／FP8 checkpoint 轉成 NVFP4 推論（Qwen3.6-27B 在單卡 B300 解碼快 1.8×、顯存從 51 GB 降至 19 GB）；新增 --training-free-loop 免重訓重複跑中間層（gpt-oss-20b 在 AIME 2025 提升 7.6 分）；影音擴散模型可直接載入社群 GGUF 與 ComfyUI FP8，並加入 Qwen4-35B-A3B、Mistral-Large-4、MiniCPM5-15B-A2.5B 等支援。",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "nvfp4",
+        "sglang",
+        "diffusion"
+      ],
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "quantize-ok（--quantization nvfp4_online 大幅縮減單卡顯存；大型 MoE 仍偏多卡／雲端）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261223-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "論文〈FlowVQ〉（arXiv:2612.34177）：單層 codebook＋Flow Matching 取代多層 RVQ，0.5 kbps 神經語音編解碼超越 4 kbps 基線",
+      "summary": "12/21 提交 arXiv 並公開程式碼（Apache-2.0）。針對主流神經語音編解碼器依賴多層 RVQ 造成的頻寬浪費與累積量化誤差，改以單層 codebook 搭配基於 Zipformer 的 Conditional Flow Matching 向量場估測器，做成可即插即用掛載到預訓練 X-Codec 與 DAC 的強化模組。在 0.5 kbps 超低位元率下，FlowVQ_X-Codec 測得 UTMOS 4.1804，表現優於 4 kbps 完整 RVQ 基線。",
+      "tags": [
+        "tts_speech",
+        "audio_music_ai",
+        "neural-codec",
+        "flow-matching"
+      ],
+      "url": "https://arxiv.org/abs/2612.34177",
+      "source": "arXiv",
+      "price": null,
+      "vram": "local-ready（輕量 Zipformer 語音編解碼強化模組，16GB 顯卡可本地跑）",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/fsijphfsfhuiawe/FlowVQ"
+    },
+    {
+      "id": "20261223-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "AQ-MedAI/Ichnia-base（螞蟻集團）：35B MoE／3B active 深度研究證據查核開源模型，附訓練軌跡資料集（Apache-2.0）",
+      "summary": "12/21 上架 Hugging Face，以 Qwen3.6-35B-A3B 為骨幹（256 選 8 routed experts、每 token 啟用約 3B、262,144 token context），專為跨來源檢索與證據交叉比對訓練，能透過 search／visit 工具查核相互矛盾的資訊並回讀已存頁面確認細節。本次釋出通用研究版 Ichnia-base（BF16 約 72 GB，44 個 Safetensors 分檔），同步公開訓練軌跡資料集 AQ-MedAI/Ichnia-base-dataset 與論文（arXiv:2612.34550），採 Apache-2.0 授權。",
+      "tags": [
+        "llm_inference",
+        "rag_knowledge",
+        "moe",
+        "deep-research"
+      ],
+      "url": "https://huggingface.co/AQ-MedAI/Ichnia",
+      "source": "Hugging Face",
+      "price": null,
+      "vram": "quantize-ok（BF16 約 72 GB；轉 Q3／Q4 GGUF 約 15–20 GB 可於 16GB 卡＋系統 RAM 卸載執行）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261223-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "長 Context 與 Agent KV Cache 最佳化兩篇（arXiv）：ZipBack（無損 KV 壓縮回寫）與 StrideKV（週期性檢索重用）",
+      "summary": "兩篇 12/21 新論文直指多輪 Agent 與長文本推論的記憶體牆：ZipBack（2612.34404）重播 SWE-bench 等 agentic 呼叫軌跡，指出活躍 session 超出 GPU＋Host RAM 時被迫重算會拖垮延遲，遂提出無損 KV 壓縮與 write-back 機制緩解 Host RAM 瓶頸；StrideKV（2612.35527）則針對 CPU→GPU 查詢式 KV 檢索在 60K context 下佔去高達 77.1% 關鍵路徑時間的問題，改以週期性重用已檢索 KV working set 加速批次長文本解碼。",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "long-context",
+        "agent-serving"
+      ],
+      "url": "https://arxiv.org/abs/2612.34404",
+      "source": "arXiv",
+      "price": null,
+      "vram": "local-ready（研究論文／KV cache 壓縮與卸載策略，直接對應 16GB 顯卡＋Host RAM 瓶頸）",
+      "license": "Research Paper (arXiv)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35527"
+    },
+    {
+      "id": "20261223-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "多模態生成與 3D 量化兩篇（arXiv）：DragAV（軌跡可控同步影音生成＋50 萬資料集）與 PTQ4SAM3D（3D 重建後訓練量化）",
+      "summary": "12/21 兩篇多模態基礎設施研究：DragAV（2612.34078）解決聯合影音生成中音效與畫面動作不同步的問題，將點軌跡條件分別壓縮給影片（motion memory tokens）與依音訊幀率編碼給音訊（kinematics tokens），並開源含 50 萬支標註軌跡片段的 DragAV-500K 資料集與 DragAV-Bench；PTQ4SAM3D（2612.35145）則針對 SAM3D 的 Mixture-of-Transformers 分佈異質性與幾何誤差敏感度提出後訓練量化（PTQ），壓低 3D 物件重建的部署門檻。",
+      "tags": [
+        "audio_music_ai",
+        "image_gen",
+        "quantization",
+        "3d"
+      ],
+      "url": "https://arxiv.org/abs/2612.34078",
+      "source": "arXiv",
+      "price": null,
+      "vram": "quantize-ok（研究論文與 PTQ 量化方案，目標為降低 3D 與影音生成部署門檻）",
+      "license": "Research Paper (arXiv)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35145"
+    },
+    {
+      "id": "20261223-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "priority": "low",
+      "title": "MiaAI-Lab/sparkDash v2.95.0 ⭐1.0k：多機本地 AI 工作站監控儀表板新增 LLM Servers 視圖，一次支援 Basalt、llama-swap 等 7 款推論引擎",
+      "summary": "12/22 發布（Apache-2.0），面向本地 GPU 工作站與 Multi-DGX Spark 叢集的開源監控儀表板大改版。新增獨立 LLM Servers 頁面與每端點歷史指標，一次加入 DGPP、Basalt、REXL3、Lemonade、infernix、llama-swap、Project Maya 等 7 款引擎支援，並整合 llama.cpp router mode、Ollama /api/ps 駐留狀態、vLLM Req/s 與輕量 SGLang 輪詢；同時加入 SSH 唯讀 NAS（Synology／UGOS Pro）SMART／RAID／UPS 監控與觸控 /kiosk 模式。",
+      "tags": [
+        "infra_runtime",
+        "ai_devtools",
+        "monitoring",
+        "local-llm"
+      ],
+      "url": "https://github.com/MiaAI-Lab/sparkDash/releases/tag/v2.95.0",
+      "source": "GitHub Releases",
+      "price": null,
+      "vram": "local-ready（純監控儀表板，不佔 GPU VRAM）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2026-12-23T03:12:42+08:00",
-  "updatedAt": "2026-12-23T03:12:42+08:00"
+  "lastUpdated": "2026-12-23T03:28:00+08:00",
+  "updatedAt": "2026-12-23T03:28:00+08:00"
 }
