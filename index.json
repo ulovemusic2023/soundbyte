@@ -153410,7 +153410,7 @@
       "date": "2026-12-23",
       "cycle": "morning",
       "title": "Claude Opus 5.6／Sonnet 5.6 的 Structured Outputs v2 是 breaking change：API 不再保證回應符合 schema，新增 stop reason schema_enforcement_failed",
-      "summary": "Anthropic 說明 Opus 5.6 與 Sonnet 5.6 改用 Structured Outputs v2，這是一項 breaking change同時適用於 JSON outputs 與 strict tool use；回應無法符合 schema 時，會以新的 stop reason schema_enforcement_failed 結束。Amazon Bedrock 目前改為回傳 400 error，因此 app 需要同時處理兩種情況。文件建議丟棄該回應、不要執行其中的 tool call，並由自己的程式重新送出請求；若再次失敗，先確認 prompt 與 schema 要求的 key 和 value 一致。",
+      "summary": "Anthropic 說明 Opus 5.6 與 Sonnet 5.6 改用 Structured Outputs v2，這是一項 breaking change，同時適用於 JSON outputs 與 strict tool use；回應無法符合 schema 時，會以新的 stop reason schema_enforcement_failed 結束。Amazon Bedrock 目前改為回傳 400 error，因此 app 需要同時處理兩種情況。文件建議丟棄該回應、不要執行其中的 tool call，並由自己的程式重新送出請求；若再次失敗，先確認 prompt 與 schema 要求的 key 和 value 一致。",
       "priority": "medium",
       "tags": [
         "structured-outputs",
@@ -153453,7 +153453,7 @@
       "date": "2026-12-23",
       "cycle": "morning",
       "title": "Pluto Security：以 VS Code 為基礎的 AI IDE 未跟上已修補的 zero-click RCE（CVE-2026-70094），開啟資料夾就可能執行攻擊者的程式（HN 68 分）",
-      "summary": "VS Code 的 Restricted Mode 原本會在你確認信任資料夾作者之前，阻止資料夾內的東西執行；Microsoft 在 11/10 修補了其中一個漏洞：內建 JavaScript Debugger 讓 repo 可以指定編輯器在資料夾開啟時執行的程式，而不檢查資料夾是否受信任。Pluto 表示以 VS Code 為基礎的 AI IDE 沒有把這個修補併入，文章標題與開頭點名 Cursor，開頭也點名 Google Antigravity 等 AI IDE。截至 12/21 的狀態表中，Antigravity IDE 2.8.0、Anysphere 的 Grok Build 3.34.14、Positron 2026.11.1-4 仍列為 vulnerable，Devin Desktop 已修正；Pluto 也表示發現該漏洞的 weaponized proof-of-concept。建議在編輯器修好之前，不熟悉的 repo 改在瀏覽器或可拋棄的 VM 中閱讀。",
+      "summary": "VS Code 的 Restricted Mode 原本會在你確認信任資料夾作者之前，阻止資料夾內的東西執行；Microsoft 在 11/10 修補了其中一個漏洞：內建 JavaScript Debugger 讓 repo 可以指定編輯器在資料夾開啟時執行的程式，而不檢查資料夾是否受信任。Pluto 表示以 VS Code 為基礎的 AI IDE 沒有把這個修補併入，文章標題與開頭點名 Cursor 與 Google Antigravity 等 AI IDE。截至 12/21 的狀態表中，Antigravity IDE 2.8.0、Anysphere 的 Grok Build 3.34.14、Positron 2026.11.1-4 仍列為 vulnerable，Devin Desktop 已修正；Pluto 也表示發現該漏洞的 weaponized proof-of-concept。建議在編輯器修好之前，不熟悉的 repo 改在瀏覽器或可拋棄的 VM 中閱讀。",
       "priority": "low",
       "tags": [
         "security",
