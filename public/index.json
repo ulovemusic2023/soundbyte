@@ -153742,8 +153742,176 @@
       "price": null,
       "vram": "local-ready（純監控儀表板，不佔 GPU VRAM）",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "20261223-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Aaron Levie：寫程式不再是瓶頸後，瓶頸正往「上游決策」與「下游交付」雙向轉移（396 likes）",
+      "summary": "過去寫程式既困難又耗時，自然成為所有流程裡最大的瓶頸；如今我們正進入一個「寫程式不再是主要限制」的新窗口，價值創造的瓶頸反轉到 coding 的上游與下游。上游要花比寫出功能更多的人類時間去想清楚「該做什麼、策略與架構如何一致、客戶為什麼要買」；下游則是測試、安全發布、分發、採用、收費與把回饋拉回起點的加速循環。這整個循環只會越轉越快，活下來的唯一方式是建立能在新時間尺度下持續產出價值的系統。",
+      "tags": [
+        "bottleneck-shift",
+        "software-development",
+        "upstream-judgment",
+        "distribution-loop"
+      ],
+      "url": "https://x.com/levie/status/2135395649890009359",
+      "source": "X @levie",
+      "sourceUrl": "https://x.com/levie/status/2135395649890009359",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "Seth Godin〈When it breaks…〉：把「必然發生的失誤」當成品牌建設，而不是成本中心",
+      "summary": "Seth 舉 UPS 為例：一年運送超過 50 億件包裹、99% 準時，順暢時沒人記得，但人們會牢牢記住那 1% 出錯時的感受——對一般收寄件人來說，一年總會遇到一次。如果每件多加 10 美分，就能多出 5 億美元改善人力與售後體驗。他提醒，與其賭成功率、把出錯視為成本中心，不如承認失誤是必然的，為「必然的 glitch」編列預算，反而能把危機變成品牌護城河。",
+      "tags": [
+        "customer-experience",
+        "brand-moat",
+        "glitch-budget",
+        "systems"
+      ],
+      "url": "https://seths.blog/2026/12/when-it-breaks/",
+      "source": "Seth Godin • Seth's Blog",
+      "sourceUrl": "https://seths.blog/2026/12/when-it-breaks/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "mental-model",
+      "title": "DHH：Amazon 封鎖 AI Agent 代購，是典型的「Day 2」防禦思維（3.5K likes）",
+      "summary": "DHH 評論 Amazon 封鎖 Muse 與其他 AI agent 前往購物的舉動非常反常：Amazon 過去最大的核心魅力就是極低摩擦力（minimal friction），現在卻在 AI 新時代主動製造巨大摩擦。Agent 完全可以轉去其他供應商下單，當既得利益平台開始為了保護舊流程而對新介面築牆時，正是最標準的「Day 2」防禦思維。",
+      "tags": [
+        "day-2",
+        "agentic-commerce",
+        "friction",
+        "platform-shift"
+      ],
+      "url": "https://x.com/dhh/status/2135207120014639189",
+      "source": "X @dhh",
+      "sourceUrl": "https://x.com/dhh/status/2135207120014639189",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "operational",
+      "title": "Aaron Levie：「Coding 正在變成大多數工作」——凡是長得像寫程式的領域，自動化都會率先爆發（429 likes）",
+      "summary": "Levie 認為今年一大轉折是 coding 將吞噬大多數工作——不是因為所有工作原本都是程式碼，而是 AI 在程式碼與類程式碼（code-adjacent）任務上表現強太多，讓自動化誘因無比巨大。只要一個領域能被拆解成快速處理資訊、呼叫工具與產出檔案（資安、科研、醫療、製造、金融、動畫影視等），就會長出專為 agent 打造的軟體生態系，甚至形成類似遞迴自我改進（RSI-style）的複利效應。",
+      "tags": [
+        "code-adjacent",
+        "ai-automation",
+        "agent-ecosystem",
+        "productivity"
+      ],
+      "url": "https://x.com/levie/status/2135220766698537062",
+      "source": "X @levie",
+      "sourceUrl": "https://x.com/levie/status/2135220766698537062",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "operational",
+      "title": "Garry Tan：以前對 10 年前寫的 code 感到尷尬，現在是對「3 個月前跟最強 AI 寫的 code」感到尷尬（799 likes）",
+      "summary": "YC 執行長 Garry Tan 分享，以前工程師只會回頭嫌棄自己 10 年前寫的爛程式碼；現在把專案丟給新一代 AI 模型，馬上就被抓出一堆 bug——結果那是 3 個月前自己與當時世界最強 AI 引以為傲的成果。這代表 AI 時代的程式碼品質基準與技術債半衰期正從「十年」壓縮到「一季」，團隊必須把定期用新模型回頭審視舊程式碼納入常態工程節奏。",
+      "tags": [
+        "ai-coding",
+        "tech-debt",
+        "model-iteration",
+        "engineering"
+      ],
+      "url": "https://x.com/garrytan/status/2135385866281607333",
+      "source": "X @garrytan",
+      "sourceUrl": "https://x.com/garrytan/status/2135385866281607333",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "playbook",
+      "title": "SaaStr〈We Graded 1,436 B2B Apps With 5 AI Agents〉：當買家變成 AI Agent，多數為人類點擊設計的 B2B 軟體都會被繞過",
+      "summary": "SaaStr 目前以 3 位人類搭配 21 個 agent 運作（今年營收成長約 60%），並讓 5 個不同角色與偏好的 AI agent 獨立評分 1,436 款 B2B 軟體，核心問題只有一個：「如果買家是 AI agent，它會花錢買你，還是繞過你、甚至花一個下午自己重做 80%？」結果顯示，agent 買家偏愛可 headless 運作的基礎設施與乾淨 API，對按人頭收費（seat tax）、脆弱整合，以及在舊 UI 上硬貼 AI 功能的產品毫不留情。",
+      "tags": [
+        "agent-buyer",
+        "b2b-saas",
+        "headless-api",
+        "buy-vs-build"
+      ],
+      "url": "https://www.saastr.com/we-graded-1436-b2b-apps-with-5-ai-agents-most-are-not-built-for-the-buyer-that-is-coming/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/we-graded-1436-b2b-apps-with-5-ai-agents-most-are-not-built-for-the-buyer-that-is-coming/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "quotable",
+      "title": "Sahil Bloom：壓力與焦慮靠「無所事事」維生——行動會切斷它們的氧氣（4.8K likes）",
+      "summary": "\"My entire life changed when I realized that stress and anxiety feed on idleness. When you take action, you starve them of the oxygen they need to survive. The answer is found in the action.\" — Sahil Bloom。給創辦人的心理提醒：焦慮往往不是來自事情太多，而是來自卡住沒動——開始行動本身就是最快的解藥。",
+      "tags": [
+        "bias-to-action",
+        "founder-psychology",
+        "anxiety",
+        "execution"
+      ],
+      "url": "https://x.com/SahilBloom/status/2135366058005742064",
+      "source": "X @SahilBloom",
+      "sourceUrl": "https://x.com/SahilBloom/status/2135366058005742064",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "quotable",
+      "title": "Hiten Shah：AI 最大的市場，或許是那些「從來不值得專門雇一個人來做」的所有工作",
+      "summary": "\"AI’s biggest market might be all the work that was never worth hiring someone to do.\" — Hiten Shah。別只盯著「取代現有職缺」的紅海市場，AI 真正開啟的增量空間，是過去因為人力成本太高而從未被服務的長尾工作。",
+      "tags": [
+        "ai-market",
+        "unserved-demand",
+        "indie-product",
+        "leverage"
+      ],
+      "url": "https://x.com/hnshah/status/2135202473161941444",
+      "source": "X @hnshah",
+      "sourceUrl": "https://x.com/hnshah/status/2135202473161941444",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-23T03:28:00+08:00",
-  "updatedAt": "2026-12-23T03:28:00+08:00"
+  "lastUpdated": "2026-12-22T19:38:18Z",
+  "updatedAt": "2026-12-22T19:38:18Z"
 }
