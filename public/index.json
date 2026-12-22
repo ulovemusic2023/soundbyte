@@ -153910,8 +153910,278 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261223-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "Sudhendra/pretrain-index",
+      "summary": "以 Markdown 為核心的 LLM pre-training 知識庫與輕量圖譜，收錄 354 份規格、1,450 條關聯、24 個前沿實驗室算力集群與 1,104 個即時驗證來源。直接提供 REST / Scalar API 與遠端 MCP server（pretrainindex.org/mcp），方便 AI agent 在研究模型架構與訓練規模時即時查詢。",
+      "tags": [
+        "mcp",
+        "llm-pretraining",
+        "knowledge-graph",
+        "ai-infra"
+      ],
+      "url": "https://github.com/Sudhendra/pretrain-index",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>50"
+    },
+    {
+      "id": "20261223-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "RitOnchain/opentick",
+      "summary": "以 Anthropic 新開源語言 Rattle 寫成的輕量自架 TradingView 開源替代品，單一原生二進位檔即可執行。整個終端 UI 僅 130 KB、約佔 8 MB RAM、零外部依賴，免註冊也免 API key，適合看盤與自建行情工具。",
+      "tags": [
+        "rattle-lang",
+        "trading",
+        "self-hosted",
+        "native-binary"
+      ],
+      "url": "https://github.com/RitOnchain/opentick",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>50"
+    },
+    {
+      "id": "20261223-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "qybaihe/skyphone",
+      "summary": "單一二進位檔的 Rust CLI，透過 WebRTC 將 Android 手機畫面即時串流至 computer-use 引擎，用自然語言或語音指令直接操作手機，並支援 MCP 整合。",
+      "tags": [
+        "rust",
+        "cli",
+        "mcp",
+        "computer-use",
+        "android"
+      ],
+      "url": "https://github.com/qybaihe/skyphone",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:mcp"
+    },
+    {
+      "id": "20261223-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "icodehq/icode-dive",
+      "summary": "以 Go 打造的語音優先、local-first computer-use harness，提供語音互動介面（Orb）串接 Claude Code、Codex、Gemini CLI、Cursor、GitHub Copilot、Windsurf 與 Cline，讓你用說的指揮多個 coding agent。",
+      "tags": [
+        "go",
+        "claude-code",
+        "voice-first-cua",
+        "coding-agent"
+      ],
+      "url": "https://github.com/icodehq/icode-dive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:claude-code"
+    },
+    {
+      "id": "20261223-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "rising-fast",
+      "title": "jidouqie/goldcage",
+      "summary": "開源的 Claude 隔離桌面環境（Docker + XFCE + Selkies），預裝 Claude Desktop 與 Claude Code。支援全流量走代理、每台環境身份隔離與單機多開，適合做 agent 沙盒與權限邊界測試。",
+      "tags": [
+        "claude-code",
+        "docker",
+        "sandbox",
+        "agent-isolation"
+      ],
+      "url": "https://github.com/jidouqie/goldcage",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:claude-code"
+    },
+    {
+      "id": "20261223-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "dominikbraun/antitype",
+      "summary": "能即時生成擁有你的長相與聲音的 AI 分身，把電腦交給它執行任務，甚至可直接從手機打視訊電話給分身溝通進度。結合 voice cloning 與 computer-use agent 的實驗型工具。",
+      "tags": [
+        "voice-cloning",
+        "computer-use",
+        "ai-agent",
+        "python"
+      ],
+      "url": "https://github.com/dominikbraun/antitype",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:voice-cloning"
+    },
+    {
+      "id": "20261223-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "XHToken/spark-ace-harness",
+      "summary": "專為 1.7B 等級本機小模型設計的 edge-native agent harness，內建 decode guardrails、宣告式 skills、裝置端敏感資訊遮罩與 OfficeBench 評測，探索低資源本機模型的實用下限。",
+      "tags": [
+        "local-llm",
+        "edge-agent-harness",
+        "ai-agent",
+        "guardrails"
+      ],
+      "url": "https://github.com/XHToken/spark-ace-harness",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:local-llm"
+    },
+    {
+      "id": "20261223-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "justrach/firelang",
+      "summary": "專為 AI agent 設計的程式語言（以 Lean 實作），內建 contract 檢查並可編譯為原生機器碼與 WebAssembly，讓 agent 之間能在可驗證的約束下迭代最佳化彼此的程式碼。",
+      "tags": [
+        "coding-agent",
+        "programming-language",
+        "wasm",
+        "verification"
+      ],
+      "url": "https://github.com/justrach/firelang",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:coding-agent"
+    },
+    {
+      "id": "20261223-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "dario-codes/dario",
+      "summary": "用原生 Rust 重寫的 Claude Code CLI 替代品，相容 Claude Code 2.1.346 與既有 CLAUDE.md、permission rules 及 --continue 工作流。主打更快啟動、最高減少 5.1 倍記憶體佔用與零 telemetry。",
+      "tags": [
+        "rust",
+        "claude-code",
+        "coding-agent",
+        "cli"
+      ],
+      "url": "https://github.com/dario-codes/dario",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:coding-agent"
+    },
+    {
+      "id": "20261223-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "yang-yizhe/OpenDive",
+      "summary": "100% 原生 Swift 6 寫成的 macOS 語音優先桌面 AI 操作器，無需 Python 或 Electron。內建本機語音串接、Smart Turn 斷句偵測、護欄式 computer-use 與 BYOK 模型設定。",
+      "tags": [
+        "swift",
+        "macos",
+        "voice-first-cua",
+        "text-to-speech"
+      ],
+      "url": "https://github.com/yang-yizhe/OpenDive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:text-to-speech"
+    },
+    {
+      "id": "20261223-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "worth-trying",
+      "title": "day50-dev/unrefuse",
+      "summary": "Show HN 133 分的 Pi、Claude Code 與 OpenCode 外掛：當目前模型拒答時，自動偵測並切換到另一個模型繼續完成任務（支援可選確認步驟），減少開發流程被誤判拒答中斷。",
+      "tags": [
+        "claude-code",
+        "coding-agent",
+        "refusal-fallback",
+        "show-hn"
+      ],
+      "url": "https://github.com/day50-dev/unrefuse",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51001491"
+    },
+    {
+      "id": "20261223-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "Distilled KokoroTTS (MesmerTools)",
+      "summary": "Show HN 228 分的極輕量瀏覽器端 TTS 工具：把 KokoroTTS 蒸餾到不到 1 MB 的 WebAssembly 引擎，純本機執行可達 600–1200x realtime 生成速度，提供 10 種英美語音並可直接下載 WAV，免註冊且不傳資料到雲端。",
+      "tags": [
+        "tts",
+        "wasm-distilled-tts",
+        "audio",
+        "show-hn"
+      ],
+      "url": "https://mesmer.tools/free-tools/tts-generator",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51000025"
+    },
+    {
+      "id": "20261223-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "on-the-radar",
+      "title": "masis-ai/masis-dub",
+      "summary": "開源本機 AI 影片配音工具，可將影片翻譯並保留原聲線配音成 600+ 種語言，支援在本機搭配 Claude、OpenAI 或 local LLM 運作，適合創作者多語影音製作流程。",
+      "tags": [
+        "voice-cloning",
+        "text-to-speech",
+        "video-dubbing",
+        "creator-tools"
+      ],
+      "url": "https://github.com/masis-ai/masis-dub",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories?q=created:>2026-12-09+stars:>20+topic:voice-cloning"
+    },
+    {
+      "id": "20261223-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "MotionUIKit",
+      "summary": "主打「補上 AI agent 欠缺的 design engineer 眼光」的動態介面元件與微互動工具包，協助 coding agent 產出更有質感的動效與 UI 細節。Product Hunt 122 upvotes。",
+      "tags": [
+        "ui-kit",
+        "motion",
+        "coding-agent",
+        "frontend"
+      ],
+      "url": "https://hunted.space/dashboard/motionuikit",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261223-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-23",
+      "cycle": "wednesday",
+      "priority": "product-hunt",
+      "title": "Google Antigravity Mobile",
+      "summary": "讓開發者直接從手機建立、監控與遠端操控 AI agents 的行動端應用，補齊行動工作流管理。Product Hunt 99 upvotes。",
+      "tags": [
+        "ai-agent",
+        "mobile",
+        "developer-tools"
+      ],
+      "url": "https://hunted.space/dashboard/google-antigravity",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/"
     }
   ],
-  "lastUpdated": "2026-12-22T19:38:18Z",
-  "updatedAt": "2026-12-22T19:38:18Z"
+  "lastUpdated": "2026-12-22T19:57:00Z",
+  "updatedAt": "2026-12-22T19:57:00Z"
 }
