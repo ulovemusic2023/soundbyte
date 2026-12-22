@@ -153294,8 +153294,269 @@
       "url": "https://rekkerd.org/hertz-instruments-releases-troy-guitar-amp-effect-plugin/",
       "source": "Rekkerd",
       "sourceUrl": "https://rekkerd.org/hertz-instruments-releases-troy-guitar-amp-effect-plugin/"
+    },
+    {
+      "id": "20261223-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "Claude Code v2.1.354：預設 model 換成 Opus 5.6／Sonnet 5.6，新增 sandbox.filesystem.ask、auto memory 的 MEMORY.md 超過載入上限時警告",
+      "summary": "Claude Code v2.1.354（12/22 03:35 台北時間發布）把 Opus 5.6（claude-opus-5-6）和 Sonnet 5.6 設為多數方案與 provider 的預設 model，兩者都是 1M context；effort 在 5.6 上從 medium 開始，先前為 5.5 存的 effort 或 auto-compact 設定不會沿用，要用 /effort 或 /autocompact 重設。權限方面新增 sandbox.filesystem.ask，讓 sandboxed 指令在你於提示中允許之前無法開啟指定路徑；auto memory 的 MEMORY.md 超過 200 行或 25KB 載入上限時，啟動會出現警告並在 /status 顯示一行。另外修正了背景 subagent 在自己的 worktree 尚未改動任何東西、於用量或回合上限後恢復時，反而去編輯主 checkout 的問題；預設 Opus 改成需要 data retention 的 model，除非組織已確認可用 zero data retention。",
+      "priority": "high",
+      "tags": [
+        "Claude-Code",
+        "Opus-5.6",
+        "sandbox",
+        "permissions",
+        "auto-memory"
+      ],
+      "url": null,
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "Google DeepMind 公布內建 security oversight agent 的早期評估：在 agent 動作執行前檢查，比純 AI monitor 少 4 倍成功攻擊，Google 內部近 99% 動作不受打擾",
+      "summary": "DeepMind 說明這個 security oversight agent 會在自主 agent 行動之前，檢查多步驟流程中的實際動作，而不只檢查 prompt 與輸出；例行工作靜默通過，偵測到的威脅設計為自動封鎖，把資料送到陌生網站、刪除未儲存工作這類高風險動作則設計為暫停等待核准或直接停止。它以 code 做大部分判斷，只在需要時選擇性呼叫 AI，並可呼叫 Open Source Insights 等工具擋下已知惡意程式碼、追蹤 session 內檔案與資料的來源以抓多步驟攻擊。結果方面：對抗性 agent 直接攻擊時，成功攻擊比純 AI monitor 少 4 倍；Gray Swan AI 在使用 Gemini 3.8 Flash 的 agent 上測試，加上它後成功的 prompt injection 比原有防護少近 3 倍。它已保護 Google 內部數千萬次開發者動作，並開始在 Google Antigravity 的 Auto mode 對個人使用者初步推出。",
+      "priority": "high",
+      "tags": [
+        "permission-boundaries",
+        "prompt-injection",
+        "agent-security",
+        "oversight-agent",
+        "Antigravity"
+      ],
+      "url": null,
+      "source": "Google DeepMind",
+      "sourceUrl": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "Claude app 的 Projects 可以互相傳訊息（beta）：第一次傳訊會先詢問權限，可選 Allow once 或 Always allow",
+      "summary": "如果你同時有多個 project，現在可以讓一個 project 傳訊息給你的其他 project。某個 project 第一次傳訊息給另一個 project 時，會先詢問你的許可，提供 Allow once 與 Always allow 兩個選項；也可以在 project 設定中關閉訊息功能。此功能在 Claude apps 的 Pro、Max、Ultra 方案以 beta 形式提供，beta 期間可能會變動。",
+      "priority": "medium",
+      "tags": [
+        "multi-agent",
+        "Claude-projects",
+        "permissions",
+        "agent-to-agent-messaging"
+      ],
+      "url": null,
+      "source": "Claude",
+      "sourceUrl": "https://claude.com/changelog/projects-can-message-each-other",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "論文〈KiroLean〉：讓 coding agent 建立可執行的 Lean model 並嘗試證明，檢查 agent harness 在 context、memory、tool use 上的正確性合約",
+      "summary": "作者把 agentic harness 建模為互相作用的 extended state machine，負責組裝 context、維護持久 memory、協調 tool 與並行任務。KiroLean 的流程讓 coding agent 建立可執行的 Lean model、嘗試證明，再透過 differential testing 與 counterexample replay 把 model 結果對應回實作。套用到開源的 KiroCrew 後，找出 context 管理、並行執行與 tool-use 強制執行上的正確性問題；證明為 ownership、tool permissions、persistence 與 cancellation 提供有範圍的保證。分析結果已轉成合併進 harness 的修正。",
+      "priority": "medium",
+      "tags": [
+        "agent-harness",
+        "formal-verification",
+        "Lean",
+        "tool-permissions",
+        "memory"
+      ],
+      "url": null,
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.33911",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "論文〈Rashomon Recall〉：同一個 memory 系統在不同 benchmark 上可能一勝一敗，勝負多半取決於問題問的是誰說過的話",
+      "summary": "在 2,000-token 的 memory 預算下，單純加上日期的 vector search 在 LongMemEval 領先作者自建的 ICE 11.1 分，但在六個人的真實聊天紀錄上 ICE 反而領先 17.4 分。預先註冊的研究涵蓋 19 段歷史、三個公開 benchmark、五種 memory；作者發現勝負主要取決於問題問的是誰的話：問使用者說過的話時兩者難以區分，問助理說過的話時 ICE 領先 18.5 個準確率百分點，因為在單一訊息上搜尋找得到短問題、卻找不到長回覆。在長篇真實聊天、2,000-token 預算下，撐起 ICE 領先的是一個 reranker，ICE 在兩次搜尋加 reranker 之外加入的東西，都沒有被證明會改變準確率。作者指出答錯有三種原因：沒找到、沒保存、或讀錯。",
+      "priority": "medium",
+      "tags": [
+        "agent-memory",
+        "benchmarks",
+        "retrieval",
+        "reranker",
+        "evals"
+      ],
+      "url": null,
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.34986",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "Claude Opus 5.6／Sonnet 5.6 的 Structured Outputs v2 是 breaking change：API 不再保證回應符合 schema，新增 stop reason schema_enforcement_failed",
+      "summary": "Anthropic 說明 Opus 5.6 與 Sonnet 5.6 改用 Structured Outputs v2，這是一項 breaking change同時適用於 JSON outputs 與 strict tool use；回應無法符合 schema 時，會以新的 stop reason schema_enforcement_failed 結束。Amazon Bedrock 目前改為回傳 400 error，因此 app 需要同時處理兩種情況。文件建議丟棄該回應、不要執行其中的 tool call，並由自己的程式重新送出請求；若再次失敗，先確認 prompt 與 schema 要求的 key 和 value 一致。",
+      "priority": "medium",
+      "tags": [
+        "structured-outputs",
+        "tool-use",
+        "breaking-change",
+        "Claude-API"
+      ],
+      "url": null,
+      "source": "Claude",
+      "sourceUrl": "https://claude.com/changelog/structured-outputs-v2",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "AWS 在 Strands Evals 推出 harness optimization：自動調整 agent harness 的設定與 prompt，τ²-bench telecom 通過率 60%→99%、token 用量少 16%",
+      "summary": "harness 有許多可調參數，例如 instruction prompt 與 context summarization 門檻；這個功能會在使用者定義的實驗任務上，依目標與限制（例如在 token 預算內最大化通過率）搜尋較好的參數組合。使用者可透過 coding agent 的 skill、Strands CLI 或 Python SDK 使用。AWS 以 Claude Haiku 5.5 為基礎的 agent 測試：τ²-bench telecom 上先最大化通過率再最小化成本，通過率從 60% 提升到 99%、token 用量減少 16%；Terminal-Bench 2.1 上在通過率維持與基準相差 5 分以內的前提下，token 用量減少 71%。AWS 提醒 optimizer 會輸出測試任務的完整 transcript，不要放進版本控制。",
+      "priority": "medium",
+      "tags": [
+        "agent-harness",
+        "harness-optimization",
+        "evals",
+        "token-efficiency",
+        "Strands"
+      ],
+      "url": null,
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "Pluto Security：以 VS Code 為基礎的 AI IDE 未跟上已修補的 zero-click RCE（CVE-2026-70094），開啟資料夾就可能執行攻擊者的程式（HN 68 分）",
+      "summary": "VS Code 的 Restricted Mode 原本會在你確認信任資料夾作者之前，阻止資料夾內的東西執行；Microsoft 在 11/10 修補了其中一個漏洞：內建 JavaScript Debugger 讓 repo 可以指定編輯器在資料夾開啟時執行的程式，而不檢查資料夾是否受信任。Pluto 表示以 VS Code 為基礎的 AI IDE 沒有把這個修補併入，文章標題與開頭點名 Cursor，開頭也點名 Google Antigravity 等 AI IDE。截至 12/21 的狀態表中，Antigravity IDE 2.8.0、Anysphere 的 Grok Build 3.34.14、Positron 2026.11.1-4 仍列為 vulnerable，Devin Desktop 已修正；Pluto 也表示發現該漏洞的 weaponized proof-of-concept。建議在編輯器修好之前，不熟悉的 repo 改在瀏覽器或可拋棄的 VM 中閱讀。",
+      "priority": "low",
+      "tags": [
+        "security",
+        "Cursor",
+        "AI-IDE",
+        "VS-Code",
+        "zero-click-RCE"
+      ],
+      "url": null,
+      "source": "Pluto Security",
+      "sourceUrl": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "Anthropic 發布 Claude Opus 5.6 與 Sonnet 5.6：價格與前代相同，FrontierCode 2.0 上 Opus 5.6 為 57.6%、Sonnet 5.6 為 52.1%，同時加入涵蓋 biology、cybersecurity、LLM pretraining 研究與 cryptography 的 safeguards（HN 1,274 分、1,364 則留言）",
+      "summary": "Anthropic 表示 Opus 5.6 比 Opus 5.5 更會深入閱讀來源、檢查自己的工作，並在 vision 與空間感知上明顯進步；Sonnet 5.6 成為 claude.ai Free plan 的新預設 model。官方 benchmark 中，Opus 5.6 在 Terminal-Bench 4.1 為 73.0%，Sonnet 5.6 在 Claude Code 預設 effort 下會把更多 tool 拉進 context，成本約多 10%。Anthropic 說明 safeguards 多數情況會把特定請求轉給較早的 model，並承認目前設定偏保守、可能擋到有價值的工作，會隨誤判減少逐步收窄。",
+      "priority": "high",
+      "tags": [
+        "Anthropic",
+        "Opus-5.6",
+        "Sonnet-5.6",
+        "safeguards",
+        "agentic-coding"
+      ],
+      "url": null,
+      "source": "Anthropic",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "〈I can't give you that tokenizer〉：使用者測試 Claude 新 guardrails，發現連「寫一個 tokenizer」這種一般 ML 任務都被拒絕（HN 2,756 分、745 則留言，今日最熱）",
+      "summary": "發文者表示，Anthropic 說過這些 guardrails 不應擋下「traditional machine learning」，但他測試後發現 Claude 已無法寫出 tokenizer，認為這會影響下一代 ML 研究者如何學習 tokenization 這類基礎概念。他說自己經營的法律 AI 研究實驗室已把整個團隊從 Claude 移往 Gemini 4 Neon 與 Astra 6.3。HN 留言反應兩極：有人附上分享連結表示自己用 Opus 5.6 可以寫出 tokenizer，也有人表示同樣被拒絕。原始連結是一段 Claude 分享對話，頁面以 JavaScript 載入，未能直接讀到對話內容。",
+      "priority": "high",
+      "tags": [
+        "Anthropic",
+        "guardrails",
+        "over-refusal",
+        "developer-backlash",
+        "tokenizer"
+      ],
+      "url": null,
+      "source": "Claude",
+      "sourceUrl": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "〈Claude won't finish an XSS audit on my own website without “Defense Access”〉：使用者想檢查自己網站的 XSS，卻被要求 Defense Access（HN 1,540 分、463 則留言）",
+      "summary": "貼文標題指出，作者想為自己的網站做 XSS 安全檢查，Claude 卻在沒有「Defense Access」的情況下不願完成。HN 討論延伸到防禦方使用 AI 做安全審查的門檻：有留言者表示自己有 Defense Access，但收到通知說一月起需提交政府證件才能保留；也有人建議改用 Claude 內建的 /security-review。另有留言指出，企業級 AI 應用的安全與存取控制不應綁定特定 LLM 或 agent。",
+      "priority": "medium",
+      "tags": [
+        "Anthropic",
+        "safeguards",
+        "security-audit",
+        "Defense-Access",
+        "developer-backlash"
+      ],
+      "url": null,
+      "source": "Comentr",
+      "sourceUrl": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261223-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-23",
+      "cycle": "morning",
+      "title": "〈I'm canceling my Anthropic Max subscription〉：使用者因 Anthropic 近期對數學、研究、biology 與 security 的限制，宣布取消 Max 訂閱（HN 1,211 分、336 則留言）",
+      "summary": "作者寫道，鑑於 Anthropic 近期在數學、研究、biology 與 security 方面的限制，他決定不再為 Anthropic 貢獻營收。留言中有人詢問大家改用什麼，例如 open-weight model 或其他競爭對手。同一波討論中，Ask HN〈Where did you move to from Claude Code〉（1,030 分、443 則留言）的發文者表示，guardrails 改變後他不再信任 model 寫出安全的程式碼，詢問大家把 agentic coding 移到哪裡、用訂閱還是按 token 付費、使用哪個 harness。",
+      "priority": "medium",
+      "tags": [
+        "Anthropic",
+        "subscription",
+        "developer-backlash",
+        "Claude-Code"
+      ],
+      "url": null,
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51002983",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-22T04:09:38+08:00",
-  "updatedAt": "2026-12-22T04:09:38+08:00"
+  "lastUpdated": "2026-12-23T03:12:42+08:00",
+  "updatedAt": "2026-12-23T03:12:42+08:00"
 }
