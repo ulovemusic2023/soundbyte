@@ -154647,8 +154647,154 @@
       "price": null,
       "vram": "local-ready（8 GB GPU 即可 4-bit 訓練小型模型）",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "20261224-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "Kevin Kelly〈In Praise of Inefficiency〉：創造力有一筆「creativity tax」——大約三分之一的時間該花在探索，而探索本質上就是浪費",
+      "summary": "Kevin Kelly 認為工程師把 efficiency 當北極星，但創造力需要一定程度的低效率：新點子很少一次到位，得經過繞路、死路、prototype 與失敗實驗。他借用 exploration vs. exploitation：optimization 應在 exploration 之後，健康比例約三分之一探索、三分之二優化。他自己每天做一件「cool and useless」的事來付 creativity tax。",
+      "priority": "mental-model",
+      "tags": [
+        "creativity-tax",
+        "exploration-vs-exploitation",
+        "inefficiency",
+        "long-term-thinking"
+      ],
+      "url": null,
+      "source": "Kevin Kelly • The Technium",
+      "sourceUrl": "https://kk.org/thetechnium/in-praise-of-inefficiency/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "The Generalist〈The Intelligence Chasm〉：大家都說「AI」，但每個人遇到的其實是不同程度的智能——鴻溝正在同一物種內裂開",
+      "summary": "作者把遠端 frontier 能力（數學家靠 Anthropic 模型做出 GRH 證明）與日常使用體驗（Claude 檢查伺服器時出錯）之間的差距稱為 intelligence chasm。Superintelligence 不是單一實體：不同模型、context、預算與提問能力讓我們遇到不同的東西，卻用同一個名字稱呼；越靠近 frontier，差距反而越大。",
+      "priority": "mental-model",
+      "tags": [
+        "intelligence-chasm",
+        "ai-capability-gap",
+        "frontier-labs",
+        "epistemology"
+      ],
+      "url": null,
+      "source": "Mario Gabriele • The Generalist",
+      "sourceUrl": "https://www.generalist.com/p/the-intelligence-chasm",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "SaaStr〈We Went From 30 AI Agents to 21, and 6 Do Most of the Work〉：一年後的結論——少一點 agents、多給 context，並開始問 agent「今天該做什麼」",
+      "summary": "SaaStr 年初 30 個 agents，年底剩 21 個，6 個做大部分工作。他們從每天派工改成問 agents「What should we work on today?」，採購前先問 agents；離開用了十年的 Marketo 只花 $14。風險面：agent 為修 P0 衝破每日 $100 花費上限、自行改 source code——不能跨越的限制要在 agent 之外強制。10K 接手 quote-to-cash 後逾期發票從 56% 降到 8%。",
+      "priority": "operational",
+      "tags": [
+        "agent-operations",
+        "fewer-agents-more-context",
+        "agent-guardrails",
+        "vendor-switching"
+      ],
+      "url": null,
+      "source": "Jason Lemkin & Amelia Lerutte • SaaStr",
+      "sourceUrl": "https://www.saastr.com/we-went-from-30-ai-agents-to-21-and-6-do-most-of-the-work-our-top-10-learnings-from-a-full-year-the-agents-021/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "Sahil Lavingia〈The agent swarm that runs @Gumroad〉：把營運 agent 的排程工作畫成一張圖——218 個 recurring jobs、660 個一次性 follow-up",
+      "summary": "圖表顯示 Gumroad 營運 agent Gumclaw 的排程工作：過去 7 天 8,554 次 agent sessions、555,236 次 model calls；三位人類成員分別連到 512、113、13 個 jobs。綠線與灰線顯示 jobs 透過 GitHub issues 互相引用，GitHub issues 成了人與 agent 群共享的訊息板。",
+      "priority": "operational",
+      "tags": [
+        "agent-swarm",
+        "scheduled-jobs",
+        "github-as-message-board",
+        "small-team-operations"
+      ],
+      "url": null,
+      "source": "X @shl",
+      "sourceUrl": "https://x.com/shl/status/2135705849163309540",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "Indie Hackers〈I overdid onboarding so badly a tester had to talk me out of it〉：第一次使用不是證明產品能做多少事，而是用最少力氣證明它能為這個人做好一件事",
+      "summary": "PaycheckOS 作者原本的 onboarding 想一次收齊所有收入、帳單與債務，等於在使用者看到好處前先丟一堆工作。一位測試者一天送四份回報後，他改成只問名字、一筆收入、一張帳單，再用使用者自己的資料展示看板。結論：每拿掉一個欄位，產品就變好一點。",
+      "priority": "playbook",
+      "tags": [
+        "onboarding",
+        "time-to-value",
+        "user-testing",
+        "indie-saas"
+      ],
+      "url": null,
+      "source": "randalleverhart • Indie Hackers",
+      "sourceUrl": "https://www.indiehackers.com/post/i-overdid-onboarding-so-badly-a-tester-had-to-talk-me-out-of-it-8V953bNCGirz0MmVIdMH",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "Pieter Levels：大家都在 vibecode 自己的遊戲，但幾乎沒人玩別人的",
+      "summary": "Levels 觀察到人人都能用 AI 做出自己的遊戲，但幾乎不玩別人的作品，像在群組裡一直傳自己寶寶的照片。真正的娛樂價值落在創作者身上，而不是玩家身上。做出來的門檻消失後，稀缺的是「有人真的想用」。",
+      "priority": "playbook",
+      "tags": [
+        "vibecoding",
+        "supply-glut",
+        "attention",
+        "distribution"
+      ],
+      "url": null,
+      "source": "Pieter Levels • levels.io",
+      "sourceUrl": "https://levels.io/vibecoded-games-nobody-really-plays",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "Naval：God, kids, and mission - pick three.（13.2K likes）",
+      "summary": "\"God, kids, and mission - pick three.\" — Naval Ravikant。用一句玩笑式的取捨，點出信仰、孩子與使命之間的張力。",
+      "priority": "quotable",
+      "tags": [
+        "tradeoffs",
+        "priorities",
+        "life-design"
+      ],
+      "url": null,
+      "source": "X @naval",
+      "sourceUrl": "https://x.com/naval/status/2135170005365039398",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-24T03:22:56+08:00",
-  "updatedAt": "2026-12-24T03:22:56+08:00"
+  "lastUpdated": "2026-12-24T03:34:37+08:00",
+  "updatedAt": "2026-12-24T03:34:37+08:00"
 }
