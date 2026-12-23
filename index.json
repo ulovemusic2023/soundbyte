@@ -154793,8 +154793,268 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261224-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "51bodila/101-percent-of-astra-6.3",
+      "summary": "針對 Codex 的 GPT-6.3 Astra 設定包，一次安裝 16 個 Agent Skills、一段 AGENTS.md 規則區塊和一個 Codex profile（`codex -p astra`）。Skills 涵蓋 task brief、spec-first、verify-done、retro、跨 session 的 wiki 等，小任務不會載入；每條規則都在 SOURCES.md 附上出處。",
+      "priority": "rising-fast",
+      "tags": [
+        "codex",
+        "agent skills",
+        "agents.md"
+      ],
+      "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "loperdev/wingsuit",
+      "summary": "開源的 Mac 語音控制 AI agent（OpenAI Skydive 的替代方案），可用 Claude、OpenAI、OpenRouter 或 Mac 上的本地模型。按住 ⌃⌥Space 說話就能操作 app、視窗、瀏覽器和檔案，送出、付款或刪除前會先詢問；需要 Apple silicon 與 macOS 26 以上。",
+      "priority": "rising-fast",
+      "tags": [
+        "voice control",
+        "computer use",
+        "macos"
+      ],
+      "url": "https://github.com/loperdev/wingsuit",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "OnlyTerp/TerpPilot",
+      "summary": "Windows 11 的開源語音助理，用語音就能操作已開啟的 app 和分頁、在螢幕上畫圖。可用 Claude／ChatGPT 方案、API key，或在本機用 Ollama、LM Studio、llama.cpp 跑自己的模型；送出、購買、安裝、刪除前會先等你確認。專案自述仍屬早期版本。",
+      "priority": "worth-trying",
+      "tags": [
+        "voice assistant",
+        "computer use",
+        "local llm"
+      ],
+      "url": "https://github.com/OnlyTerp/TerpPilot",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "datnvpnp/CatCut",
+      "summary": "Windows 免費、local-first 的影片剪輯軟體：多軌剪輯、700+ 特效與轉場、keyframe、遮罩，並內建離線自動字幕、TTS（含中文）和本地 voice cloning，匯出最高 4K 60fps，無浮水印、無廣告。注意 repo 只放 README 和 .exe 安裝檔，沒有原始碼。",
+      "priority": "worth-trying",
+      "tags": [
+        "video editing",
+        "auto-captions",
+        "voice cloning"
+      ],
+      "url": "https://github.com/datnvpnp/CatCut",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "aktor-lab/weight-xray",
+      "summary": "檢查 open-weight LLM 權重健康度的工具：7 項掃描、找出 dead neurons，並可做 lossless pruning，不必下載完整 shard。純 CPU、不需要 torch，支援 BF16、FP8、MXFP4/NVFP4、GGUF、EXL3 等格式，也附 agent 用的 SKILL.md。",
+      "priority": "worth-trying",
+      "tags": [
+        "llm weights",
+        "dead neurons",
+        "gguf"
+      ],
+      "url": "https://github.com/aktor-lab/weight-xray",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "Andrea010725/tokendiet",
+      "summary": "零依賴的 Python CLI + Agent Skill + PostToolUse hook，給 Python／ML coding agent 用：把重複的訓練 log 壓縮成少量 token（範例 412 行降到約 714 tokens），並用三層數值驗證抓出「假通過」的數學測試。不呼叫 LLM、不連網。",
+      "priority": "worth-trying",
+      "tags": [
+        "token optimization",
+        "coding agent",
+        "agent skill"
+      ],
+      "url": "https://github.com/Andrea010725/tokendiet",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "yanstd888/awesome-free-ai",
+      "summary": "整理免費 AI 服務的清單：免費 LLM API、coding agents、圖像／影片／音訊生成、免費 GPU 和 credit 方案。每個項目都列出免費範圍、限制和來源，每天檢查，提供網站、JSON API 和 llms.txt。",
+      "priority": "worth-trying",
+      "tags": [
+        "free ai",
+        "awesome list",
+        "coding agent"
+      ],
+      "url": "https://github.com/yanstd888/awesome-free-ai",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "minpeter/iosmux",
+      "summary": "給 coding agent 用的 Linux 優先 Apple 開發工具組，單一 MIT Rust binary + MCP server，可在 Linux 上 build、執行、檢查和發布 Apple app。整合免 VM 的 Linux 模擬器（x86sim）、遠端 Mac xcodebuild、USB iPhone、視覺 QA 和 Web dashboard。",
+      "priority": "worth-trying",
+      "tags": [
+        "ios",
+        "mcp server",
+        "coding agent"
+      ],
+      "url": "https://github.com/minpeter/iosmux",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "shanraisshan/claude-code-best-practice",
+      "summary": "Claude Code 最佳實踐整理，從 vibe coding 到 agentic engineering，涵蓋 subagents、commands、skills、orchestration workflow 等主題，每天更新。",
+      "priority": "on-the-radar",
+      "tags": [
+        "claude code",
+        "best practice",
+        "agentic"
+      ],
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "wshobson/agents",
+      "summary": "一套 plugins、agents、skills 和 commands，用 Markdown 寫一次，再由 adapter 產生 Claude Code、Codex CLI、Cursor、OpenCode、Antigravity CLI、GitHub Copilot、Pi 各自的格式。目前有 93 個 plugins、199 個 agents、186 個 skills。",
+      "priority": "on-the-radar",
+      "tags": [
+        "multi-harness",
+        "plugins",
+        "agent skills"
+      ],
+      "url": "https://github.com/wshobson/agents",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/python",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "lukstei/dsh-plugins",
+      "summary": "DeepSeek Harness（DSH）的 plugin 套件，把 DSH 的 web client 變成多 agent 工作區：Kanban 側欄只列出執行中或等你處理的 session，另有 git review、session handoff、sidecar card、YAML workflows 和排程腳本。MIT 授權。Show HN 85 points。",
+      "priority": "on-the-radar",
+      "tags": [
+        "deepseek harness",
+        "multi-agent",
+        "plugins"
+      ],
+      "url": "https://github.com/lukstei/dsh-plugins",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50943885",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "Axiom MCP",
+      "summary": "Axiom 的 MCP server，讓 AI agent 用 APL 查詢 logs、traces、events，用 MPL 查 metrics，也能管理 dashboards、monitors 和 notifiers。建議用 remote MCP + OAuth 設定，agent 還沒有 Axiom organization 時可以自己建立臨時的。Product Hunt 2026-12-23 上線，71 upvotes。",
+      "priority": "product-hunt",
+      "tags": [
+        "mcp",
+        "observability",
+        "logs"
+      ],
+      "url": "https://hunted.space/dashboard/axiomhq",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/products/axiomhq",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-24",
+      "cycle": "thursday",
+      "title": "SoterAI",
+      "summary": "LLM 與 agent 的安全防護層：檢查 prompt 和 AI 回覆、遮蔽 secrets 和個資、標記 prompt injection，並攔下高風險的 agent 動作等待核准。IDE Guard 擴充套件可讓 .env secrets 在磁碟上保持遮蔽，避免被 AI 助理讀到，支援 VS Code、Cursor、Windsurf 等；可用 Docker 自行部署。Product Hunt 2026-12-22 上線，61 upvotes。",
+      "priority": "product-hunt",
+      "tags": [
+        "ai security",
+        "prompt injection",
+        "ide secrets"
+      ],
+      "url": "https://hunted.space/dashboard/soterai",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/products/soterai",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-24T03:34:37+08:00",
-  "updatedAt": "2026-12-24T03:34:37+08:00"
+  "lastUpdated": "2026-12-24T03:52:48+08:00",
+  "updatedAt": "2026-12-24T03:52:48+08:00"
 }
