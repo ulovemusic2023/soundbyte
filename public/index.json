@@ -154423,8 +154423,232 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261224-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Suarify Kuih TTS 閩南語四款：新加坡／馬來西亞腔 Hokkien，男聲 Yiklung、女聲 Yeelian，各有 9 MB int8 與不到 1 MB 的 ONNX 版",
+      "summary": "12/23 上架 Hugging Face，輸入繁體或簡體漢字，輸出 24 kHz mono，可用 pitch、range、speed 調音高、起伏與語速。9 MB 版是用 MERaLiON-OmniVoice-Hokkien-TTS 複製參考聲線後蒸餾出來的；1 MB 版（約 986 KB）再從 9 MB 版壓縮，作者說明發音準確度與自然度還需要聽測，尤其是聲調和韻尾。前端沿用 Paradee-Hokkien，其 NOTICE 寫明因訓練音訊來自 CC-BY-NC 的 OmniVoice，權重僅限非商用。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "taigi_speech",
+        "hokkien",
+        "onnx"
+      ],
+      "url": "https://huggingface.co/Suarify/kuih-tts-yiklung-hokkien-1mb-v0.1",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/Suarify/kuih-tts-yeelian-hokkien-1mb-v0.1",
+      "price": null,
+      "vram": "local-ready（ONNX 不到 1 MB～9 MB，CPU 即可）",
+      "license": "未標明模型授權；前端 Paradee-Hokkien 註明 CC BY-NC 4.0（非商用）"
+    },
+    {
+      "id": "20261224-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "數產署 adi-gov-tw/Taiwan-Tongues-ASR-CE ⭐127：國語、台語、客語、英語多語 ASR 改採 Apache-2.0，並修正長音檔解碼重複",
+      "summary": "專為台灣多元語言設計的開源 ASR，12/16 把程式碼與模型從 TRAIL v0.1 改授權為 Apache-2.0，12/18 合併 PR #26，修正長音檔解碼的重複迴圈（#25）。README 建議 GPU 推論需 VRAM 10 GB 以上，隨附的國語、英語、台語、客語示範語料為 CC0-1.0。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "asr",
+        "taigi",
+        "hakka"
+      ],
+      "url": "https://github.com/adi-gov-tw/Taiwan-Tongues-ASR-CE",
+      "source": "GitHub",
+      "sourceUrl": null,
+      "price": null,
+      "vram": "local-ready（README 建議 GPU 推論 VRAM 10 GB 以上）",
+      "license": "Apache-2.0（示範語料 CC0-1.0）"
+    },
+    {
+      "id": "20261224-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "論文〈RAPID〉（arXiv:2612.36890）：用 KL 上限放寬 speculative decoding 的接受條件，TTS 最高加速 1.96 倍",
+      "summary": "LLM-based TTS 用嚴格驗證時 draft token 接受率偏低，既有的放寬方法又可能讓輸出分布偏離目標模型。RAPID 把放寬接受寫成「KL 預算內最大化接受率」的問題，推出最佳接受準則，並用目標模型生成的軌跡蒸餾 draft model。程式碼是 vLLM plugin，附三個 56.9M 參數、在 LibriTTS 上訓練的 CosyVoice3 drafter，需要支援 BF16 的 NVIDIA GPU（Ampere 以上）。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "llm_inference",
+        "speculative-decoding"
+      ],
+      "url": "https://arxiv.org/abs/2612.36890",
+      "source": "arXiv",
+      "sourceUrl": "https://github.com/slpr-lab/RAPID",
+      "price": null,
+      "vram": "local-ready（CosyVoice3 0.5B 目標模型＋56.9M drafter）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261224-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "TelegramMessenger/TinyASR ⭐525：INT4 zipformer 多語 ASR，75 種語言每個模型約 30–38 MiB，權重也是 GPL-3.0",
+      "summary": "12/23 更新的 Hugging Face 頁面寫明 GPL-3.0-or-later 涵蓋 INT4 量化模型與 float32 checkpoint。支援串流辨識與完成後的 second pass，附標點、大小寫、word timestamps、Silero VAD，另有 78 語言的口語辨識 tinylid（約 4 MiB）。提供 Rust、C API 與 WebAssembly，可在手機、桌機與瀏覽器跑；語言清單含中文（繁／簡）與粵語，沒有台語。作者自述速度約為 M5 Pro 4 執行緒 120 倍即時（非 5070 Ti 實測）。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "asr",
+        "on-device",
+        "int4"
+      ],
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "source": "Hugging Face",
+      "sourceUrl": "https://github.com/dkaraush/tinyasr",
+      "price": null,
+      "vram": "local-ready（CPU／瀏覽器，載入約 46 MB）",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "20261224-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "GLM-5.4 權重正式開源（HN 294 分）：754B 參數 Loop Transformer 旗艦，FP8 權重約 780 GB",
+      "summary": "Z.ai 12/23 在 Hugging Face 上傳 GLM-5.4 權重（HF likes 409），11 月發表時曾說要等安全強化後才開源。模型卡寫它是首個 Loop Transformer 旗艦，智力相當於 2T–3T 參數模型，可用 SGLang、vLLM、TokenSpeed、Transformers 部署。授權為 GLM-5.4 License（MIT 式條款），但若經營 MaaS 且連續 12 個月總營收超過 10 億美元，商用前須通過 Z.AI 安全審查。同日社群已出現多個 GGUF、NVFP4、INT8 衍生版。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "loop-transformer",
+        "open-weights"
+      ],
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "source": "Hugging Face",
+      "sourceUrl": null,
+      "price": null,
+      "vram": "cloud-only（約 754B 參數、FP8 權重約 780 GB）",
+      "license": "GLM-5.4 License（MIT 式，MaaS 營收門檻條款）"
+    },
+    {
+      "id": "20261224-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "NevermindNilas/glimmer-turbo ⭐63：Muse Glimmer 1.5 30B 的 llama.cpp 加速 patch，單張 24 GB 卡上比原版快 1.7–2.1 倍",
+      "summary": "以固定版本的 llama.cpp 為基礎，加上 compact INT4 kernels 與 lossless draft trees，輸出不變但更省 VRAM，裝好後就是一般的 llama.cpp server（Web UI＋OpenAI-compatible API）。作者在 RTX 3090 上以 262,144 context、q8_0 cache 測試，整體 113→192 tok/s，server VRAM 19,150→17,688 MiB（非 5070 Ti 實測）。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "int4",
+        "speculative-decoding"
+      ],
+      "url": "https://github.com/NevermindNilas/glimmer-turbo",
+      "source": "GitHub",
+      "sourceUrl": null,
+      "price": null,
+      "vram": "quantize-ok（官方 INT4，但 262K context 下實測 server VRAM 約 17.7 GB，超過 16 GB）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261224-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "論文〈AnyEnhance2〉（arXiv:2612.37562）：控制生成自由度，讓語音、歌聲、音樂的通用音訊修復更忠於原訊號",
+      "summary": "生成式修復容易產生原訊號沒有的幻覺內容。AnyEnhance2 提出 Headroom-Anchored RL，各音訊領域分開追蹤，reward 不可靠時退回穩定的監督目標；另用 Condition-Swap Guidance 取代 CFG 的 null reference，改以「內容相同、時間錯位」的條件作為引導方向。這個 500M flow-matching 模型把劣化輸入的 MOS 從 2.55 提升到 4.12。",
+      "priority": "high",
+      "tags": [
+        "audio_music_ai",
+        "audio-restoration",
+        "flow-matching"
+      ],
+      "url": "https://arxiv.org/abs/2612.37562",
+      "source": "arXiv",
+      "sourceUrl": null,
+      "price": null,
+      "vram": "local-ready（500M flow-matching 模型）",
+      "license": "Research Paper (arXiv)"
+    },
+    {
+      "id": "20261224-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "論文〈InterStem〉（arXiv:2612.31840）：可變軌數的多軌音樂生成與分軌，單一權重共享 DiT 同時處理所有 stem",
+      "summary": "現有統一模型多半假設固定且少量的 stem，或逐軌循序生成。InterStem 用權重共享的 Diffusion Transformer 同時 denoise 數量可變的 stem latents，支援全部生成、部分生成與 source separation，並加入 Inter-Stem Transformer 層讓平行的 stem 互相交換資訊。論文表示在多個多軌資料集上表現優於或接近既有基線，參數量與推論計算量更少。",
+      "priority": "high",
+      "tags": [
+        "audio_music_ai",
+        "music-generation",
+        "source-separation"
+      ],
+      "url": "https://arxiv.org/abs/2612.31840",
+      "source": "arXiv",
+      "sourceUrl": null,
+      "price": null,
+      "vram": "local-ready（論文稱參數量較少，未公布具體大小）",
+      "license": "Research Paper (arXiv)"
+    },
+    {
+      "id": "20261224-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "論文〈DuetJudge〉（arXiv:2612.32933）：用成對比較的 reward model 做 text-to-music 強化學習",
+      "summary": "DuetJudge 針對同一段 caption 直接比較兩首器樂曲，輸出 A、B 或 Tie，不各自打分數；先看 caption 對齊，再用聽感品質區分對齊程度相近的作品。它與人類偏好的一致率為 71%，作者再把成對偏好機率彙總成 reward，並提出配合 CFG 的 policy optimization，在多個 text-to-music 模型上自動指標與人類評分都有提升。",
+      "priority": "high",
+      "tags": [
+        "audio_music_ai",
+        "music-generation",
+        "reward-model"
+      ],
+      "url": "https://arxiv.org/abs/2612.32933",
+      "source": "arXiv",
+      "sourceUrl": null,
+      "price": null,
+      "vram": "local-ready（研究論文，未提供模型大小）",
+      "license": "Research Paper (arXiv)"
+    },
+    {
+      "id": "20261224-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "AliceArchiveX/CausalElastic-750B ⭐59：宣稱在 8 GB GPU 的 Windows 消費級電腦上直接跑官方 DeepSeek-V4.1-Flash-1214（748B／475 GB）checkpoint",
+      "summary": "不需第三方 GGUF，預設不另外寫入磁碟。預設 Adaptive 模式用信心門檻的稀疏路由加上記憶體內 3.50 bpw 轉碼；Strict Exact 模式則完整保留原生 MXFP4。作者在 8 GB 消費級 GPU 上測得 decode 約 4.4–7.2 tok/s，並表示尚未跑 GPQA、LiveCodeBench、SWE-bench 等完整評測（非 5070 Ti 實測）。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "moe",
+        "deepseek"
+      ],
+      "url": "https://github.com/AliceArchiveX/CausalElastic-750B",
+      "source": "GitHub",
+      "sourceUrl": null,
+      "price": null,
+      "vram": "quantize-ok（作者稱 8 GB GPU 可跑，但預設模式會做有損的 3.50 bpw 轉碼）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261224-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Unsloth v0.1.941-beta ⭐85k：桌面版聊天內可 commit、push、切分支，Muse Glimmer 在 AMD 快 2.8 倍",
+      "summary": "新增側邊面板，整合檔案、變更、side chat 與即時 GPU／記憶體監控，並加入資料夾與專案。Muse Glimmer 在 AMD 快 2.8 倍、Mac 快 1.5 倍；NVIDIA 上 Qwen3.8-Flash-Next 長 prompt 快 1.4 倍。訓練方面，8 GB GPU 可用 4-bit 訓練 Gemma 4 E4B，DPO／KTO 每步最多省 40% 時間；聊天內轉錄長錄音上限從 30 分鐘拉到 4 小時。",
+      "priority": "medium",
+      "tags": [
+        "llm_training",
+        "llm_inference",
+        "unsloth"
+      ],
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.941-beta",
+      "source": "GitHub Releases",
+      "sourceUrl": null,
+      "price": null,
+      "vram": "local-ready（8 GB GPU 即可 4-bit 訓練小型模型）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2026-12-24T03:06:34+08:00",
-  "updatedAt": "2026-12-24T03:06:34+08:00"
+  "lastUpdated": "2026-12-24T03:22:56+08:00",
+  "updatedAt": "2026-12-24T03:22:56+08:00"
 }
