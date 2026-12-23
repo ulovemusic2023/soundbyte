@@ -155053,8 +155053,187 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261224-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Suno Studio 2.1：新增 Vocal Tune、Actions 與 Video Tracks",
+      "summary": "Suno 推出 Studio 2.1，讓這個「Generative Audio Workstation」更接近傳統 DAW。Vocal Tune 是內建的人聲修音效果，可調 retune time，Live 模式搭配 input monitoring 可即時聽到修音後的歌聲，錄完再切到 Quality 模式取得較細緻的結果。Actions 會依目前工作流程與時間軸上的選取內容，列出可用的一鍵流程，例如 stem splitting、轉成 MIDI、加入樂器或人聲、反向音訊；Video Tracks 則可匯入影片並與專案同步播放。目前提供給 Premier 與 Platinum 使用者。",
+      "tags": [
+        "suno",
+        "daw",
+        "music ai",
+        "vocal tuning"
+      ],
+      "url": "https://www.digitalmusicnews.com/2026/12/21/suno-releases-studio-version-2-1/",
+      "source": "Digital Music News",
+      "sourceUrl": "https://www.digitalmusicnews.com/2026/12/21/suno-releases-studio-version-2-1/"
+    },
+    {
+      "id": "20261224-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "安心BAN AnXinBan v1.0.0-rc.2：給長輩用的台語語音助理 Flutter app",
+      "summary": "安心BAN 是以 Flutter 製作的台語（Taiwanese-language）語音助理，定位為給長輩使用，12/21 發布預覽版 v1.0.0-rc.2。錄音經 Breeze 轉錄後轉成手機操作，例如開 LINE、撥打聯絡人、叫救護車、分享位置、開手電筒或導航；rc.2 新增名字或指令被聽成同音字時仍能對應到正確的人或功能、說「轉厝」即可導航回家、提醒通知可用台語朗讀等。這是正式發布前仍在測試的預覽版。",
+      "tags": [
+        "taigi",
+        "taiwanese hokkien",
+        "voice assistant",
+        "breeze asr"
+      ],
+      "url": "https://github.com/zeroleafx/AnXinBan-Taigi-Voice-Assistant",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/zeroleafx/AnXinBan-Taigi-Voice-Assistant"
+    },
+    {
+      "id": "20261224-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "high",
+      "title": "Hyper-networks 做 blind guitar effect cloning（arXiv）",
+      "summary": "這篇論文用 hyper-networks，從一段參考吉他錄音盲目複製其中的吉他效果。方法從參考錄音抽出 effect embedding，用來控制 neural audio-effect generator，各元件端到端聯合訓練，不需 pretraining。作者在 Reverb、Delay、Distortion 三種效果上測試，客觀評估顯示 hyper-conditioning 優於 FiLM；10 人聆聽測試中，hyper-cloned 效果與參考效果沒有顯著差異（平均評分 90.3 對 92.4）。收錄於 ICPRAM 2027 proceedings。",
+      "tags": [
+        "guitar effect",
+        "music production",
+        "hyper-networks",
+        "audio effect"
+      ],
+      "url": "https://arxiv.org/abs/2612.34637",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.34637"
+    },
+    {
+      "id": "20261224-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Level Mirror：在相同響度下比較處理前後的 plugin",
+      "summary": "tokyomeltdown 推出 Level Mirror，在處理鏈前後各放一個 instance，把處理後訊號的響度對齊未處理訊號，避免因為比較大聲就覺得比較好，方便判斷效果或 plugin chain 實際改變了什麼。兩個 instance 會互相找到對方並自動對齊時間，不需 sidechain，開發者表示不會增加 latency；按住 Hear Before 可播放同一位置的未處理訊號。支援 macOS 12 以上的 AU、VST3、AAX（Apple Silicon 與 Intel）；2027 年 1 月 10 日前免費，之後一次買斷 13 美元。",
+      "tags": [
+        "plugin",
+        "mixing",
+        "loudness matched comparison",
+        "daw"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/22/level-mirror-plugin-compares-audio-before-and-after-processing-at-matched-levels/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/22/level-mirror-plugin-compares-audio-before-and-after-processing-at-matched-levels/"
+    },
+    {
+      "id": "20261224-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Full Bucket Subverb：免費的 lo-fi algorithmic reverb",
+      "summary": "Full Bucket Music 釋出免費的 Full Bucket Subverb，主打粗糙、trashy 的 lo-fi reverb 音色。以原生 C++ 撰寫，官方標榜效能高、CPU 用量極低；提供五個 reverb 參數，支援 stereo 與 mono，介面可縮放。支援 Windows 與 macOS 的 VST2、VST3、CLAP、AU、AAX，並有 32-bit 與 64-bit 版本。",
+      "tags": [
+        "free plugin",
+        "reverb",
+        "vst3",
+        "clap"
+      ],
+      "url": "https://www.kvraudio.com/news/full-bucket-music-releases-full-bucket-subverb-for-windows-and-macos-free-vst2-vst3-clap-au-and-aax-70774",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/full-bucket-music-releases-full-bucket-subverb-for-windows-and-macos-free-vst2-vst3-clap-au-and-aax-70774"
+    },
+    {
+      "id": "20261224-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Cableguys PDC AutoFix：修正 Ableton Live 的 PDC timing bug",
+      "summary": "Cableguys 推出免費的 Max for Live device PDC AutoFix。Cableguys 指出，Ableton Live 有一個存在多年的 timing bug：只要軌道上有任何 plugin 增加 latency，Live 就會把錯誤的 song position 送給排在它後面的所有 plugin，影響各家與 timeline 同步的效果。PDC AutoFix 可修正 Cableguys 的 ShaperBox 3、Nicky Romero Kickstart 2、FilterShaper XL、MidiShaper、HalfTime 與 TimeStop，支援 Live 11 以上，需要 Live Suite 或 Standard 加 Max for Live。",
+      "tags": [
+        "ableton",
+        "plugin delay compensation",
+        "max for live",
+        "plugin"
+      ],
+      "url": "https://www.kvraudio.com/news/cableguys-release-pdc-autofix-for-ableton-live-and-launches-winter-sale-70763",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/cableguys-release-pdc-autofix-for-ableton-live-and-launches-winter-sale-70763"
+    },
+    {
+      "id": "20261224-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Fingerlab Phynth：結合 physics-based modulation 的四運算子 FM 合成器",
+      "summary": "Fingerlab 推出 Phynth，六聲部 FM 合成器，適用 iPhone、iPad 與 Mac，可 standalone 使用或作為 AUv3。引擎為一個 carrier 加三個 modulator，可串接 modulator 並開啟 Mod ×10。特色是 Physics Engine，最多八個獨立 modulation scene，可指定到合成器或效果參數，並以 speed、gravity、bounce、impulse、angle 塑形，產生不同於一般重複 LFO 的調變。可免費下載，完整版為 8.99 美元的 in-app purchase。",
+      "tags": [
+        "synthesizer",
+        "fm synthesis",
+        "physics modulation",
+        "auv3"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/22/fingerlab-phynth-four-operator-fm-physics-modulation/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/22/fingerlab-phynth-four-operator-fm-physics-modulation/"
+    },
+    {
+      "id": "20261224-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "u-he Tyrell Pro 進入 public beta：免費 Tyrell N6 的進階版",
+      "summary": "u-he 推出 Tyrell Pro public beta，以免費的 Tyrell N6 為基礎，完全重寫 synth engine，oscillator、filter 與 envelope 改用 u-he 最新的 modelling 技術。新增 modulation matrix、多種 soft-sync、更多 noise colour、可設定的 Vintage 控制，並在原本的 chorus 之外加入 delay 與 reverb；可載入 Tyrell N6 preset。支援 Windows、macOS、Linux 的 CLAP、VST3、AU、AAX；beta 期間優惠價 49 歐元，正式版預計 2027 年第一季，定價 79 歐元，Tyrell N6 會繼續免費。",
+      "tags": [
+        "synthesizer",
+        "u-he",
+        "modulation",
+        "plugin"
+      ],
+      "url": "https://www.kvraudio.com/news/u-he-releases-tyrell-pro-public-beta-70629",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/u-he-releases-tyrell-pro-public-beta-70629"
+    },
+    {
+      "id": "20261224-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "Airraid Audio 的 Reason 效果器重新上架，Reason 使用者可免費使用",
+      "summary": "CDM 報導，Airraid Audio 那些多年前從商店消失的 Reason device 重新上架，Reason 使用者現在可以免費使用。包括疊加多頻段 distortion 與 modulation 的 Mutagen、delay Relapse、autopan Pandemic、spectral delay Spectre，以及 Tape delay、Grain delay 等 Elements 系列小模組和可用 MIDI 演奏的 looper Distillery。CDM 也提到，沒有 Reason 的人可以用免費的 Reason Player 執行這些 device。",
+      "tags": [
+        "reason",
+        "free plugin",
+        "distortion",
+        "modulation"
+      ],
+      "url": "https://cdm.link/airraid-for-free/",
+      "source": "CDM",
+      "sourceUrl": "https://cdm.link/airraid-for-free/"
+    },
+    {
+      "id": "20261224-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "priority": "medium",
+      "title": "MuseGran：多粒度控制的長篇器樂生成（arXiv）",
+      "summary": "MuseGran 是 latent diffusion Transformer，可生成最長 180 秒、44.1 kHz stereo 的器樂。StructPlanner 會把自然語言請求（包含口語說法）轉成結構化的音樂規格；模型再透過對應粒度的路徑，注入 global、segment 與 frame 三種層級的控制。MusicRoPE 分別編碼小節、拍與序列位置，並加入週期性的小節 prior。論文表示已被 IEEE SLT 2026 接受，並提供 demo、原始碼與模型權重。",
+      "tags": [
+        "music generation",
+        "controllable generation",
+        "diffusion transformer"
+      ],
+      "url": "https://arxiv.org/abs/2612.34273",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.34273"
     }
   ],
-  "lastUpdated": "2026-12-24T03:52:48+08:00",
-  "updatedAt": "2026-12-24T03:52:48+08:00"
+  "lastUpdated": "2026-12-24T04:06:43+08:00",
+  "updatedAt": "2026-12-24T04:06:43+08:00"
 }
