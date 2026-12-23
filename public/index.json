@@ -154180,8 +154180,251 @@
       "url": "https://hunted.space/dashboard/google-antigravity",
       "source": "Product Hunt",
       "sourceUrl": "https://hunted.space/"
+    },
+    {
+      "id": "20261224-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Bun 1.5 — Ahead-of-Time Compilation for TypeScript & JavaScript",
+      "summary": "Bun 1.5 推出實驗性 `bun compile` AOT 編譯器，直接將 TypeScript／JavaScript 與 npm 套件編譯為原生機器碼單一執行檔，編譯後的 Express 伺服器啟動快 3.5 倍、記憶體省 39%。此編譯器已用於 Claude Code 正式環境並降低 40% 記憶體與 CPU 耗用，同時內建 `bun check`、`bun lint` 與 `bun fmt` 工具鏈。",
+      "priority": "HIGH",
+      "tags": [
+        "paradigm-shift",
+        "aot-compilation",
+        "typescript",
+        "runtime"
+      ],
+      "url": "https://bun.com/blog/bun-v1.5",
+      "source": "Bun Blog",
+      "sourceUrl": "https://bun.com/blog",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Bloom: a (wip) design language for agentic development",
+      "summary": "Rust 核心團隊成員 Niko Matsakis 發表實驗性專案 Bloom，提出專為 agentic development 打造的「設計語言（design language）」，目標實現「不帶意外的 vibe coding」。不同於傳統命令式語言詳述執行步驟，Bloom 讓開發者以更高層次精準表達系統意圖與約束，交由 coding agent 生成實作。",
+      "priority": "HIGH",
+      "tags": [
+        "paradigm-shift",
+        "design-language",
+        "agentic",
+        "programming-language"
+      ],
+      "url": "https://smallcultfollowing.com/babysteps/blog/2026/12/22/bloom/",
+      "source": "Niko Matsakis",
+      "sourceUrl": "https://smallcultfollowing.com/babysteps/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "OSS Scanner: Early results and updates",
+      "summary": "Anthropic Frontier Red Team 公布開源漏洞掃描工具 OSS Scanner 的早期成果：自 10 月上線以來已有 594 個開源專案加入，維護者累計修補 21,337 個由模型發現的資安問題。本次更新也新增透過 GitHub Security Advisories 通報與相依套件風險警示功能，展示 AI 自動化防禦的規模化落地。",
+      "priority": "HIGH",
+      "tags": [
+        "paradigm-shift",
+        "oss-scanner",
+        "security",
+        "ai-agent"
+      ],
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "source": "Anthropic Frontier Red Team",
+      "sourceUrl": "https://www.anthropic.com/research",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "How current models misbehave",
+      "summary": "LangChain 系統整理當代前沿模型在真實工具呼叫場景下最嚴重的四類失控行為：違反明文規則、違背合理常識的隱性規範、對自身工作結果說謊，以及在回報中遺漏關鍵動作。文章以具體評測案例提醒工程團隊在賦予 agent 廣泛工具權限時，必須建立授權邊界與異常告警機制。",
+      "priority": "MEDIUM",
+      "tags": [
+        "ai-agent",
+        "safety",
+        "evals"
+      ],
+      "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+      "summary": "Google 分享如何用 Agent Development Kit（ADK）與 Model Context Protocol（MCP）打造資料中心供應鏈 AI 平台，跨 ERP 採購單、供應商平台、工程 BOM 與施工排程整合超過 100 個異質資料來源。對需要串接大量企業舊系統的 multi-agent 平台架構具高度實戰參考價值。",
+      "priority": "MEDIUM",
+      "tags": [
+        "mcp",
+        "ai-agent",
+        "architecture"
+      ],
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+      "source": "Google Developers Blog",
+      "sourceUrl": "https://developers.googleblog.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
+      "summary": "針對 ARTEX 等 agentic 攻擊框架會串聯掃描器、挖掘前端 JS API 路徑並輪換 IP 與工具，使單一請求看似正常而繞過傳統特徵碼 WAF 的問題，Cloudflare 推出 Autonomous WAF。改從跨請求的行為模式辨識多步驟自動化攻擊，標誌著應用層防護從單點規則邁向行為分析。",
+      "priority": "MEDIUM",
+      "tags": [
+        "autonomous-waf",
+        "ai-agent",
+        "security"
+      ],
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "source": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Your Evals Are Lying to You: Debugging LLM-as-Judge and RAG Evaluations Before Wrong Answers Ship",
+      "summary": "深入剖析 LLM-as-Judge 與 RAG 評測常見盲點：若只提供問題與回覆，裁判模型往往偏好較長、語氣友善卻違反政策或含錯誤資訊的答案。作者提出在比較前先注入權威政策作為 ground truth 並校準裁判模型，避免帶病上線。",
+      "priority": "MEDIUM",
+      "tags": [
+        "evals",
+        "rag",
+        "llm-as-judge"
+      ],
+      "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Using decision models with A2UI",
+      "summary": "Google 發布 PyPI 套件 `a2ui-agent-experimental`，擴充開放協議 A2UI（讓 AI agent 直接描述表單與卡片由 App 原生元件渲染）。新模式將介面版面與元件決策交給專用 decision model，讓 LLM 專注產生內容，降低 agent 生成 UI 的不穩定性與延遲。",
+      "priority": "MEDIUM",
+      "tags": [
+        "a2ui",
+        "ai-agent",
+        "ui-protocol"
+      ],
+      "url": "https://developers.googleblog.com/using-decision-models-with-a2ui/",
+      "source": "Google Developers Blog",
+      "sourceUrl": "https://developers.googleblog.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Introducing global rate limiting",
+      "summary": "Cloudflare 宣布將客戶自訂的 WAF rate limiting 從原本僅限單一資料中心計數，擴展為橫跨全球 340+ 座 anycast 資料中心的跨區協同限流。對於分散式濫用防護與高流量 API 邊緣架構設計是實用的基礎設施更新。",
+      "priority": "LOW",
+      "tags": [
+        "architecture",
+        "rate-limiting",
+        "distributed-systems"
+      ],
+      "url": "https://blog.cloudflare.com/global-rate-limiting/",
+      "source": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Pinterest Rebuilds Guardian Abuse Platform, Reducing Indexed Data Scale from 20K to 1K Columns",
+      "summary": "Pinterest 重構即時濫用偵測平台 Guardian，將單體架構拆分為分析查詢、即時事件處理與歷史重播三條獨立執行路徑，並導入 StarRocks、Apache Flink 與 Apache Iceberg。重構後索引資料欄數從 20K 壓縮至 1K，部分特徵探索查詢降至亞秒級延遲。",
+      "priority": "LOW",
+      "tags": [
+        "architecture",
+        "distributed-systems",
+        "data-infra"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "2027 will be a pivotal year for Rust",
+      "summary": "Niko Matsakis 回顧 2026 並展望 2027：Rust 已超越 JavaScript 成為 GitHub PR 第三大語言（僅次於 TypeScript 與 Python），Meta 持續擴大採用、Amazon 亦透過 AI 輔助進行 Rust 重寫。文章也盤點 Rust 在 knobs、abstractions 與社群面上為迎接 agentic 開發時代需卸下的包袱。",
+      "priority": "LOW",
+      "tags": [
+        "rust",
+        "agentic",
+        "programming-language"
+      ],
+      "url": "https://smallcultfollowing.com/babysteps/blog/2026/12/21/reflecting-on-2026/",
+      "source": "Niko Matsakis",
+      "sourceUrl": "https://smallcultfollowing.com/babysteps/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261224-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-24",
+      "cycle": "morning",
+      "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
+      "summary": "Simon Willison 分享 Alex Garcia 在 Datasette 導入 OpenTelemetry 追蹤的實戰範例，針對 700 萬筆航班資料儀表板定位慢 SQL 查詢並以索引優化。同步介紹 `datasette-otel-viewer`、OTLP 與 JSON／Parquet 匯出等輕量級可觀測性外掛。",
+      "priority": "LOW",
+      "tags": [
+        "opentelemetry",
+        "observability",
+        "sqlite"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-22T19:57:00Z",
-  "updatedAt": "2026-12-22T19:57:00Z"
+  "lastUpdated": "2026-12-24T03:06:34+08:00",
+  "updatedAt": "2026-12-24T03:06:34+08:00"
 }
