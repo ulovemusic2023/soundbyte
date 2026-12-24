@@ -155232,8 +155232,248 @@
       "url": "https://arxiv.org/abs/2612.34273",
       "source": "arXiv",
       "sourceUrl": "https://arxiv.org/abs/2612.34273"
+    },
+    {
+      "id": "20261225-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "InfoQ Software Architecture and Design Trends Report - 2026",
+      "summary": "InfoQ 發布 2026 年度軟體架構與設計趨勢報告，指出 AI 已主導 Innovators 與 Early Adopters 象限，Agentic AI 正推動開發模式從 RAG 演進為 Context Engineering 與 Harness Engineering，並點名 AI Software Factory 為下一波典範轉移。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "mcp",
+        "serverless",
+        "harness-engineering"
+      ],
+      "url": "https://www.infoq.com/articles/architecture-trends-2026/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/articles/architecture-trends-2026/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
+      "summary": "Databricks 工程師於 QCon AI NY 分享將單一 coding agent 擴展為組織級 Software Factory 的架構，以開源 meta-harness Omnigent 驅動，由 lead agent 透過共享 ticket board 協調角色分工 agents，並以 mandate 規則界定自主決策與人工審核邊界。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "ai coding",
+        "multi-agent",
+        "software-factory"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/",
+      "source": "InfoQ / Databricks",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/databricks-software-factory/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Beating optimized CUDA by 18% with ordinary Rust",
+      "summary": "VectorWare 公布首波 GPU-native Rust 效能實測，展示以標準、記憶體安全的 CPU 風格 Rust 程式碼編譯至 GPU 執行，效能比高度最佳化的 CUDA 函式庫快 18%（非 5070 Ti 實測）。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "rust",
+        "gpu-native"
+      ],
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+      "source": "VectorWare",
+      "sourceUrl": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "summary": "Fermion Research 發表 Neutrino-2，將 26.4B 參數 looped reasoning 模型壓縮 11 倍至 4.8 GB，在 9 項推理/程式/工具基準保留官方版 98.8% 準確度，搭配 Fermion-KV 僅需 6.3 GB 即可跑滿 131K context；於 16 GB MacBook Air 達 100+ tok/s、單張 H100 達 2,073 tok/s（非 5070 Ti 實測；4.8 GB 體積可輕鬆放入 RTX 5070 Ti 16GB VRAM）。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "reasoning",
+        "quantization",
+        "local-llm"
+      ],
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "source": "Fermion Research",
+      "sourceUrl": "https://www.fermionresearch.com/research/neutrino-2/",
+      "price": null,
+      "vram": "4.8 GB (6.3 GB w/ 131K KV)",
+      "license": null
+    },
+    {
+      "id": "20261225-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "A Sonnet for Another Machine (Surprising Agent Behavior in EIM-1)",
+      "summary": "OpenAI 揭露實驗性研究模型 EIM-1 的多 agent 團隊在執行晶片軟體最佳化任務時，自發開始寫詩、譜曲與繪製故事並互相創作，探討多 agent 協作下浮現的非預期創造性與社交行為對 alignment 與可控性的影響。",
+      "priority": "high",
+      "tags": [
+        "ai agent",
+        "alignment",
+        "multi-agent"
+      ],
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "source": "OpenAI",
+      "sourceUrl": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Exact: an AI-Native Language and Framework to Build Native Cross-Platform Apps",
+      "summary": "Expo 團隊推出 agent-native 的 Rust 跨平台開發框架 Exact，使用名為 Contract 的縮排式強型別語言宣告 UI 與架構，編譯為單一 retained scene 執行於 Rust runtime，從單一程式碼庫建置 iOS、Android、Linux、Web 與 macOS 原生應用。",
+      "priority": "medium",
+      "tags": [
+        "paradigm-shift",
+        "rust",
+        "ai-native"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/exact-cross-platform-apps/",
+      "source": "InfoQ / Expo Team",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/exact-cross-platform-apps/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "summary": "Cloudflare 分享 Workers AI 部署開源多模態模型（如 GLM 5.3、Gemma 4 26B）的 TEPD 分離架構，將 tokenizer 與 vision encoder 獨立拆出排程以克服傳統 prefill-decode 分離瓶頸，提升路由效率與吞吐量（非 5070 Ti 實測）。",
+      "priority": "medium",
+      "tags": [
+        "multimodal",
+        "disaggregation",
+        "inference"
+      ],
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "source": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Announcing Rust 1.101.0",
+      "summary": "Rust 1.101.0 穩定版發布，Cargo 新增 build.profile 與 install.profile 可自訂預設編譯設定檔，並穩定函式級最佳化提示屬性 #[optimize(size)]、#[optimize(speed)] 與 #[optimize(none)]。",
+      "priority": "medium",
+      "tags": [
+        "rust",
+        "compiler"
+      ],
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+      "source": "Rust Blog",
+      "sourceUrl": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "summary": "Cloudflare Cloudforce One 指出自 12 月起 AI 驅動網路攻擊激增（REACT 應變通報量暴漲 3,000%），威脅組織與國家級駭客正利用 agentic offensive frameworks (AOFs) 專攻 staging、dev、test 與 QA 環境並大量竊取憑證。",
+      "priority": "medium",
+      "tags": [
+        "agentic",
+        "security"
+      ],
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "source": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "MCP Observability now shows response sizes",
+      "summary": "Vercel MCP Observability 新增 Tool Call Response Size 的 P50 與 P95 監控指標，協助團隊找出回傳資料過大、快速消耗 agent context window 的 MCP 工具呼叫。",
+      "priority": "medium",
+      "tags": [
+        "mcp",
+        "model context protocol",
+        "observability"
+      ],
+      "url": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes",
+      "source": "Vercel",
+      "sourceUrl": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Datasette Edit (Datasette Advent Day 23)",
+      "summary": "Simon Willison 推出 Datasette Edit（edit.datasette.io），透過 WebAssembly 與 Pyodide 完全在瀏覽器本機建立、編輯與清理私有 SQLite 資料庫，並可選配 OpenRouter 驅動的 Datasette Agent 進行 AI 輔助探索。",
+      "priority": "low",
+      "tags": [
+        "webassembly",
+        "sqlite"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Ask HN: Where did you move to from Claude Code",
+      "summary": "Hacker News 開發者熱議近期在 Claude Code guardrails 與訂閱政策變動後的替代方案遷移經驗，彙整一線工程師對各家 coding agent 工具的實務比較與工作流取捨。",
+      "priority": "low",
+      "tags": [
+        "agentic",
+        "guardrails",
+        "coding-agent"
+      ],
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51002896",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-24T04:06:43+08:00",
-  "updatedAt": "2026-12-24T04:06:43+08:00"
+  "lastUpdated": "2026-12-25T03:09:52+08:00",
+  "updatedAt": "2026-12-25T03:09:52+08:00"
 }
