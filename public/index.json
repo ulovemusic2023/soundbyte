@@ -155472,8 +155472,229 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261225-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "LAION Humaneness Voice 1.8（Streaming GRPO v2 Full-FT）⭐0：4.13B 串流 TTS，文字一邊進來、48 kHz 語音一邊出去，支援 zero-shot 聲音複製與表演提示",
+      "summary": "LAION 12/24 放出的實驗性 checkpoint，可一次餵 1–6 個字或短子句，在同一個 KV cache 裡持續輸出帶情緒的語音，支援 (soft shaky whisper) 這類行內表演提示與笑聲等 vocal burst。以 Online Streaming GRPO v2 全參數訓練，涵蓋 EN、DE、FR、ES、NL 五種語言與 40 個情緒 bucket。模型卡寫 TTFB 約 65 ms（H100）／約 102 ms（RTX 3090）；K=3 的 Chorus Search 在 RTX 3090 上 1.09× 即時，但五個模型同時常駐時峰值 VRAM 21.34 GB（非 5070 Ti 實測）。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "streaming-tts",
+        "expressive-tts"
+      ],
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v2-FullFT",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/laion",
+      "price": null,
+      "vram": "local-ready（4.13B BF16 獨立權重；K=3 Chorus Search 需較多 VRAM）",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "20261225-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "LAION ACE-Step 1.5 XL 25-Hz DiT（Stage-3 Flow-DPO）：4.17B 音樂生成模型，主打 19 語言 text-to-music 與降低 12–20 kHz 高頻嘶聲",
+      "summary": "12/24 上架，提供合併好的 4.17B BF16 DiT（dit_full_bf16.pt，7.8 GB），另附未合併的 DoRA r=128 adapter 與 25-Hz 語意 token conditioning bridge。模型卡自稱 497 類曲風美學分數 3.412/5（比 Vanilla XL 高 0.29），12–20 kHz 嘶聲功率比 Stage-2D Gold 少 4.6 倍，推論成本不變。同日 LAION 也放出 25-Hz Semantic Tokenizer 與 4.19B 的語意 token composer LM。",
+      "priority": "high",
+      "tags": [
+        "audio_music_ai",
+        "music-generation",
+        "flow-dpo"
+      ],
+      "url": "https://huggingface.co/laion/ACE-Step-1.5-XL-25Hz-DiT-FlowDPO",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/laion",
+      "price": null,
+      "vram": "local-ready（DiT BF16 7.8 GB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261225-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "ListenMiao v0.7.31 ⭐5：用 Breeze ASR 25／26 在本機轉字幕的工具，支援臺灣台語，12/24 新增多人帳號與工作分享",
+      "summary": "12/15 介紹過 v0.7.25；之後的 v0.7.31（12/24）加入多人使用：管理員可新增使用者，每人只看得到自己的工作，並可把工作分享給指定使用者或所有人。Breeze ASR 26 負責臺灣台語（輸出華語漢字），另有說話者分辨、字幕編輯、MCP server 與 Agent Skill。支援 CUDA、ROCm、OpenVINO 或純 CPU。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "taigi_speech",
+        "asr"
+      ],
+      "url": "https://github.com/Scorpio-meow/ListenMiao",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/Scorpio-meow/ListenMiao",
+      "price": null,
+      "vram": "local-ready（可用 NVIDIA CUDA，也能只用 CPU）",
+      "license": "MIT（模型各自授權，見 NOTICE.md）"
+    },
+    {
+      "id": "20261225-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "Suarify Kuih TTS 1MB Fast：閩南語（新加坡／馬來西亞腔）男聲 Yiklung、女聲 Yeelian 的加速版 ONNX，各約 987 KB",
+      "summary": "12/24 上架，以 12/23 介紹過的 1 MB 版為基礎：保留 speaker weights，把 explicit harmonic bank 換成 closed-form sum，預先計算 overlap normalization，並簡化 limiter interpolation。模型本體 987,449 bytes，共用字典另需約 10.53 MB。作者說明 60 項合成檢查不代表發音準確度、聽感一致或特定裝置的速度。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "taigi_speech",
+        "hokkien",
+        "onnx"
+      ],
+      "url": "https://huggingface.co/Suarify/kuih-tts-yiklung-hokkien-1mb-fast-0.1",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/Suarify",
+      "price": null,
+      "vram": "local-ready（ONNX 不到 1 MB，CPU 即可）",
+      "license": "未標明模型授權；前端 Paradee-Hokkien 註明上游非商用條款"
+    },
+    {
+      "id": "20261225-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "論文〈ExpCritic〉（arXiv:2612.38581）：用雙向合成偏好資料訓練語音表現力評審模型，拿來當 CosyVoice 3 的 RL reward",
+      "summary": "把平淡語音重新合成為有表現力的版本、反向也做一次，同時保留文字與音色，組成不需額外標註的對照組，再和人工標註一起訓練 audio LLM。在 ExpCritic-Eval 上達 82.25% AUC（比最佳基線高 7.14%）。作為 reward model 以 GRPO 訓練 CosyVoice 3，在 SeedTTS-Eval 的人類表現力勝率為 59.2%–76.5%。權重是 MiMo-Audio-7B-Instruct 上的 LoRA adapter 加 reward head。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "reward-model",
+        "expressiveness"
+      ],
+      "url": "https://arxiv.org/abs/2612.38581",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.38581",
+      "price": null,
+      "vram": "local-ready（MiMo-Audio-7B 基底＋LoRA）",
+      "license": "程式碼 MIT；權重 CC BY-NC 4.0"
+    },
+    {
+      "id": "20261225-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "螞蟻集團 inclusionAI/Agent-Venus：以 Qwen4-35B-A3B 為基底的多模態 MoE agent（35B／3B active），主打工具、瀏覽器與電腦操作",
+      "summary": "模型卡寫 35B 版在 20 項能力 benchmark 中有 19 項勝過 Qwen4-35B-A3B，並同時評估安全性。授權 Apache-2.0，同系列另有 125B／6B active 版本。bartowski 已轉出 GGUF，但最小的 IQ1_M 也有 21.8 GB，放不進 16 GB VRAM。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "agent",
+        "moe"
+      ],
+      "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/inclusionAI",
+      "price": null,
+      "vram": "quantize-ok（最小 GGUF IQ1_M 為 21.8 GB，超過 16 GB，需把部分 expert 放到系統記憶體）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261225-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "llama.cpp b13688：新增 GLM-5.4 文字模型支援，同一批更新也改善 MoE 載入與 CUDA 排程",
+      "summary": "b13688（#35707）加入 GLM-5.4 text support，loop 架構的共用層只放置一次。b13698（#35518）在 MoE routed experts 放在主記憶體時（如 -cmoe／-ncmoe）跳過啟動時的整檔 mmap prefetch；b13667（#35512）讓 CUDA 的 MoE shared expert 與 cache 填入重疊執行。GLM-5.4 本身 754B，昨天已介紹過權重開源。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "moe"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13688",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases",
+      "price": null,
+      "vram": "local-ready（引擎本身；GLM-5.4 模型仍屬 cloud-only）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261225-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "論文〈Caesura 1.3〉（arXiv:2612.38790）：把對話式 TTS 擴展到哈薩克語、俄語與語碼轉換，不改架構",
+      "summary": "Cyrillic 詞使用自己的 BPE token、字母當作音素符號，並在文字開頭加語言標籤。v1.2 從英文權重以 2,004 小時語音微調，約 18 GPU 小時；哈薩克語母語評分 3.59/5，ElevenLabs 為 3.99、OpenAI 為 1.92，但俄語只有 2.26。v1.3 再加入 94 小時表演式情緒語音。程式碼與權重以 Apache-2.0 釋出。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "conversational-tts",
+        "code-switching"
+      ],
+      "url": "https://arxiv.org/abs/2612.38790",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.38790",
+      "price": null,
+      "vram": "local-ready（Caesura-0.6B）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261225-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "騰訊 tencent/Hy4.1-flash：220B 總參數（含 64B Engram）、每 token 啟用 12B 的多模態 MoE，支援 1M context",
+      "summary": "12/22 上架，HF likes 248。架構改為 sparse attention 與 sliding-window attention 以 1:3 交錯的 hybrid attention、LatentMoE，以及 n-gram embedding（Engram），並內建 0.85B 的 DFly2.1 drafter 做 speculative decoding。官方提供 AngelSlim GGUF，但最小的 IQ2 版本合計也超過 120 GB。",
+      "priority": "medium",
+      "tags": [
+        "llm_inference",
+        "moe",
+        "open-weights"
+      ],
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/tencent",
+      "price": null,
+      "vram": "cloud-only（最小 IQ2 GGUF 合計約 135 GB）",
+      "license": "Tencent Hy License"
+    },
+    {
+      "id": "20261225-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "ComfyUI v0.50.0 ⭐153k：原生支援 Muse-Glimmer-1.5-30B 文字編碼與生成，新增 ForecastCache、Kandinsky ImageSR 2.0",
+      "summary": "12/24 發布。也加入把 ACE Music audio codes 傳給 Yue2 的節點、Qwen 的 bundled DFlash M8/M16 decoding，並移除 transformers 依賴、改直接使用 tokenizers。其他還有降低 solid remesh 的 VRAM、MiniMax H3 靜態圖一次 decode 一整列 tile，以及 Manager 4.7。",
+      "priority": "medium",
+      "tags": [
+        "image_gen",
+        "comfyui",
+        "audio_music_ai"
+      ],
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/Comfy-Org/ComfyUI/releases",
+      "price": null,
+      "vram": "local-ready（依所載模型而定）",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261225-ai-011",
+      "radar": "ai-infra",
+      "date": "2026-12-25",
+      "cycle": "morning",
+      "title": "安心BAN zeroleafx/AnXinBan-Taigi-Voice-Assistant：台語語音助理 Flutter 原型，用 Breeze-ASR-26 辨識後執行打電話、傳位置、開手電筒等指令",
+      "summary": "v1.0.0-rc.2 於 12/21 合併。聽到的名字若寫成同音字（如「阿銘」對「阿明」），會依台語或華語讀音比對聯絡人；緊急指令如「救命」、「我跌倒了」可撥給緊急聯絡人或 119。語音辨識用 Breeze-ASR-26（Apache-2.0），口語回應用 MMS-TTS Min Nan（CC BY-NC 4.0）。",
+      "priority": "low",
+      "tags": [
+        "taigi_speech",
+        "asr",
+        "voice-assistant"
+      ],
+      "url": "https://github.com/zeroleafx/AnXinBan-Taigi-Voice-Assistant",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/zeroleafx/AnXinBan-Taigi-Voice-Assistant",
+      "price": null,
+      "vram": "local-ready（手機端原型，也可用 Chrome 執行）",
+      "license": "未標明專案授權（Breeze-ASR-26 Apache-2.0；MMS-TTS Min Nan CC BY-NC 4.0）"
     }
   ],
-  "lastUpdated": "2026-12-25T03:09:52+08:00",
-  "updatedAt": "2026-12-25T03:09:52+08:00"
+  "lastUpdated": "2026-12-25T03:27:10+08:00",
+  "updatedAt": "2026-12-25T03:27:10+08:00"
 }
