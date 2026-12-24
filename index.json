@@ -155855,8 +155855,288 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261225-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "thom-heinrich/piratecontextprotocol",
+      "summary": "Pirate Context Protocol（PCP）是一個開放協定，讓 AI agent 用一般 HTTPS 連結操作你掌控的應用。你決定每個連結能讀或改什麼，第一頁會列出可用的資料與動作；agent 只要能開連結就能用，不必另外裝 plugin、SDK 或等廠商核准。可以自架 pcp cockpit dashboard，也能把 MCP server 對應成連結。README 標示它是 12/21 那週 Show HN 第 2 名、197 points。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "mcp",
+        "agent links",
+        "self-hosted"
+      ],
+      "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "summary": "多 agent 桌面工作區：可以把已安裝的 Claude Code、Codex、DeepSeek Harness 拉進同一個群組聊天，並分配角色。也能偵測 OpenCode、Gemini CLI、Cursor Agent、GitHub Copilot CLI、Qwen Code 等本機 coding agent。另有 Office、瀏覽器與跨裝置交接。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "multi-agent",
+        "claude code",
+        "codex"
+      ],
+      "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "xiaozealer/kakapo",
+      "summary": "AI-native 音訊工作室：可用自己的話請 AI Kakapo 改混音，並先試聽再套用。支援可替換的 Hugging Face 音訊模型與社群 plugin，也有 MCP server，讓 Claude Code 等 agent 生成音訊或對選定片段提出修改。可從 EPUB 拆成多角色配音、做 audio drama。目前需從原始碼安裝；Mac Apple silicon，或 x86-64 Linux／WSL2 搭配 NVIDIA GPU（後兩者仍屬 experimental）。Studio 為 AGPL-3.0。",
+      "priority": "on-the-radar",
+      "tags": [
+        "audio studio",
+        "mcp",
+        "music"
+      ],
+      "url": "https://github.com/xiaozealer/kakapo",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261225-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "t8y2/motty",
+      "summary": "桌面 SSH 客戶端，把終端機、SFTP、port forwarding、VNC/RDP 和 AI assistant 放在同一個原生視窗，也可用 Docker 在瀏覽器跑。12/24 的 v0.5.6 新增 Kiro CLI 與 OMP CLI 作為 AI 服務商、多主機一鍵連線、本機 Shell 主機，以及 SFTP「下載至…」。Apache-2.0。",
+      "priority": "on-the-radar",
+      "tags": [
+        "ssh",
+        "sftp",
+        "mcp"
+      ],
+      "url": "https://github.com/t8y2/motty",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending/go?since=weekly",
+      "price": null,
+      "vram": null,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261225-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "keanji-x/bellbird",
+      "summary": "Android 上完全離線、用 NPU 推論的 TTS 引擎，可設成系統 TTS。支援 VoxCPM2 2.0B（48 kHz、zero-shot voice cloning）。主要對準 Qualcomm Snapdragon 8 Gen 2 以上的旗艦 NPU，MediaTek Dimensity 與 Google Tensor 仍屬 experimental；不支援純 CPU。程式碼 Apache-2.0。",
+      "priority": "on-the-radar",
+      "tags": [
+        "tts",
+        "on-device",
+        "voice cloning"
+      ],
+      "url": "https://github.com/keanji-x/bellbird",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261225-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "sickn33/agentic-awesome-skills",
+      "summary": "給 Claude Code、Codex、Cursor、Gemini CLI 的可重用 Agent Skills 目錄。12/24 的 v23.3.0「From Storyboard to Final Cut」新增 21 個 skills，總數 3,946，包含分鏡與對白規劃、把粗剪帶進 Resolve／Premiere 時間軸，以及讓字幕避開播放器控制列。MIT。",
+      "priority": "on-the-radar",
+      "tags": [
+        "agent skills",
+        "video editing",
+        "claude code"
+      ],
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending?since=weekly",
+      "price": null,
+      "vram": null,
+      "license": "MIT"
+    },
+    {
+      "id": "20261225-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "21st",
+      "summary": "12/24 上榜、當日第 1 名。標語是 Teach your coding agent your design taste。官方 skill 說明是讓 coding agent 找真實介面、在 canvas 上畫、檢查 UI，並從 agent 搜尋、安裝或發布 21st 上的 React/shadcn components、themes 與 templates。",
+      "priority": "product-hunt",
+      "tags": [
+        "design taste",
+        "coding agent",
+        "ui"
+      ],
+      "url": "https://hunted.space/dashboard/21st-dev-the-npm-for-design-engineers",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "n8n Werk",
+      "summary": "12/24 上榜、當日第 4 名。標語是 Run coding agents and bots in one open-source workspace。",
+      "priority": "product-hunt",
+      "tags": [
+        "coding agent",
+        "open source",
+        "workspace"
+      ],
+      "url": "https://hunted.space/dashboard/n8n-io",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Things MCP",
+      "summary": "12/23 上榜。標語是 Let your AI assistant organize your to-dos in Things。",
+      "priority": "product-hunt",
+      "tags": [
+        "mcp",
+        "productivity",
+        "things"
+      ],
+      "url": "https://hunted.space/dashboard/things",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Fastdive",
+      "summary": "12/24 上榜、當日第 5 名。標語是 Talk to your Mac: it sees your screen and does the work。Product Hunt 標為 Mac、Open Source。",
+      "priority": "product-hunt",
+      "tags": [
+        "voice control",
+        "macos",
+        "computer use"
+      ],
+      "url": "https://hunted.space/dashboard/fastdive",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Railway Express",
+      "summary": "12/24 上榜、當日第 8 名。標語是 Give every coding agent its own copy of your cloud stack。",
+      "priority": "product-hunt",
+      "tags": [
+        "coding agent",
+        "cloud stack",
+        "developer tools"
+      ],
+      "url": "https://hunted.space/dashboard/railway-2",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "PlainReq",
+      "summary": "12/24 上榜。標語是 Local Git-native .http API client for VS Code & Cursor。",
+      "priority": "product-hunt",
+      "tags": [
+        "api client",
+        "vscode",
+        "cursor"
+      ],
+      "url": "https://hunted.space/dashboard/plainreq",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Clips Collect",
+      "summary": "12/24 上榜。標語是 Chord diagrams that sync to your guitar videos。標為 iOS、Music。",
+      "priority": "product-hunt",
+      "tags": [
+        "guitar",
+        "chords",
+        "music"
+      ],
+      "url": "https://hunted.space/dashboard/clips-collect",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "MusicXML Singer",
+      "summary": "12/23 上榜。標語是 Hear every choir part sung, by you or by your AI agent。標為 Music、Open Source。",
+      "priority": "product-hunt",
+      "tags": [
+        "musicxml",
+        "choir",
+        "music"
+      ],
+      "url": "https://hunted.space/dashboard/musicxml-singer",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-25T03:34:18+08:00",
-  "updatedAt": "2026-12-25T03:34:18+08:00"
+  "lastUpdated": "2026-12-25T03:49:44+08:00",
+  "updatedAt": "2026-12-25T03:49:44+08:00"
 }
