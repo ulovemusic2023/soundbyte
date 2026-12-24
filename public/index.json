@@ -155693,8 +155693,170 @@
       "price": null,
       "vram": "local-ready（手機端原型，也可用 Chrome 執行）",
       "license": "未標明專案授權（Breeze-ASR-26 Apache-2.0；MMS-TTS Min Nan CC BY-NC 4.0）"
+    },
+    {
+      "id": "20261225-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Maciej Cegłowski：談 AI 時有一道「code/text divide」——親手用 AI 寫 code 的人覺得它是變革，只跟它用文字互動的人多半覺得它是炒作",
+      "summary": "Cegłowski 觀察到，用 AI coding assistants 寫程式或處理資料的人幾乎都相信 AI 是變革；人文與社科背景、只跟 AI 用文字互動的人，則傾向認為它是把著作權侵權變成糟糕學生作文的 hype 引擎。跨過這道 divide 爭論，很難不顯得居高臨下。提醒：對 AI 的判斷很大程度取決於你是用它做事還是讀它的輸出。",
+      "priority": "mental-model",
+      "tags": [
+        "code-text-divide",
+        "ai-perception",
+        "communication"
+      ],
+      "url": null,
+      "source": "Maciej Cegłowski • Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Indie Hackers〈feature feedback vs. actual direction〉：使用者擅長描述哪裡痛，卻不一定知道最好的解法——先問「多少人遇到、他們現在怎麼處理」",
+      "summary": "有人要一個 feature，它就進了 roadmap，但一個人開口不代表是普遍問題。作者建議先問：多少人遇過這個問題？他們現在怎麼處理——找 workaround、放棄，還是一再提出？留言補充：兩個都要 CSV export 的人，可能一個要寄報告、一個要帶走資料離開，依「下一步」分組比計票準。做得快有用，知道什麼值得做更重要。",
+      "priority": "mental-model",
+      "tags": [
+        "feature-requests",
+        "roadmap",
+        "customer-discovery"
+      ],
+      "url": null,
+      "source": "Adebayo Abdulmuiz • Indie Hackers",
+      "sourceUrl": "https://www.indiehackers.com/post/one-thing-ive-been-thinking-about-lately-is-how-easily-founders-can-confuse-feature-feedback-with-actual-direction-bhoooGRvP70tPNouCUNq",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "SaaStr〈We Vibe Coded Our Own CRM〉：V1 花一天，做到能自己成交 $50K 花了一年、500 到 1,000 小時——「V1 takes a day. The trust is what takes the year.」",
+      "summary": "SaaStr 的 10K 現在管理 45 萬筆聯絡人並能獨立成交最高 $50K 的案子，但第一版只是 Salesforce 上的唯讀 dashboard，一天做好，約佔今天用途的 5%。十個階段都是先給權限、再觀察、最後放手；大部分時間花在檢查它的工作。建議從唯讀 dashboard 開始，觀察一兩個月再讓它寫入、逐件接手。硬成本每月約 $500，真正成本是時間；值得，但如果買得到應該直接買。",
+      "priority": "operational",
+      "tags": [
+        "vibe-coded-crm",
+        "agent-trust",
+        "build-vs-buy",
+        "agent-operations"
+      ],
+      "url": null,
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/we-vibe-coded-our-own-crm-v1-took-a-day-making-it-great-took-a-year-and-500-to-1000-hours/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Andy Jassy 談 Amazon 疫情期間的過度擴張：偏向客戶而冒了過度建設的風險，事後卻成了「blessing in disguise」",
+      "summary": "疫情第一年 Amazon 在 $245B run rate 上年增 40%，選擇支援成長、承擔過度建設風險。2021 年需求回落後，團隊重新檢視最根深柢固的信念，連原本排第 25、30 名的點子也被重新評估，做出更好的物流架構，cost to serve 連續四年下降。Jassy 說當時看似倒楣，回頭看是好運。",
+      "priority": "operational",
+      "tags": [
+        "customer-obsession",
+        "overbuilding",
+        "crisis-as-opportunity",
+        "decision-making"
+      ],
+      "url": null,
+      "source": "Andy Jassy • Stratechery",
+      "sourceUrl": "https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "SaaStr AI 的 agents 評了 1,635 個 B2B 產品，最嚴格的只願意買 3.5%——被人推薦和被 agent 選中，是兩件不同的事",
+      "summary": "10K 評了 1,631 個產品只願意直接買 4.5%，Carson 只買 3.5%。AEO/GEO 是人類問 LLM 該買什麼；agent 當買家時看的是能否呼叫 API、讀懂價格、無人看管地跑完流程。Hudl 在 AI 搜尋測試排第一，六個 agents 只有兩個願意買。10K 曾在 12 小時內放棄報價高又拿不出數據的供應商。對 1 到 50 人的 startup，10K 會跳過 45.5% 的產品。",
+      "priority": "operational",
+      "tags": [
+        "agent-as-buyer",
+        "agent-first",
+        "aeo-vs-agent-buying",
+        "b2b-pricing"
+      ],
+      "url": null,
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/saastr-ais-agents-graded-1635-b2b-products-the-toughest-would-buy-just-3-5/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Jason Lemkin：2027 年對 99.5% 的公司來說，風險不是客戶自己 vibe code 一套，而是客戶的 agents 把越來越多 workflow 搬離你的平台——這是 stealth churn",
+      "summary": "Lemkin 提醒，真正的威脅是客戶的 agents 與其他 agentic products 在你的平台之外跑越來越多流程。每次客戶在你的平台上做得更少，就是一次 stealth churn：NRR 往下掉，吸引新客戶也更難。",
+      "priority": "playbook",
+      "tags": [
+        "stealth-churn",
+        "nrr",
+        "agentic-workflows",
+        "platform-risk"
+      ],
+      "url": null,
+      "source": "Jason Lemkin • X",
+      "sourceUrl": "https://x.com/jasonlk/status/2136147071455637811",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Naval：AI is the death of IP.（18.4K likes）",
+      "summary": "\"AI is the death of IP.\" — Naval Ravikant。一句話斷言 AI 會終結智慧財產權作為護城河的時代。",
+      "priority": "quotable",
+      "tags": [
+        "intellectual-property",
+        "ai-moats"
+      ],
+      "url": null,
+      "source": "X @naval",
+      "sourceUrl": "https://x.com/naval/status/2135858307579646294",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261225-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-25",
+      "cycle": "friday",
+      "title": "Sahil Lavingia：I don't love working. I love thinking.（573 likes）",
+      "summary": "\"I don't love working. I love thinking.\" — Sahil Lavingia。用一句話區分做事與思考，後者才是他真正享受的部分。",
+      "priority": "quotable",
+      "tags": [
+        "thinking-vs-working",
+        "founder-mindset"
+      ],
+      "url": null,
+      "source": "X @shl",
+      "sourceUrl": "https://x.com/shl/status/2136086369567150166",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-25T03:27:10+08:00",
-  "updatedAt": "2026-12-25T03:27:10+08:00"
+  "lastUpdated": "2026-12-25T03:34:18+08:00",
+  "updatedAt": "2026-12-25T03:34:18+08:00"
 }
