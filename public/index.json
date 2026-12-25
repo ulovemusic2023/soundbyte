@@ -156588,8 +156588,171 @@
       "price": null,
       "vram": "cloud-only（壓縮後去噪峰值仍 50.5 GB；小顯卡需從系統記憶體串流）",
       "license": "MiniMax H3 Community License Agreement（AmaFloat 程式碼 Apache-2.0）"
+    },
+    {
+      "id": "20261226-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Naval〈The Appocalypse〉：工具、聚合器與 utility 會被清掉；電商與 systems of record 變成毛利被壓縮的 API；多人體驗會留下來，OS 則會隱形",
+      "summary": "Naval 把 app 分成四類：tools、aggregators、utilities 會被 wiped out；電商與銀行、多數 SaaS 等 systems of record 會變成 APIs，margins 被壓縮；games、social media、messengers、marketplaces 等 multiplayer experiences 會 survive；OS 會變得 invisible。",
+      "priority": "mental-model",
+      "tags": [
+        "appocalypse",
+        "saas-as-api",
+        "multiplayer",
+        "distribution"
+      ],
+      "url": "https://x.com/naval/status/2136293319206633670",
+      "source": "Naval Ravikant • X",
+      "sourceUrl": "https://x.com/naval/status/2136293319206633670",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "DHH：很多人會發現，應付 abundance 比應付 scarcity 更難",
+      "summary": "DHH 寫道：「A lot of people are going to find dealing with abundance harder than dealing with scarcity。」資源不再稀缺之後，難的是在過剩裡決定什麼值得做。",
+      "priority": "mental-model",
+      "tags": [
+        "abundance-vs-scarcity",
+        "decision-making",
+        "focus"
+      ],
+      "url": "https://x.com/dhh/status/2136129200780181950",
+      "source": "DHH • X",
+      "sourceUrl": "https://x.com/dhh/status/2136129200780181950",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Garry Tan：agent swarm 和人生一樣——「Slow is smooth and smooth is fast」。165 條 threads 降到 24，合併的變更幾乎一樣，test runs 少了 69%",
+      "summary": "Garry Tan 把同時運行的 coding agent threads 從 165 降到 24。GBrain 在同樣 17 小時合併 87 vs 86 個變更，test runs 從 775 降到 237。他設了最多 10 條 active threads、誰寫誰落地等限制。更多 agents 感覺比較快，較少 agents 交出同樣的量，churn 更少也更便宜。",
+      "priority": "operational",
+      "tags": [
+        "agent-swarms",
+        "slow-is-smooth",
+        "founder-mode",
+        "throughput"
+      ],
+      "url": "https://x.com/garrytan/status/2136219911873855935",
+      "source": "Garry Tan • X",
+      "sourceUrl": "https://x.com/garrytan/status/2136219911873855935",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Jason Lemkin：從 20 人、沒有 agents，到 3 人、21 個 agents，沒有人被裁——但用 agents 取代人力之後，工時可能更多而不是更少",
+      "summary": "Lemkin 寫道 SaaStr 從 20 humans and no agents 變成 3 humans and 21 agents，No one got fired。他引述：「You'll end up working more hours and not less when you replace humans with agents.」",
+      "priority": "operational",
+      "tags": [
+        "agents-vs-headcount",
+        "operating-hours",
+        "small-team"
+      ],
+      "url": "https://x.com/jasonlk/status/2136402661536575764",
+      "source": "Jason Lemkin • X",
+      "sourceUrl": "https://x.com/jasonlk/status/2136402661536575764",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "SaaStr：成長最快的 B2B 公司，S&M 只佔營收 17–23%；成長 30–45% 的多半花 25–40%；成長不到 25% 的反而花到 31–42%",
+      "summary": "Lemkin 依成長率整理 GAAP S&M 佔營收：90%+ 的 Anthropic 23.4%、Palantir 17.1%；30–45% 多在 25–40%；成長不到 25% 的 ServiceNow 31%、HubSpot 42.4%。最快的成長者花得最少，成長來自 product pull 與 partners，不是多雇業務。",
+      "priority": "startup-playbook",
+      "tags": [
+        "sales-marketing-efficiency",
+        "growth-tiers",
+        "partners",
+        "2027-budget"
+      ],
+      "url": "https://www.saastr.com/what-do-the-fastest-growing-b2b-companies-spend-on-sales-marketing-today-17-23-of-revenue-at-the-top-25-40-for-everyone-else/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/what-do-the-fastest-growing-b2b-companies-spend-on-sales-marketing-today-17-23-of-revenue-at-the-top-25-40-for-everyone-else/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "SaaStr〈When the #2 Loses Badly〉：BigCommerce 以約 $380M 出售，Shopify 市值超過 $220B——第二名若沒有跟著交易抽成，商家賣得更多，公司卻不一定賺得更多",
+      "summary": "Commerce.com（前 BigCommerce）同意以約 $380M 下市。Q3 商家銷售額年增 14%，公司營收卻掉 2.1%，因為多數營收是訂閱；Shopify 主要靠交易抽成。錯誤包括 payments 太晚、小型商家策略反覆、收購未整合，以及 S&M 花費遠高於新增營收。",
+      "priority": "startup-playbook",
+      "tags": [
+        "second-place",
+        "take-rate",
+        "payments",
+        "go-to-market"
+      ],
+      "url": "https://www.saastr.com/when-the-2-loses-badly-commerce-com-formerly-bigcommerce-sells-for-380m-shopify-ends-the-year-at-220b/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/when-the-2-loses-badly-commerce-com-formerly-bigcommerce-sells-for-380m-shopify-ends-the-year-at-220b/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "DHH：There's more dopamine in creation than consumption.（約 21.2K likes）",
+      "summary": "\"There's more dopamine in creation than consumption.\" — DHH。用一句話把創作和消費的回報分開：創造本身帶來的 dopamine 更多。",
+      "priority": "quotable",
+      "tags": [
+        "creation-vs-consumption",
+        "dopamine"
+      ],
+      "url": "https://x.com/dhh/status/2136189711920328761",
+      "source": "DHH • X",
+      "sourceUrl": "https://x.com/dhh/status/2136189711920328761",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "DHH：\"I wouldn't trust my agent with my credit card\" is the new \"I wouldn't trust the internet with my credit card\".（約 4.1K likes）",
+      "summary": "\"I wouldn't trust my agent with my credit card\" is the new \"I wouldn't trust the internet with my credit card\". — DHH。把今天對 agent 付款的不信任，對上早年不敢把信用卡交給網路的說法。",
+      "priority": "quotable",
+      "tags": [
+        "agent-payments",
+        "trust",
+        "analogy"
+      ],
+      "url": "https://x.com/dhh/status/2136202072861348342",
+      "source": "DHH • X",
+      "sourceUrl": "https://x.com/dhh/status/2136202072861348342",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-26T03:23:46+08:00",
-  "updatedAt": "2026-12-26T03:23:46+08:00"
+  "lastUpdated": "2026-12-26T03:35:08+08:00",
+  "updatedAt": "2026-12-26T03:35:08+08:00"
 }
