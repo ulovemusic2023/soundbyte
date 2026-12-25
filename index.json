@@ -156751,8 +156751,308 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261226-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "yetone/alma",
+      "summary": "Alma 是 AI agent harness，也是 herdr 的 GUI client，支援 macOS、Windows、Linux、iPhone 與 Android。它把每個 Claude Code、Codex 與 pi agent 顯示成聊天，標出哪一個在等你，桌機或手機都能回覆。本身也有 agent，支援多家 model provider、skills、MCP、內建瀏覽器與 local memory。安裝檔在 alma.now，不必自己 build。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "agent harness",
+        "claude code",
+        "codex"
+      ],
+      "url": "https://github.com/yetone/alma",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "ThinkFlowLab/openSkydive",
+      "summary": "開源的桌面 agent，定位為 OpenAI Skydive 的替代方案，支援 macOS、Windows 與 Linux（X11）。可以用說的或打字下任務，由 agent 在應用程式裡點擊與輸入；模型可自選，也能接本機的 Ollama 或 LM Studio。Claude Code、Codex、Cursor 等 MCP client 也能驅動它。提供安裝檔，目前是 alpha，最新版 v0.3.2（12/25）。Apache-2.0。",
+      "priority": "rising-fast",
+      "tags": [
+        "computer use",
+        "mcp",
+        "desktop agent"
+      ],
+      "url": "https://github.com/ThinkFlowLab/openSkydive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Mars-CRM-Agent/OpenSkydive",
+      "summary": "另一個同名的 OpenSkydive，主打 background MCP computer use，讓任何 AI agent 在 macOS 與 Windows 上操作電腦。README 示範多個游標同時工作，例如五個 MCP client 各控制一個游標填 Excel，以及用語音相關角色把片段放到同一條時間軸。標示獨立開發、與 OpenAI 無關。最新版 v0.1.58（12/25）。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "computer use",
+        "mcp",
+        "multi-cursor"
+      ],
+      "url": "https://github.com/Mars-CRM-Agent/OpenSkydive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "adaptyteam/paywall-expert",
+      "summary": "Adapty 做的 Claude Code skill，用來判斷訂閱 App 的 paywall 與 pricing 該 ship、hold 還是 roll back，並把背後的金額算出來。範例是比較週費調價前後的 conversion 與扣除商店抽成後的 net revenue per user，避免只看轉換率就提早下結論。可用 plugin marketplace 安裝，Codex、Cursor 等 agent 則用 npx skills add。計算機需要 Python 3.8+。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "claude code",
+        "skill",
+        "pricing"
+      ],
+      "url": "https://github.com/adaptyteam/paywall-expert",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "HuskerMinion/techo5",
+      "summary": "給 Amazon Echo Show、Echo Spot 等智慧螢幕的開放韌體，改跑 Alpine Linux、拿掉 Alexa，做成 Home Assistant 的本機語音衛星，有觸控螢幕、on-device wake word 與簽章 A/B 更新。GitHub Trending 顯示本週 944 stars。12/25 的 v1.6.88 讓第一代 Echo Show 5 可選擇改用 Linux 6.18，並讓獲准的 add-on 使用相機與自訂語音指令。MIT。",
+      "priority": "on-the-radar",
+      "tags": [
+        "voice satellite",
+        "home assistant",
+        "firmware"
+      ],
+      "url": "https://github.com/HuskerMinion/techo5",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/trending",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "galfrevn/typ0",
+      "summary": "終端機裡的小型 coding agent，會讀專案、改檔、跑指令並檢查結果，單一檔案小於 300 KB，用 Blood 語言寫成。支援 macOS 15 以上的 Apple silicon，以及 Linux x86_64／arm64。可接 Vercel AI Gateway、OpenAI、Anthropic、Google、xAI、DeepSeek、Ollama、LM Studio 等；有 ChatGPT 訂閱可用瀏覽器登入。另有 typ0 commit、typ0 pr、typ0 race。Apache-2.0。",
+      "priority": "on-the-radar",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "cli"
+      ],
+      "url": "https://github.com/galfrevn/typ0",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "chenchaoge/myvoice",
+      "summary": "MyVoice 是本機聲音克隆與多語言配音 skill，給能在電腦上跑指令的 AI（例如 Claude Code、Codex）使用。README 寫錄約 15 秒自己的聲音即可建聲線，錄音會先降噪、美化並統一響度；同一聲線可配中、英、日、韓、德、法、俄、葡、西、義 10 種語言。克隆、配音與檢查都在本機，Mac（Apple 晶片）與 Windows 可裝。配音模型是 17 億參數壓縮版，README 寫 4GB 顯存即可、沒有顯卡也能用 CPU。授權為保留所有權利，不是開源授權。",
+      "priority": "on-the-radar",
+      "tags": [
+        "voice cloning",
+        "dubbing",
+        "local"
+      ],
+      "url": "https://github.com/chenchaoge/myvoice",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "ideagrasp/idea-grasp-marketplace",
+      "summary": "Idea Grasp 的 MCP plugin 與 30 個 creative skills，可在 Claude、ChatGPT、Google Antigravity、Cursor、Codex 與 OpenClaw 裡使用，涵蓋影片、圖像、voice clone、AI singing cover、Whisper captions 等 83 個工具。這個 client plugin 與 bundled skills 是 MIT；遠端 MCP gateway（app.ideagrasp.io/mcp）是商業託管服務。",
+      "priority": "on-the-radar",
+      "tags": [
+        "mcp",
+        "singing cover",
+        "creative tools"
+      ],
+      "url": "https://github.com/ideagrasp/idea-grasp-marketplace",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Skylight",
+      "summary": "12/24 上榜、當日第 3 名。開源的 dynamic island，支援 Windows、Mac 與 Linux。平常是螢幕頂端的小 bar，指過去會展開：音樂與同步歌詞、Claude Code 與 Codex 的用量上限、AI 的提問、build 結果、通話、提醒與 focus timer。可選十種主題，浮島或 notch 樣式。",
+      "priority": "product-hunt",
+      "tags": [
+        "dynamic island",
+        "music",
+        "coding agent"
+      ],
+      "url": "https://hunted.space/dashboard/skylight-5",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Apps in ElevenCreative",
+      "summary": "12/25 上榜、當日第 6 名。把每週重複的創作流程做成團隊都能跑的一鍵工具。可從現成 Apps 挑選，例如 Recast 替換影片主角，或一步完成 dub 與 lip-sync；也可以描述需求，交給 Producer agent。標為 Design Tools、Artificial Intelligence、Video。",
+      "priority": "product-hunt",
+      "tags": [
+        "elevenlabs",
+        "creative workflow",
+        "dubbing"
+      ],
+      "url": "https://hunted.space/dashboard/elevencreative-by-elevenlabs",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Comilla",
+      "summary": "12/25 上榜、當日第 7 名。在 Mac 上用嘴唇動作打字，不必開麥克風。按快捷鍵、用嘴型說一句，Comilla 讀唇後把文字打在游標處，可用於 prompts、訊息、筆記甚至 terminal。說明寫麥克風保持關閉、影像不離開 Mac，設定一次後離線也能用。標為 Mac、Productivity、Open Source。",
+      "priority": "product-hunt",
+      "tags": [
+        "lip reading",
+        "dictation",
+        "macos"
+      ],
+      "url": "https://hunted.space/dashboard/comilla",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Airgen",
+      "summary": "12/25 上榜、當日第 9 名。標語是 Self-improving AI agent teams in your own cloud。說明是給企業在自己的 private cloud 或 data centre 建置與執行 AI agent 團隊；用白話寫團隊的 scope of work，由 Airgen 執行。",
+      "priority": "product-hunt",
+      "tags": [
+        "ai agent",
+        "private cloud",
+        "enterprise"
+      ],
+      "url": "https://hunted.space/dashboard/airgen",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Hey Mint",
+      "summary": "12/25 上榜、當日第 10 名。住在 Mac notch 裡的開源語音助理。說「Hey Mint」可以點網站、找檔案、回訊息並用語音回答；按住按鍵可聽寫，也能在通話中不放 bot 的情況下做會議筆記。notch 裡可放音樂、行事曆與檔案，並從那裡核准 Claude Code。標為 Mac、Open Source。",
+      "priority": "product-hunt",
+      "tags": [
+        "voice assistant",
+        "macos",
+        "claude code"
+      ],
+      "url": "https://hunted.space/dashboard/hey-mint",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-014",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Sound Generation in ChatGPT and Codex",
+      "summary": "12/25 上榜、當日第 11 名。在 ChatGPT 與 Codex 裡生成音效、環境音、instrumental music 與 speech，輸出 high-fidelity stereo。可用文字 prompt 生成，並讓聲音對上畫面提示，用於遊戲、影片與動畫。標為 Audio。",
+      "priority": "product-hunt",
+      "tags": [
+        "sound generation",
+        "chatgpt",
+        "audio"
+      ],
+      "url": "https://hunted.space/dashboard/chatgpt",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-ts-015",
+      "radar": "tool-scout",
+      "date": "2026-12-26",
+      "cycle": "saturday",
+      "title": "Key Weave",
+      "summary": "12/25 上榜、當日第 15 名。離線的雙手鋼琴伴奏 plugin（VST3/AU）。輸入 chord chart，以 native Rust 生成有 voice leading 的雙手鋼琴 backing track。可調雙手間距以留空間給人聲、調整 sustain pedal 的感覺，並 A/B 比較不同 take。提供 Standalone、VST3/AU 與 Linux AppImage。標為 Music、Audio。",
+      "priority": "product-hunt",
+      "tags": [
+        "piano",
+        "accompaniment",
+        "vst"
+      ],
+      "url": "https://hunted.space/dashboard/key-weave",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-26T03:35:08+08:00",
-  "updatedAt": "2026-12-26T03:35:08+08:00"
+  "lastUpdated": "2026-12-26T03:55:41+08:00",
+  "updatedAt": "2026-12-26T03:55:41+08:00"
 }
