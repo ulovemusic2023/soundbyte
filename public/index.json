@@ -156135,8 +156135,261 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261226-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Disaggregated Serving for Hybrid MoE Models: Scaling GLM-5.3-Flash on Ironwood TPU with SGLang-TorchTPU",
+      "summary": "Google 與 RadixArk 團隊公開在 Ironwood TPU 上透過 SGLang-TorchTPU 實作 Prefill/Decode 分離式推理的完整工程解析，針對混合線性注意力（KDA）與全注意力（DSA）的 GLM-5.3-Flash MoE 模型，達成單晶片 45,481 tok/s 吞吐量與 71.6 p90 互動速度（非 5070 Ti 實測）。",
+      "priority": "HIGH",
+      "tags": [
+        "paradigm-shift",
+        "disaggregated-serving",
+        "moe",
+        "sglang",
+        "tpu"
+      ],
+      "url": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
+      "source": "Google Developers Blog",
+      "sourceUrl": "https://developers.googleblog.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+      "summary": "開源專案 Inferrax 以純 Rust 搭配 Metal 4.1 打造獨立 LLM 推理與服務引擎，主打在 Apple Silicon 上僅用約 23 GiB 記憶體就能跑起 95B 參數的 MoE 模型（非 5070 Ti 實測）。",
+      "priority": "HIGH",
+      "tags": [
+        "local-llm",
+        "rust",
+        "moe",
+        "inference-engine"
+      ],
+      "url": "https://github.com/erfanzar/inferrex",
+      "source": "Hacker News (erfanzar)",
+      "sourceUrl": "https://news.ycombinator.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "HashiCorp Suspends HCP Terraform After CI Credential Theft",
+      "summary": "HashiCorp 自動化帳號遭入侵並推送惡意 GitHub Actions workflow 與 Go 測試竊取 CI/CD 密鑰，導致 Terraform、Vault、Packer、Consul 的 release-signing keys 與雲端憑證外洩，並伴隨 HCP Terraform 長時間暫停服務。",
+      "priority": "HIGH",
+      "tags": [
+        "security",
+        "supply-chain",
+        "ci-cd",
+        "terraform"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/hashicorp-ci-credential-theft/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "summary": "Anthropic 公布首次 14 天「AI 自我改進速限」試點結果，期間新一代 frontier model 僅用於安全研究、禁止投入能力研發，以防範遞迴自我改進（RSI）超越人類安全驗證能力。",
+      "priority": "HIGH",
+      "tags": [
+        "paradigm-shift",
+        "ai-safety",
+        "recursive-self-improvement",
+        "governance"
+      ],
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "source": "Anthropic",
+      "sourceUrl": "https://www.anthropic.com/news",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
+      "summary": "Z.ai 旗下旗艦 coding 與 agentic 模型 GLM 5.4（Loop Transformer 架構）上線 Vercel Token Pass，支援文字/影像輸入、1M context、128K output、tool calling、structured output 與 context caching。",
+      "priority": "MEDIUM",
+      "tags": [
+        "coding-agent",
+        "loop-transformer",
+        "llm-release",
+        "vercel"
+      ],
+      "url": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
+      "source": "Vercel",
+      "sourceUrl": "https://vercel.com/changelog",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Azure Functions Hosted Skills, Meet The Squish",
+      "summary": "Microsoft 探討透過 Azure Functions Hosted Skills 結合 LLM 意圖路由與確定性的事件驅動商業邏輯，釐清 serverless function 在 agentic 系統中的架構定位。",
+      "priority": "MEDIUM",
+      "tags": [
+        "ai-agent",
+        "architecture",
+        "serverless",
+        "hosted-skills"
+      ],
+      "url": "https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/",
+      "source": "Microsoft for Developers",
+      "sourceUrl": "https://devblogs.microsoft.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage",
+      "summary": "零依賴 JVM Apache Parquet 函式庫 Hardwood 發布 1.1 版，升級為支援本機與 S3 多執行緒寫入的雙向讀寫引擎，同時作為 AI-native 開發實踐的真實專案實驗場。",
+      "priority": "MEDIUM",
+      "tags": [
+        "ai-native-dev",
+        "data-engineering",
+        "parquet",
+        "jvm"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/java-parquet-writer/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Vercel Drives are now accessible without a Sandbox",
+      "summary": "Vercel 開放不啟動 Sandbox 即可透過 REST API、JS/Python SDK 與 CLI 直接讀寫 Vercel Drives 檔案，方便 agent 執行前預載與事後下載產出。",
+      "priority": "MEDIUM",
+      "tags": [
+        "ai-agent",
+        "developer-tools",
+        "storage",
+        "vercel"
+      ],
+      "url": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+      "source": "Vercel",
+      "sourceUrl": "https://vercel.com/changelog",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "summary": "Cloudflare 分享為全球 STUN/TURN 即時通訊基礎設施打造的網路層過濾機制，在不增加正常用戶延遲的前提下丟棄高頻率 UDP flood 攻擊流量。",
+      "priority": "MEDIUM",
+      "tags": [
+        "systems-engineering",
+        "ddos",
+        "networking",
+        "cloudflare"
+      ],
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "source": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Testing AI Systems: Same Techniques on a Different Landscape",
+      "summary": "整理 AI 系統測試實踐：面對幻覺、偏見與非確定性，團隊應轉向統計門檻、大規模評估漂移監控，並對整體系統進行風險導向測試。",
+      "priority": "MEDIUM",
+      "tags": [
+        "ai-testing",
+        "evaluation",
+        "qa",
+        "software-engineering"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/testing-AI-systems/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "ollama/ollama v0.40.26",
+      "summary": "Ollama v0.40.26 提升 Muse Glimmer 1.0/1.5 tool calling 穩定度，並在 MLX runner 上為 Claude Code 保留編輯重送後的 prompt cache 以加速回應。",
+      "priority": "LOW",
+      "tags": [
+        "local-llm",
+        "ollama",
+        "tool-calling",
+        "prompt-cache"
+      ],
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "source": "Ollama",
+      "sourceUrl": "https://github.com/ollama/ollama/releases",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261226-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+      "summary": "Simon Willison 介紹 Alex Garcia 的 dbshare.town：透過 Bluesky 背後的 AT Protocol 發布與分享 SQLite 資料庫並整合 Datasette Lite，營運者無需自行託管檔案。",
+      "priority": "LOW",
+      "tags": [
+        "sqlite",
+        "at-protocol",
+        "datasette",
+        "web-dev"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-25T03:49:44+08:00",
-  "updatedAt": "2026-12-25T03:49:44+08:00"
+  "lastUpdated": "2026-12-26T03:06:06+08:00",
+  "updatedAt": "2026-12-26T03:06:06+08:00"
 }
