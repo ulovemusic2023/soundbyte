@@ -156388,8 +156388,208 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261226-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "terry990824-arch/taiwanese-hokkien-tts v1：以 GPT-SoVITS 為骨幹的臺灣台語語音合成基礎模型（實驗性第一版），附台語文字前端",
+      "summary": "12/25 發布 v1 Release。文字前端把漢字轉成台羅拼音、標註連讀變調再轉音素，處理鼻化元音、-h 入聲與 eng 韻尾；台羅入口不需辭典，漢字入口需自行下載教育部辭典建置。基礎模型權重用 SuíSiann 台灣媠聲 2,863 句＋Common Voice 台語 28,508 句訓練，約 24.3 小時（SoVITS 192MB、GPT 149MB）。作者說明長句朗讀仍不穩定，漢字入口讀音錯誤率約 3.44%。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "taigi_speech",
+        "gpt-sovits"
+      ],
+      "url": "https://github.com/terry990824-arch/taiwanese-hokkien-tts",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/terry990824-arch/taiwanese-hokkien-tts",
+      "price": null,
+      "vram": "local-ready（權重合計約 340MB）",
+      "license": "程式碼 MIT；基礎模型權重 CC BY-SA 4.0"
+    },
+    {
+      "id": "20261226-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Sakana AI LongTail-TTS：以 Qwen3-TTS 1.7B 為基底的日語 TTS，不用標注假名就能讀對罕見、文言漢字詞",
+      "summary": "以 Qwen3-TTS-12Hz-1.7B-Base 訓練，直接吃純文字，輸出 24 kHz 單聲道，只有一個內建聲線，不需參考音檔。訓練資料為日語真實語音加上 HardToRead 合成語音。需要 Linux、Python 3.12 與 NVIDIA GPU；HF 權重約 3.8 GB（BF16，約 1.92B 參數）。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "japanese-tts",
+        "qwen3-tts"
+      ],
+      "url": "https://huggingface.co/SakanaAI/longtail-tts",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/SakanaAI",
+      "price": null,
+      "vram": "local-ready（BF16 權重約 3.8 GB）",
+      "license": "權重 Sakana AI LongTail-TTS Non-Commercial License 1.0；推論程式碼 MIT"
+    },
+    {
+      "id": "20261226-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "stort0/muse ⭐11：專為 sm_120 16GB 卡（RTX 5080／5070 Ti／5060 Ti）寫的 Muse Glimmer 1.5 30B 推論引擎，號稱 16GB VRAM 可用 262k context",
+      "summary": "模型以 IQ3_S 與 NVFP4 混合打包成 model.muse，附 OpenAI 相容 server、圖片輸入與 speculative decoding。README 在 RTX 5080 16GB 上量測：ctx 262144、spec 15 時權重 13,577 MiB、KV 1,049 MiB，剩餘 401.6 MiB；muse-bench（ctx 16384）生成速度幾何平均 216.77 tok/s（非 5070 Ti 實測）。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "muse-glimmer",
+        "blackwell"
+      ],
+      "url": "https://github.com/stort0/muse",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/stort0/muse",
+      "price": null,
+      "vram": "local-ready（為 16GB sm_120 卡設計）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261226-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "snirjhar-colab/glimmer-exl3-cpp ⭐5：以 ExLlamaV3 為底、把部分推論迴圈搬到 C++ 的 Muse Glimmer 1.5 30B EXL3 執行環境，作者在 RTX 5070 Ti 16GB 上實測",
+      "summary": "支援 DFlash2 speculative decoding 與原生 temporal video，Windows 與 Linux 需自行編譯；RTX 50 系列要用 --backend src 才有 Blackwell M16 GEMM kernels。作者在 r/LocalLLaMA 表示 3.0 bpw EXL3 在 RTX 5070 Ti 上混合工作負載達 152 tok/s，並支援 256K context。驗證文件記錄 256K、DFlash2 15 的測試期間顯示記憶體 15,719 MiB。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "muse-glimmer",
+        "exl3"
+      ],
+      "url": "https://github.com/snirjhar-colab/glimmer-exl3-cpp",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/snirjhar-colab/glimmer-exl3-cpp",
+      "price": null,
+      "vram": "local-ready（3.0 bpw EXL3，RTX 5070 Ti 16GB 實測可跑）",
+      "license": "AGPL-3.0"
+    },
+    {
+      "id": "20261226-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "vLLM v0.36.0 ⭐99.6k：1,055 個 commits，新增 Qwen4 MoE 支援、NVFP4 KV cache 與 Rust 前端的 Anthropic /v1/messages",
+      "summary": "12/25 發布。新模型還包括 Molmo3、Cohere Transcribe 2.0、Sirocco-ASR-v1 等；KV cache 方面加入 Hopper 原生 FP8-KV attention，以及 full attention 用 NVFP4、sliding-window 層用 FP8 的組合。Release notes 列出 Humming WNA16 linear 帶來 1.1–3.4 倍端到端吞吐量，以及約 3 倍快的 Triton top-k/top-p sampler。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "vllm",
+        "kv-cache"
+      ],
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/vllm-project/vllm/releases",
+      "price": null,
+      "vram": "local-ready（引擎本身，依所載模型而定）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261226-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "FermionResearch/Neutrino-2：以 Inkling-2-Mini 為基底的 26.4B looped reasoning 模型，壓縮到 4.80 GB，保留官方版 98.8% 準確度",
+      "summary": "12/23 上架。九項 benchmark 平均 86.97%，官方 19.53 GB 版本為 88.01%。模型卡寫 16 GB MacBook Air（M5）持續 102.1 tok/s、單張 H100 批次 288 達 2,073 tok/s（皆非 5070 Ti 實測）；NVIDIA 版需 Turing 以上 GPU、至少 8 GB 顯示記憶體，16 GB 以上可用 Fermion-KV 跑滿 131K context。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "reasoning"
+      ],
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/FermionResearch",
+      "price": null,
+      "vram": "local-ready（4.80 GB）",
+      "license": "Fermion Community License 1.1"
+    },
+    {
+      "id": "20261226-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "螞蟻集團 inclusionAI/Ling-3.3-flash：560B 總參數、每 token 啟用 25B 的原生多模態 MoE，支援文字、圖片、影片與 1M context",
+      "summary": "12/24 上架，MIT 授權。模型卡寫 Artificial Analysis Intelligence Index 從 Ling-3.2-flash 的 30 升到 41；架構為 63 層 KDA＋9 層 CSA 的 hybrid-linear MoE，512 個 routed experts。HF 權重以 FP8 為主，全部檔案約 567 GB。Xylolabs 12/25 轉出 GGUF，最小的 IQ2_M 也有 194.4 GB，且需用他們的 llama.cpp 分支。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "moe",
+        "multimodal"
+      ],
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/inclusionAI",
+      "price": null,
+      "vram": "cloud-only（最小 GGUF IQ2_M 為 194.4 GB）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261226-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "ISTA-DASLab NemoChonk-Nano-95B GSQ-RCO GGUF：Mistral 5 Nano（95.2B／6.7B active）的非均勻量化，五種版本 2.25–3.25 bpw",
+      "summary": "12/24 上架。每個 tensor 各自指定量化型別，由 RCO 在大小預算下分配。五項任務平均：原版 85.88，IQ3_S 85.76、IQ2_XXS 82.29，最小兩個版本主要輸在 agentic coding 項目。token embedding 保持 BF16 並放在系統記憶體，模型卡列出放到 GPU 的部分為 26.51–38.34 GB。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "gsq-rco",
+        "quantization"
+      ],
+      "url": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/ISTA-DASLab",
+      "price": null,
+      "vram": "cloud-only（最小 IQ2_XXS 放到 GPU 的部分為 26.51 GB）",
+      "license": "Mistral 5 Ecosystem Open-Weight License"
+    },
+    {
+      "id": "20261226-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Ollama v0.40.26 ⭐191k：Muse Glimmer 1.0／1.5 工具呼叫更穩定，MLX runner 在 Claude Code 編輯回覆後保留 prompt cache",
+      "summary": "12/24 發布。另加快 OpenAI 相容 Responses API 的長回覆串流，修正先前 tool call 參數為空時 /v1/chat/completions 報錯，以及部分系統上 macOS 安裝腳本無法啟動 Ollama 的問題。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "ollama",
+        "tool-calling"
+      ],
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ollama/ollama/releases",
+      "price": null,
+      "vram": "local-ready（引擎本身，依所載模型而定）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261226-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "MiniMax H3 × AmaFloat：33B 影音生成 transformer 的無損 BF16 壓縮，檔案 46.0 GB、小 30.6%，輸出逐格相同",
+      "summary": "12/24 上架，供 ComfyUI 與 Diffusers 使用。權重在 VRAM 中保持壓縮，每層運算前才還原成完全相同的 BF16 值。模型卡在 A100 80 GB 上量到去噪期間峰值 VRAM 從 70.0 GB 降到 50.5 GB，每步 7.18 秒變 7.28 秒（非 5070 Ti 實測）。VRAM 少於 48 GB 時，壓縮權重留在系統記憶體並串流到 GPU。授權沿用 MiniMax H3，排除歐盟、英國、南韓與美國。",
+      "priority": "medium",
+      "tags": [
+        "image_gen",
+        "video-generation",
+        "lossless-compression"
+      ],
+      "url": "https://huggingface.co/AmaLS367/MiniMax-H3-AmaFloat",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/AmaLS367",
+      "price": null,
+      "vram": "cloud-only（壓縮後去噪峰值仍 50.5 GB；小顯卡需從系統記憶體串流）",
+      "license": "MiniMax H3 Community License Agreement（AmaFloat 程式碼 Apache-2.0）"
     }
   ],
-  "lastUpdated": "2026-12-26T03:06:06+08:00",
-  "updatedAt": "2026-12-26T03:06:06+08:00"
+  "lastUpdated": "2026-12-26T03:23:46+08:00",
+  "updatedAt": "2026-12-26T03:23:46+08:00"
 }
