@@ -157051,8 +157051,191 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261226-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "taiwanese-hokkien-tts v1：以 GPT-SoVITS 為骨幹的臺灣台語語音合成基礎模型（實驗性第一版）",
+      "summary": "terry990824-arch 於 12/25 發布 taiwanese-hokkien-tts v1，以 GPT-SoVITS 為骨幹，加入臺灣台語文字前端與基礎模型權重，目標是給台語語音合成一個可公開、可重現的起點，特別是讓聽力或視力不便的長者收聽台語內容。文字前端把漢字轉成台羅拼音、標註連讀變調再轉成音素，處理鼻化元音、-h 入聲與 eng 韻尾；台羅入口不需辭典，漢字入口需自行下載教育部《臺灣台語常用詞辭典》後在本機建置。基礎模型權重以 SuíSiann 台灣媠聲 2,863 句加 Common Voice 台語 28,508 句訓練，約 24.3 小時；作者說明這是實驗性第一版，短句合成已可用，但長句朗讀仍不穩定，漢字入口讀音錯誤率約 3.44%。程式碼為 MIT，權重為 CC BY-SA 4.0。",
+      "priority": "high",
+      "tags": [
+        "taigi",
+        "taiwanese hokkien",
+        "tts",
+        "gpt-sovits"
+      ],
+      "url": "https://github.com/terry990824-arch/taiwanese-hokkien-tts",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/terry990824-arch/taiwanese-hokkien-tts"
+    },
+    {
+      "id": "20261226-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "ListenMiao v0.7.32：用 Breeze ASR 在本機把錄音轉成字幕，支援臺灣台語",
+      "summary": "ListenMiao 是以 MediaTek Research 的 Breeze ASR 25／26 做的本機轉錄 web app（非官方專案），可辨識臺灣華語、中英夾雜與臺灣台語，其中 Breeze ASR 26 負責臺灣台語並輸出華語漢字。它會自動加標點、分辨說話者，在網頁上校對後匯出 SRT、VTT、DOCX 等格式，錄音不必上傳雲端，並提供 CLI、MCP server 與 Agent Skill。12/26 的 v0.7.32 主要是修正安全審查找到的問題；支援 CPU、Intel 內顯（OpenVINO）、NVIDIA CUDA 與 AMD ROCm。",
+      "priority": "high",
+      "tags": [
+        "taigi",
+        "taiwanese hokkien",
+        "asr",
+        "breeze asr",
+        "transcription"
+      ],
+      "url": "https://github.com/Scorpio-meow/ListenMiao",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/Scorpio-meow/ListenMiao"
+    },
+    {
+      "id": "20261226-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Darwin's Cat Shimmer：免費的 shimmer reverb plugin",
+      "summary": "Darwin's Cat 釋出免費 reverb plugin Shimmer，把吉他和弦或合成器音符變成持續、類似合唱的聲音雲，適合 ambient、post-rock 與寬廣的 pad。它把 reverb 與高於或低於原訊號的 pitch-shifted voice 結合，AMOUNT 控制 shimmer 層的音量，INTERVAL 改變音高關係；FREEZE 可把聲音固定成持續的 pad。另有第二聲部 VOICE B、演奏時自動降低效果的 DUCK，以及讓 shimmer 逐漸堆疊的 BLOOM。Windows 與 Linux 提供 VST3、CLAP，macOS 提供 VST3、AU、CLAP，三個平台都有 standalone 版，免費下載且不需註冊。",
+      "priority": "high",
+      "tags": [
+        "free plugin",
+        "reverb",
+        "shimmer reverb",
+        "vst3",
+        "clap"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/25/free-reverb-effect-darwins-cat-shimmer/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/25/free-reverb-effect-darwins-cat-shimmer/"
+    },
+    {
+      "id": "20261226-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Audiofile Engineering SoundEdit 1.5：新增 AUv3 plugin、Denoise 與 DAW 同步",
+      "summary": "Audiofile Engineering 發布 SoundEdit 1.5.0，為這個 audio editor、sampler、recorder 與 sample manager 加入可直接在 DAW 內使用的 AUv3 plugin。AUv3 instrument 可放在 Logic Pro、GarageBand 等 host 的軌道上，用 MIDI 或電腦鍵盤演奏載入的 sample、讓 loop 跟著 host 的小節同步，並從 pad 觸發切片；放在效果軌時，則可錄下經過該軌的音訊再取樣。更新也加入可用學習或自動 noise profile 的 Denoise、多種時間顯示，並改善帶 true-peak ceiling 的 loudness normalization。適用 Mac 與 iOS/iPadOS，AUv3 隨 app 附上；可免費下載並有 14 天試用，完整授權一次買斷，Mac 標價 99.99 美元、iPhone 與 iPad 為 29.99 美元。",
+      "priority": "medium",
+      "tags": [
+        "audio editor",
+        "sampler",
+        "auv3",
+        "daw",
+        "denoise"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/25/audiofile-engineering-soundedit-1-5-adds-auv3-plugin-denoise-daw-sync/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/25/audiofile-engineering-soundedit-1-5-adds-auv3-plugin-denoise-daw-sync/"
+    },
+    {
+      "id": "20261226-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "VirtualRobot 免費開源 Windows VST3 系列加入物理建模的 Chime",
+      "summary": "VirtualRobot 的免費開源 Windows VST3 系列目前包含 Beat、PinchFX、Breathalyzer 與新加入的 Chime，開發者同時提供原始碼。Beat 產生八條獨立的 Euclidean MIDI pattern，可逐軌調整 loop 長度、拍數、rotation、音符、八度與音量；PinchFX 追蹤輸入音高，用三個 resonator voice 模擬吉他式的 pinch harmonic。Breathalyzer 把 MIDI 音符轉成帶氣聲、低吼感的聲音；Chime 則是物理建模的敲擊音條樂器，可調 decay、detune 與材質特性。全部僅提供 Windows VST3。",
+      "priority": "medium",
+      "tags": [
+        "free plugin",
+        "open source",
+        "vst3",
+        "physical modeling",
+        "euclidean"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/23/virtualrobot-adds-chime-to-its-free-open-source-vst3-plugins-for-windows/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/23/virtualrobot-adds-chime-to-its-free-open-source-vst3-plugins-for-windows/"
+    },
+    {
+      "id": "20261226-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "InterStem：可變軌數的多軌音樂生成與分軌（arXiv）",
+      "summary": "InterStem 是統一的 latent diffusion 框架，不再限定固定的 stem 組合，而是聯合建模數量可變的 stem，支援全部生成、部分生成與 source separation。單一權重共享的 Diffusion Transformer 同時對數量可變的一組 stem latent 做 denoising，避免逐軌循序處理；另加入 Inter-Stem Transformer（IST）層，讓平行的 stem 在 denoising 過程中交換資訊。論文表示在多個多軌資料集上表現優於或接近既有的統一 baseline，且參數量與推論計算量更少，目前投稿 TISMIR 審查中。",
+      "priority": "medium",
+      "tags": [
+        "music generation",
+        "source separation",
+        "multi-track",
+        "diffusion transformer"
+      ],
+      "url": "https://arxiv.org/abs/2612.31840",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.31840"
+    },
+    {
+      "id": "20261226-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "MusicGo：像圍棋一樣為音樂生成段落給出 process reward（arXiv）",
+      "summary": "這篇論文指出，音樂品質是動態且取決於生成過程的，既有 post-training 多半只用粗略的整體 reward。作者借鏡電腦圍棋的 temporal difference 學習，提出 process reward model MusicGo，為部分音樂序列給出密集的時間 reward，也就是預測一段前綴最後能完成高品質作品的可能性。論文同時釋出 MusPR，稱為第一個用於訓練與驗證音樂生成 process reward model 的資料集，並提出在樂段粒度更新 policy 的 PassGRPO。",
+      "priority": "medium",
+      "tags": [
+        "music generation",
+        "process reward model",
+        "reinforcement learning"
+      ],
+      "url": "https://arxiv.org/abs/2612.41009",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.41009"
+    },
+    {
+      "id": "20261226-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "DuetJudge：用成對比較的 reward model 做 text-to-music 強化學習（arXiv）",
+      "summary": "DuetJudge 是 on-policy reward model，針對同一段 caption 直接比較兩首器樂曲，輸出 A、B 或 Tie，不各自給獨立分數；它優先看 caption 對齊程度，再用聽感品質區分對齊程度相近的作品。論文表示它與人類偏好的一致率為 71%，優於所有受測的打分數 baseline。作者把成對偏好機率彙總成 reward，並提出配合 classifier-free guidance 的 policy optimization，在多個 text-to-music 模型上自動指標與人類評分都有提升。",
+      "priority": "medium",
+      "tags": [
+        "text to music",
+        "reward model",
+        "reinforcement learning",
+        "music generation"
+      ],
+      "url": "https://arxiv.org/abs/2612.32933",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.32933"
+    },
+    {
+      "id": "20261226-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "SIMAP：97,494 個 sample-based 樂器的大型資料集（arXiv）",
+      "summary": "SIMAP 收錄 97,494 個以 sample 為基礎、由 MIDI 控制的樂器與標籤，來源是 Musical Artifacts 平台，經過篩選與去重，並附上可快速渲染音訊的 Python synthesis interface。資料集提供 train、validation、test 切分，以及 General MIDI 樂器、已驗證文字標籤樂器與世界樂器三個子集，分別有 4,212、6,904 與 128 個樂器，支援 SoundFont 與 SFZ 格式。論文以相同訓練方式比較，用 SIMAP 訓練的樂器辨識模型在 RWC Instruments Database 的同樂器檢索任務上 mAP 為 20.5%，用 NSynth 訓練則為 15.4%。",
+      "priority": "medium",
+      "tags": [
+        "dataset",
+        "sample-based instrument",
+        "soundfont",
+        "sfz"
+      ],
+      "url": "https://arxiv.org/abs/2612.37858",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.37858"
+    },
+    {
+      "id": "20261226-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-26",
+      "cycle": "morning",
+      "title": "Repulsive Guidance：在推論階段降低 text-to-music diffusion 模型的 memorization（arXiv）",
+      "summary": "text-to-music 模型可能無意間重現訓練資料，引發原創性與智慧財產疑慮，而訓練階段的緩解方法通常需要重新訓練或整理資料集。這篇論文提出 repulsive guidance（RG），是推論階段的方法：只在早期 denoising 步驟加入排斥項，讓兩條 diffusion trajectory 彼此分開，同時不反轉文字 prompt 的條件引導。作者在 MusicBench 上以 Tango 模型實驗，認為 RG 是一種互補的緩解策略，並探討 fidelity 與 memorization 風險之間的取捨。",
+      "priority": "medium",
+      "tags": [
+        "text to music",
+        "diffusion",
+        "memorization",
+        "music generation"
+      ],
+      "url": "https://arxiv.org/abs/2612.34278",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.34278"
     }
   ],
-  "lastUpdated": "2026-12-26T03:55:41+08:00",
-  "updatedAt": "2026-12-26T03:55:41+08:00"
+  "lastUpdated": "2026-12-26T04:06:08+08:00",
+  "updatedAt": "2026-12-26T04:06:08+08:00"
 }
