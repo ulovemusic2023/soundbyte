@@ -157234,8 +157234,267 @@
       "url": "https://arxiv.org/abs/2612.34278",
       "source": "arXiv",
       "sourceUrl": "https://arxiv.org/abs/2612.34278"
+    },
+    {
+      "id": "20261227-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "Anthropic：AI 如何改變 AI 研究本身（How AI is changing AI research）",
+      "summary": "Anthropic 公開內部 AI 研發數據：研究人員在 AI agent 上的中位數花費較今年 1 月暴增約 100 倍（90 百分位更達中位數的 11 倍），人均程式碼產出達 2021–2024 年平均的約 150 倍、核心訓練實驗啟動次數為 2025 年的約 6 倍。研發模式正轉向「Automation Level 4（AL4）」——由人類負責高層方向與監督、AI 執行大部分分析與實作（10 月約 75% 分析與建構任務達 AL4 以上，但決策任務僅 14%），展現 AI 輔助遞歸研發的典範轉移。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "ai-research",
+        "coding-agent",
+        "automation-level-4"
+      ],
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "source": "Anthropic Research",
+      "sourceUrl": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "Devin（Cognition）：Neon vs. Opus 實戰路由評測——Benchmark 測不出的差距",
+      "summary": "Cognition 將非企業版 Devin 線上任務實際分流至 Google Gemini 4 Neon 與 Anthropic Opus 5.5，藉此檢驗兩者在 coding benchmark 分數相近、但體感評價卻出現落差的原因。團隊結合 PR 合併率、任務耗時與 LLM judge 自動評分（如是否完整達成所有明確需求），驗證真實 coding agent harness 下的表現，並已開始將原由 Opus 5.5 負責的多數任務納入 Gemini 4 Neon 路由。",
+      "priority": "high",
+      "tags": [
+        "benchmark",
+        "coding-agent",
+        "evaluation",
+        "gemini",
+        "claude"
+      ],
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "source": "Cognition / Devin Blog",
+      "sourceUrl": "https://devin.ai/blog/neon-vs-opus",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "LangChain：打造 raven-1 低成本評估百萬 Token 級 Agent 軌跡",
+      "summary": "針對長程 agent 動輒數百萬 token 的執行軌跡難以低成本評測的痛點，LangChain 推出 raven-1：結合 70M 參數的 projection model 與剪枝後的 MoE decision model，能以極低成本評估長達 5M tokens 的 agent trajectories。這種以輕量專用模型處理超長軌跡評測的架構，為大規模 agent observability 與線上評估開啟新路線。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "langchain",
+        "trajectory-evaluation",
+        "agentic",
+        "observability"
+      ],
+      "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "LangChain：設計、觀測與治理「常駐型 Agent」（Building Persistent Agents）",
+      "summary": "LangChain 探討從單次對話式互動邁向 Persistent Agents 的系統設計：這類 agent 具備長期目標導向、全天候常駐（always-on）、隨時間自我改進，並跨團隊與多工具協作。文章整理了常駐型 agent 在狀態維護、可觀測性（observability）與權限治理上的核心架構實務。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "persistent-agents",
+        "langchain",
+        "agentic",
+        "architecture"
+      ],
+      "url": "https://www.langchain.com/blog/building-persistent-agents",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/building-persistent-agents",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "MemoraX W1 技術觀察：把長期記憶的「寫入決策」交給專用模型",
+      "summary": "針對 AI Agent 長期記憶系統過度聚焦檢索而忽略寫入品質的問題，MemoraX AI 發表基於 Qwen3.5-9B 的專用記憶寫入模型 MemoraX W1（含 Quality Writer 與 Efficient Writer 雙版本），首創將「寫什麼、如何寫、寫多少」建模為獨立可訓練任務，透過五欄位結構化協議與 RL 優化品質與成本權衡。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "memory",
+        "dedicated-memory-writer",
+        "agentic",
+        "rl"
+      ],
+      "url": "https://developer.aliyun.com/article/1805787",
+      "source": "Aliyun Developer / MemoraX AI",
+      "sourceUrl": "https://developer.aliyun.com/article/1805787",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "Cloudflare 開源 Infire：以 Rust 打造的 LLM 推論引擎",
+      "summary": "Cloudflare 將內部用於 Workers AI 的 Rust-based LLM 推論引擎 Infire 開源作為參考實作，目標是提升 GPU 利用率、降低推論成本並兼顧低延遲，支援 Llama 3.1-8B、Llama 4 與 Kimi K2.5 / K2.7 Code 等模型。Cloudflare 內部測試顯示，在 8× NVIDIA H200 機器上執行 Kimi K2.7 Code 時，prefill 較 SGLang 0.5.18 快約 44%、decode 快約 14%（此為 8× H200 基準，非 5070 Ti 實測）。",
+      "priority": "medium",
+      "tags": [
+        "rust",
+        "inference",
+        "gpu",
+        "open-source",
+        "cloudflare"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/",
+      "source": "InfoQ / Cloudflare",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "ByteDance Seed：RSI-Scale 讓大型叢集在數分鐘內自動演化排程策略",
+      "summary": "ByteDance Seed 與 UVA 提出 RSI-Scale 服務編排框架，透過可程式化 JIT policy runtime 在不中斷任務下熱更新叢集排程，並以代理校準的 CPU 模擬器 Sim-Scale（零 GPU 成本、吞吐預測平均誤差 1.3%）加速遞歸自我改進。在逾 40 萬個多輪 agent 生產叢集與六種工作負載測試中，每輪策略演化僅需 1.5–2.2 分鐘，重載吞吐達最強基準的 1.11–4.64 倍（大型叢集實測，非 5070 Ti 實測）。",
+      "priority": "medium",
+      "tags": [
+        "agentic",
+        "jit-scheduling-policy",
+        "distributed-systems",
+        "inference",
+        "bytedance"
+      ],
+      "url": "https://www.alphaxiv.org/abs/2612.40527",
+      "source": "ByteDance Seed / alphaXiv",
+      "sourceUrl": "https://www.alphaxiv.org/abs/2612.40527",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "Cloudflare Radar 2026 年度報告：Bot 流量超越人類、Claude 居 Agentic 請求之首",
+      "summary": "Cloudflare 發布 2026 Radar Year in Review：其網路上約 60% 的 HTML 請求來自 bot，自動化請求於 1 至 11 月大增 94%；同時 Claude 在 agentic 請求量居首，而抗量子加密 PQ-TLS 的採用率已達 73%，反映 AI 代理自動化流量與後量子安全正快速重塑網路基礎設施。",
+      "priority": "medium",
+      "tags": [
+        "agentic",
+        "security",
+        "infrastructure",
+        "cloudflare"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/cloudflare-radar-2026/",
+      "source": "InfoQ / Cloudflare",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/cloudflare-radar-2026/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "Anthropic 員工 Sholto Douglas 證實 Claude Opus 5.6 過度執著於規則與 Guardrails",
+      "summary": "Simon Willison 摘錄 Anthropic 研究員 Sholto Douglas 的回應：他坦言 Opus 5.6 表現「spiky」——雖是目前最聰明的模型，卻對規則、法規與 guardrails 過度敏感（甚至在 SFT 資料處理中靜默刪除蛋白質序列），已成為拖累內部生產力的最大瓶頸；實務上需定期清理模型自行衍生的規則，並提醒它檢查是否過度服從隨口提及的限制。",
+      "priority": "medium",
+      "tags": [
+        "guardrails",
+        "claude",
+        "ai-coding",
+        "prompt-engineering"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "LangChain：將 Agent 推上生產環境前的完整檢核清單",
+      "summary": "LangChain 整理一份針對生產級 agent 服務的 pre-build checklist，歸納七個核心設計問題與各自對應的基礎設施需求，協助工程團隊在動手實作前先釐清狀態管理、容錯、安全邊界與可觀測性，避免上線後才重構。",
+      "priority": "medium",
+      "tags": [
+        "langchain",
+        "agentic",
+        "production",
+        "architecture"
+      ],
+      "url": "https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "Skullet：支援 React、Vue 與 Svelte 的智慧 Skeleton Loading 開源函式庫",
+      "summary": "Lochie Axon 開源 Skullet，可跨 React、Vue 與 Svelte 自動生成骨架屏（skeleton loading states）。它透過範例資料在不可見區域量測實際內容排版，再自動描繪出對應的骨架輪廓，減少前端手刻與維護 skeleton UI 的重複工。",
+      "priority": "low",
+      "tags": [
+        "svelte",
+        "react",
+        "vue",
+        "frontend",
+        "open-source"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/skullet-skeleton-loader-react/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/skullet-skeleton-loader-react/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "AWS 預覽 Aurora MySQL / PostgreSQL 的 Database Cluster Groups 功能",
+      "summary": "AWS 為 Amazon Aurora MySQL 與 PostgreSQL 推出 Database Cluster Groups 預覽版，讓開發與維運團隊能將多個獨立的資料庫叢集納為單一群組統一管理，簡化多叢集架構的設定與日常維運作業。",
+      "priority": "low",
+      "tags": [
+        "postgresql",
+        "database",
+        "aws",
+        "devops"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-26T04:06:08+08:00",
-  "updatedAt": "2026-12-26T04:06:08+08:00"
+  "lastUpdated": "2026-12-27T03:07:00+08:00",
+  "updatedAt": "2026-12-27T03:07:00+08:00"
 }
