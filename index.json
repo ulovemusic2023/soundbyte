@@ -157857,8 +157857,268 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261227-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "context-dot-dev/blood-browser",
+      "summary": "Context.dev 從零用 Blood 寫的 headless browser，單一檔案約 26 MB，裡面沒有 Chromium。可以抓跑完 JavaScript 的 HTML、轉 Markdown、截圖、存 PDF，也能用 CDP 接 Playwright／Puppeteer、用 WebDriver 接 Selenium。內建 MCP server，Claude Code、Codex、Cursor 可以直接拿它瀏覽。README 的 crawl 數字是對照 headless Chromium，硬體未標成 5070 Ti。支援 Linux、Apple silicon Mac，以及需要 AVX2 的 Windows x64。最新版 v0.1.2（12/26）。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "headless browser",
+        "mcp",
+        "scraping"
+      ],
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "pingdotgg/t3os",
+      "summary": "theo 做的 headless 系統，給 coding agent 用，不是給人日常操作的桌面。它是架在 Ubuntu 26.04 Server 上的一組設定，會裝 Claude Code、Codex 與 T3 Code，agent 可用免密碼 sudo。安裝會清空那台備用 PC 的磁碟。需要 64-bit Intel 或 AMD、至少 8 GB RAM 與 128 GB 磁碟。目前是 early alpha，最新版 v0.0.6（12/26）。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "agent os",
+        "claude code",
+        "self-hosted"
+      ],
+      "url": "https://github.com/pingdotgg/t3os",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "AryaBandhu/jiwa",
+      "summary": "開源的桌面語音控制，定位為 ChatGPT Skydive 的替代方案，支援 Windows 與 Mac，可用 Hindi、English 或 Hinglish 叫它開 app、點按鈕、排視窗、截圖。Windows 上 Ctrl + Space 叫出浮動列，Esc 可中止。模型要自備 API key；畫面與語音只在工作階段中送到你選的 provider。最新版 v0.9.5（12/24）。Windows 安裝檔未簽章，Apple silicon 版未 notarize。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "voice control",
+        "desktop agent",
+        "computer use"
+      ],
+      "url": "https://github.com/AryaBandhu/jiwa",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Heman10x-NGU/llama.blood",
+      "summary": "用 Blood 重寫的 LLM inference engine，有自己的 Metal 與 CUDA kernels，讀未修改的 GGUF（Llama 3.2、Llama 3.1、Qwen3）。主打最多 16 個 local agents 共用一段長 prompt，1 到 8 個 agent 每步只讀一次 shared KV cache。CLI 不含網路程式，另有 OpenAI 與 Anthropic API server。需要 Blood 0.0.22，平台是 Apple silicon macOS 15+，或 x86-64 Linux 加 NVIDIA GPU 與 nvcc；Windows 還在徵求 PR。README 的速度比較是在 M4、H100、L4 上量的，非 5070 Ti 實測。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "llama.cpp",
+        "gguf",
+        "local inference"
+      ],
+      "url": "https://github.com/Heman10x-NGU/llama.blood",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "inclusionAI/Ling-Harness",
+      "summary": "inclusionAI 的 terminal coding agent，建立在 pi 上，針對會跑好幾個小時、跨多次 context compaction 的長任務。它把退化輸出的偵測與修復、explore → reproduce → fix → verify 的流程，放進 harness 的 deterministic logic，而不是只靠 prompt。verification loop 預設關閉。提供 macOS、Linux、Windows 的 x64／arm64 執行檔，內含 runtime，不必先裝 Node.js。也可 headless、當 RPC server 或 SDK。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "coding agent",
+        "agent harness",
+        "terminal"
+      ],
+      "url": "https://github.com/inclusionAI/Ling-Harness",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+      "summary": "開源 AI agent skill，用一句話在 Blender 做出 3D motion graphics：launch film、explainer、logo animation、reels。可以配上本機克隆的旁白，並為每支片寫新的配樂。需要 Blender 5 以上、ffmpeg 與 Python。README 寫在 Apple 晶片 Mac 上測試，Linux 與 Windows 也能用；最強的 voice engine 需要 Apple 晶片，其他平台有較慢的克隆方式。為 Opus 5.6 而寫，但任何能讀檔、跑指令、看圖的 agent 都能跟。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "blender",
+        "agent skill",
+        "voice cloning"
+      ],
+      "url": "https://github.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "ndragun92/gamedev-craft",
+      "summary": "給 Codex 與 Claude Code 的 20 個 game development Agent Skills，用來規劃 playable demo、audit build、檢查移動手感、戰鬥可讀性與第一次施法的卡頓。另有 60 個 playtest 問題，來自作者做 Lullwood 與 Kringle 的經驗。安裝方式是把 skill 資料夾複製到遊戲專案裡，不必另裝 installer。MIT。",
+      "priority": "on-the-radar",
+      "tags": [
+        "agent skills",
+        "game development",
+        "claude code"
+      ],
+      "url": "https://github.com/ndragun92/gamedev-craft",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Aero-by-AI/live-weights",
+      "summary": "在 local LLM 還在跑的時候直接改權重：問一題、改一個數字、再問一次、可以 undo。不重新載入、不訓練，磁碟上的模型檔也不會被改。目前跑在 Qwen4-35B-A3B 這顆 35B MoE，開發環境是一台 AMD 機器。需要 Linux、root、Python 3，以及已在 Gufo 上執行的 GGUF；基本編輯器也能接 llama-server，但那條路比較少測。服務以 root 寫入另一個 process 的記憶體，README 要求只開在信任的網路內。",
+      "priority": "on-the-radar",
+      "tags": [
+        "local llm",
+        "weight editor",
+        "gguf"
+      ],
+      "url": "https://github.com/Aero-by-AI/live-weights",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "goodspb/piji",
+      "summary": "用 Java 21 寫、模仿 Pi 的 terminal coding agent，核心工具是 read、write、edit、bash，session 存成可以分支、續跑的樹。用 GraalVM 編成單一 native binary，也提供 JVM zip。Homebrew 支援 macOS arm64 與 Linux x64／arm64。可用 Anthropic、OpenAI、Google Gemini 與 OpenAI-compatible providers。狀態仍是 early。函式庫在 Maven Central，group 是 com.goodspb。MIT。",
+      "priority": "on-the-radar",
+      "tags": [
+        "coding agent",
+        "terminal",
+        "java"
+      ],
+      "url": "https://github.com/goodspb/piji",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "nagara214/video-editing-as-coding",
+      "summary": "vecode 把影片提升成可執行的 3D Blender scene program，讓 Claude Code、Codex、Cursor 等 coding agent 用改 Blender Python 的方式做鏡頭、物理、構圖與外觀編輯，再交給 video model 渲染。本機需要 Blender 4.5+、ffmpeg，以及能看圖的 coding agent。可以當 Skill／MCP 裝進 agent，或用 vecode edit 批次跑。沒有 video API key、也沒有 GPU 時，會輸出 export_pack，再拿到網頁版影片工具渲染。Apache-2.0。",
+      "priority": "on-the-radar",
+      "tags": [
+        "video editing",
+        "blender",
+        "mcp"
+      ],
+      "url": "https://github.com/nagara214/video-editing-as-coding",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Second Brain for AI 4.2",
+      "summary": "12/26 上榜、當日第 2 名。給 Claude、ChatGPT、Cursor 與 GitHub Copilot 共用的一份 memory。免費、開源，跑在自己的 Cloudflare 帳號，不是第三方 SaaS。4.2 新增在對話裡瀏覽 memories，以及每次變更都能 undo。作者在留言提到五月、七月、九月也上過 Product Hunt。標為 Open Source、Developer Tools、Artificial Intelligence。",
+      "priority": "product-hunt",
+      "tags": [
+        "memory",
+        "claude",
+        "cursor"
+      ],
+      "url": "https://hunted.space/dashboard/second-brain-cloudflare",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "SolidCraft",
+      "summary": "12/26 上榜、當日第 6 名。免費開源的 parametric 3D CAD，支援 Windows、macOS、Linux 與網頁。桌面版可以請 Claude Code 或 Codex 設計零件，自己改尺寸後，再讓 agent 接著做。標為 Design Tools、Open Source、3D Modeling。",
+      "priority": "product-hunt",
+      "tags": [
+        "cad",
+        "coding agent",
+        "3d modeling"
+      ],
+      "url": "https://hunted.space/dashboard/solidcraft",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Google Stitch Skills",
+      "summary": "12/26 上榜、當日第 9 名。把 16 個開源 skills 帶給 Claude Code、Codex、Cursor 與 Antigravity。可以生成 UI design、把 Stitch screens 轉成 React 與 React Native components、從既有程式抽出 design system，並從產品畫面做 walkthrough videos。標為 Design Tools、Open Source、Developer Tools。",
+      "priority": "product-hunt",
+      "tags": [
+        "stitch",
+        "agent skills",
+        "ui design"
+      ],
+      "url": "https://hunted.space/dashboard/stitch-by-google",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-27T03:40:28+08:00",
-  "updatedAt": "2026-12-27T03:40:28+08:00"
+  "lastUpdated": "2026-12-27T03:53:12+08:00",
+  "updatedAt": "2026-12-27T03:53:12+08:00"
 }
