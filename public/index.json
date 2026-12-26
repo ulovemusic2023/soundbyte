@@ -157493,8 +157493,208 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261227-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "open-taiwan-speech/Taiwan-ASR-Benchmark：台灣語音辨識共用評測，同一批資料比較台語、客語、繁體中文與英文",
+      "summary": "12/26 建立的開源評測工具。台語與客語任務是語音轉成華語文字，主指標 CER 並並列 chrF；繁中用 CER、英文用 WER。音檔與字幕來自公視、公視台語台、客家電視與 TaiwanPlus，資料集需申請、僅限研究評測，不可再散布或拿來訓練。README 寫結果頁列出 20 個模型的初步結果，正式排行榜尚未發布。也提供 Claude Code／Codex 的 twasr plugin，可請 coding agent 幫忙跑評測。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "asr-benchmark"
+      ],
+      "url": "https://github.com/open-taiwan-speech/Taiwan-ASR-Benchmark",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/open-taiwan-speech/Taiwan-ASR-Benchmark",
+      "price": null,
+      "vram": "local-ready（評測工具本身，實際佔用依受測引擎而定）",
+      "license": "程式碼 Apache-2.0；資料集僅限研究與評測"
+    },
+    {
+      "id": "20261227-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "ZackO2o/WenFeng v1.16.0 ⭐431：純 Rust、針對 Blackwell sm_121a 的無損推論引擎，在 4 張 DGX Spark（GB10）上跑未改動的 552B DeepSeek-V4.1-Flash-1214",
+      "summary": "12/26 發布 v1.16.0，直接讀 Hugging Face safetensors，預設 --mode lossless（ΔNLL = 0.000000）。README 在 4× GB10 上列出 C=1 數學 152.5、程式 120.4、散文 92.0 tok/s，prefill 峰值 17,508 tok/s，C=32 合計 414.0 tok/s（非 5070 Ti 實測）。需要 CUDA 13.0 以上與 sm_121a，目標是四節點 DGX Spark，不是單張 16GB 卡。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "deepseek",
+        "dgx-spark"
+      ],
+      "url": "https://github.com/ZackO2o/WenFeng",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/ZackO2o/WenFeng",
+      "price": null,
+      "vram": "cloud-only（設計給 4× DGX Spark，552B 權重無法放進 16GB）",
+      "license": "MITNC-1.0"
+    },
+    {
+      "id": "20261227-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "OpenFormosa/blackbear-asr ⭐43：同一個模型聽得懂臺灣國語與臺語的開源 ASR，12/26 加上 joint decoding，並可在 Barbet 沒把握時再問第二個辨識器",
+      "summary": "這次更新加入 transcribe(joint=True)，用 CTC head 與不看音訊的 Barbet 重排 beam；transcribe(helper=...) 會把 Barbet 不確定的片段再交給 Qwen3-ASR。兩者預設關閉。README 寫建議 NVIDIA GPU、顯示記憶體 8 GB 以上，單段 30 秒內錄音的 bf16 推論峰值約 5.4 GB，權重約 5.4 GB。臺語請指定 language=\"nan\"，輸出是中文字幕，不是臺語漢字或臺羅。模型頁需填申請表，送出後自動核准。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "asr"
+      ],
+      "url": "https://github.com/OpenFormosa/blackbear-asr",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/OpenFormosa/blackbear-asr",
+      "price": null,
+      "vram": "local-ready（權重約 5.4 GB，短錄音峰值約 5.4 GB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261227-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "ISTA-DASLab Muse-Glimmer-1.5-30B GSQ-RCO GGUF：30B 稠密多模態模型的非均勻量化，四種版本放到 GPU 的權重為 8.30–10.75 GB",
+      "summary": "12/21 上架，HF 約 498 likes。每個 tensor 各自選量化型別，版本為 IQ2_XS（2.50 bpw）、IQ2_S（2.75）、IQ3_XXS（3.00）、IQ3_S（3.24）。模型卡寫 IQ3_XXS 任務平均 93.66，約為 BF16 原版 93.93 的 99.7%。token embedding 維持 BF16、2.69 GB，llama.cpp 放在系統記憶體，不佔 VRAM。另附 vision projector 與 DFlash-2 draft。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "gsq-rco",
+        "muse-glimmer"
+      ],
+      "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "price": null,
+      "vram": "local-ready（GPU 部分 8.30–10.75 GB，embedding 不佔 VRAM）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261227-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "ISTA-DASLab DeepSeek-V4.1-Flash-1214 GSQ-RCO GGUF：763B、384 experts 的 MoE 非均勻量化，IQ1_M 任務平均與原版相當",
+      "summary": "12/22 上架。三種 backbone 為 IQ1_S（1.50 bpw）、IQ1_M（1.75）、IQ2_XXS（2.00），另有共用的 Engram 檔 110.60 GB。模型卡列出 IQ1_S backbone 103.84 GB、IQ1_M 121.04 GB、IQ2_XXS 138.81 GB。IQ1_M 任務平均 94.00，原版 93.83。Engram 可 memory-map 在磁碟；模型卡寫搭配 Strata 時，backbone 不必整份放進 VRAM，每種版本都能在 12 GB GPU 上跑，其餘放系統記憶體。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "gsq-rco",
+        "deepseek"
+      ],
+      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "price": null,
+      "vram": "quantize-ok（backbone 最小約 103.84 GB；模型卡稱搭配 Strata 可在 12 GB GPU 上跑，其餘放系統記憶體）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261227-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "shunmoridev/mame-tts ⭐12：日語與英語的輕量 TTS，G2P、音響模型、vocoder 與推論 runtime 合計約 634 KB，可在瀏覽器與 Node.js 執行",
+      "summary": "12/26 建立。輸出 24 kHz，標示首音延遲約 80 ms，有 yamato、mio、heart、michael 四種聲音，並可依 mora 調整重音、音高與音素長度。音響模型是 chibi-tts 的非官方衍生，Apache-2.0。推論用 WebAssembly SIMD，執行時不依賴外部函式庫。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "japanese-tts",
+        "wasm"
+      ],
+      "url": "https://github.com/shunmoridev/mame-tts",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/shunmoridev/mame-tts",
+      "price": null,
+      "vram": "local-ready（約 634 KB，瀏覽器／Node.js，不需 GPU）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261227-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "oktin-labs/oktin ⭐63：無聊天介面的 Rust 本地 LLM 推論引擎，直接 mmap Hugging Face SafeTensors，CUDA 版二進位約 1.50 MiB",
+      "summary": "12/25 的 v0.1.3 加入不依賴 cuBLAS 的 CUDA prefill kernel。changelog 寫 INT8 dp4a 的 Q4_G64 prefill 快 1.86–4.80 倍，在 RTX 3050 Laptop GPU 上最高 9.25 TF/s（非 5070 Ti 實測）；BF16 tiled prefill 在 M > 64 時快 1.45–1.73 倍。支援 Llama、Qwen2/2.5、Mistral、Gemma 這類 decoder-only SafeTensors；AWQ／GPTQ、LoRA 與視覺／擴散模型不在範圍內。預設走本機私有 socket。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "rust",
+        "safetensors"
+      ],
+      "url": "https://github.com/oktin-labs/oktin",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/oktin-labs/oktin",
+      "price": null,
+      "vram": "local-ready（引擎本身，依所載模型而定）",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "id": "20261227-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "NikoDemon80/ComfyUI-H3-Motion-Context v1.0.0 ⭐1.6k：MiniMax H3 片段串接推出 Nexus 單一節點，並新增用本地 LLM 寫完整部串接影片的 Story",
+      "summary": "12/25 發布，需要 ComfyUI 0.34.0 以上。Nexus 把模型、提示詞、片段串接、放大、48 fps 與播放器收在同一個節點，可載入一首歌或人聲，讓整條鏈跟著原音軌走。Story 會依上一段實際結尾寫下一段，也可改成音樂錄影帶。Release notes 寫 8 GB 卡上一段 48 fps（FILM）從 590 秒降到 80 秒（非 5070 Ti 實測）。Memory 設定可針對 8、16、24 或 32 GB 卡。從 0.9 升級時要刪掉舊的 H3 Motion Context 與 Trim 節點再重新接線。",
+      "priority": "medium",
+      "tags": [
+        "image_gen",
+        "video-generation",
+        "comfyui"
+      ],
+      "url": "https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context/releases/tag/v1.0.0",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context",
+      "price": null,
+      "vram": "local-ready（Memory 設定涵蓋 8／16 GB 卡）",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "20261227-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "OpenSenseNova/SenseNova-Decision ⭐94：商湯 4B 多模態 decision model，統一結構化預測、空間定位與影片時間定位，12/24 補上 Q8 與 Q4 GGUF",
+      "summary": "模型接受文字、圖片或一段影片，輸出 JSON：選項機率、真假機率、分數、bounding box 或事件起迄時間，context 最長 256K。12/22 發布本體，Decision Index 為 Vision Public 79.02、Text Public 75.80。Q4_K_M 權重 2.763 GB，共用 F16 vision projector 0.672 GB；Q8_0 為 4.502 GB。Safetensors 約 9.1 GB，可用 CUDA、MPS 或 CPU。",
+      "priority": "medium",
+      "tags": [
+        "cv_ocr",
+        "decision-model",
+        "gguf"
+      ],
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/OpenSenseNova/SenseNova-Decision",
+      "price": null,
+      "vram": "local-ready（Q4 權重 2.763 GB＋projector 0.672 GB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261227-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-27",
+      "cycle": "morning",
+      "title": "Pranjal2041/FlashCUA ⭐439：CMU 開源的即時 computer-use 堆疊，讓現成 VLM 讀畫面並串流點擊與按鍵，不必另外訓練",
+      "summary": "README 寫在單張 B300 上用 Qwen4-35B-A3B，短回合從截圖到動作約 100 ms；Aim Trainer 30 個目標平均每個 219 ms，Skydive 為 504 ms（非 5070 Ti 實測）。官方 Live 流程要先設定 Modal，並使用 B300 與 Qwen4 NVFP4 權重。可用文字或語音下指令。Live 預設會保存截圖與 prompt，文件要求在隔離桌面與可信任網路上使用。",
+      "priority": "low",
+      "tags": [
+        "ai_devtools",
+        "computer-use",
+        "qwen4"
+      ],
+      "url": "https://github.com/Pranjal2041/FlashCUA",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/Pranjal2041/FlashCUA",
+      "price": null,
+      "vram": "quantize-ok（官方 Live 以 B300 跑 Qwen4-35B-A3B；該模型本身可量化後放進 16GB）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2026-12-27T03:07:00+08:00",
-  "updatedAt": "2026-12-27T03:07:00+08:00"
+  "lastUpdated": "2026-12-27T03:27:34+08:00",
+  "updatedAt": "2026-12-27T03:27:34+08:00"
 }
