@@ -157693,8 +157693,172 @@
       "price": null,
       "vram": "quantize-ok（官方 Live 以 B300 跑 Qwen4-35B-A3B；該模型本身可量化後放進 16GB）",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "20261227-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Aaron Levie：史上第一次，兩個預算、人才都差不多的相似團隊，光是 tech 與 process 的選擇，產出就能差 10–20x",
+      "summary": "Levie 指出，拉開 execution 差距的是讓人和 agents 一起工作的底層技術、workflow 與系統：model 與 harness、怎麼 test 和 review code、能不能 parallelize agentic work、能不能給 agents 對的 context。能從零設計流程的團隊現在佔盡優勢，其他團隊要盡快採用做得最好的團隊的 best practices。",
+      "priority": "mental-model",
+      "tags": [
+        "execution-gap",
+        "agent-workflows",
+        "tech-stack",
+        "velocity"
+      ],
+      "url": "https://x.com/levie/status/2136848546066206939",
+      "source": "Aaron Levie • X",
+      "sourceUrl": "https://x.com/levie/status/2136848546066206939",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "SaaStr〈37 B2B Apps Rank Top 3 in ChatGPT or Claude〉：AEO 排名只能解釋不到 5% 的 agent 評分——被 AI 搜尋推薦，不等於會被 agent 選中",
+      "summary": "SaaStr 比對 ChatGPT、Claude 的推薦排名與 agent 10K 對 812 個 B2B apps 的評分：37 個 app 至少在一個引擎排進 Top 3，10K 卻給不到 70 分。ChatGPT 排名只解釋 4.8% 的 agent 評分，Claude 只解釋 2.4%。建議讓 product 負責 agent 評分，因為 marketing 修不了 rate limits。",
+      "priority": "mental-model",
+      "tags": [
+        "aeo-vs-agent-grade",
+        "agent-as-buyer",
+        "rate-limits",
+        "product-readiness"
+      ],
+      "url": "https://www.saastr.com/37-b2b-apps-rank-top-3-in-chatgpt-or-claude-our-ai-agent-wouldnt-shortlist-any-of-them/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/37-b2b-apps-rank-top-3-in-chatgpt-or-claude-our-ai-agent-wouldnt-shortlist-any-of-them/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Garry Tan 給 agent swarm 的自我評分 prompt：「Rate our swarm on a scale of 1 to 10」，10 是全世界最快的 startup，0 是什麼都做不好的官僚大公司",
+      "summary": "Garry Tan 請 swarm 替自己打 1 到 10 分；如果不是 10 分，就問為什麼不是 10 分、可以怎麼改。把流程有沒有變官僚交給 swarm 自己檢查。",
+      "priority": "operational",
+      "tags": [
+        "agent-swarms",
+        "self-assessment",
+        "bureaucracy",
+        "prompt"
+      ],
+      "url": "https://x.com/garrytan/status/2136540370943246390",
+      "source": "Garry Tan • X",
+      "sourceUrl": "https://x.com/garrytan/status/2136540370943246390",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Jason Lemkin：SaaStr 今年不再自己寫 to-do list，改成問 10K 它想做什麼——agent 夠聰明時，會找出你漏掉的工作",
+      "summary": "Lemkin 引述：「we stopped writing a to-do list and we started asking 10K what it wanted to work on」。When the agent is smart enough, it finds work you missed.",
+      "priority": "operational",
+      "tags": [
+        "agent-initiated-work",
+        "to-do-list",
+        "delegation"
+      ],
+      "url": "https://x.com/jasonlk/status/2136900450657964256",
+      "source": "Jason Lemkin • X",
+      "sourceUrl": "https://x.com/jasonlk/status/2136900450657964256",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Indie Hackers：Apple 2026 Mac App of the Year Things 加上 MCP 支援——最講究介面的 app，推出了讓人跳過介面的方式；重點是誰會被 assistant 預設選中",
+      "summary": "當使用者請 assistant 做事，assistant 會用已經連上的 app，第一個接上的 app 會變成 default。建議寫下使用者會請 assistant 做的三個動作作為第一個 connector，並先做 write-only。",
+      "priority": "startup-playbook",
+      "tags": [
+        "assistant-default",
+        "mcp-distribution",
+        "write-only-connector",
+        "defaults"
+      ],
+      "url": "https://www.indiehackers.com/post/apples-mac-app-of-the-year-now-lets-chatgpt-and-claude-add-your-to-dos-that-s-a-distribution-story-asB8F4tduiFGUjrSV6S8",
+      "source": "Daniyar Zhumakanov • Indie Hackers",
+      "sourceUrl": "https://www.indiehackers.com/post/apples-mac-app-of-the-year-now-lets-chatgpt-and-claude-add-your-to-dos-that-s-a-distribution-story-asB8F4tduiFGUjrSV6S8",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Jason Lemkin：69.2% 的 B2B 公司藏起 pricing，他一直告訴 founders 這會破壞 buying——1,346 個網站裡，46% 做了 pricing page 卻一個價格都沒放",
+      "summary": "Ask10K 稽核 1,346 個 B2B software domains：30.8% 的 /pricing 有 agent 讀得到的價格，46.0% 有 pricing page 卻沒有金額，23.3% 沒有可用的 pricing page。建議在 plain HTML 寫出起始價格與計費單位，並同步寫進 /llms.txt。",
+      "priority": "startup-playbook",
+      "tags": [
+        "hidden-pricing",
+        "agent-as-buyer",
+        "pricing-transparency",
+        "llms-txt"
+      ],
+      "url": "https://x.com/jasonlk/status/2136575271763329236",
+      "source": "Jason Lemkin • X / Ask10K",
+      "sourceUrl": "https://x.com/jasonlk/status/2136575271763329236",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Naval：Operating the invention machine is not the same thing as making an invention.",
+      "summary": "Naval 用一句話區分「操作發明機器」與「真正做出發明」（約 6.0K likes）。",
+      "priority": "quotable",
+      "tags": [
+        "invention-machine",
+        "quotable"
+      ],
+      "url": "https://x.com/naval/status/2136840621264654719",
+      "source": "Naval Ravikant • X",
+      "sourceUrl": "https://x.com/naval/status/2136840621264654719",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261227-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-27",
+      "cycle": "sunday",
+      "title": "Sahil Lavingia：Every startup launch is a prompt to paste into your agent",
+      "summary": "Gumroad 創辦人 Sahil 把別人的 startup launch 重新定義成可以直接交給 agent 的 prompt（369 likes）。",
+      "priority": "quotable",
+      "tags": [
+        "startup-launch",
+        "agent-prompt",
+        "quotable"
+      ],
+      "url": "https://x.com/shl/status/2136344509353230440",
+      "source": "Sahil Lavingia • X",
+      "sourceUrl": "https://x.com/shl/status/2136344509353230440",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-27T03:27:34+08:00",
-  "updatedAt": "2026-12-27T03:27:34+08:00"
+  "lastUpdated": "2026-12-27T03:40:28+08:00",
+  "updatedAt": "2026-12-27T03:40:28+08:00"
 }
