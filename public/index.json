@@ -158730,8 +158730,228 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261228-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "PycKamil/skyfall",
+      "summary": "local-first 的 macOS computer-use agent。Skyfall 住在 menu bar，你指定視窗或頁面後用語音或文字下指令，它先提出下一步，確認後才動作。規劃與畫面理解走 Apple Neural Engine 上的 LiteRT-LM 與 Gemma 4 E2B，語音可用 Parakeet TDT 搭配 Silero VAD，或 Apple SpeechAnalyzer。畫面、prompt、逐字稿與操作紀錄留在這台 Mac，不會呼叫 hosted model。需要 Apple silicon 與 macOS 27 以上，設定時會下載約 3.2 GB 模型。Claude Code、Codex、Cursor 可透過 MCP 讀視窗、操作 app，預設關閉。目前是 alpha，最新版 v0.4.0（12/25）。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "computer use",
+        "local-first",
+        "mcp"
+      ],
+      "url": "https://github.com/PycKamil/skyfall",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "starixs/StarDive",
+      "summary": "面向 macOS 與 Windows 的原生中文語音桌面控制。按下快捷鍵說完就執行，可在後台靜默與前台真實鍵鼠之間切換；後台用原生 AX／程序事件，滑鼠留給你。內建 10 秒聲紋，連按兩次 Esc 可立刻停止。從原始碼建置的開源版不必登入，可用自有 API key、自訂 Base URL、本機 Ollama／LM Studio／llama-server／vLLM，或經 Codex CLI 使用 ChatGPT 訂閱。官方安裝包則走星圖銳識帳號。支援 macOS 14+ Apple silicon 與 Windows 10／11 x64，Intel Mac 寫明 2027 年 1 月才適配。最新版 v0.0.28（12/27）。授權標為 PolyForm NC + MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "voice control",
+        "desktop agent",
+        "mandarin"
+      ],
+      "url": "https://github.com/starixs/StarDive",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "danielwh2/dormer",
+      "summary": "給 Mac app、script 與 AI agent 用的工具：開網頁、點按鈕、檢查版面、截圖，也能把本機 HTML animation 轉成 MP4。dormer check 會從 320 到 1440 px 檢查建好的頁面，指出哪個元素壞了、如何重現；agent 可讀 --json，或透過 MCP 呼叫 preview_check。預設引擎是 WebKit，適合真實網站與登入流程。另有實驗性的 Rust Scene engine，可暫停時鐘、檢查版面。完整 SDK 需要 Apple silicon 與 macOS 14 以上，Linux 有實驗性的 WebKitGTK。目前是 early alpha。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "webkit",
+        "mcp",
+        "layout check"
+      ],
+      "url": "https://github.com/danielwh2/dormer",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "AgentlyLabs/OpenFactory",
+      "summary": "把 Claude Code、Codex、Grok 等接到同一個 terminal，用你已經在付的 AI 方案。可以掛同一類工具的多個帳號，並看到五小時與一週的用量和重置時間。一個 agent 負責做，測試負責檢查，另一個 agent 負責 review。角色、workflow 與限制都是你自己的純文字檔。涉及金錢、權限、刪除與 production 的決定會留給你。安裝是 npm install -g @agentlylabs/openfactory。README 寫他們自己有登入驗證的是 Claude Code 與 Codex，其餘工具尚未實際登入。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "coding agent",
+        "claude code",
+        "codex"
+      ],
+      "url": "https://github.com/AgentlyLabs/OpenFactory",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "aimrdy/dotta-experiments",
+      "summary": "Claude Code skill，做 hi-bit 風格：把真正的 3D 物件畫成清楚的 pixel art。你描述想要的東西，Claude 建成 3D model，從各角度看過再修正。附三個完成範例：katana、可拆成 80 個零件的手槍，以及飛行中的 F-35。在瀏覽器用 WebGPU 與 Three.js 執行，縮放時像素保持清楚。需要 Node 20.19 以上，以及支援 WebGPU 的 Chrome 或 Edge。README 寫在 Windows 上測試，macOS 與 Linux 應該也能跑。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "claude code",
+        "pixel art",
+        "webgpu"
+      ],
+      "url": "https://github.com/aimrdy/dotta-experiments",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "siriwiz/wizza-engine",
+      "summary": "本機 AI 推論引擎，建立在 llama.cpp／ggml 之上，提供 Windows 桌面版與 Linux server。可載入 Qwen4 35B A3B、Qwen3.8 Flash Next、Muse Glimmer 1.5 30B、NemoChonk Nano 95B A7B 的多種 GGUF 量化。首次使用由 Auto Pack 準備模型，AutoTune 會檢查 GPU。Studio 或 OpenAI-compatible client 可連 http://127.0.0.1:8090/v1。需要較新的 NVIDIA driver。Windows 下載是分成兩段的壓縮檔。README 沒有標示 5070 Ti 實測。Wizza 本身是 MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "local llm",
+        "gguf",
+        "inference"
+      ],
+      "url": "https://github.com/siriwiz/wizza-engine",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "imagine-art/OpenHeyGen",
+      "summary": "開源的 HeyGen 替代方案與 presenter video studio。可用講者照片、script 或錄音做成對嘴的 talking video，並用 Video Agent 把稿子拆成可編輯的場景。有多場景 studio、逐字高亮字幕與 SRT 匯出，也能把專案翻成其他語言。瀏覽器 studio 不必註冊；本機可用 Node.js 22.18+ 跑 local TTS 與 talking-photo lip-sync plugin。也可接自己的 ImagineArt、fal、ElevenLabs 或 OpenAI-compatible API key。Apache-2.0。",
+      "priority": "on-the-radar",
+      "tags": [
+        "talking avatar",
+        "video studio",
+        "open source"
+      ],
+      "url": "https://github.com/imagine-art/OpenHeyGen",
+      "source": "GitHub API",
+      "sourceUrl": "https://api.github.com/search/repositories",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Google Flow Agent",
+      "summary": "12/26 上榜、當日第 1 名。Google Flow 裡的新 agent，在同一個對話裡規劃、生成、配樂並剪輯最長 60 秒的 multi-shot 影片。它會列 shot list、寫旁白並配音，加上用 Lyria 做的 soundtrack，也能讓 logo 與文字動起來。可以要求換一個鏡頭或改標題，而不必整支重做。",
+      "priority": "product-hunt",
+      "tags": [
+        "video agent",
+        "lyria",
+        "music"
+      ],
+      "url": "https://hunted.space/dashboard/google-flow",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Tower of HN",
+      "summary": "12/27 上榜、當日第 4 名。把 Hacker News 首頁做成可以走進的塔：每一層是一則 story，每張桌子是一串討論。走進去可以聽到留言被朗讀出來。每個人有自己的聲音，會轉向正在回覆的對象，吵起來時會站起來。",
+      "priority": "product-hunt",
+      "tags": [
+        "hacker news",
+        "audio",
+        "tts"
+      ],
+      "url": "https://hunted.space/dashboard/tower-of-hn",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "ElevenLabs Voice Design v4",
+      "summary": "12/27 上榜、當日第 7 名。用一段文字描述做出擬真的 AI 聲音。Product Hunt 說明寫這是 Voice Design v4 AI Voice Changer，可為遊戲、voiceover、有聲書等做角色聲音，使用 Eleven v4。",
+      "priority": "product-hunt",
+      "tags": [
+        "voice design",
+        "elevenlabs",
+        "voice changer"
+      ],
+      "url": "https://hunted.space/dashboard/elevenlabs",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Canva Dream Lab",
+      "summary": "12/27 上榜、當日第 8 名。Canva 重建的 AI studio，處理圖像、影片與音訊。可以從 prompt、參考圖或現成 recipe 開始，在模型之間切換，再把結果打開到 Canva 修剪、調整尺寸並發布。Product Hunt 引述 Canva 的說法：涵蓋圖像、影片片段、音樂與音效。",
+      "priority": "product-hunt",
+      "tags": [
+        "canva",
+        "music",
+        "audio generation"
+      ],
+      "url": "https://hunted.space/dashboard/canva",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-28T03:35:37+08:00",
-  "updatedAt": "2026-12-28T03:35:37+08:00"
+  "lastUpdated": "2026-12-28T03:51:45+08:00",
+  "updatedAt": "2026-12-28T03:51:45+08:00"
 }
