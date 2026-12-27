@@ -158117,8 +158117,256 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261228-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "Armin Ronacher〈Endings and Beginnings〉：從「人類是瓶頸」到「我們正離開迴圈」的 agentic engineering 年終回顧",
+      "summary": "Armin Ronacher 回顧 2026 年的 agentic engineering：他年初認為模型能力已見頂，年底則承認看法徹底改變。他指出瓶頸已從人類轉向驗證太慢的系統，並觀察到新的 agent-oriented 程式語言與環境正朝「為 agent 而非人類設計」發展——編譯輸出精簡但人類難以閱讀、文件也針對 agent 優化；他以兩個月寫出的 150 萬行程式語言 Blood 為例。文章也談到部分開發者選擇退出這波轉變、開源社群面臨的衝擊，並呼籲以 open-weight 模型、降低 token 價格與保護 commons 的法規來擴大可及性（Simon Willison 於 12/27 轉介推薦）。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "agentic",
+        "coding-agent",
+        "open-source"
+      ],
+      "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "source": "Armin Ronacher",
+      "sourceUrl": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "Vercel AI Gateway 推出 Auto Routing（public beta）：以 decision model 分級並保留 prompt cache 的模型路由",
+      "summary": "AI Gateway 的 Auto Routing 以模型名稱 vercel/auto 啟用：decision model vercel/decision 先把請求評為 Light、Standard、Advanced、Frontier 四個難度層級（本身不回答 prompt），再在該層級中依能力優先、cache 調整後的估計價格次之，挑出排名最高的模型。它預設啟用自動快取並以 session affinity 保留 warm prompt cache——cache 仍 warm 時對話留在同一模型與 provider，tool call 期間也固定不換；cache 過期後才重新評估較便宜的模型。使用者可用自然語言指示切換（如「Use your smartest model」），路由決策會記錄在 response metadata 中。",
+      "priority": "high",
+      "tags": [
+        "model-routing",
+        "ai-gateway",
+        "prompt-cache",
+        "agentic"
+      ],
+      "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "source": "Vercel Changelog",
+      "sourceUrl": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "LangChain：用 LangSmith Managed Agents 打造團隊共用的 Company Coding Agent",
+      "summary": "LangChain 說明「company coding agent」——整個團隊共用、能在公司各 repo 寫程式並開 PR 的 agent——需要回答的治理問題：agent 以誰的身分行動、能做什麼、哪些動作需要人工核准、如何追蹤它做了什麼。教學以 LangSmith Managed Agents 逐步建置：每個能力對應一個專案檔案或目錄（agent.py、instructions.md、skills/、sandbox/、tools/mcp.py、channels/、schedules/、memory.py），以 mda CLI 初始化；完成後的 agent 可從 Slack 接收請求、依排程執行，每次執行都記錄為可供團隊檢視的 trace。",
+      "priority": "medium",
+      "tags": [
+        "langchain",
+        "coding-agent",
+        "managed-agents",
+        "agent-governance"
+      ],
+      "url": "https://www.langchain.com/blog/how-to-build-a-company-coding-agent",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/how-to-build-a-company-coding-agent",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "LangChain：用經典機器學習的 surrogate model 解讀 eval 分數",
+      "summary": "LangChain 示範把 trace 轉成數值特徵（tool call 次數、錯誤、token 用量、執行時間等），再針對每個 evaluator 訓練一個 gradient-boosted tree 等經典 ML「surrogate」，從 trace 預測該 evaluator 的 pass/fail，過程不需 LLM 呼叫。透過 permutation importance 熱圖可看出每個 evaluator 實際受哪些特徵影響；在 Chat LangChain 上，他們發現有一個 evaluator 幾乎讓所有以錯誤結束、沒有回答的 trace 都通過——代表問題出在 evaluator 而非 agent。文章提醒這些發現只是關聯，上線前應以 golden dataset 驗證。",
+      "priority": "medium",
+      "tags": [
+        "langchain",
+        "evaluation",
+        "observability",
+        "surrogate-model"
+      ],
+      "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+      "source": "LangChain Blog",
+      "sourceUrl": "https://www.langchain.com/blog/machine-learning-eval-scores",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "OpenAI 更新 safety cases 做法：所有涉及推論的研究工作都需先有核准的 safety case",
+      "summary": "OpenAI 表示自 Hugging Face 事件後，開始要求新穎的研究工作負載提出 safety case；如今每個涉及 inference 的研究 job 都必須先被核准的 safety case 涵蓋，並由追蹤研究基礎設施模型工作負載的中央系統 Control Room 自動強制執行。每份 safety case 回答三個問題：所用 checkpoint 的 alignment 程度、是否有效保護工作負載邊界以限制模型外洩（containment）、能否在執行期間監控模型的不當行為。OpenAI 承認初期拖慢研究速度，並公開一份前沿 RL 訓練的 redacted safety case，說明訓練前做了哪些調整、事先如何界定停止訓練的條件。",
+      "priority": "medium",
+      "tags": [
+        "safety",
+        "alignment",
+        "safety-cases",
+        "ai-governance"
+      ],
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI",
+      "sourceUrl": "https://openai.com/index/openai-safety-cases-update",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "Ruby 4.1.0 正式發布：ZJIT 更快、記憶體更省、Ractor-local GC 與後量子密碼支援",
+      "summary": "Ruby 4.1.0 於 12/25 發布。ZJIT 已可用於 production，會 inline 小方法及其 block；在 rubybench 上 49 項 benchmark 中有 30 項快於 YJIT，但在最接近真實應用的 16 項平均約慢 3%。railsbench 記憶體用量 96MB，比 Ruby 4.0 少 16%。新的 Ractor-local GC 讓每個 Ractor 在自己的執行緒回收自己的 heap，官方在 x86_64 Linux、16 logical CPUs 的測試中，16 workers 時 Ractor 比 Ruby 4.0 快 8.6 倍（非 5070 Ti 實測）。另在標準函式庫擴充 PQC 支援（RubyGems 預設以 ML-DSA-65 簽署 gem），Windows（mswin）版可執行 YJIT 並提供官方 binary。",
+      "priority": "medium",
+      "tags": [
+        "ruby",
+        "zjit",
+        "ractor",
+        "post-quantum-cryptography"
+      ],
+      "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+      "source": "Ruby News (naruse)",
+      "sourceUrl": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "Vercel AI Gateway 推出 Batch processing（beta）：非同步批次任務以 provider 折扣價計費",
+      "summary": "AI Gateway 的 batch processing beta 針對 evaluations、classification、大量抽取等非同步文字生成任務，以各 provider 的折扣 batch 價格處理，批次於 24 小時內完成。Vercel 不儲存 payload：AI Gateway 直接把 job 串流到各 provider 原生的 batch API，不保存 prompt 或回應。既有 OpenAI Batch 或 Anthropic Message Batches 程式只要改 baseURL 即可接入，也可用 AI SDK 搭配 webhooks 跑跨模型的批次流程；batch 用量與同步流量一起追蹤、零加價。",
+      "priority": "medium",
+      "tags": [
+        "batch-processing",
+        "ai-gateway",
+        "evaluation"
+      ],
+      "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+      "source": "Vercel Changelog",
+      "sourceUrl": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "NVIDIA：在 Isaac Sim 與 Jetson Orin Nano 上以 agent 控制 Microduck 機器人",
+      "summary": "NVIDIA 在 Hugging Face 發表教學：Isaac Sim 現已支援 Pollen Robotics Microduck 的原生 API，模擬與實體機器人可用同一介面傳送動作指令、接收相機影像、感測器讀數與狀態。教學在 Jetson Orin Nano 上執行 Hermes agent 與 Pollen 的機器人控制器，搭配 NVIDIA Cosmos 與 Nemotron 3.5 Bolt 提供場景理解、導航與場景問答；GPU 工作站則以 Isaac Sim 與 Newton 物理引擎模擬 Microduck，形成 hardware-in-the-loop 測試環境。",
+      "priority": "medium",
+      "tags": [
+        "agentic",
+        "robotics",
+        "simulation",
+        "nvidia"
+      ],
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "source": "NVIDIA (Hugging Face Blog)",
+      "sourceUrl": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "HashiCorp 串接 Terraform 與 IBM Concert：把基礎設施風險洞察轉為受治理的修復",
+      "summary": "InfoQ 報導 HashiCorp 與 IBM 規劃整合 Terraform 與 IBM Concert，把漏洞情報、曝險驗證與修復執行串在一起。IBM Concert Protect 提供漏洞情報與優先排序，並以 proof-of-exploitability 能力結合應用、基礎設施、runtime、身分、網路與業務情境，判斷漏洞在特定環境是否真的可被利用；Terraform 則以既有的 plan/review/apply 流程與 policy as code 執行修復，避免緊急修復繞過變更管理。HashiCorp 也提到計畫把 Anthropic Claude Mythos 的資安推理能力帶入 Concert Protect，屬規劃中功能而非已全面推出。",
+      "priority": "medium",
+      "tags": [
+        "terraform",
+        "infrastructure-as-code",
+        "vulnerability-remediation",
+        "policy-as-code"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/hashicorp-terraform-ibm-concert/",
+      "source": "InfoQ (Craig Risi)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/hashicorp-terraform-ibm-concert/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "ShardStow：以 Rust 打造的離線神經壓縮電子書庫（integer-only、不用 mmap）",
+      "summary": "作者以 Rust 開發離線電子書庫 ShardStow，用自訓練的 40.9M 參數 Qwen3-style 模型做神經壓縮，讀取端全程整數運算、不用 mmap、不需 GPU，可把數 GB 書庫放上 USB 隨身碟，並在 Linux 或 Android 透過 USB-C OTG 串流或匯出。在 5,676 本書（3.41GB 正規化 Markdown）上壓到 626.99MB，比 dictionary-trained zstd -19 的 1,155.31MB 小 45.7%；作者註明模型訓練資料與該書庫有約 16% 重疊，20 本完全未重疊的書上為 1.4129 bpb。解碼結果在 CUDA Triton、x86-64 AVX2/VNNI 與 ARM64 NEON 上皆 bit-exact（非 5070 Ti 實測）。",
+      "priority": "low",
+      "tags": [
+        "rust",
+        "neural-compression",
+        "integer-only"
+      ],
+      "url": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+      "source": "softwaremechanic (Lobsters)",
+      "sourceUrl": "https://softwaremechanic.mataroa.blog/blog/neural-compression-for-quick-moving-a-bunch-of-e-books-from-computer-to-an-android-app/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "Simon Willison：如何建置與發布 Datasette plugin（Datasette Advent Day 25）",
+      "summary": "Simon Willison 以影片示範建立並發布新 Datasette plugin 的完整流程，使用 datasette-plugin cookiecutter 範本、GitHub Actions，並借助 Claude Code。範例 plugin 是 datasette-sparklines，可把 JSON 數字陣列轉成小型 inline 圖表，已上架 PyPI，也可在 Datasette Lite 中試用。",
+      "priority": "low",
+      "tags": [
+        "datasette",
+        "github-actions",
+        "plugins"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "SubQ Savant 1.5 上架 Vercel AI Gateway：4M-token context 的長上下文推理模型",
+      "summary": "Subquadratic 的 SubQ Savant 1.5 已可透過 Vercel AI Gateway 使用（模型名稱 subquadratic/subq-savant-1.5），定位為 agentic coding 與大規模推理的長上下文推理模型，context window 達 4M tokens。官方表示它維持 Savant 1.4 的 context window 與定價，但在寫程式、跨整個 codebase 回答問題上更好，tool calling 更可靠、延遲更低、長程任務完成度更強。",
+      "priority": "low",
+      "tags": [
+        "reasoning",
+        "long-context",
+        "agentic-coding"
+      ],
+      "url": "https://vercel.com/changelog/subq-savant-1-5-now-available-on-ai-gateway",
+      "source": "Vercel Changelog",
+      "sourceUrl": "https://vercel.com/changelog/subq-savant-1-5-now-available-on-ai-gateway",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-27T03:53:12+08:00",
-  "updatedAt": "2026-12-27T03:53:12+08:00"
+  "lastUpdated": "2026-12-28T03:11:51+08:00",
+  "updatedAt": "2026-12-28T03:11:51+08:00"
 }
