@@ -158365,8 +158365,208 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261228-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "ashhart/HorizonKV v0.5.1 ⭐652：把 KV cache 分層卸載到 Host RAM／NVMe，GPU 上只留固定大小的工作集",
+      "summary": "12/27 連續發布 v0.4.1、v0.5.0 與 v0.5.1，MIT。可接到未重新訓練的模型，支援 GQA、Qwen4、DeepSeek MLA 等。README 舉例 Qwen4-35B-A3B 在 1,048,576 tokens 時，full-attention 的 active GPU KV 為 51.83 MiB，對照 stock 的 25.00 GiB。v0.5.1 補上每層 NVMe 讀寫計數，以及 Delta-Softmax 的 Qwen3.5 互通。社群回報含 Windows 11 上的 RTX 5070 12GB MLA 測試（非 5070 Ti 實測）。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "kv-cache",
+        "horizonkv"
+      ],
+      "url": "https://github.com/ashhart/HKV",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/ashhart/HKV",
+      "price": null,
+      "vram": "local-ready（KV 卸載工具本身；實際佔用依所接模型而定）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261228-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "ggml-org/llama.cpp b13733 ⭐141k：新增可選的 BF16 activations（--act-type bf16），同日 CUDA 也補了 skinny matrix 的 mul_mat kernel",
+      "summary": "12/27 的 b13733 讓 llama、qwen35、qwen35moe 與 qwen4exp 可選擇 BF16 activations。b13732 為 NVIDIA GPU 加上少量 column 的 skinny mul_mat kernel。b13735 讓 top-k sampling 在可行時直接從 logits 取候選。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "bf16-activations"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+      "price": null,
+      "vram": "local-ready（推論 runtime；實際佔用依模型與量化而定）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261228-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "nicholaslocascio/glassvoice ⭐73：用 3D 聲道與肌肉模擬發聲的 TTS，3.5M 參數 motor network 可在瀏覽器以 WebAssembly 本地執行",
+      "summary": "12/24 建立。沒有 neural vocoder，48 kHz 聲音來自模擬的肺、雙層聲帶、83 條肌肉與 3D MRI 聲道。訓練用語音 22.9 小時。瀏覽器 int8 motor network 為 3.3 MB。README 寫目前自然度還比不上大型 neural TTS。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "physical-tts",
+        "wasm"
+      ],
+      "url": "https://github.com/nicholaslocascio/glassvoice",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/nicholaslocascio/glassvoice",
+      "price": null,
+      "vram": "local-ready（瀏覽器 WASM，README 寫 zero GPU）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261228-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "Mark1015/wholetype-voice-tw：三個臺灣華語 ONNX 聲音，可讀繁體中文、英文與中英混合",
+      "summary": "12/27 上架。一個女聲、兩個男聲，都是 AI 合成聲。MB-iSTFT-VITS，輸出 16 kHz，ONNX 約 117 MB。從 PrimeTTS v2.1 接著訓練，語音由 BlueMagpie-TTS-v2 合成。這是臺灣華語，不是台語。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "taiwanese-mandarin",
+        "onnx"
+      ],
+      "url": "https://huggingface.co/Mark1015/wholetype-voice-tw",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/Mark1015/wholetype-voice-tw",
+      "price": null,
+      "vram": "local-ready（ONNX 約 117 MB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261228-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "satoru-net/kome-tts ⭐14：日語專用輕量 TTS，音響模型最小 15.8 KB，漢字讀音改用作業系統內建辭典",
+      "summary": "12/27 建立的試作版，非官方衍生自 chibi-tts。音響模型 15.8 KB 到 58.9 KB；含資料後約 141–184 KB。輸出 24 kHz、單一女聲。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "kome-tts",
+        "japanese-tts"
+      ],
+      "url": "https://github.com/satoru-net/kome-tts",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/satoru-net/kome-tts",
+      "price": null,
+      "vram": "local-ready（模型合計不到 200 KB，離線執行）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261228-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "skins-777/Yuzu-TTS-Mini ⭐13：從零訓練的英文單人聲 TTS，權重不到 9 MB，單執行緒 CPU 就能離線合成",
+      "summary": "12/26 發布 v1.0.0。在 RTX 2070 上訓練（非 5070 Ti 實測），只用一位朗讀者約 8 小時 58 分的真人錄音。輸出 24 kHz。權重 8.21 MB。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "yuzu-tts",
+        "cpu-tts"
+      ],
+      "url": "https://github.com/skins-777/Yuzu-TTS-Mini",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/skins-777/Yuzu-TTS-Mini",
+      "price": null,
+      "vram": "local-ready（不需要 GPU）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261228-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "sizumita/awa-tts ⭐5：比 kome-tts 更小的日語 TTS，語音模型 2,016 B，加上漢字 G2P 後全部 AI 模型合計 7,635 B",
+      "summary": "12/27 建立。語音模型約 1.97 KB，獨立漢字 G2P 約 5.49 KB。WebAssembly runtime 含模型約 49.0 KB。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "awa-tts",
+        "tiny-tts"
+      ],
+      "url": "https://github.com/sizumita/awa-tts",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/sizumita/awa-tts",
+      "price": null,
+      "vram": "local-ready（瀏覽器 WASM，模型僅數 KB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261228-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "ABLingss/TideSVC ⭐2：單一 checkpoint 的 44.1 kHz 華語／英語 zero-shot 歌聲轉換，可離線合成也可串流",
+      "summary": "12/26 建立。同一個 TideSVC-1226.pth 支援離線與串流。權重約 242 MB。程式碼 MIT；權重 non-commercial academic research。",
+      "priority": "high",
+      "tags": [
+        "svc_voice",
+        "singing-voice-conversion",
+        "tidesvc"
+      ],
+      "url": "https://github.com/ABLingss/TideSvc",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/ABLingss/TideSvc",
+      "price": null,
+      "vram": "local-ready（權重約 242 MB）",
+      "license": "程式碼 MIT；權重 non-commercial academic research"
+    },
+    {
+      "id": "20261228-ai-009",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "disneyyensid6-cmyk/gguf-guillotine ⭐25：直接在 GGUF v3 裡剪掉 MoE experts，不必重新訓練或重新量化",
+      "summary": "12/26 建立。掃描 expert 後實體裁切 GGUF。現成 Qwen4-35B-A3B 160E v2 寫成核心 13.73 GB 加 Engram 11.52 GB。實測表在 RTX 2060 Super 8 GB（非 5070 Ti 實測）。",
+      "priority": "medium",
+      "tags": [
+        "llm_inference",
+        "moe-pruning",
+        "gguf"
+      ],
+      "url": "https://github.com/disneyyensid6-cmyk/gguf-guillotine",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/disneyyensid6-cmyk/gguf-guillotine",
+      "price": null,
+      "vram": "local-ready（Qwen4 160E 核心 13.73 GB；Engram 另計）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261228-ai-010",
+      "radar": "ai-infra",
+      "date": "2026-12-28",
+      "cycle": "morning",
+      "title": "SSS-Sunshine/QwenDive ⭐269：以 Qwen4-35B-A3B-FP8 驅動的全雙工語音＋視覺 Windows 桌面助理",
+      "summary": "12/26 建立。Linux 上用 vLLM 跑模型，Windows 當用戶端。planning 測試在兩張 48 GB RTX 4090（非 5070 Ti 實測）。",
+      "priority": "low",
+      "tags": [
+        "ai_devtools",
+        "computer-use",
+        "qwen4"
+      ],
+      "url": "https://github.com/SSS-Sunshine/QwenDive",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/SSS-Sunshine/QwenDive",
+      "price": null,
+      "vram": "quantize-ok（官方伺服器載入 Qwen4-35B-A3B-FP8）",
+      "license": "MIT"
     }
   ],
-  "lastUpdated": "2026-12-28T03:11:51+08:00",
-  "updatedAt": "2026-12-28T03:11:51+08:00"
+  "lastUpdated": "2026-12-28T03:23:48+08:00",
+  "updatedAt": "2026-12-28T03:23:48+08:00"
 }
