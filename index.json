@@ -158565,8 +158565,173 @@
       "price": null,
       "vram": "quantize-ok（官方伺服器載入 Qwen4-35B-A3B-FP8）",
       "license": "MIT"
+    },
+    {
+      "id": "20261228-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Pieter Levels：軟體會變得完全 ephemeral、即時生成，而且只給提出需求的那個人用——「大家都在做東西，卻沒有人在用任何東西」是合理的",
+      "summary": "Levels 認為大家還停在「一人或一團隊做出軟體、給很多使用者用」的舊思維；他看到的方向是軟體變得 fleeting、即時生成，而且只給提出需求的人用。他預期 AI agents 會 24/7 預先生成新軟體，最後真正被使用的只有 AI 本身；例外是 AI 還沒有的東西：network effects、distribution、capital。",
+      "priority": "mental-model",
+      "tags": [
+        "ephemeral-software",
+        "personal-software",
+        "network-effects",
+        "distribution"
+      ],
+      "url": "https://levels.io/software-becoming-ephemeral-and-personal",
+      "source": "Pieter Levels • levels.io",
+      "sourceUrl": "https://levels.io/software-becoming-ephemeral-and-personal",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Armin Ronacher〈Endings and Beginnings〉：年初他說人類是瓶頸，年底改口——瓶頸變成低效的系統；而當所有人都能快速做出更好的軟體，做出來的東西就很難再讓人驚豔",
+      "summary": "Ronacher 認為人類不再是瓶頸，因為大家正逐漸 leaving the loop，卡住的是系統：驗證要花幾分鐘，而不是幾毫秒。agent 可以複製既有專案並做出更好的版本。過去三個月他做了許多作品，但真正推動事情的是投入 Pi 和 Roam 的時間，因為其他作品幾乎沒有 audience；一個週末就能做出令人驚豔的 3D 遊戲時，這件事本身就沒什麼好驚豔的。",
+      "priority": "mental-model",
+      "tags": [
+        "verification-bottleneck",
+        "abundant-software",
+        "audience",
+        "agentic-engineering"
+      ],
+      "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "source": "Armin Ronacher • lucumr.pocoo.org",
+      "sourceUrl": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "SaaStr：Cloudflare 每人營收約 $675K，多數 B2B 龍頭差 17–36%——精簡本身不夠，關鍵是把省下的資源投給 builders",
+      "summary": "Cloudflare 在 5 月精簡約 20%，半年後成長從 34% 升到 39%，net retention 升到 122%。Lemkin 以約 $675K 每人營收當標竿，並借用 builders、sellers、measurers 的分法：Cloudflare 沒有動 quota-carrying reps，engineering 反而增加。Zoom 同樣精簡，卻把效率換成 40% operating margin，成長只有 4.9%。",
+      "priority": "operational",
+      "tags": [
+        "revenue-per-employee",
+        "builders-sellers-measurers",
+        "protect-the-closers",
+        "lean-growth"
+      ],
+      "url": "https://www.saastr.com/how-big-should-a-b2b-leader-be-in-the-ai-era-cloudflare-says-675k-per-employee-most-are-17-36-over/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/how-big-should-a-b2b-leader-be-in-the-ai-era-cloudflare-says-675k-per-employee-most-are-17-36-over/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Hiten Shah：很多 founders 放假回來時，手上會多一個當初和團隊說好不做的 working prototype",
+      "summary": "Hiten Shah 觀察：一批 founders 休假期間很可能自己做出原型，而那正是他們和團隊約定不要做的東西。",
+      "priority": "operational",
+      "tags": [
+        "vacation-prototype",
+        "team-alignment",
+        "cheap-prototyping"
+      ],
+      "url": "https://x.com/hnshah/status/2137255190004998221",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2137255190004998221",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "SaaStr〈Jason's Takes on This Week's 20VC〉：提早開始，就不必是這個領域最聰明的人；只做買不到的東西，並把訓練的時間也編進預算",
+      "summary": "Lemkin 說自己不是比較有洞見，而是比較早開始：夠早開始，就不需要是最聰明的人。SaaStr 的 agent 10K 花了約 1,600 小時，大部分用在訓練、一起工作和迭代，而不是寫程式；他們做 10K 是因為買不到。他建議從 AI 計畫裡挑一件月底前能 ship 的事，從那裡開始。",
+      "priority": "startup-playbook",
+      "tags": [
+        "start-early",
+        "build-vs-buy",
+        "training-hours",
+        "ship-by-month-end"
+      ],
+      "url": "https://www.saastr.com/jasons-takes-on-this-weeks-20vc-nobody-rose-to-the-occasion-on-ai-unless-they-had-to-why-starting-early-beats-being-smartest-and-who-shouldnt-raise-another-fund/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/jasons-takes-on-this-weeks-20vc-nobody-rose-to-the-occasion-on-ai-unless-they-had-to-why-starting-early-beats-being-smartest-and-who-shouldnt-raise-another-fund/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Sahil Lavingia：增加 AI 支出、壓低毛利，藉此減少那些把錢花在 AI 上的競爭者",
+      "summary": "Gumroad 創辦人 Sahil 用一句話描述一種策略循環：主動把錢投入 AI、接受較低的 margins，讓同樣得花錢買 AI 的競爭者更難跟。",
+      "priority": "startup-playbook",
+      "tags": [
+        "ai-spend",
+        "margins",
+        "competition",
+        "strategy"
+      ],
+      "url": "https://x.com/shl/status/2137148207188591050",
+      "source": "Sahil Lavingia • X",
+      "sourceUrl": "https://x.com/shl/status/2137148207188591050",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Naval：You can bet that if the business model of the frontier labs required democratic access to the technology, all talk of safety would go out the window.",
+      "summary": "Naval 把 frontier labs 對 safety 的說法，連到它們的 business model 是否需要讓大眾取得這項技術（約 5.9K likes）。",
+      "priority": "quotable",
+      "tags": [
+        "ai-safety",
+        "business-model",
+        "quotable"
+      ],
+      "url": "https://x.com/naval/status/2136910182018117852",
+      "source": "Naval Ravikant • X",
+      "sourceUrl": "https://x.com/naval/status/2136910182018117852",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261228-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-28",
+      "cycle": "monday",
+      "title": "Hiten Shah：When you’re constantly reconsidering where you’re going, it’s incredibly difficult to compound the progress you’re making toward getting there.",
+      "summary": "Hiten 指出，一直重新考慮方向，會讓已經累積的進展很難 compound（114 likes）。",
+      "priority": "quotable",
+      "tags": [
+        "compounding",
+        "direction",
+        "quotable"
+      ],
+      "url": "https://x.com/hnshah/status/2136962763117522963",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2136962763117522963",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-28T03:23:48+08:00",
-  "updatedAt": "2026-12-28T03:23:48+08:00"
+  "lastUpdated": "2026-12-28T03:35:37+08:00",
+  "updatedAt": "2026-12-28T03:35:37+08:00"
 }
