@@ -159472,8 +159472,168 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261229-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "sherwinvishesh/bungee",
+      "summary": "開源桌面 agent，主打可以倒帶。按住按鍵說話或直接打字，它讀目前視窗，在你的 app 裡點擊與輸入；每一步動作前都會先記下原狀，snap back 可以把最後一步、整件工作，或回到某一步。可用本機模型（資料不離開電腦），或自備雲端模型 key。Claude Code、Codex、Antigravity 也能透過它操作 app。安裝指令是 `npx bungee-irci`，需要 Node.js 22 以上。Mac 版需要 macOS 14 與 Apple silicon，尚未 notarize。README 寫 Linux 由作者在 X11 桌面測過，Windows app 有打包但還沒在真實 Windows 電腦上跑過。最新版 v1.0.0（12/28）。Apache-2.0。",
+      "priority": "rising-fast",
+      "tags": [
+        "desktop agent",
+        "snap back",
+        "computer use"
+      ],
+      "url": "https://github.com/sherwinvishesh/bungee",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/sherwinvishesh/bungee",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "farrashaykar/not-just-x",
+      "summary": "Anti-slop 與 humanizer skill，處理英文、印尼文與中文（beta）。它標出聽起來像機器寫的句子並給理由，給 0 到 100 的 slop score，再改寫成比較像人寫的文字，事實留在原處。缺的事實會標成 `[fill in: ...]`，不會自己補。可用於貼文、產品頁、履歷、論文、code comment、文件與 prompt。Claude Code 可用 plugin 安裝，其他會讀 skill 的 agent 則複製 `skills/not-just-x` 資料夾。腳本需要 Node 20 以上，沒有額外套件。最新版 v0.5.0（12/28）。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "anti-slop",
+        "humanizer",
+        "claude code"
+      ],
+      "url": "https://github.com/farrashaykar/not-just-x",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/farrashaykar/not-just-x",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "AliSharjeell/BUADive",
+      "summary": "用 Rust 寫的 computer-use agent，支援 Windows、macOS 與 Linux。做事過程中可以邊說邊改指令，例如做到一半改目標。可用既有訂閱：ChatGPT via Codex、Claude Code、Antigravity、Cursor、OpenCode、Grok、Kiro、Pi，也可以改用自己的 API key。README 寫 BUA Dive 本身不加訂閱費或按次費用，但 provider 的額度與費用仍適用。按 Alt+Shift+Space 說話，Esc 可停止。macOS 需要 14 以上與 Apple silicon，app 尚未 notarize。最新版 v4.0.0（12/28）加強語音中途改目標、捲動驗證，以及 macOS 回音消除。Repo 沒有標示授權。",
+      "priority": "rising-fast",
+      "tags": [
+        "computer use",
+        "voice steering",
+        "rust"
+      ],
+      "url": "https://github.com/AliSharjeell/BUADive",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/AliSharjeell/BUADive",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Motionsites-AI/cinematic-scroll",
+      "summary": "免費 skill，讓 Claude Code、Codex、Cursor 等 coding agent 做出隨捲動播放的電影感網站。往下捲就像按下播放，往回捲則倒帶。附 MotionSites 的十個捲動設計與各自的完整 prompt。沒有圖片或影片工具時，會改用程式畫的場景，並列出之後要補的素材。Claude Code 用 plugin marketplace 安裝。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "cinematic scroll",
+        "agent skill",
+        "web design"
+      ],
+      "url": "https://github.com/Motionsites-AI/cinematic-scroll",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/Motionsites-AI/cinematic-scroll",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "paipiange2/ai-minigame-publisher",
+      "summary": "Agent Skill，讓 Antigravity、Claude Code、Codex、Cursor 等把 AI 小遊戲一鍵或勾選發布到 13 個平台，包含 Douyin、Bilibili Toy、TapTap、小紅書、YouTube Playables、Roblox 等。會辨識工程、補裝缺少的官方 CLI、打合規包；沒有 CLI 的網頁平台則產生本機 `launchpad.html`，方便複製標題、簡介與 ZIP 路徑並打開官方後台。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "minigame",
+        "publisher",
+        "agent skill"
+      ],
+      "url": "https://github.com/paipiange2/ai-minigame-publisher",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/paipiange2/ai-minigame-publisher",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "kalil0321/reverse-api-engineer",
+      "summary": "把網站轉成 typed API client。指定網站與需要的資料後，由你或 AI agent 瀏覽，工具記錄 network traffic，再由模型寫出 Python、TypeScript、Go 等語言的 client。可用於 Claude Code、Codex、Cursor、OpenCode、GitHub Copilot。12/28 的 v0.20.0 預設把辨識到的 cookie、token、key 與密碼換成替身，真值寫進 client 的 `.env`；並新增 `batch`、`check`、`purge`，以及 `--max-cost` 預算上限。同一產品 12/27 登上 Product Hunt，131 upvotes、當日第 5 名。MIT。",
+      "priority": "on-the-radar",
+      "tags": [
+        "reverse api",
+        "typed client",
+        "coding agent"
+      ],
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/kalil0321/reverse-api-engineer",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "visiongrep",
+      "summary": "12/28 上榜、當日第 10 名。命令列工具，用文字描述、範例照片或兩者，在資料夾裡找圖片。本機跑 CLIP，不上傳、不需 API key。為 Claude Code、Codex 等 coding agent 而做，也可以手動使用。開源，MIT。",
+      "priority": "product-hunt",
+      "tags": [
+        "visiongrep",
+        "clip",
+        "image search"
+      ],
+      "url": "https://hunted.space/dashboard/visiongrep",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Diffkind",
+      "summary": "12/25 上榜，當日結束時第 14 名。會自己維護的 API integration：在 pull request 裡標出將會壞掉的 API 呼叫。打開 migrations 後，也會看 provider changelog，能改的時候開 draft PR。可以免費掃描 public repo，不必註冊。",
+      "priority": "product-hunt",
+      "tags": [
+        "api integration",
+        "draft pr",
+        "developer tools"
+      ],
+      "url": "https://hunted.space/dashboard/diffkind",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-29T03:34:24+08:00",
-  "updatedAt": "2026-12-29T03:34:24+08:00"
+  "lastUpdated": "2026-12-29T03:50:29+08:00",
+  "updatedAt": "2026-12-29T03:50:29+08:00"
 }
