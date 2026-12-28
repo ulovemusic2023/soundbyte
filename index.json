@@ -159632,8 +159632,188 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261229-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "snails0324/voice_data_agent：從公開台語 Podcast 自主收集自然口語的本機語音資料蒐集 Agent",
+      "summary": "snails0324 在 GitHub 公開 voice_data_agent，一個 Windows 本機網頁工具，讓 Agent 規劃搜尋、從 Apple Podcasts 台灣區公開目錄找台語 Podcast、逐段試聽篩選，再下載處理。作者指出現有台語語音語料多是照稿朗讀，自然口語很少，因此研究有規劃與回饋調整的 Agent 能否在相同預算下收到更多、更自然、更多樣的台語語音，並內建基準流程與消融實驗。下載的每一集依序切句、增強、轉寫、判斷台語、驗證與保存，並可匯出適合訓練台語 TTS 的子集；收集到的音檔只供本機研究，不可重新散布。repo 描述也提到以 voice conversion 做去識別。",
+      "priority": "high",
+      "tags": [
+        "taigi",
+        "taigi tts",
+        "voice conversion",
+        "speech data"
+      ],
+      "url": "https://github.com/snails0324/voice_data_agent",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/snails0324/voice_data_agent"
+    },
+    {
+      "id": "20261229-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "open-taiwan-speech/Taiwan-ASR-Benchmark：用同一批資料評測台語、客語、繁體中文與英文語音辨識",
+      "summary": "Taiwan-ASR-Benchmark 是給台灣語音辨識生態共用的評測基準，用同一批資料、同一套計分方式，驗證任何語音辨識引擎在台語、客語、繁體中文與英文上的表現。台語與客語以字元錯誤率（CER）計分，但參考答案來自電視字幕，是華語語意而非台文／客語漢字逐字稿，分數要以此理解。專案頁列出 20 個語音辨識模型在四種語言上的初步結果，排行榜尚未發布；資料集在 Hugging Face 需申請，自動核准且僅限研究用途，也提供讓 coding agent 代跑評測的 twasr plugin。",
+      "priority": "high",
+      "tags": [
+        "taiwanese hokkien",
+        "hokkien",
+        "asr",
+        "benchmark"
+      ],
+      "url": "https://github.com/open-taiwan-speech/Taiwan-ASR-Benchmark",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/open-taiwan-speech/Taiwan-ASR-Benchmark"
+    },
+    {
+      "id": "20261229-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "XcloudFance/awesome-hokkien：Hokkien／Taigi／閩南語 AI 資源清單",
+      "summary": "awesome-hokkien 整理 Hokkien、Taigi、閩南語的 AI 資源，涵蓋 ASR、TTS、spoken-dialogue／omni 模型、文字 LLM 與翻譯、資料集、benchmark 與論文，範圍包含台灣、新加坡、福建、馬來西亞等地區。清單只放連結，不含第三方權重、音檔或資料；作者表示 2026-12-28 逐一開啟檢查存在、檔案、授權與日期，沒有標示授權的項目不列入。清單也提醒各來源自報的分數來自不同測試集，不能跨列排名。",
+      "priority": "high",
+      "tags": [
+        "taigi",
+        "hokkien",
+        "asr",
+        "tts"
+      ],
+      "url": "https://github.com/XcloudFance/awesome-hokkien",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/XcloudFance/awesome-hokkien"
+    },
+    {
+      "id": "20261229-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Decomposer Sitala 3：16-pad 鼓組 sampler 加入 velocity layers、round robin 與七組原聲鼓組",
+      "summary": "Decomposer 釋出 Sitala 3，每個 pad 最多可放四層 velocity layer，每層最多四個替代 sample，round robin 會在同一力度的不同錄音間輪替，讓重複的鼓點聽起來不那麼機械。這版新增 Brushes、Crate Digger、Indie Garage、Jazz、Metal、Vintage Rock、World Percussion 七組原聲鼓組，以及在 overdrive、distortion、bitcrushing、wavefolding 之間變化的 Dirt 控制，並加強 REAPER 整合、讓 Linux 支援回歸。售價 25 美元，Sitala 2 升級 15 美元，過去一年內購買 Sitala 2 者免費升級。",
+      "priority": "medium",
+      "tags": [
+        "sampler",
+        "drum sampler",
+        "reaper",
+        "velocity layers"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/26/decomposer-sitala-3-adds-velocity-layers-round-robins-acoustic-kits/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/26/decomposer-sitala-3-adds-velocity-layers-round-robins-acoustic-kits/"
+    },
+    {
+      "id": "20261229-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "HoRNet RhyGenerator One MK2：永久免費的 Euclidean MIDI 節奏產生器",
+      "summary": "HoRNet Plugins 釋出 RhyGenerator One MK2，設定步數與擊點數就能產生均勻分布的 Euclidean pattern，也可平移循環或在 Custom 模式逐格編輯 step 與 accent。輸出可選 Note、Controller/CC、Arpeggio Up、Arpeggio Down 或 Chord，plugin 在 MIDI channel 1 產生一條序列並跟隨 host transport，Arpeggio 與 Chord 模式會使用輸入的 MIDI 音符。版本 2.0.0 支援 macOS 10.15 以上與 Windows 10 以上，格式為 Windows 與 macOS 的 VST3、AAX，macOS 另有 AU。",
+      "priority": "medium",
+      "tags": [
+        "midi",
+        "euclidean sequencer",
+        "free plugin",
+        "vst3"
+      ],
+      "url": "https://www.kvraudio.com/news/hornet-rhygenerator-one-mk2-released---free-midi-rhythm-generator-70824",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/hornet-rhygenerator-one-mk2-released---free-midi-rhythm-generator-70824"
+    },
+    {
+      "id": "20261229-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "FreQtik Tape Stop：免費 Windows VST3，用 sidechain 驅動 tape stop 效果",
+      "summary": "FreQtik 釋出免費的 Tape Stop v1.6.1，把傳統 tape slowdown 結合 sidechain 控制、可編輯的節奏 pattern 與持續運作的 drift motor。Sidechain 可用 level-following 或 transient-triggered 方式，讓輸入音訊帶動磁帶速度與音高變化；Patterns 可設計與 tempo 同步、上下行曲線分開編輯的重複動作。四種動作系統可以疊加使用，適用鼓、合成器、人聲或整段 mix。僅提供 Windows 10/11 64-bit VST3，不需安裝程式、帳號或授權啟用。",
+      "priority": "medium",
+      "tags": [
+        "tape stop",
+        "sidechain",
+        "vst3",
+        "free plugin"
+      ],
+      "url": "https://www.kvraudio.com/news/freqtik-introduces-tape-stop-tape-effect-with-sidechain-and-drift-motor-for-windows-70081",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/freqtik-introduces-tape-stop-tape-effect-with-sidechain-and-drift-motor-for-windows-70081"
+    },
+    {
+      "id": "20261229-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Crave DSP Crave EQ 3：32 段參數等化器，所有濾波類型都能連續調整斜率",
+      "summary": "Crave DSP 釋出 Crave EQ 3，這款用於 mixing 與 mastering 的 32 段參數等化器，讓八種濾波類型都有 0 到 48 dB/octave 的連續斜率控制，並改善 Transparent phase model、加入可縮放顯示。使用者可以單獨聆聽某一段、同時調整多段，或在 mix 中比較兩組設定。四種模式共用同一條 EQ 曲線，差別在相位與延遲：Transparent、零 plugin 延遲的 Digital、Analog，以及保留全頻段相位關係的 Linear。",
+      "priority": "medium",
+      "tags": [
+        "eq",
+        "mixing",
+        "mastering",
+        "parametric eq"
+      ],
+      "url": "https://www.kvraudio.com/news/crave-dsp-releases-crave-eq-3-70823",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/crave-dsp-releases-crave-eq-3-70823"
+    },
+    {
+      "id": "20261229-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "o3Chords：以 ESP32-S3 打造的 DIY MIDI 和弦控制器",
+      "summary": "o3Chords 是開放的 DIY MIDI 控制器，按一個鍵就能觸發完整和弦，搖桿則可加入旋律音或 modulation。和弦引擎有 22 種音階與曲風設定，包含 Salsa、Bossa Nova、Jazz、Neo Soul，並可在 chord、strum、arpeggio 之間切換。實體控制器透過 USB 或 Bluetooth 把 MIDI 送到外部合成器或 DAW；專案附瀏覽器 demo、學習與製作指南、零件連結、可列印 CAD 檔，韌體公開在 GitHub，採 CC BY-NC-SA 4.0 授權。",
+      "priority": "medium",
+      "tags": [
+        "midi",
+        "midi controller",
+        "diy",
+        "chords"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/27/o3chords-is-a-diy-midi-controller-for-chords-strums-and-arpeggios/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/27/o3chords-is-a-diy-midi-controller-for-chords-strums-and-arpeggios/"
+    },
+    {
+      "id": "20261229-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "SOUNDSLANKA MIDIHIT：把 Windows PC 變成 16-pad 現場 MIDI 鼓樂器",
+      "summary": "MIDIHIT 是 Windows standalone 應用程式，讓 Octapad、電子鼓或其他 MIDI 控制器變成 16-pad 現場樂器，16 個 pad 支援 velocity layers、round robin 與逐 pad 控制。使用者最多可整理 200 個 kit slot，免費附 Acoustic Drum、Congas Punch、Cool Congas、Indian Hasal 四組 kit，另有含 EQ、reverb、limiter 的 mixer、伴奏播放器與節拍器。可免費下載並有 14 天 Full 試用，試用後免費版保留 pad 1–8；一年期 Full 授權目前 6.99 美元（原價 29.99 美元）。",
+      "priority": "medium",
+      "tags": [
+        "midi",
+        "drum sampler",
+        "windows",
+        "live performance"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/26/midihit-turns-a-windows-pc-into-a-16-pad-live-midi-drum-instrument/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/26/midihit-turns-a-windows-pc-into-a-16-pad-live-midi-drum-instrument/"
+    },
+    {
+      "id": "20261229-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Lumbeat iKeys：在 iPad 與 Apple silicon Mac 上即興伴奏的虛擬鍵盤手",
+      "summary": "Lumbeat iKeys 會依照和弦進行演奏鋼琴、電鋼琴、風琴、鐵片琴與合成器聲部，每次開始播放都會即興出新的版本，而不是重複固定 loop。使用者可選 performance line、自行輸入和弦或用 MIDI 現場彈奏，JAM 控制變化程度，INTENSITY 控制演奏的力度與厚度。它提供兩個 AUv3 plugin，可自行發聲或把生成的 MIDI 送到其他樂器，並支援 Ableton Link、WAV 與 MIDI 匯出，也能和 Lumbeat 的 iBassist 及相容鼓 app 搭配。",
+      "priority": "medium",
+      "tags": [
+        "midi",
+        "auv3",
+        "virtual keyboard player",
+        "ipad"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/26/lumbeat-ikeys-brings-an-improvising-keyboard-player-to-ipad-macs/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/26/lumbeat-ikeys-brings-an-improvising-keyboard-player-to-ipad-macs/"
     }
   ],
-  "lastUpdated": "2026-12-29T03:50:29+08:00",
-  "updatedAt": "2026-12-29T03:50:29+08:00"
+  "lastUpdated": "2026-12-29T04:13:15+08:00",
+  "updatedAt": "2026-12-29T04:13:15+08:00"
 }
