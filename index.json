@@ -158950,8 +158950,212 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261229-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "InfoQ〈Check the Unprovable〉：AI + Lean theorem prover 正在改變關鍵程式碼的驗證方式",
+      "summary": "InfoQ 報導數學家 Levent Alpöge 搭配 Claude 六週衝刺、以 Lean 驗證的 Riemann Hypothesis 形式化證明（文章所述），並延伸到軟體工程：Lean 用 dependent type 讓 spec 與 proof 跟程式碼寫在同一語言，編譯時由小型 trusted kernel 檢查，可整類擋掉 out-of-bounds、off-by-one、不終止迴圈等 bug。文中整理 AWS Cedar、Aeneas（驗證 Rust）、Signal Shot、Hugging Face 原生支援 Lean 等案例，主張 formal verifier 是 AI 生成程式碼的自動安全網。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "formal verification",
+        "lean",
+        "ai-generated-code"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/lean-code-verification/",
+      "source": "InfoQ (Olimpiu Pop)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/lean-code-verification/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Meta〈Astryx: Building a Design System With the Community〉：開源半年 36K stars、npm 下載破 1,200 萬",
+      "summary": "Meta 回顧 6 月開源的 Astryx 設計系統：截至 12/15 GitHub 36K+ stars、2.8K+ forks，core 與 cli 套件合計 1,200 萬+ npm 下載。Astryx 建在 StyleX（編譯成 atomic CSS）之上，官方用 React，社群已移植到 Vue、Svelte；Meta 強調它為 coding agent 提供可重用的 UI 基礎，並分享 2027 的方向。",
+      "priority": "medium",
+      "tags": [
+        "design system",
+        "ai agent",
+        "react",
+        "stylex"
+      ],
+      "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+      "source": "Engineering at Meta",
+      "sourceUrl": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Grab 重新設計共用 Merchant Data Service，阻斷 cache 故障引發的連鎖失效",
+      "summary": "Grab 的 MDS 以 DB 為 source of truth、Redis 承接大部分讀取；Redis 不穩時 cache timeout → 回落 DB → retry 疊加，形成 cascading failure。新設計把請求分 P0/P1/P2 三級，以共享 token budget 的 admission controller 限制 DB fallback，依等級隔離 Redis connection pool 與 circuit breaker（bulkhead），依賴故障時直接拒絕 P2，保住關鍵讀取。",
+      "priority": "medium",
+      "tags": [
+        "circuit breaker",
+        "admission-control",
+        "bulkhead",
+        "system design"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/grab-merchant-data-resilience/",
+      "source": "InfoQ (Leela Kumili)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/grab-merchant-data-resilience/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Uber Muttloader：用 production 真實流量自動化 failover 測試",
+      "summary": "起因是 2020 年 Uber Eats 資料庫跨區切換反而造成二次事故。Muttloader 透過 Muttley service mesh 把流量集中到少數 instance 重現 failover 負載，用 PID controller 逐步逼近 CPU 目標並維持一段時間，監控數百個訊號、異常即自動中止。五年跑了數萬次測試，目前每月約 2,000 次、涵蓋近 500 個服務；2025 年底提前抓出 39 個撐不住假日 failover 的關鍵服務。",
+      "priority": "medium",
+      "tags": [
+        "failover-testing",
+        "resilience",
+        "service mesh",
+        "sre"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/uber-failover-testing/",
+      "source": "InfoQ (Craig Risi)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/uber-failover-testing/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Kimi K3.2 Flash 上架 Vercel AI Gateway：Moonshot 首款 Flash 模型、1M context",
+      "summary": "Moonshot AI 的 Kimi K3.2 Flash 是 K3 家族中主打速度與成本的小模型，1M-token context，coding、reasoning、agentic 任務表現強，價格比 K3.1 Pro 便宜 85% 以上（最難任務官方仍建議 K3.1 Pro）。可用 `moonshotai/kimi-k3.2-flash` 接入，也能經 `vercel ai-gateway setup` 用在 Claude Code、Codex、Cursor。",
+      "priority": "medium",
+      "tags": [
+        "agentic",
+        "reasoning",
+        "ai gateway",
+        "llm"
+      ],
+      "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+      "source": "Vercel Changelog",
+      "sourceUrl": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Java News Roundup（12/21 週）：Jakarta Agentic AI 1.0 首個 RC、Apache TomEE 11 GA",
+      "summary": "本週 Java 生態重點：Jakarta Agentic AI 1.0 釋出第一個 release candidate，Apache TomEE 11 GA，GlassFish 9.0 與 Eclipse Jersey 5.0 milestone、Hardwood／Multik point release、Quarkus 支援 Bazel，以及新的神經網路／LLM 專案 jHive。",
+      "priority": "medium",
+      "tags": [
+        "agentic",
+        "java",
+        "jakarta-ee"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/java-news-roundup-dec21-2026/",
+      "source": "InfoQ (Michael Redlich)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/java-news-roundup-dec21-2026/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "cargo-portable：不用 Docker、gcc 或預裝 sysroot 就能 cross-compile 可攜 Rust binary",
+      "summary": "多數純 Rust target 只需 rustup，工具會自動安裝缺少的 target；提供 `doctor` 檢查主機環境、可 pin glibc 版本（如 Linux ARM64 + glibc 2.17），並用 `audit` 驗證輸出。支援 cargo-binstall、GitHub Actions 安裝與 `self update`。",
+      "priority": "low",
+      "tags": [
+        "rust",
+        "cross-compile",
+        "docker"
+      ],
+      "url": "https://cargo-portable.netlify.app/",
+      "source": "Lobsters",
+      "sourceUrl": "https://cargo-portable.netlify.app/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Game of Trees（got）進入 OpenBSD base，port 移除",
+      "summary": "OpenBSD 12/27 commit 把以易用與簡潔為優先的版本控制系統 Game of Trees 匯入 base system，原本的 port 隨之移除；官方提供與 git 的指令對照表。",
+      "priority": "low",
+      "tags": [
+        "version control",
+        "openbsd"
+      ],
+      "url": "https://www.undeadly.org/cgi?action=article;sid=20261227194742",
+      "source": "OpenBSD Journal (undeadly)",
+      "sourceUrl": "https://www.undeadly.org/cgi?action=article;sid=20261227194742",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "Vercel Observability Plus 調整：新 team 不再內含 10 次 Vercel Agent Investigations",
+      "summary": "12/22 起新建立的 team，Observability Plus 不再附每期 10 次 Agent Investigations，從第一次起就按標準 Vercel Agent 計價；既有 team 維持原額度。Agent 預設會自動調查 High 以上嚴重度的 alert，可在設定中選擇觸發的專案與嚴重度。",
+      "priority": "low",
+      "tags": [
+        "observability",
+        "ai agent",
+        "pricing"
+      ],
+      "url": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+      "source": "Vercel Changelog",
+      "sourceUrl": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "OpenAI 更新 ChatGPT for Financial Services，改用 GPT-6.3 Astra",
+      "summary": "在本月稍早推出、強化金融推理與判斷的 GPT-6.3 Astra 基礎上，ChatGPT for Financial Services 加入 Company Screeners、更精準的 financial search，並整合 LSEG consensus estimates 與 Grata Intelligence 的私有公司資料。",
+      "priority": "low",
+      "tags": [
+        "reasoning",
+        "vertical-ai",
+        "openai"
+      ],
+      "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "source": "OpenAI",
+      "sourceUrl": "https://openai.com/index/chatgpt-financial-services-updates/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-28T03:51:45+08:00",
-  "updatedAt": "2026-12-28T03:51:45+08:00"
+  "lastUpdated": "2026-12-29T03:05:39+08:00",
+  "updatedAt": "2026-12-29T03:05:39+08:00"
 }
