@@ -159314,8 +159314,166 @@
       "price": null,
       "vram": "local-ready（卡片寫 fp8 peak 8.29 GB、BF16 11.90 GB）",
       "license": "Apache-2.0（權重）；GitHub 程式 MIT"
+    },
+    {
+      "id": "20261229-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Aaron Levie：agent 的 bitter lesson 是——為了讓 agent 有效而搭的 scaffolding，半衰期短到前所未見；模型一旦讓它變得多餘，就該立刻丟掉",
+      "summary": "Levie 說 agent architecture 大概每 3–6 個月就會根本改變，因為新模型能力會抹掉許多讓 agent 有效的拐杖。兩年前重點是限制 agent；現在常常是安全地擴大它能做的事。架構要保持彈性，對先前設計不要有感情，模型讓它不再必要就拿掉。",
+      "priority": "mental-model",
+      "tags": [
+        "agent-bitter-lesson",
+        "scaffolding-half-life",
+        "flexible-architecture"
+      ],
+      "url": "https://x.com/levie/status/2137398295471509893",
+      "source": "Aaron Levie • X",
+      "sourceUrl": "https://x.com/levie/status/2137398295471509893",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Hiten Shah：1957 年有位電腦科學家估計，自己 85% 的思考時間花在「準備開始思考」——衡量 agent 多快做完，也該衡量人要多久才能根據結果行動",
+      "summary": "Hiten 引用 Licklider 1960 年論文：花幾個小時把六個實驗結果整理到可以比較，之後幾秒就得到答案。今天可把比較交給 AI agent，但行動前仍要確認比較是否正確。agent 完成任務的速度，不等於人已準備好採用結果。",
+      "priority": "mental-model",
+      "tags": [
+        "getting-ready-to-think",
+        "human-verification",
+        "licklider"
+      ],
+      "url": "https://x.com/hnshah/status/2137573036089917906",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2137573036089917906",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "SaaStr：六家 B2B + AI 公司營收都超標，但 net new customers 先裂開——按 seat 收費的在掉，按用量收費的在加速",
+      "summary": "HubSpot net new customers 年減 52%，Monday 的 10+ 使用者 net new 年減 86%，Figma 年付超過 $10K 的 net new 從一季約 1,050 降到約 600。Cloudflare 單季新增超過 158,000 名付費客戶，新增速度比一年前多 110%。seat 制是 net new 先掉，用量制相反。",
+      "priority": "operational",
+      "tags": [
+        "net-new-customers",
+        "seat-vs-usage",
+        "leading-indicator"
+      ],
+      "url": "https://www.saastr.com/net-new-customers-are-the-first-number-ai-breaks-hubspot-down-52-monday-down-86-cloudflare-up-110/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/net-new-customers-are-the-first-number-ai-breaks-hubspot-down-52-monday-down-86-cloudflare-up-110/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Norwest 調查 190 位 B2B revenue leaders：inbound 掉到 pipeline 的 29%；勝率低於 20% 的團隊需要 8.3x coverage，實際只帶 2.9x",
+      "summary": "inbound 從去年 44% 降到 29%，$100K ACV 以上只有 26%。3x coverage 只在大約贏下三分之一案子時成立。典型 AE quota attainment 是 70%，營收超過 $100M 的公司只有 60%。",
+      "priority": "operational",
+      "tags": [
+        "inbound-pipeline",
+        "pipeline-coverage",
+        "quota-attainment"
+      ],
+      "url": "https://www.saastr.com/norwest-surveyed-190-b2b-revenue-leaders-inbound-fell-to-29-of-pipeline-the-typical-ae-hits-70-of-quota-and-low-win-rate-teams-need-8x-coverage/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/norwest-surveyed-190-b2b-revenue-leaders-inbound-fell-to-29-of-pipeline-the-typical-ae-hits-70-of-quota-and-low-win-rate-teams-need-8x-coverage/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Pieter Levels：Bending Spoons 像 solo indie hackers 一樣經營——人少去掉官僚，修 bug 和加功能更快，利潤率也拉得很高",
+      "summary": "Levels 引用 Evernote 人力從大約 350 人降到大約 20 人、速度至少快三倍。他認為買下已有 distribution、network effects 的產品再精簡經營，比在 AI 生成 app 淹沒的市場做新產品容易。",
+      "priority": "startup-playbook",
+      "tags": [
+        "lean-acquisition",
+        "small-team",
+        "distribution-moat"
+      ],
+      "url": "https://x.com/levelsio/status/2137426912049852442",
+      "source": "Pieter Levels • X",
+      "sourceUrl": "https://x.com/levelsio/status/2137426912049852442",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Jason Lemkin：moat 仍然真實，但淺了很多——沒人想被鎖住，agents 能繞就會立刻繞過去",
+      "summary": "Lemkin 說 moat 還在但淺很多；只要可以，沒有人想再被鎖住；agents 只要繞得過去就會立刻繞開。這則引用 Brian Halligan 的 Distribution is the moat。",
+      "priority": "startup-playbook",
+      "tags": [
+        "shallow-moats",
+        "agent-routing",
+        "distribution"
+      ],
+      "url": "https://x.com/jasonlk/status/2137324804466438488",
+      "source": "Jason Lemkin • X",
+      "sourceUrl": "https://x.com/jasonlk/status/2137324804466438488",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Sahil Bloom：My entire life changed when I started having low expectations and high standards. Low expectations for things outside my control. High standards for things within it.",
+      "summary": "Sahil 把不在自己掌控內的事放低期待、把自己能掌控的事維持高標準，當作過好日子的配方（約 2.0K likes）。",
+      "priority": "quotable",
+      "tags": [
+        "low-expectations-high-standards",
+        "quotable"
+      ],
+      "url": "https://x.com/SahilBloom/status/2137566361631273076",
+      "source": "Sahil Bloom • X",
+      "sourceUrl": "https://x.com/SahilBloom/status/2137566361631273076",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261229-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-29",
+      "cycle": "tuesday",
+      "title": "Naval：People don’t want to talk to computers, they want to talk through computers.",
+      "summary": "Naval 區分「跟電腦說話」和「透過電腦跟人說話」（約 3.0K likes）。",
+      "priority": "quotable",
+      "tags": [
+        "talk-through-computers",
+        "quotable"
+      ],
+      "url": "https://x.com/naval/status/2137598288295805045",
+      "source": "Naval Ravikant • X",
+      "sourceUrl": "https://x.com/naval/status/2137598288295805045",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-29T03:21:04+08:00",
-  "updatedAt": "2026-12-29T03:21:04+08:00"
+  "lastUpdated": "2026-12-29T03:34:24+08:00",
+  "updatedAt": "2026-12-29T03:34:24+08:00"
 }
