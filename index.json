@@ -159154,8 +159154,168 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261229-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "snails0324/voice_data_agent ⭐1：本機台語語音資料蒐集 Agent，從公開 Podcast 收自然口語，並含 voice conversion 去識別與台語 TTS 訓練資料匯出",
+      "summary": "12/28 建立的 Windows 本機網頁工具。收集 Agent 用本機 Qwen3-4B 從 Apple Podcasts 台灣區收台語自然口語，轉寫後可匯出 LJSpeech 格式微調 TTS。README 寫相關模型合計約 14–15 GB 顯存。repo 未標授權。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "svc_voice",
+        "tts_speech"
+      ],
+      "url": "https://github.com/snails0324/voice_data_agent",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/snails0324/voice_data_agent",
+      "price": null,
+      "vram": "local-ready（README 寫相關模型合計約 14–15 GB 顯存）",
+      "license": "未標示"
+    },
+    {
+      "id": "20261229-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "ggml-org/llama.cpp b13758 ⭐141k：新增 disk-backed host cache，讓 MoE expert 可以從磁碟分層快取",
+      "summary": "12/28 的 b13758 加入 disk-backed MoE host cache 與 --moe-cache-host-mib。b13743 讓 Inkling 2 的 CUDA fusion 走 BF16。b13759 讓沒指定模型的 llama serve 改在前景跑 service。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "moe-cache"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13758",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13758",
+      "price": null,
+      "vram": "local-ready（推論 runtime；實際佔用依模型與量化而定）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261229-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "unsloth/Qwen4-35B-A3B-GGUF：12/28 更新為 Unsloth Dynamic v3.5，官方說 agentic benchmark 較準，reasoning 用量少 10–20%",
+      "summary": "模型卡寫 Dec 28 更新 Dynamic v3.5 quants，建議重新下載。Engram 可卸載到 SSD；卡片寫 3-bit GGUF 可在 18GB RAM 上跑。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "unsloth",
+        "dynamic-v3.5"
+      ],
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "price": null,
+      "vram": "quantize-ok（量化 GGUF；Engram 可卸載到 SSD，卡片寫的是 18GB RAM）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261229-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF：Muse Glimmer 1.5 30B 的 llama.cpp 量化，12/28 把 2.5bpw 更新到 v2，8.88 GB",
+      "summary": "12/22 上架，12/28 更新 2.5bpw 到 v2。3.1bpw 10.74 GB，2.5bpw v2 8.88 GB。速度在 RTX 4090 與 RTX 5060 Ti 上量測（非 5070 Ti 實測）。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "muse-glimmer",
+        "gguf"
+      ],
+      "url": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+      "price": null,
+      "vram": "local-ready（2.5bpw 8.88 GB、3.1bpw 10.74 GB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261229-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "KyokoTanaami/strata-relic ⭐64：Strata 的 CUDA patch，在 12 GB RTX 3060 上跑 Qwen4-35B-A3B，號稱 160.8 tok/s",
+      "summary": "12/26 建立，MIT。Strata 的 CUDA fork。README 寫 RTX 3060 pooled 160.83 tok/s，比 stock 高 57.2%（非 5070 Ti 實測）。支援 RTX 50 系列。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "strata",
+        "qwen4"
+      ],
+      "url": "https://github.com/KyokoTanaami/strata-relic",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/KyokoTanaami/strata-relic",
+      "price": null,
+      "vram": "local-ready（針對 12 GB 級顯卡）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261229-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "XcloudFance/awesome-hokkien ⭐3：12/28 建立的 Hokkien／Taigi／閩南語 AI 資源清單，涵蓋 ASR、TTS、資料集與論文",
+      "summary": "12/28 建立，CC0-1.0。只放連結，README 寫 2026-12-28 逐條核對，沒有標示授權的項目不列入。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "awesome-hokkien"
+      ],
+      "url": "https://github.com/XcloudFance/awesome-hokkien",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/XcloudFance/awesome-hokkien",
+      "price": null,
+      "vram": "local-ready（資源清單，本身不需 GPU）",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "20261229-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "oy-ai/konyok ⭐683：Rust 寫的本地 LLM 引擎，主打 Apple silicon；作者寫 CUDA 目前幾乎不能用",
+      "summary": "12/22 建立，Apache-2.0。Mac Studio M5 Ultra 上 64 路請求合計 1,036 tok/s（非 5070 Ti 實測）。正式支援 Apple silicon；CUDA barely works。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "konyok",
+        "rust"
+      ],
+      "url": "https://github.com/oy-ai/konyok",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/oy-ai/konyok",
+      "price": null,
+      "vram": "local-ready（正式支援 Apple silicon，CUDA 仍是 work in progress）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261229-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-29",
+      "cycle": "morning",
+      "title": "GameAsset-Tex-4B：Apache-2.0 的 2K 3D mesh texturing LoRA，以 FLUX.2-klein-base-4B 為底，ComfyUI 卡片寫 peak 8.29 GB VRAM",
+      "summary": "12/23 上架。ComfyUI 本地跑，卡片寫 fp8 peak 8.29 GB、BF16 11.90 GB。展示時間在 NVIDIA GB10（非 5070 Ti 實測）。",
+      "priority": "medium",
+      "tags": [
+        "image_gen",
+        "flux2",
+        "3d-texturing"
+      ],
+      "url": "https://huggingface.co/GameAsset-dev/GameAsset-Tex-4B",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/GameAsset-dev/GameAsset-Tex-4B",
+      "price": null,
+      "vram": "local-ready（卡片寫 fp8 peak 8.29 GB、BF16 11.90 GB）",
+      "license": "Apache-2.0（權重）；GitHub 程式 MIT"
     }
   ],
-  "lastUpdated": "2026-12-29T03:05:39+08:00",
-  "updatedAt": "2026-12-29T03:05:39+08:00"
+  "lastUpdated": "2026-12-29T03:21:04+08:00",
+  "updatedAt": "2026-12-29T03:21:04+08:00"
 }
