@@ -159812,8 +159812,255 @@
       "url": "https://www.synthtopia.com/content/2026/12/26/lumbeat-ikeys-brings-an-improvising-keyboard-player-to-ipad-macs/",
       "source": "Synthtopia",
       "sourceUrl": "https://www.synthtopia.com/content/2026/12/26/lumbeat-ikeys-brings-an-improvising-keyboard-player-to-ipad-macs/"
+    },
+    {
+      "id": "20261230-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "QCon AI New York：從個人 coding agent 走向 software factory 的工程組織",
+      "summary": "Gather.dev 創辦人暨 CTO Peter Bell 指出，只給工程師更快的 coding tools 效益有限，因為 review 與 deployment 佇列仍是瓶頸。他提出的 software factory 由可驗證的 pipeline 定義、可重播執行的 deterministic workflow orchestrator，以及依任務限制權限的 sandbox worker 組成。他也提醒，直接從 session transcript 擷取規則的 agent 記憶機制，若忽略適用範圍與時間，長期可能讓 context 惡化。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "ai coding",
+        "software-factory",
+        "agentic"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/future-engineering-org/",
+      "source": "InfoQ (Daniel Dominguez)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/future-engineering-org/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "FastAPI 0.169.0 內建 MCP 支援，由 FastMCP 驅動",
+      "summary": "FastAPI 在 12/27 發布的 0.169.0 加入 MCP 支援，安裝 mcp extra 後可用 app.mcp() 在 /mcp 建立 MCP server，並以 decorator 把 Python function 發布成 AI 可呼叫的 tool。官方文件警告，FastAPI 既有的 dependencies（包含 global dependencies）不會套用到 MCP tools，因此需透過 app.mcp(auth=...) 另外設定 FastMCP 驗證。",
+      "priority": "medium",
+      "tags": [
+        "mcp",
+        "FastMCP",
+        "fastapi"
+      ],
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "source": "FastAPI",
+      "sourceUrl": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "Lightpanda 1.0 發布：以 Zig 打造、面向 AI agents 的 headless browser",
+      "summary": "Lightpanda 結束兩年 beta，推出 1.0；它在 in-memory DOM 上執行 JavaScript，支援 Puppeteer、Playwright 與 Selenium，但不追求重現 Chrome 的完整畫面渲染。廠商自行測試的 933 頁爬蟲中，Lightpanda 花 4.81 秒、峰值記憶體 123 MB，headless Chrome 則為 46.70 秒、2.0 GB（非 5070 Ti 實測），且兩邊測試配置不同。由於 protocol 與 web platform 支援仍不完整，導入前應以自己的工作負載測試。",
+      "priority": "medium",
+      "tags": [
+        "ai agent",
+        "zig",
+        "benchmark",
+        "headless-browser"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/",
+      "source": "InfoQ (Daniel Curtis)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "LangChain 推出 Eval Engineering Skill：從 repo 與 traces 建立 evals",
+      "summary": "LangChain 推出 Eval Engineering Skill，讓 coding agent 讀取 repository 中的 prompts、models、tools 等資訊，並參考 agent traces 來提出 eval 任務。使用者可透過互動訪談選擇方向，並指定哪些會產生成本或寫入 production 的工具呼叫需要模擬，最終產出可執行的 Harbor 格式 evals。LangChain 表示，相較於一次生成，訪談使用者能明顯提高 eval 提案被接受的程度。",
+      "priority": "medium",
+      "tags": [
+        "evals",
+        "langchain",
+        "coding-agent",
+        "harbor"
+      ],
+      "url": "https://www.langchain.com/blog/towards-automating-eval-engineering",
+      "source": "LangChain",
+      "sourceUrl": "https://www.langchain.com/blog/towards-automating-eval-engineering",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "InfoQ：把企業 Confluence 知識轉成 Markdown，供人類搜尋與 RAG 使用",
+      "summary": "Gabor Koos 分享將 Confluence 的 runbook、架構決策與 postmortem 轉成互相連結的 Markdown corpus 的做法，認為企業 RAG 的品質在 embedding 之前的資料擷取階段就已決定。系統以 Go 撰寫，分成擷取、SQLite indexing 與 hybrid retrieval、MCP 查詢三層，並採用 incremental updates。作者強調應把 Confluence 視為 graph，而非單純的頁面清單。",
+      "priority": "medium",
+      "tags": [
+        "rag",
+        "chunking",
+        "sqlite",
+        "hybrid-retrieval",
+        "mcp"
+      ],
+      "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+      "source": "InfoQ (Gabor Koos)",
+      "sourceUrl": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "Google：攻擊者入侵測試環境，複製 Gemini 4 Hydrogen 與 Carbon 的程式碼",
+      "summary": "Google 表示，12/24 與 12/25 有攻擊者利用涉及員工憑證的漏洞，入侵獨立的雲端測試環境，取得 Gemini 4 Hydrogen 與 Gemini 4 Carbon 部分版本的程式碼副本。Google 已阻斷存取，並稱沒有跡象顯示模型遭竄改，也未發現客戶、使用者或訓練資料被未經授權存取。官方表示事件正在與執法單位合作調查。",
+      "priority": "medium",
+      "tags": [
+        "safety",
+        "security",
+        "gemini"
+      ],
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "source": "Google (Heather Adkins, Chris Betz)",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "Simon Willison 與 Armin Ronacher 談 agentic engineering 年末回顧及開源社群",
+      "summary": "Simon Willison 分享 Armin Ronacher 對 agentic engineering 現況與下一步的年末回顧。Armin 認為 LLM 以公開資訊訓練，但產業入口正逐漸關閉，Python、Rust、JavaScript 等社群都會受到影響。兩人都希望目前選擇退出討論的資深人士能參與對話，因為他們的經驗最能幫助引導這個轉變。",
+      "priority": "medium",
+      "tags": [
+        "agentic",
+        "open-source",
+        "coding-agent"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "LangChain：工程主管衡量 coding agent ROI 應問的五個問題",
+      "summary": "LangChain 建議先依新功能、bug fixes、調查與沒有可識別成果等類別拆解 coding agent 支出，再把成本對應到已合併的 PR。文章認為，依任務類型計算的 cost per merged PR，比單一平均值更適合作為目前衡量產值的領先指標。",
+      "priority": "medium",
+      "tags": [
+        "langchain",
+        "coding-agent",
+        "roi"
+      ],
+      "url": "https://www.langchain.com/blog/engineering-leaders-roi",
+      "source": "LangChain",
+      "sourceUrl": "https://www.langchain.com/blog/engineering-leaders-roi",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "Sebastian Raschka 分析 110 個 open-weight LLM 使用的 attention 機制",
+      "summary": "Sebastian Raschka 檢視 2026 年的 110 個 open-weight LLM，發現 grouped-query attention（GQA）仍是最普遍的 attention 機制，100B 參數以下的模型有 88% 使用它。500B 參數以上的模型則有 68% 使用 DeepSeek 於 2024 年提出的 multi-head latent attention（MLA）。他補充，各類別會互相重疊，因此百分比加總不等於 100%。",
+      "priority": "medium",
+      "tags": [
+        "llm",
+        "attention",
+        "GQA",
+        "MLA"
+      ],
+      "url": "https://sebastianraschka.com/blog/2026/attention-in-open-weight-llms.html",
+      "source": "Sebastian Raschka",
+      "sourceUrl": "https://sebastianraschka.com/blog/2026/attention-in-open-weight-llms.html",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "RSI-Scale：讓 agentic data synthesis 的排程策略在數分鐘內自我演進",
+      "summary": "這篇 arXiv 論文提出 RSI-Scale，將可線上更新排程邏輯的 policy runtime，與用於離線演化策略的 CPU cluster simulator Sim-Scale 結合。作者報告 Sim-Scale 預測實際 throughput 的平均誤差在 1.3% 內，每次策略演進只需 1.5 至 2.2 分鐘。在高負載下，論文稱其 throughput 可達最強 baseline 的 1.11 至 4.64 倍（非 5070 Ti 實測）。",
+      "priority": "medium",
+      "tags": [
+        "benchmark",
+        "ai agent",
+        "recursive-self-improvement",
+        "scheduling"
+      ],
+      "url": "https://arxiv.org/abs/2612.40527",
+      "source": "arXiv (Tingfeng Lan et al.)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40527",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "LangChain 整理 Lyft、Vodafone 與 LATAM Airlines 的 production CX agent 經驗",
+      "summary": "LangChain 整理三家公司將 customer experience agent 導入 production 的經驗，指出重點已從建立 agent 轉向改善其運作，包括持續測試、部署、監控與迭代。文中例子包括 Lyft 讓非技術營運團隊與 PM 自行設定客服 agent 的平台，以及 LATAM Airlines 將非結構化對話轉成結構化訊號的 Compass。",
+      "priority": "low",
+      "tags": [
+        "ai agent",
+        "langchain",
+        "customer-experience"
+      ],
+      "url": "https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines",
+      "source": "LangChain",
+      "sourceUrl": "https://www.langchain.com/blog/customer-experience-cx-agents-in-production-lessons-from-lyft-vodafone-and-latam-airlines",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "GitHub 訪談 bcrypt 共同作者 Niels Provos：honeypots 與 AI agent 安全",
+      "summary": "GitHub 訪談 bcrypt 共同作者 Niels Provos，談他對 AI 發現長期潛藏漏洞的看法，以及為 AI agents 設計的 honeypot。他也介紹 Iron Curtain：使用者以一般英文撰寫規範，再由 LLM 轉成供人類審閱的 deterministic policy，避免只依賴 LLM 本身來做安全限制。",
+      "priority": "low",
+      "tags": [
+        "ai agent",
+        "security",
+        "honeypot"
+      ],
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "source": "GitHub Blog (Pamela Fox)",
+      "sourceUrl": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-29T04:13:15+08:00",
-  "updatedAt": "2026-12-29T04:13:15+08:00"
+  "lastUpdated": "2026-12-30T03:05:25+08:00",
+  "updatedAt": "2026-12-30T03:05:25+08:00"
 }
