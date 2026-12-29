@@ -160059,8 +160059,172 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261230-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "openbmb/MiniCPM-o-5_5：35B-A3B 的原生 full-duplex omni-modal agent，可邊看、邊聽、邊說，同時呼叫工具",
+      "summary": "12/28 上架 Hugging Face。模型卡稱它是 native full-duplex omni-modal agent，用 OmniAgent-Flow 把連續影音感知、語音生成、推理與工具執行排在同一條時間軸上。官方 GGUF 最小是 Q4_K_M 21.17 GB；社群 Q3_K_S 為 15.18 GB。llama.cpp b13762 已加入文字與視覺支援。LES 2.0 的 7.58 GiB 是 M4 iPad 結果，非 5070 Ti 實測。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "tts_speech",
+        "full-duplex",
+        "minicpm-o"
+      ],
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "price": null,
+      "vram": "quantize-ok（官方 Q4_K_M 21.17 GB；社群 Q3_K_S 15.18 GB，接近 16 GB 上限）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261230-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "ewhacc/tandem.cpp v0.8.0 ⭐311：MoE expert offload 的 llama.cpp fork，作者在 RTX 5070 Ti 16GB 上測 Qwen4-35B-A3B",
+      "summary": "12/29 發布 v0.8.0。作者表格在 RTX 5070 Ti 16GB 上，Qwen4-35B-A3B UD-Q4_K_XL（檔案 36 GB）開 drafts 時 conversation 256、code 292、JSON 373 tok/s。Qwen3.8 IQ3_S 加 MTP 從 v0.7.3 的 71.8 升到 78.9 tok/s。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "tandem.cpp",
+        "moe-offload"
+      ],
+      "url": "https://github.com/ewhacc/tandem.cpp/releases/tag/v0.8.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ewhacc/tandem.cpp/releases/tag/v0.8.0",
+      "price": null,
+      "vram": "local-ready（專家卸載；作者在 RTX 5070 Ti 16GB 實測 36 GB 的 Qwen4 量化檔）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261230-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "Suarify/kuih-tts-yvonne-hokkien-9mb-v0.1：12/29 新上架的閩南語女聲 Yvonne，9 MB int8 ONNX，只講 Hokkien",
+      "summary": "12/29 上架。Kuih TTS 的 9 MB int8 ONNX，Yvonne 女聲只講 Hokkien，輸入可用繁體或簡體漢字。125 句 held-out 的字元錯誤率中位數 0.38，短句較弱；卡片註明這是機器轉寫分數，不是聽測。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "hokkien",
+        "onnx"
+      ],
+      "url": "https://huggingface.co/Suarify/kuih-tts-yvonne-hokkien-9mb-v0.1",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/Suarify/kuih-tts-yvonne-hokkien-9mb-v0.1",
+      "price": null,
+      "vram": "local-ready（9 MB int8 ONNX，CPU 即可）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261230-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "tvergho/qwen3-tts-1.7b-taigi-mlx：12/29 上傳的 4-bit Qwen3-TTS，commit 寫 fused 4-bit Taigi v2 MLX",
+      "summary": "12/29 建立，commit 標題是 Upload fused 4-bit Taigi v2 Qwen3-TTS MLX model。頁面沒有 model card，訓練資料、台語腔調和效果無法從頁面確認。model.safetensors 約 1.65 GB。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "qwen3-tts",
+        "mlx"
+      ],
+      "url": "https://huggingface.co/tvergho/qwen3-tts-1.7b-taigi-mlx",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/tvergho/qwen3-tts-1.7b-taigi-mlx",
+      "price": null,
+      "vram": "local-ready（權重約 1.65 GB；MLX 取向，未見 CUDA 說明）",
+      "license": "未標示"
+    },
+    {
+      "id": "20261230-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "kantiai/kanti-tts ⭐101：英文 TTS「Kanti Tiny」，連引擎共 254 KB，純 C99、不配置記憶體",
+      "summary": "12/27 建立。English text to speech in 254 KB, engine included，輸出 24 kHz。已在實機 ESP32-C3 與 ESP32-P4 跑過。只支援英文。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "on-device",
+        "kanti-tts"
+      ],
+      "url": "https://github.com/kantiai/kanti-tts",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/kantiai/kanti-tts",
+      "price": null,
+      "vram": "local-ready（254 KB，CPU／MCU，不需 GPU）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261230-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "mynya/jingjing-voice ⭐110：中文「鯨魚娘」二創聲線，整理 Breeze TTS 2、Qwen3-TTS 與 IndexTTS 2 三套路徑",
+      "summary": "12/27 建立。中文合成語音二創，與 DeepSeek 官方無關。Breeze 上游底模約 7.7 GB，建議 12 GB 以上 NVIDIA 卡。repo 未標 SPDX；Breeze TTS 2 上游權重僅限研究與非商業用途。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "svc_voice",
+        "breeze-tts",
+        "qwen3-tts"
+      ],
+      "url": "https://github.com/mynya/jingjing-voice",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/mynya/jingjing-voice",
+      "price": null,
+      "vram": "local-ready（Breeze 約 7.7 GB，建議 12 GB 以上；量化版約 4.3–5 GB）",
+      "license": "未標示；Breeze TTS 2 上游權重僅限非商用"
+    },
+    {
+      "id": "20261230-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "facebookresearch/stem-fission ⭐451：Meta 的音樂分軌模型，把歌曲拆成 vocals、drums、bass、other",
+      "summary": "repo 於台北時間 12/24 建立。v1-Large 為 1034M 參數，bf16 需要 7 GB VRAM；v1-Small 為 444M，需 4 GB VRAM。",
+      "priority": "high",
+      "tags": [
+        "audio_music_ai",
+        "source-separation",
+        "stem-fission"
+      ],
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/facebookresearch/stem-fission",
+      "price": null,
+      "vram": "local-ready（README 寫 v1-Large bf16 需 7 GB，v1-Small 需 4 GB）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261230-ai-008",
+      "radar": "ai-infra",
+      "date": "2026-12-30",
+      "cycle": "morning",
+      "title": "ggml-org/llama.cpp b13762 起 ⭐141k：加入 MiniCPM-o 5.5 文字與視覺支援，之後又補上 BitNet b1.58 2B4T 與 K-EXAONE MTP",
+      "summary": "昨日收到 b13758。其後 b13762 加入 MiniCPM-o 5.5 的文字與視覺支援，b13795 支援 Microsoft BitNet b1.58 2B4T，b13799 支援 K-EXAONE 的 MTP。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "minicpm-o"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+      "price": null,
+      "vram": "local-ready（推論 runtime；實際佔用依模型與量化而定）",
+      "license": "MIT"
     }
   ],
-  "lastUpdated": "2026-12-30T03:05:25+08:00",
-  "updatedAt": "2026-12-30T03:05:25+08:00"
+  "lastUpdated": "2026-12-30T03:19:41+08:00",
+  "updatedAt": "2026-12-30T03:19:41+08:00"
 }
