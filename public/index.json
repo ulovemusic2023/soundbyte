@@ -160382,8 +160382,268 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261230-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "andrew-babo/gflow4ai",
+      "summary": "免費、開源的 Windows 創作工作室，用你自己已登入的 Google Flow 帳號產圖與影片。有 prompt 輸入、可跨重新啟動保留的 queue，以及存在本機的 library。Claude、ChatGPT、Cursor 或其他 MCP／REST agent 可以驅動它；MCP 有 14 個 tools，API 預設關閉，只聽 127.0.0.1。支援 Windows 10／11 x64，需要已安裝 Google Chrome。目前是 public beta 0.5.15，安裝檔尚未簽章。它不是 Google 官方產品，也不提供 Flow 額度；README 提醒自動化可能讓 Google 限制帳號。有每個 job 與每日的 credit 上限。MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "google flow",
+        "mcp",
+        "video generation"
+      ],
+      "url": "https://github.com/andrew-babo/gflow4ai",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/andrew-babo/gflow4ai",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "anycua/kalino",
+      "summary": "開源的 Skydive 替代品：full-duplex 語音 agent，你一邊說，它一邊在電腦上點擊、輸入與開東西，做到一半也可以改口。語音辨識一律在本機做。可用 ChatGPT 方案、Claude／DeepSeek／Gemini／OpenAI 的 API key，或自己的 OpenAI-compatible server（例如本機 Qwen）。支援 macOS 15 以上的 Apple silicon、Linux X11，以及 Windows x64。12/28 的 0.2.2 在 macOS 與 Linux 加上 app 視窗，同日 0.2.3 修正 Windows 聽寫中斷與無法停止的問題。可用 `kalino --lang zh` 改講中文。Apache-2.0。",
+      "priority": "rising-fast",
+      "tags": [
+        "voice computer use",
+        "full-duplex",
+        "desktop agent"
+      ],
+      "url": "https://github.com/anycua/kalino",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/anycua/kalino",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "every-app/openhawk",
+      "summary": "開源的 PostHog 替代品，資料放在你自己的 Cloudflare 帳號。可看 page view、點擊與自訂事件，做 dashboard、用 SQL 查資料、追 error，以及看 session replay。從 PostHog 換過來，README 寫只要改 SDK 裡的兩行，並可沿用 PostHog SDK。也提供 MCP，讓 agent 查使用狀況。安裝走 EveryApp。12/28 釋出 v0.1.0。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "product analytics",
+        "posthog alternative",
+        "self-hosted"
+      ],
+      "url": "https://github.com/every-app/openhawk",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/every-app/openhawk",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Mukicheung/SymHost",
+      "summary": "本機優先的個人 AI 工作台。多主機 console 看各台機器的狀態，三欄 web workbench 同時看 workspace session、主任務與 diff，以及多個 subagent。另有 SQLite FTS5 的跨 agent 本機記憶，以及本機 token 用量帳本。README 寫需要 Python 3.9+ 與 Node.js 20+，執行期不必另外 pip 或 npm install。也有 iOS 26 的 SwiftUI client。MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "agent workbench",
+        "local memory",
+        "coding agent"
+      ],
+      "url": "https://github.com/Mukicheung/SymHost",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/Mukicheung/SymHost",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "NVIDIA/NOCA",
+      "summary": "NVIDIA 的實驗性 computer-use 工具組，讓 AI agent 在隔離的目標機器上操作桌面 app、瀏覽器與終端機。CLI 建立 VM 與 OpenShell sandbox，agent 在 sandbox 裡規劃與操作，provider 憑證留在 sandbox 外。GitHub Trending 本週約 7,304 stars。12/23 的 v0.0.2 加上多個模型的相容設定、錯誤參數的復原，以及 repo 內的 Codex harness。同一產品 12/29 登上 Product Hunt，123 upvotes、當日第 4 名。Apache-2.0。",
+      "priority": "on-the-radar",
+      "tags": [
+        "computer use",
+        "sandbox",
+        "nvidia"
+      ],
+      "url": "https://github.com/NVIDIA/NOCA",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/NVIDIA/NOCA",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Cloudy",
+      "summary": "12/29 上榜、當日第 3 名。只有 567 KB 的 Mac menu bar app，用來查看 Cloudflare Workers 還剩多少請求、找出錯誤暴增的 Worker，以及確認 deploy 是否上線。可切換 Cloudflare 帳號，或一起看。免費、開源、唯讀。需要 Apple silicon 與 macOS 15 以上。",
+      "priority": "product-hunt",
+      "tags": [
+        "cloudflare workers",
+        "menu bar",
+        "macos"
+      ],
+      "url": "https://hunted.space/dashboard/cloudy-7",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Grind",
+      "summary": "12/28 上榜、當日第 11 名。給音樂製作人的 macOS app，用來管理 beats 與 loops：依 tag、BPM 或 key 搜尋 library，記錄寄給誰，並保存每一筆成交的合約。可用自己的 Gmail 或 iMessage 寄 pack，並查看對方是否打開 email。",
+      "priority": "product-hunt",
+      "tags": [
+        "beats",
+        "loops",
+        "music production"
+      ],
+      "url": "https://hunted.space/dashboard/grind-4",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Stint Browser",
+      "summary": "12/29 上榜、當日第 12 名。用 Rust 寫的 headless browser，給 script、crawler 與 agent 用。會載入頁面、用 V8 跑 JavaScript，回傳文字、Markdown、JSON 或圖片，裡面沒有 Chromium。可用 Playwright、Puppeteer、Selenium 或 MCP 驅動。開源，Apache 2.0。作者寫它還年輕，只涵蓋部分 web platform。",
+      "priority": "product-hunt",
+      "tags": [
+        "headless browser",
+        "rust",
+        "mcp"
+      ],
+      "url": "https://hunted.space/dashboard/stint",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Step Code",
+      "summary": "12/29 上榜、當日第 15 名。StepFun 的 coding agent，可在桌面與終端機使用，跑 Step 5 或自備 model provider。Subagent 可以平行處理不同檔案，各自有自己的 context。內建 static site hosting，可分享 live URL，並回到先前版本。桌面版支援 Mac 與 Windows。",
+      "priority": "product-hunt",
+      "tags": [
+        "coding agent",
+        "subagents",
+        "stepfun"
+      ],
+      "url": "https://hunted.space/dashboard/step-3-5-flash",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Poolside Desktop Assistant",
+      "summary": "12/29 上榜、當日第 17 名。macOS app，用來在多個專案與 repo 之間同時跑多個 coding agent。Poolside Assistant 擴充功能把同樣的用法帶進 VS Code 與 Visual Studio。",
+      "priority": "product-hunt",
+      "tags": [
+        "coding agent",
+        "macos",
+        "multi-agent"
+      ],
+      "url": "https://hunted.space/dashboard/poolside",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Latte",
+      "summary": "12/29 上榜、當日第 21 名。Mac 上的 AI agent 控制台，把 Claude Code、Codex 與 Grok 放在一起看，並讓它們在闔上筆電後繼續工作。這次上榜新增：把 Claude 的下一步排進 queue、步驟之間跑測試、擋住高風險指令，以及早上收到夜間報告。",
+      "priority": "product-hunt",
+      "tags": [
+        "claude code",
+        "agent queue",
+        "macos"
+      ],
+      "url": "https://hunted.space/dashboard/latte",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Nuko",
+      "summary": "12/29 上榜、當日第 23 名。瀏覽器裡的 motion design 工具。可以手動畫，或透過 MCP 接上 Claude 或 ChatGPT，讓它在同一個專案裡一起改。可從 template 改文字、數字、顏色與 logo，放到網站上，或匯出 MP4、GIF、PNG 與 SVG。",
+      "priority": "product-hunt",
+      "tags": [
+        "motion design",
+        "mcp",
+        "browser"
+      ],
+      "url": "https://hunted.space/dashboard/nuko",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "ClipStyles",
+      "summary": "12/29 上榜、當日第 26 名。給 Claude 用的影片剪輯工具，把原始口播片段做成直式 reel。會剪掉停頓、把大字放在人後面、依聲音對字幕，並加上運鏡與聲音。有十一種 style，在自己的電腦上 render。一次買斷。",
+      "priority": "product-hunt",
+      "tags": [
+        "video editor",
+        "claude",
+        "reels"
+      ],
+      "url": "https://hunted.space/dashboard/clipstyles",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-30T03:36:00+08:00",
-  "updatedAt": "2026-12-30T03:36:00+08:00"
+  "lastUpdated": "2026-12-30T03:54:16+08:00",
+  "updatedAt": "2026-12-30T03:54:16+08:00"
 }
