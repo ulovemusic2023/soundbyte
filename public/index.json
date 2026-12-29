@@ -160223,8 +160223,167 @@
       "price": null,
       "vram": "local-ready（推論 runtime；實際佔用依模型與量化而定）",
       "license": "MIT"
+    },
+    {
+      "id": "20261230-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Hiten Shah：多數公司越長大，越擅長解決「同一類」問題；最有野心的公司，則越來越擅長解決一年前根本不會嘗試的問題",
+      "summary": "Hiten 把成長分成兩種：一種是把原本就在做的事做得更好，另一種是把問題的邊界往外推，去碰過去不會嘗試的題目。他認為這個差別，很能解釋最後誰會贏得一個市場。對 founder 來說，值得自問的不是團隊有沒有變熟練，而是這一年有沒有開始處理以前不敢碰的問題。",
+      "priority": "mental-model",
+      "tags": [
+        "ambition",
+        "problem-selection",
+        "market-winners"
+      ],
+      "url": "https://x.com/hnshah/status/2137674452640874725",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2137674452640874725",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Naval：宇宙是正和的 Stag Hunt，不是零和的 Prisoner's Dilemma",
+      "summary": "Naval 用兩個經典賽局對照：Prisoner's Dilemma 裡，互相提防、各自算計是常見的理性結果；Stag Hunt 則是大家一起合作，才拿得到更大的獵物。他把世界看成後者，提醒 founder 合作與信任可以創造原本不存在的價值，而不是只能分一塊固定大小的餅（約 2.8K likes）。",
+      "priority": "mental-model",
+      "tags": [
+        "positive-sum",
+        "stag-hunt",
+        "cooperation"
+      ],
+      "url": "https://x.com/naval/status/2137620718204641288",
+      "source": "Naval Ravikant • X",
+      "sourceUrl": "https://x.com/naval/status/2137620718204641288",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "SaaStr 年度回顧：3 個人 + 21 個 agents，營收回升約 60%——但省下來的時間沒有回到人身上",
+      "summary": "Jason Lemkin 整理一年的得失：最划算的是沒人想做的財務工作，逾期發票從 56% 降到 8%，年度關帳從約兩個月縮成一天；agents 會追每一條 lead，包括人類跳過的。失敗面也很具體：一度同時用四套 outbound 工具、agents 最多到約 30 個但每天真正做事的約 6 個；規則寫在 prompt 裡兩頭都會失效，所以必須守住的規則要放進 billing 和 API keys。最值得注意的是時間：一年前兩人每天各花約 30 分鐘管 agents，現在 Amelia 每天 8–10 小時、Jason 約 4 小時。",
+      "priority": "operational",
+      "tags": [
+        "agent-operations",
+        "boring-jobs-roi",
+        "rules-in-billing"
+      ],
+      "url": "https://www.saastr.com/we-grew-revenue-60-this-year-with-3-humans-and-21-agents-what-worked-what-didnt-and-what-changed/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/we-grew-revenue-60-this-year-with-3-humans-and-21-agents-what-worked-what-didnt-and-what-changed/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Sahil Lavingia：AI 現在負責 Gumroad 的會計，人類只負責 review 和回答問題——一年省下約 $200K",
+      "summary": "Sahil 說 Gumroad 的 accounting 已交給 AI，人留在流程裡做審核與回答問題。這是一個很具體的分工樣本：把可核對的例行帳務交給 AI，把責任與例外留給人。對小團隊來說，重點不是「全自動」，而是人退到 review 的位置後，成本結構能改變多少。",
+      "priority": "operational",
+      "tags": [
+        "ai-accounting",
+        "human-review",
+        "cost-structure"
+      ],
+      "url": "https://x.com/shl/status/2137870465062609389",
+      "source": "Sahil Lavingia • X",
+      "sourceUrl": "https://x.com/shl/status/2137870465062609389",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Pieter Levels：在大家 30 天後就放棄專案的時候，還能堅持下去，本身就是一種 moat",
+      "summary": "Levels 回應「SaaS 沒死，但已經擁擠到很難切入」的說法：AI 帶來的是軟體的過剩與噪音，而多數人的注意力撐不久。所以長期只押一個專案、在別人放棄之後還繼續做，可能就是差異化。他也順口說 moat 這個詞開始變得有點 cringe，但「堅持」這件事本身仍然有效（約 1.2K likes）。",
+      "priority": "startup-playbook",
+      "tags": [
+        "commitment-moat",
+        "persistence",
+        "crowded-saas"
+      ],
+      "url": "https://x.com/levelsio/status/2137840638540312913",
+      "source": "Pieter Levels • X",
+      "sourceUrl": "https://x.com/levelsio/status/2137840638540312913",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Hiten Shah：很多 founders 正在用 AI，讓自己更擅長逃避 distribution",
+      "summary": "一句話點出 AI 時代的陷阱：做出產品變便宜了，於是更容易把時間花在繼續做產品，而不是把東西送到人面前。對 founder 的提醒是，AI 提高的是產出速度，不會自動補上 distribution；如果沒有刻意安排，工具越強，逃避的效率也越高。",
+      "priority": "startup-playbook",
+      "tags": [
+        "distribution",
+        "ai-productivity-trap",
+        "founder-focus"
+      ],
+      "url": "https://x.com/hnshah/status/2137976190799401019",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2137976190799401019",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Indie Hackers：抽查 46 個 SaaS pricing 連結的分享預覽，只有 4 個寫出價格",
+      "summary": "Sumonde 在 12/26 用小 script 讀了 46 個 SaaS pricing page 的分享預覽：只有 Basecamp、Hootsuite、monday.com、Zendesk 在文字裡寫了價格，42 個有圖但沒有一張圖顯示價格，18 個直接沿用首頁的圖。他建議先把價格放進 title，因為有些 app 不會顯示描述那一行；他也承認只做了計數，無法證明這會影響銷售。",
+      "priority": "startup-playbook",
+      "tags": [
+        "pricing-link-preview",
+        "og-tags",
+        "pricing-transparency"
+      ],
+      "url": "https://www.indiehackers.com/post/i-read-what-46-saas-pricing-links-show-when-you-share-them-4-mention-a-price-3pH7ehC7Fic2eMPiknrY",
+      "source": "Sumonde • Indie Hackers",
+      "sourceUrl": "https://www.indiehackers.com/post/i-read-what-46-saas-pricing-links-show-when-you-share-them-4-mention-a-price-3pH7ehC7Fic2eMPiknrY",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261230-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-30",
+      "cycle": "wednesday",
+      "title": "Sahil Lavingia：15 years of experience lets you to do 15 months of work in 15 minutes",
+      "summary": "Sahil 用三個「15」說明經驗的槓桿：累積夠久之後，別人要花上一年多的判斷，可以在幾分鐘內完成（約 927 likes）。",
+      "priority": "quotable",
+      "tags": [
+        "experience-leverage",
+        "quotable"
+      ],
+      "url": "https://x.com/shl/status/2137849035469816272",
+      "source": "Sahil Lavingia • X",
+      "sourceUrl": "https://x.com/shl/status/2137849035469816272",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-30T03:19:41+08:00",
-  "updatedAt": "2026-12-30T03:19:41+08:00"
+  "lastUpdated": "2026-12-30T03:36:00+08:00",
+  "updatedAt": "2026-12-30T03:36:00+08:00"
 }
