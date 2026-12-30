@@ -161187,8 +161187,268 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261231-ts-001",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "DeadInternetStudios/wet-pixels",
+      "summary": "做 pixel art 遊戲的 AI agent skill + Python toolkit：畫出來的 pixel 同時是 game engine 裡的 smart object，在 Godot 還能控制整個場景的即時 3D lighting、天氣與時間。Claude Code 打 /pixel、Codex 打 $pixel 就能用，目前 0.2.0 alpha.1，MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "pixel art",
+        "godot",
+        "agent skill"
+      ],
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/DeadInternetStudios/wet-pixels",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-002",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "atharvamhaske/viral-hook-launch",
+      "summary": "丟一個網站連結，agent skill 會讀出名稱、logo、品牌色、字型、標題和截圖，做出 7 秒的 launch video（約 30 個鏡頭繞著置中的 logo 快切）。`npx skills add` 安裝，MIT。幫產品或頻道做宣傳短片可以試試。",
+      "priority": "rising-fast",
+      "tags": [
+        "launch video",
+        "agent skill",
+        "creator tools"
+      ],
+      "url": "https://github.com/atharvamhaske/viral-hook-launch",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/atharvamhaske/viral-hook-launch",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-003",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "lusor-ai/phone-cli",
+      "summary": "讓 coding agent 操作真實 iPhone / Android 手機、模擬器的 CLI + MCP server（stdio 與 Streamable HTTP）。Local mode 不用帳號、不用 model API key、沒有 telemetry；iOS 27+ 不需 Xcode。12/31 釋出 v0.7.3，MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "mcp",
+        "mobile automation",
+        "ios"
+      ],
+      "url": "https://github.com/lusor-ai/phone-cli",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/lusor-ai/phone-cli",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-004",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Aero-by-AI/demiurge",
+      "summary": "透過 MCP 讓 agent「解剖」另一個模型：看 Qwen4 35B 下一個詞的候選，找出推動某個詞的 attention head 與 expert，關掉它們重跑，再拿隨機元件對照，驗證自己有沒有猜錯。C++ 寫的，不需要 GPU，MIT。",
+      "priority": "worth-trying",
+      "tags": [
+        "interpretability",
+        "mcp",
+        "gguf"
+      ],
+      "url": "https://github.com/Aero-by-AI/demiurge",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/Aero-by-AI/demiurge",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-005",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Panniantong/Agent-Reach",
+      "summary": "讓 AI agent 讀懂 Twitter、Reddit、YouTube、GitHub、B站、小紅書的內容，一個 CLI 搞定、不用付 API 費用，可裝進 Claude Code、Codex、Cursor。本週 GitHub Trending +6,938★，最新 v1.6.3（12/22）。",
+      "priority": "on-the-radar",
+      "tags": [
+        "agent tools",
+        "web reading",
+        "cli"
+      ],
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/Panniantong/Agent-Reach",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-006",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "opendatalab/MinerU",
+      "summary": "把 PDF、Office、EPUB、LaTeX、掃描檔轉成 LLM-ready 的 Markdown / JSON，可抽出表格、公式和圖片，也能引用原始頁碼。現在也包成 agent skill。本週 GitHub Trending +3,455★。",
+      "priority": "on-the-radar",
+      "tags": [
+        "pdf parsing",
+        "ocr",
+        "agent skill"
+      ],
+      "url": "https://github.com/opendatalab/MinerU",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/opendatalab/MinerU",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-007",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "OpenBMB/VoxCPM",
+      "summary": "VoxCPM2：tokenizer-free TTS，2B 參數、支援 30 種語言、Voice Design、可控的 voice cloning、48kHz 輸出，Apache-2.0。本週 GitHub Trending +1,866★，但最近沒有新 release（最後 push 11/09）。",
+      "priority": "on-the-radar",
+      "tags": [
+        "tts",
+        "voice cloning",
+        "voice design"
+      ],
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/OpenBMB/VoxCPM",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-008",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "HuskerMinion/techo5-dot",
+      "summary": "把 11 款 Amazon Echo（Dot、Echo、Input、Pop 等）的 Fire OS 和 Alexa 換成 Alpine Linux，變成本地的 Home Assistant voice satellite：裝置上做 wake word、可當 Bluetooth 喇叭、ed25519 簽章 A/B 更新，不傳資料給 Amazon。本週 +220★，MIT。",
+      "priority": "on-the-radar",
+      "tags": [
+        "home assistant",
+        "voice satellite",
+        "firmware"
+      ],
+      "url": "https://github.com/HuskerMinion/techo5-dot",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/HuskerMinion/techo5-dot",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-009",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Hajimi0721owo/qwen3-tts-turbo",
+      "summary": "在 Windows 上用 CUDA Graph 加速 Qwen3-TTS voice cloning，兩行 Python 接入，輸出跟官方 SDK byte-exact，並支援 streaming 試聽。README 宣稱快 7.93×，是在 RTX 3060 Laptop、0.6B BF16 測的（非 5070 Ti 實測）。Apache-2.0。",
+      "priority": "on-the-radar",
+      "tags": [
+        "qwen3-tts",
+        "cuda graph",
+        "voice cloning"
+      ],
+      "url": "https://github.com/Hajimi0721owo/qwen3-tts-turbo",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/Hajimi0721owo/qwen3-tts-turbo",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-010",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Bloodmotion",
+      "summary": "12/30 上榜、當日第 3 名。開源 CLI，把 HTML、CSS、SVG、canvas、WebGL 和 GSAP 轉成 MP4 / WebM / MOV / GIF，自帶 rendering engine，不需要 Chrome。作者說 draft 畫質下渲染他們的 launch film 比 HyperFrames 快 3.0x。",
+      "priority": "product-hunt",
+      "tags": [
+        "html to video",
+        "cli",
+        "open source"
+      ],
+      "url": "https://hunted.space/dashboard/bloodmotion",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-011",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Left on README",
+      "summary": "12/30 上榜、當日第 4 名。開源工具，讀你電腦上 coding agent 存下的對話：你讓它等多久、哪些問題沒回、一直重複說什麼；也幫你加總 tokens、subagents、MCP calls，換算成 API 價格會花多少。",
+      "priority": "product-hunt",
+      "tags": [
+        "coding agent",
+        "token cost",
+        "analytics"
+      ],
+      "url": "https://hunted.space/dashboard/left-on-readme",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-012",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "GitHub Copilot Automations for JetBrains",
+      "summary": "12/30 上榜、當日第 6 名。在 JetBrains IDE 裡排程重複執行的 Copilot AI coding 任務：cron 觸發、用 automation template 建 workflow，也能隨時停掉正在跑的任務。",
+      "priority": "product-hunt",
+      "tags": [
+        "copilot",
+        "jetbrains",
+        "scheduled tasks"
+      ],
+      "url": "https://hunted.space/dashboard/github-copilot",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-ts-013",
+      "radar": "tool-scout",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "CPM-o Desktop",
+      "summary": "12/30 上榜、當日第 10 名。開源 AI 助手，把 MiniCPM-o 5.5 搭配你選的背景模型：分享螢幕、追問、任務進行中改指令，還能用語音指揮 Claude Code 和 Codex。",
+      "priority": "product-hunt",
+      "tags": [
+        "voice assistant",
+        "minicpm-o",
+        "claude code"
+      ],
+      "url": "https://hunted.space/dashboard/minicpm-4-0",
+      "source": "Product Hunt",
+      "sourceUrl": "https://www.producthunt.com/feed",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-31T03:41:52+08:00",
-  "updatedAt": "2026-12-31T03:41:52+08:00"
+  "lastUpdated": "2026-12-31T03:51:03+08:00",
+  "updatedAt": "2026-12-31T03:51:03+08:00"
 }
