@@ -160885,8 +160885,151 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261231-ai-001",
+      "radar": "ai-infra",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "unslothai/unsloth v0.1.944-beta ⭐86k：推出 Creative Studio，把圖片、影片、音樂與 voice cloning 收進同一個本地介面",
+      "summary": "12/30 發布。Creative Studio 統一處理 image、video、music、voice cloning 與 audio generation。另有 GGUF safety scanner，release 寫 Qwen4 decode 快 10% 以上。部分效能數字來自 RTX 5090，非 5070 Ti 實測。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llm_training",
+        "image_gen",
+        "unsloth"
+      ],
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.944-beta",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.944-beta",
+      "price": null,
+      "vram": "local-ready（桌面工具本身；實際佔用依載入的模型而定）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261231-ai-002",
+      "radar": "ai-infra",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Suarify Kuih TTS 12/30 新檔：Yvonne 的 1 MB 閩南語版，以及 Yiklung、Yeelian 的 1 MB 0.2",
+      "summary": "12/30 上架。Yvonne 女聲新增約 1 MB 的 ONNX 與 Fast 版，只講 Hokkien。Yiklung、Yeelian 的 1 MB 升到 0.2。速度數字來自 Ryzen 7 7730U 單執行緒，非 5070 Ti 實測。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "hokkien",
+        "onnx"
+      ],
+      "url": "https://huggingface.co/Suarify/kuih-tts-yvonne-hokkien-1mb-v0.1",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/Suarify/kuih-tts-yvonne-hokkien-1mb-v0.1",
+      "price": null,
+      "vram": "local-ready（約 1 MB ONNX，CPU 即可）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261231-ai-003",
+      "radar": "ai-infra",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "musknguyen-dev/vina-tts ⭐34：純 Rust 的越南語 TTS，micro 模型 96 MB，0.3.0 另加 30 種語言",
+      "summary": "12/28 建立，12/30 發布 v0.3.0。純 Rust，不需要 Python 或顯示卡。micro 模型 96 MB，langs 另以 85 MB 讀 30 種語言。速度量測在 Intel Core i5-14400，非 5070 Ti 實測。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "svc_voice",
+        "voice cloning"
+      ],
+      "url": "https://github.com/musknguyen-dev/vina-tts",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/musknguyen-dev/vina-tts",
+      "price": null,
+      "vram": "local-ready（CPU 執行，micro 模型 96 MB）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20261231-ai-004",
+      "radar": "ai-infra",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "evan1liu/bopomo-taiwanese-vits-onnx：注音文的 3 聲線 VITS，63.46 MB FP32 ONNX，涵蓋臺灣台語入聲與鼻音韻尾",
+      "summary": "12/26 建立，12/28 發布 V6。3-speaker Piper Medium VITS，純 FP32 ONNX。訓練涵蓋臺灣華語與臺灣台語的入聲、鼻音韻尾。",
+      "priority": "high",
+      "tags": [
+        "taigi_speech",
+        "tts_speech",
+        "vits",
+        "onnx"
+      ],
+      "url": "https://huggingface.co/evan1liu/bopomo-taiwanese-vits-onnx",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/evan1liu/bopomo-taiwanese-vits-onnx",
+      "price": null,
+      "vram": "local-ready（63.46 MB FP32 ONNX，CPU／瀏覽器即可）",
+      "license": "CC-BY-NC-SA-4.0"
+    },
+    {
+      "id": "20261231-ai-005",
+      "radar": "ai-infra",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "ggml-org/llama.cpp b13837 ⭐141k：CUDA 修正未對齊的 MUL_MAT view，避免 misaligned address 中止",
+      "summary": "b13837 修正 CUDA float MUL_MAT 在奇數 offset 的 view 上 misaligned address 中止。同批 b13813 修正 dflash reserve buffer 膨脹。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "cuda"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13837",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13837",
+      "price": null,
+      "vram": "local-ready（推論 runtime；實際佔用依模型與量化而定）",
+      "license": "MIT"
+    },
+    {
+      "id": "20261231-ai-006",
+      "radar": "ai-infra",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "兩篇 singing voice conversion 論文（arXiv）：checkpoint 選擇，以及 donor 初始化與音色匹配",
+      "summary": "12/28 提交。一篇比較 SVC checkpoint 選擇與訓練到最後；另一篇用 RVC v2 拆開 donor 初始化與音色匹配的效果。",
+      "priority": "high",
+      "tags": [
+        "svc_voice",
+        "singing voice conversion",
+        "rvc"
+      ],
+      "url": "https://arxiv.org/abs/2612.45054",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.45054",
+      "price": null,
+      "vram": "local-ready（論文；未提供需大顯存的權重）",
+      "license": "未標示"
+    },
+    {
+      "id": "20261231-ai-007",
+      "radar": "ai-infra",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "論文〈SpeechScript〉（arXiv:2612.42632）：把 TTS 當成 program generation，聲學控制可以直接改",
+      "summary": "12/26 提交。0.8B language model 寫出可編輯的聲學 program，再由約 1M 參數 renderer 合成波形。LJSpeech WER 1.34%。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "speech synthesis",
+        "speechscript"
+      ],
+      "url": "https://arxiv.org/abs/2612.42632",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.42632",
+      "price": null,
+      "vram": "local-ready（0.8B LM 加約 1M renderer）",
+      "license": "未標示"
     }
   ],
-  "lastUpdated": "2026-12-31T03:10:28+08:00",
-  "updatedAt": "2026-12-31T03:10:28+08:00"
+  "lastUpdated": "2026-12-31T03:23:43+08:00",
+  "updatedAt": "2026-12-31T03:23:43+08:00"
 }
