@@ -161447,8 +161447,186 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261231-mt-001",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "tvergho/qwen3-tts-1.7b-taigi-mlx：4-bit 的 Taigi v2 Qwen3-TTS MLX 模型",
+      "summary": "Hugging Face 使用者 tvergho 在 12/29 上傳 qwen3-tts-1.7b-taigi-mlx。commit 說明是「Upload fused 4-bit Taigi v2 Qwen3-TTS MLX model」，設定檔顯示架構為 Qwen3TTSForConditionalGeneration、4-bit affine 量化，speaker encoder 取樣率 24 kHz。頁面沒有 model card，因此沒有可引用的訓練資料、語言細節或品質數字。",
+      "priority": "high",
+      "tags": [
+        "taigi",
+        "tts",
+        "qwen3-tts",
+        "mlx"
+      ],
+      "url": "https://huggingface.co/tvergho/qwen3-tts-1.7b-taigi-mlx",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/tvergho/qwen3-tts-1.7b-taigi-mlx"
+    },
+    {
+      "id": "20261231-mt-002",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Suarify Kuih TTS：約 1 MB 的 Hokkien ONNX 語音，含男聲 Yiklung 與女聲 Yeelian、Yvonne",
+      "summary": "Suarify 在 12/28–12/30 公開多個 kuih-tts Hokkien 模型。Yiklung 1 MB v0.2 是單一約 985 KB 的 ONNX 檔，24 kHz mono、可在 CPU 跑，只說 Hokkien，輸入為繁體或簡體漢字，並提供 speed、pitch、range 控制；同聲線另有較快的 1 MB Fast 0.2。模型卡寫明這是新加坡／馬來西亞腔的 Hokkien，不是臺灣腔；權重與 runtime 標示 Apache-2.0，並註明尚未經 Hokkien 母語者檢查。卡片上的 CPU 速度是在 Ryzen 7 7730U 單執行緒量的，非 5070 Ti 實測。",
+      "priority": "high",
+      "tags": [
+        "hokkien",
+        "tts",
+        "onnx",
+        "kuih-tts"
+      ],
+      "url": "https://huggingface.co/Suarify/kuih-tts-yiklung-hokkien-1mb-v0.2",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/Suarify/kuih-tts-yiklung-hokkien-1mb-v0.2"
+    },
+    {
+      "id": "20261231-mt-003",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "PMA：用一般用途 LLM Agent 搭配 24 個音樂製作工具，完成可編輯的器樂製作",
+      "summary": "arXiv 論文提出 Programmatic Music Agent（PMA），把未經音樂微調的 LLM 接到透過 MCP 暴露的 24 個音樂製作工具、可編輯的符號樂譜專案，以及 deterministic renderer。Agent 負責作曲、編曲、選音色與設計聲音、效果、routing、automation 與混音，最後同時交出混音 stereo 音軌和可完整編輯的專案。作者在 20 個 brief、五種風格上比較三個 text-to-music 系統與一個 text-to-MIDI baseline：PMA 四項核心指標平均排第二，對 ACE Music V1 在 Production Quality 與 CLAP similarity 沒有顯著差異，但 Musicality 與 Content Enjoyment 較低。",
+      "priority": "high",
+      "tags": [
+        "music production",
+        "llm agent",
+        "mcp",
+        "music generation"
+      ],
+      "url": "https://arxiv.org/abs/2612.41971",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.41971"
+    },
+    {
+      "id": "20261231-mt-004",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Agent Synth：開源 modular 音樂環境，可選 AI assistant 用自然語言做 patch、automation 與編曲",
+      "summary": "Tal Efronny 釋出免費、開源的 Agent Synth，用視覺化 graph 連接 oscillator、filter、envelope、LFO、sampler 與效果器，並把聲音引擎和 timeline 放在同一個 graph，接到 tracks、clips 與 automation lanes。可選的 AI companion 能依文字提示建立 patch、寫 automation 或安排 tracks 與 clips，產出仍可手動修改。Assistant 可走 hosted service，或透過 Ollama 接本機模型；本機模式的 prompt 與 patch 資料留在使用者電腦。核心引擎採 MIT license。",
+      "priority": "high",
+      "tags": [
+        "modular synth",
+        "ai assistant",
+        "open source",
+        "arrangement"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/29/agent-synth-is-a-new-open-source-modular-music-environment-with-an-ai-assistant/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/29/agent-synth-is-a-new-open-source-modular-music-environment-with-an-ai-assistant/"
+    },
+    {
+      "id": "20261231-mt-005",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "DD3 Studio Tangle：免費的 Ableton Live modular synth，附 13 章瀏覽器合成課程",
+      "summary": "DD3 Studio 釋出給 Ableton Live 的免費 modular synthesizer Tangle，有 212 個 module、十二個家族，一個 rack 最多 96 個 module，並附 194 個 factory patches。配套的免費線上課程 Modular Synthesis: A Course Played on Tangle 共 13 章，可在瀏覽器裡接線、轉旋鈕並聽到結果，不必擁有 Ableton Live。課程從聲音與音高基礎講到 oscillator、filter、envelope、modulation、sequencing，後面還有 West Coast synthesis、chance、feedback。",
+      "priority": "medium",
+      "tags": [
+        "ableton",
+        "modular synth",
+        "synthesizer"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/29/dd3-studio-releases-tangle-a-free-modular-synth-for-ableton-live/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/29/dd3-studio-releases-tangle-a-free-modular-synth-for-ableton-live/"
+    },
+    {
+      "id": "20261231-mt-006",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Matchering 2.1：免費開源 mastering 工具推出瀏覽器版，音訊留在本機",
+      "summary": "Sergree 釋出 Matchering 2.1.0 與 Matchering Web 1.0.0。這個免費開源 mastering 工具現在可用 WebAssembly 直接在桌面瀏覽器執行，不必安裝，音訊留在使用者電腦。使用者把 mix 放到左邊，右邊最多放三首 reference，工具依 reference 調整 loudness、tonal balance 與 stereo width，並可用 A/B player 比較後下載 16-bit 與 24-bit WAV。2.1.0 也新增可調的 EQ strength 與內建 command-line tool。",
+      "priority": "medium",
+      "tags": [
+        "mastering",
+        "open source",
+        "webassembly"
+      ],
+      "url": "https://www.kvraudio.com/news/sergree-releases-matchering-2-1---free-audio-mastering-in-your-browser-70858",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/sergree-releases-matchering-2-1---free-audio-mastering-in-your-browser-70858"
+    },
+    {
+      "id": "20261231-mt-007",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Swivel Audio Sum1：模擬類比錄音與混音鏈的 console／tape plugin，限時免費領取",
+      "summary": "Swivel Audio 推出 Sum1，依插入位置模擬類比錄音與混音鏈的不同階段。Channel mode 模擬 15 ips 多軌 tape machine 與 console channel，Bus mode 對 DAW 加總後的訊號加上 group amplifier，Master mode 模擬 stereo output stage 與 30 ips tape print。每個 channel 與 bus 有各自的隨機校正，同樣設定也不會完全一樣，這些差異會隨專案保存。支援 macOS 與 Windows 的 VST3、AAX Native，macOS 另有 AU；限時免費領取，領取後保留永久授權。",
+      "priority": "medium",
+      "tags": [
+        "mixing",
+        "tape",
+        "console emulation",
+        "plugin"
+      ],
+      "url": "https://www.kvraudio.com/news/swivel-audio-releases-sum1-console-and-tape-plug-in---free-for-a-limited-time-70908",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/swivel-audio-releases-sum1-console-and-tape-plug-in---free-for-a-limited-time-70908"
+    },
+    {
+      "id": "20261231-mt-008",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "The Usual Suspects：三款經典數位合成器 emulator 以免費 public beta 釋出",
+      "summary": "The Usual Suspects 把三款經典數位合成器 emulator 做成免費 public beta：BlueGiant 重現 Novation Supernova II，Goldfinger 模擬 Waldorf Q，SoniqVX 涵蓋 Ensoniq VFX、VFX-SD 與 SD-1。它們不是取樣重建，而是在模擬硬體上執行原樂器 firmware。支援 Windows、macOS、Linux，格式含 VST3、CLAP、VST2、LV2 與 standalone，macOS 另有 AU，授權為 GPL v3。下載不含原始 ROM 或 firmware，使用者需自行提供有權使用的檔案。",
+      "priority": "medium",
+      "tags": [
+        "synthesizer",
+        "emulation",
+        "free plugin",
+        "vst3"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/29/the-usual-suspects-makes-three-classic-synth-emulators-free/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/29/the-usual-suspects-makes-three-classic-synth-emulators-free/"
+    },
+    {
+      "id": "20261231-mt-009",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "L/RRY 1.0：把 M-VAVE FM-1 變成以立體聲場移動為核心的免費開源 firmware",
+      "summary": "OSCILL/R 釋出 L/RRY 1.0，是給 M-VAVE FM-1 的免費開源合成器 firmware，可在瀏覽器試用或安裝到 FM-1。每個 voice 有兩個 oscillator、sub-oscillator、noise 與 ring modulation，每個聲源都有自己的 level 與 pan，並可設定送進 filter 的量。它有兩個 stereo filter 與兩個 stereo dirt stage、九種 filter routing，另有 MORPH、true-stereo chorus／delay／reverb、12-slot modulation matrix，以及 web editor。",
+      "priority": "medium",
+      "tags": [
+        "synthesizer",
+        "firmware",
+        "stereo",
+        "open source"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/30/lrry-1-0-m-vave-fm-1-stereo-field-morphing-synthesizer/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/30/lrry-1-0-m-vave-fm-1-stereo-field-morphing-synthesizer/"
+    },
+    {
+      "id": "20261231-mt-010",
+      "radar": "music-tech",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Mercuriall Ampbox：新增兩個免費效果 Distortus Maximus 與 Reverb Next",
+      "summary": "Mercuriall Audio 為 Ampbox 推出新年更新，加入兩個免費效果 module。Distortus Maximus 是高增益 distortion pedal，針對緊實的 rhythm 與 lead 吉他音色；Reverb Next 是做 studio ambience 與空間深度的 stereo reverb。兩者可在 Windows 與 macOS 的 Ampbox 使用，格式含 VST2、VST3、AU、AAX 與 standalone。",
+      "priority": "medium",
+      "tags": [
+        "guitar",
+        "distortion",
+        "reverb",
+        "ampbox"
+      ],
+      "url": "https://www.kvraudio.com/news/mercuriall-audio-updates-ampbox-with-two-free-effects-distortus-maximus-and-reverb-next-70896",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/mercuriall-audio-updates-ampbox-with-two-free-effects-distortus-maximus-and-reverb-next-70896"
     }
   ],
-  "lastUpdated": "2026-12-31T03:51:03+08:00",
-  "updatedAt": "2026-12-31T03:51:03+08:00"
+  "lastUpdated": "2026-12-31T04:11:16+08:00",
+  "updatedAt": "2026-12-31T04:11:16+08:00"
 }
