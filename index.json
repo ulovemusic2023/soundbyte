@@ -161028,8 +161028,167 @@
       "price": null,
       "vram": "local-ready（0.8B LM 加約 1M renderer）",
       "license": "未標示"
+    },
+    {
+      "id": "20261231-fm-001",
+      "radar": "founder-mind",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Hiten Shah〈Dear founder〉：你可以連續好幾年搞錯「公司為什麼成功」，而且什麼壞事都不會發生",
+      "summary": "Hiten 指出，難的不是承認錯誤，而是分辨哪些信念真的促成了成功、哪些只是因為成功了才被保留下來。例子是靠 word of mouth 長大的公司：客戶自己會來，founder 就慢慢相信「產品做好就夠了」，等到成長放緩，才發現公司從來沒練出創造需求的能力。他把「做決定的急迫」和「弄清楚正確決定的急迫」分開：前者讓人有進展感，後者可能要推翻相信多年的東西。AI 讓團隊做得更快，但更快不代表做對；他留給 founder 的問題是：上一次公司裡有人改變你對重要事情的看法，是什麼時候？",
+      "priority": "mental-model",
+      "tags": [
+        "success-attribution",
+        "founder-judgment",
+        "dissent"
+      ],
+      "url": "https://x.com/hnshah/status/2138296557782901189",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138296557782901189",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-fm-002",
+      "radar": "founder-mind",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Hiten Shah：沒有持續修正 founder 判斷的機制，founder mode 可能只是把一個人過時的意見，高效率地散播到整個組織",
+      "summary": "這句話不是反對 founder 深入細節，而是提醒 founder mode 的前提：founder 的判斷本身也要能被更新。如果深入每個環節的同時，沒有讓新資訊修正自己看法的機制，組織就會很有效率地執行一個不再正確的觀點。和同一天的〈Dear founder〉放在一起看，重點是 founder 的介入要搭配讓別人能挑戰他的管道。",
+      "priority": "mental-model",
+      "tags": [
+        "founder-mode",
+        "judgment",
+        "organizational-learning"
+      ],
+      "url": "https://x.com/hnshah/status/2138037595439608062",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138037595439608062",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-fm-003",
+      "radar": "founder-mind",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Garry Tan：AI 會比我們更擅長許多「打造公司」的工作，所以 founder 會變多——這是好消息",
+      "summary": "Garry 的推論是：過去擋住大多數人的，是湊齊足夠資源與智力的稀缺性，而這也讓很多問題一直沒被解決。當這道門檻降低，只要你在乎一個問題、願意開始，就離把它修好很近；再往前一步，把它修給別人用，那就是一家 startup。對 founder 來說，這代表競爭者會更多，差異會更落在「你夠不夠在乎那個問題」。",
+      "priority": "mental-model",
+      "tags": [
+        "more-founders",
+        "ai-leverage",
+        "problem-care"
+      ],
+      "url": "https://x.com/garrytan/status/2138039505995419876",
+      "source": "Garry Tan • X",
+      "sourceUrl": "https://x.com/garrytan/status/2138039505995419876",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-fm-004",
+      "radar": "founder-mind",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "SaaStr：你的 agents 會替你挑下一個 vendor，而多數 vendor 還沒準備好",
+      "summary": "Jason Lemkin 描述 SaaStr 現在的採購：需要工具時，先由 AI VP of Revenue「10K」給判斷，而且他們幾乎總是照做。他列出三種悄悄失去續約的方式：產品一年內進步不夠、其他 agents 接手了它的用途、或乾脆自己做——沒有客訴電話，工作只是慢慢移走。agent 看的是 API 與 MCP docs、pricing page、實際使用數據，以及是否需要人登入 UI；它不是在續約時才重新評估，而是每週都在重評。建議很直接：先做 API 和 MCP server、公開真實價格、把合約當成一年期並每月用使用數據贏回續約；同時保留能成交的人，因為 agent 負責第一輪篩選，最後一關仍是人。",
+      "priority": "operational",
+      "tags": [
+        "agent-buying",
+        "continuous-reevaluation",
+        "public-pricing"
+      ],
+      "url": "https://www.saastr.com/your-agents-will-pick-your-next-vendors-most-vendors-arent-ready/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/your-agents-will-pick-your-next-vendors-most-vendors-arent-ready/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-fm-005",
+      "radar": "founder-mind",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Hiten Shah：2027 年最有意思的管理問題之一，是如何控制 AI 成本，卻不小心壓住團隊的好奇心",
+      "summary": "他回應的是 token 預算的討論：AI 用量很難用固定額度規劃，因為價值取決於產出。Hiten 把問題往管理面推一步——如果為了控成本而限制使用，可能同時限制了團隊去試、去探索的空間。對正在訂 AI 使用規範的團隊，這是一個值得先想清楚的取捨。",
+      "priority": "operational",
+      "tags": [
+        "ai-cost-control",
+        "curiosity",
+        "token-budget"
+      ],
+      "url": "https://x.com/hnshah/status/2138003398746419307",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138003398746419307",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-fm-006",
+      "radar": "founder-mind",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Indie Hackers：454 次「no」教會的 agent 治理——每次拒絕都要記下理由",
+      "summary": "Gail 的 TheAgencyIQ 在 11/30 到 12/30 之間，治理檢查共拒絕或攔下 454 次工作。她的整理：只記次數只能證明檢查有在跑，記下理由才能判斷拒絕得對不對；被要求改寫的 caption，51 次重寫中有 46 次通過同一道檢查，所以修正後要回到原本那道檢查。合規不等於夠好：58 次是廣告法規的 claim 問題，另有 47 次是圖片文字不夠乾淨。品牌方的指示要優先於 agent 的研究，而政策只代表意圖，上線後回頭核對實際內容的 audit trail 才代表可究責。",
+      "priority": "operational",
+      "tags": [
+        "agent-governance",
+        "rejection-reasons",
+        "audit-trail"
+      ],
+      "url": "https://www.indiehackers.com/post/what-454-no-decisions-taught-me-about-building-ai-agents-zcrK6oJA5qIBg7kZJp0A",
+      "source": "Gail • Indie Hackers",
+      "sourceUrl": "https://www.indiehackers.com/post/what-454-no-decisions-taught-me-about-building-ai-agents-zcrK6oJA5qIBg7kZJp0A",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-fm-007",
+      "radar": "founder-mind",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "SaaStr：8 個 AI agents 評了 2,135 個 B2B apps，只有 23 個拿到「Buy」",
+      "summary": "平均 85 分以上才算 Buy，約 1% 達標；Stripe 以 93 分居首。其中一個判斷標準很值得產品團隊記住：agents 能自己做出很多軟體，所以它們評的是「它們做不出來的東西」，例如支付通道、合規與銀行關係。另一個觀察是子產品可能贏過母品牌：Fin 85 分、Intercom 81 分，Neon 84 分、Databricks 81 分。建議是如果平台很大、但有一個 agent 今天就能開始用的產品，就給它獨立的 docs、pricing page 和 signup。他們也提醒，要買的話先讀最低分，那通常就是該在 vendor call 上問的問題。",
+      "priority": "playbook",
+      "tags": [
+        "agent-grading",
+        "unbuildable-moat",
+        "product-spinout"
+      ],
+      "url": "https://www.saastr.com/we-had-8-ai-agents-grade-2135-b2b-apps-only-23-got-a-buy/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/we-had-8-ai-agents-grade-2135-b2b-apps-only-23-got-a-buy/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-fm-008",
+      "radar": "founder-mind",
+      "date": "2026-12-31",
+      "cycle": "thursday",
+      "title": "Hiten Shah：At some point an engineering leader is going to have to sit their CEO down and explain why the team is moving so slowly. \"You're shipping too fast.\"",
+      "summary": "當寫 code 不再是瓶頸，工程主管要擋的可能不是太慢，而是還沒想清楚就出貨的速度（約 86 likes）。",
+      "priority": "quotable",
+      "tags": [
+        "shipping-too-fast",
+        "engineering-leadership"
+      ],
+      "url": "https://x.com/hnshah/status/2138088682074812519",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138088682074812519",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-31T03:23:43+08:00",
-  "updatedAt": "2026-12-31T03:23:43+08:00"
+  "lastUpdated": "2026-12-31T03:41:52+08:00",
+  "updatedAt": "2026-12-31T03:41:52+08:00"
 }
