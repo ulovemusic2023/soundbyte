@@ -160642,8 +160642,251 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20261231-sw-001",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "ByteDance 推出可程式化 world model SeedWorld",
+      "summary": "ByteDance Seed 在 12/29 正式推出 SeedWorld，使用者可精確控制數位世界的空間配置、物體運動、攝影機視角與事件邏輯，ByteDance 將此稱為 Programmable World Model。官方表示，調整後的 SeedWorld 可作為機器人模擬器，在其中以 reinforcement learning 訓練的 VLA policies 在實體機器人上有更高的成功率。SeedWorld 1.0 Preview 目前僅開放給受邀企業合作夥伴。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "world-model",
+        "programmable-world-model",
+        "robotics"
+      ],
+      "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+      "source": "ByteDance Seed",
+      "sourceUrl": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-002",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "swyx 預告 2027 AI Engineer 主題：從 software factory 走向負責結果的 agents",
+      "summary": "swyx 整理 2027 年 AI Engineer 研討會的主要議題，認為在今年 Software Factories 之後，下一階段是負責完整 outcome、而不只是單一 task 的 bots、projects 與 engines。其他重點包括軟體驗證、給工程師使用的 Lean，以及讓企業掌握自身 AI 的 Sovereign AI。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "ai agent",
+        "outcome-engines",
+        "verification"
+      ],
+      "url": "https://latent.space/p/ainews-gemini-4-breach/",
+      "source": "swyx / Latent Space",
+      "sourceUrl": "https://latent.space/p/ainews-gemini-4-breach/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-003",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Parcel 3 Alpha：以 Rust 全面重寫，採用單一 native binary",
+      "summary": "Parcel 3 alpha 將整個 bundler 重寫為不依賴 Node.js 的 Rust binary，支援 Rust、Go、Swift 等語言的 native plugins，JavaScript plugins 則改在內建 QuickJS 執行。官方以文件網站測試，cold build 從 87.59 秒降至 810 ms（非 5070 Ti 實測）；此版本仍處於 alpha，TypeScript declaration generation 與 programmatic JS API 等功能尚未恢復。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "rust",
+        "bundler",
+        "QuickJS"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/",
+      "source": "InfoQ (Daniel Curtis)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-004",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Gleam v1.20.0：發布前檢查 SemVer，禁止發布 v0 packages",
+      "summary": "Gleam v1.20.0 在執行 gleam publish 時會比對新舊版本的 public API，若 major、minor 或 patch 的版本變更不符合實際 API 差異，就會發出警告。新版也不再允許發布 v0 packages，所有發布的套件都必須從 v1 開始遵守 semantic versioning；原型則可透過 git dependencies 使用。",
+      "priority": "medium",
+      "tags": [
+        "gleam",
+        "semver",
+        "package-management"
+      ],
+      "url": "https://gleam.run/news/banning-zerover-and-verifying-semver/",
+      "source": "Louis Pilfold / Gleam",
+      "sourceUrl": "https://gleam.run/news/banning-zerover-and-verifying-semver/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-005",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "阿里雲開發者社群：Tair KVCache 以全域 metadata 讓多個推理實例共用 KV cache",
+      "summary": "這篇文章介紹 Tair KVCache 如何用集中式 metadata service 管理多層儲存中的 KV cache，讓不同推理實例共用同一個 cache pool。工作階段遷移到其他 replica 時，可以直接從遠端取回 prefix cache，不必重新執行 prefill；其開源的 KVCache Manager 也支援 vLLM 與 SGLang。",
+      "priority": "medium",
+      "tags": [
+        "kv-cache",
+        "vllm",
+        "inference"
+      ],
+      "url": "https://developer.aliyun.com/article/1808247",
+      "source": "阿里雲開發者社群（使用者投稿）",
+      "sourceUrl": "https://developer.aliyun.com/article/1808247",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-006",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "GitHub 以 PowerDNS 重建內部 DNS，簡化故障診斷與狀態同步",
+      "summary": "GitHub 原本的內部 DNS 查詢需經過 Unbound、NSD 與 PowerDNS 三套系統，故障時難以定位根因。新架構 Excelsior 統一改用 PowerDNS，每台權威伺服器接收相同的 replicated state，並可直接使用本機記錄回應查詢；GitHub 在切換正式流量前，先用真實 production queries 比對回應。",
+      "priority": "medium",
+      "tags": [
+        "dns",
+        "architecture",
+        "PowerDNS"
+      ],
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "source": "GitHub Blog (Fabian Aguilar Gomez)",
+      "sourceUrl": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-007",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Guillermo Rauch：coding agents 可能帶來個人化軟體的新時代",
+      "summary": "Guillermo Rauch 將 coding agents 的發展類比為 Gentoo 式的個人運算：未來軟體可由 coding agents 持續組合、客製化並驗證，以符合每位使用者的需求。他認為基礎元件仍會來自 open source，而最後一哩的 software composition 會讓電腦更快速、更符合個人需求，也比信任不透明的第三方 binaries 更安全。",
+      "priority": "medium",
+      "tags": [
+        "coding-agent",
+        "personal-software",
+        "open-source"
+      ],
+      "url": "https://x.com/rauchg/status/2138091180613398757",
+      "source": "Guillermo Rauch / X",
+      "sourceUrl": "https://x.com/rauchg/status/2138091180613398757",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-008",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "swyx 批評會阻斷輸入的 context compaction，主張 agent 應走向即時互動",
+      "summary": "swyx 認為人類水準的即時智慧是 AGI 的必要且充分條件，並批評 Codex、Claude Code 等工具至今仍會在 context compaction 期間阻擋使用者輸入。他也認為，逐步精進的 chain-of-thought 與 looping reasoning 不適合一般大眾，以及需要高度專注的即時協作。",
+      "priority": "medium",
+      "tags": [
+        "coding-agent",
+        "context-compaction",
+        "realtime-ai"
+      ],
+      "url": "https://x.com/swyx/status/2138042198377803999",
+      "source": "swyx / X",
+      "sourceUrl": "https://x.com/swyx/status/2138042198377803999",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-009",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Hacker News 討論：線上 coding test 要求 macOS Full Disk Access 合理嗎？",
+      "summary": "一名求職者表示，HackerRank 在 macOS 上的桌面應用程式要求 Screen Recording、Accessibility 與 Full Disk Access，否則無法開始 90 分鐘的測驗；他指出官方說明文件只提到 webcam、螢幕檢查與 screen sharing。發文者最後退出了應徵流程，並擔心缺乏籌碼的求職者難以拒絕這類要求。",
+      "priority": "low",
+      "tags": [
+        "security",
+        "privacy",
+        "hiring"
+      ],
+      "url": "https://news.ycombinator.com/item?id=51090202",
+      "source": "amarlearning / Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51090202",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-010",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "LlamaIndex 提醒：LandingAI DPT-3 Pro 預設輸出格式已變更",
+      "summary": "LlamaIndex 指出，LandingAI 在 12/18 將未指定版本的 dpt-3-pro 預設切換到新版本，輸出從每行或每個儲存格定位改為逐字定位，簽名字串與表單格式也隨之改變。依賴舊格式的程式可能不會拋出錯誤卻找不到原本的內容，因此文中建議測試期間先固定使用舊版 dpt-3-pro-20260710。",
+      "priority": "low",
+      "tags": [
+        "rag",
+        "document-extraction",
+        "llm"
+      ],
+      "url": "https://www.llamaindex.ai/agents/landingai-dpt-3-pro-new-default",
+      "source": "LlamaIndex",
+      "sourceUrl": "https://www.llamaindex.ai/agents/landingai-dpt-3-pro-new-default",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-011",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Guillermo Rauch：AI 能快速產出作品，替 production 軟體負責仍然困難",
+      "summary": "Guillermo Rauch 表示，人們用 AI 做出令人驚豔的作品後，往往很快就忘記或失去興趣，但將軟體部署到 production 並持續維護仍然非常困難。他強調，即使是最小的 CLI 程式，也必須處理 supply chain 安全、release lifecycle，以及明確定義並證明 invariants。",
+      "priority": "low",
+      "tags": [
+        "ai coding",
+        "security",
+        "software-maintenance"
+      ],
+      "url": "https://x.com/rauchg/status/2136922186317496670",
+      "source": "Guillermo Rauch / X",
+      "sourceUrl": "https://x.com/rauchg/status/2136922186317496670",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20261231-sw-012",
+      "radar": "software-dev",
+      "date": "2026-12-31",
+      "cycle": "morning",
+      "title": "Gergely Orosz：AI-native startups 不應在缺乏規劃下加速出貨",
+      "summary": "Gergely Orosz 回應「出貨速度快過規劃速度」的說法，認為團隊應加快規劃，或放慢出貨速度。他警告，缺乏規劃的交付最終會傷害業務，許多 AI-native startups 很快就會發現這點。",
+      "priority": "low",
+      "tags": [
+        "ai coding",
+        "engineering-management",
+        "planning"
+      ],
+      "url": "https://x.com/GergelyOrosz/status/2137592420065759511",
+      "source": "Gergely Orosz / X",
+      "sourceUrl": "https://x.com/GergelyOrosz/status/2137592420065759511",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-30T03:54:16+08:00",
-  "updatedAt": "2026-12-30T03:54:16+08:00"
+  "lastUpdated": "2026-12-31T03:10:28+08:00",
+  "updatedAt": "2026-12-31T03:10:28+08:00"
 }
