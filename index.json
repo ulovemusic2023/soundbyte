@@ -162074,8 +162074,167 @@
       "price": null,
       "vram": "local-ready（CPU sandbox，本身不執行模型）",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "20270101-fm-001",
+      "radar": "founder-mind",
+      "date": "2027-01-01",
+      "cycle": "friday",
+      "title": "Hiten Shah：公司花很多錢搞清楚什麼有效，然後懂的人離開、文件被忘掉，再花一次錢重學",
+      "summary": "Hiten 把一種常見的組織浪費命名為 organizational amnesia：問題不在沒人找到方法，而在方法沒有留在公司裡。人走了、文件沒人再看，下一輪團隊就從頭摸索。對 founder 來說，這提醒「學會了」和「組織記得」是兩件事；知識如果只存在個人身上，效率會隨著人員流動一起流失。",
+      "priority": "mental-model",
+      "tags": [
+        "organizational-amnesia",
+        "institutional-memory",
+        "operational-efficiency"
+      ],
+      "url": "https://x.com/hnshah/status/2138383122127601831",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138383122127601831",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-fm-002",
+      "radar": "founder-mind",
+      "date": "2027-01-01",
+      "cycle": "friday",
+      "title": "Pieter Levels：別人 30 天就放棄時，你還願意做下去，本身就是一種 moat",
+      "summary": "他承認 moat 這個詞已經有點被用爛，但論點很單純：多數人對一個專案的注意力很短，所以能長期只盯一件事，就足以和其他人拉開差距。這不是技術壁壘，而是承諾的長度。在大家很快換題目的環境裡，持續本身會變成差異。",
+      "priority": "mental-model",
+      "tags": [
+        "persistence-moat",
+        "commitment",
+        "indie-founder"
+      ],
+      "url": "https://levels.io/sticking-with-projects-is-a-moat",
+      "source": "Pieter Levels",
+      "sourceUrl": "https://levels.io/sticking-with-projects-is-a-moat",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-fm-003",
+      "radar": "founder-mind",
+      "date": "2027-01-01",
+      "cycle": "friday",
+      "title": "SaaStr：2027 年初才要 refound 公司，方向可能對，但團隊多半是為舊公司雇的",
+      "summary": "Jason Lemkin 說，過去 60 天說要「refounding」的 founder 和 CEO，比前兩年加起來還多。他用 Intercom／Fin 當對照：對方在 2022 年就開始轉向，Fin 在 ChatGPT 出現後六週內做出來，並在 Fin 還只佔個位數營收時，把 80% 的 R&D 移過去，還為了改 pricing 主動放棄約 $60M ARR。他的判斷是，如果 2027 年的計畫沒有這種規模的動作，那只是在推出一個產品，不是在 refound 公司。現有團隊多半是為 seat-based 生意雇的，晚起步就沒有一年以上慢慢換人的時間。",
+      "priority": "operational",
+      "tags": [
+        "refounding-late",
+        "team-for-old-company",
+        "outcome-pricing"
+      ],
+      "url": "https://www.saastr.com/many-of-you-are-refounding-your-company-in-early-2027-thats-great-but-youre-very-very-late/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/many-of-you-are-refounding-your-company-in-early-2027-thats-great-but-youre-very-very-late/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-fm-004",
+      "radar": "founder-mind",
+      "date": "2027-01-01",
+      "cycle": "friday",
+      "title": "Aaron Levie：企業 AI 能自動化到哪裡，最後會卡在「什麼能被 eval」",
+      "summary": "Levie 談 2027 年企業 AI 的擴散，其中一個操作上的限制很清楚：實驗室做的 model eval 不夠，每家企業都要為自己真正賺錢的流程準備測試與優化，例如理賠、放貸、交易、客戶 onboarding。他也把 agent 的效果綁在 context 上——資料散在結構化與非結構化系統裡，整理並讓 agent 拿得到，會變成部署規模化的主要工作。另一個提醒是，從一個人盯著 agent、生產力大概只多 20–30%，走到背景裡平行跑的 agents，整個 workflow 都得改。",
+      "priority": "operational",
+      "tags": [
+        "enterprise-evals",
+        "agent-context",
+        "workflow-redesign"
+      ],
+      "url": "https://x.com/levie/status/2138684821333537222",
+      "source": "Aaron Levie • X",
+      "sourceUrl": "https://x.com/levie/status/2138684821333537222",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-fm-005",
+      "radar": "founder-mind",
+      "date": "2027-01-01",
+      "cycle": "friday",
+      "title": "Hiten Shah：用 AI agent 當自己產品的客戶，而且不要先告訴它該用哪個產品",
+      "summary": "他建議經營軟體公司的人，試著用 Grok Bot 或其他 AI agent，在完全不打開自己網站的情況下，把自己的產品當成客戶來用。第二次再做一次，但不要告訴 agent 要用哪個產品。這個測試看的不是頁面好不好看，而是 agent 在沒有被指定品牌時，還找不找得到你、用不用得成。他是引用 Dharmesh 的 HubSpot refounding 筆記。",
+      "priority": "operational",
+      "tags": [
+        "agent-secret-shopper",
+        "headless-product",
+        "agent-as-customer"
+      ],
+      "url": "https://x.com/hnshah/status/2138712591300280376",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138712591300280376",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-fm-006",
+      "radar": "founder-mind",
+      "date": "2027-01-01",
+      "cycle": "friday",
+      "title": "Pieter Levels：Bending Spoons 的做法，是買下已有 moat 的產品，再像小型 indie 團隊一樣精簡經營",
+      "summary": "他觀察 Bending Spoons 比較像 solo indie hacker 的經營方式：人少，官僚少，修 bug 和加功能更快，利潤率也更高。他認為這套做法適合現在的市場，因為對方買的是已經有 distribution 和 network effects 的產品，再精簡地經營；這比在 AI 生成 app 氾濫、更難拿到 traction 的市場裡從零做新產品容易。",
+      "priority": "playbook",
+      "tags": [
+        "buy-moats-run-lean",
+        "distribution",
+        "small-team"
+      ],
+      "url": "https://levels.io/bending-spoons-buy-moats-run-lean",
+      "source": "Pieter Levels",
+      "sourceUrl": "https://levels.io/bending-spoons-buy-moats-run-lean",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-fm-007",
+      "radar": "founder-mind",
+      "date": "2027-01-01",
+      "cycle": "friday",
+      "title": "Indie Hackers：抽查 10 個 launch page，沒有一個說明 maker 為什麼做這個產品",
+      "summary": "Rahul Ajmera 在 12/31 打開當天 12 個 launch 裡的前 10 個，用同一套標準檢查。10 個都沒寫為什麼做，也都沒有 launch offer；9 個沒有用步驟說明怎麼用，8 個沒有寫出實際價格。他建議上線前補三行：一句為什麼做、新使用者的前三步、一個明確價格或免費方案的限制。",
+      "priority": "playbook",
+      "tags": [
+        "launch-page-why",
+        "pricing-clarity",
+        "indie-launch"
+      ],
+      "url": "https://www.indiehackers.com/post/0-of-10-makers-explained-why-they-built-it-EbEfpBJtjMVrZE63Yz8d",
+      "source": "Rahul Ajmera • Indie Hackers",
+      "sourceUrl": "https://www.indiehackers.com/post/0-of-10-makers-explained-why-they-built-it-EbEfpBJtjMVrZE63Yz8d",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-fm-008",
+      "radar": "founder-mind",
+      "date": "2027-01-01",
+      "cycle": "friday",
+      "title": "Hiten Shah：I taught 35 live sessions on AI this year. I’d love to teach the first one all over again with the exact same models. I wonder how many of us got better at our jobs this year and gave AI all the credit.",
+      "summary": "同一套模型，一年後再教第一次，差別可能在人自己變熟了，而功勞卻都算到 AI 頭上。",
+      "priority": "quotable",
+      "tags": [
+        "credit-attribution",
+        "skill-growth"
+      ],
+      "url": "https://x.com/hnshah/status/2138700966564446616",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138700966564446616",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2027-01-01T03:27:25+08:00",
-  "updatedAt": "2027-01-01T03:27:25+08:00"
+  "lastUpdated": "2027-01-01T03:32:52+08:00",
+  "updatedAt": "2027-01-01T03:32:52+08:00"
 }
