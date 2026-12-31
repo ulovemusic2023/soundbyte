@@ -161625,8 +161625,215 @@
       "url": "https://www.kvraudio.com/news/mercuriall-audio-updates-ampbox-with-two-free-effects-distortus-maximus-and-reverb-next-70896",
       "source": "KVR Audio",
       "sourceUrl": "https://www.kvraudio.com/news/mercuriall-audio-updates-ampbox-with-two-free-effects-distortus-maximus-and-reverb-next-70896"
+    },
+    {
+      "id": "20270101-sw-001",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "ChatGPT Desktop 在關閉 training 與 analytics 下仍上傳本地程式碼 diff",
+      "summary": "Mooth 逆向 ChatGPT Desktop（26.1218.102019，macOS arm64）並攔截流量，發現即使關掉所有 model-training 權限、在 ~/.codex/config.toml 設 [analytics] enabled = false，app 仍會透過 codex_turn_diff_event 把每回合最多 1 MiB 的明文 workspace diff（含未 commit 變更與 .gitignore 外的檔案，例如 .env.local）送到 OpenAI analytics endpoint。用桌面版 coding agent 碰 proprietary repo 的人要特別注意。",
+      "priority": "high",
+      "tags": [
+        "privacy",
+        "coding-agent",
+        "codex",
+        "security"
+      ],
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "source": "Mooth (Clark Holton)",
+      "sourceUrl": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-002",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "PayPal 用協調式 Multi-Agent Workflow 一週重建 Chargehound 前端",
+      "summary": "PayPal 以協調式 multi-agent workflow 重寫 chargeback 爭議產品前端，原估 18 個月的重寫一週內做出可運作的 staging 版本，三個月上 production。是「agent 團隊取代大型 rewrite 專案」的實際企業案例。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "multi-agent",
+        "ai-coding",
+        "legacy-rewrite"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/",
+      "source": "InfoQ (Sergio De Simone)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-003",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "Google 與 Harbor 推出 ATIF v2.0：跨 harness 記錄 AI Agent trajectory 的開放格式",
+      "summary": "ATIF v2.0 新增 append-only event streaming、normalized tool calls 與串連 subagent 歷史，讓不同 agent harness 的執行紀錄可以互通、重放與評估。目前 OpenTelemetry mapping 尚未完成，原生支援轉換的 agent 只有三個。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "ai-agent",
+        "agent-observability",
+        "opentelemetry"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-004",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "26 年的 glibc bug：免密碼拿到 root（CVE-2026-136270）",
+      "summary": "Wakefield 的 agents 測試 su 錯誤訊息時，發現設 LANGUAGE 與 OUTPUT_CHARSET=UTF-7 會讓 glibc 把攻擊者可控的字串當成 fprintf 的 format string，在密碼提示前就能拿到 root shell。已在 Debian、Ubuntu、RHEL、Fedora、Amazon Linux、Arch 重現並協助 glibc 修補，但作者表示多數系統仍未修補；也是 AI agent 做漏洞研究的案例。",
+      "priority": "medium",
+      "tags": [
+        "security",
+        "glibc",
+        "linux",
+        "ai-agent"
+      ],
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "source": "Wakefield",
+      "sourceUrl": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-005",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "Nuxt 4.7：實驗性 Nitro v3、給 in-browser AI agents 的 WebMCP",
+      "summary": "Nuxt 4.7 支援實驗性 Nitro v3（安裝 nitro 套件即可啟用），新增實驗性 WebMCP tools 讓瀏覽器內的 AI agent 呼叫網站功能，runtime config 支援 Standard Schema 驗證；同時調整 route rule matching、提升 SSR 速度、縮小 server output，並修補三個安全問題。",
+      "priority": "medium",
+      "tags": [
+        "mcp",
+        "webmcp",
+        "nuxt",
+        "ai-agent"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-006",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "Symantec 揭露 Mooncrack：鎖定 LiteLLM Gateway 與 MCP Server 的竊憑證攻擊",
+      "summary": "Symantec 在單一 honeypot 觀察到來自同一 IP 的攻擊，針對 LiteLLM proxy 與 MCP tool 介面嘗試 credential spraying、SSRF 打 AWS metadata、SQL injection；沒有 payload 執行成功、也沒有憑證外洩。建議移除 admin 介面曝露等控制措施，自架 LLM gateway 的人值得檢查一下設定。",
+      "priority": "medium",
+      "tags": [
+        "mcp",
+        "litellm",
+        "security"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/",
+      "source": "InfoQ",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-007",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "TestMu AI 推出 Embody：讓 AI Agent 操作真實裝置與桌面",
+      "summary": "TestMu Embody 是 hosted agent sandbox，讓 AI coding / testing agents 存取真實 iOS、Android 裝置、emulator、simulator，以及 macOS、Linux 桌面，把 agent 的驗證範圍從 browser 延伸到行動裝置與桌面 app。",
+      "priority": "medium",
+      "tags": [
+        "ai-agent",
+        "ai-coding",
+        "agent-sandbox",
+        "testing"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/",
+      "source": "InfoQ (Craig Risi)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/testmu-ai-embody/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-008",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "Sebastian Raschka — The State of LLMs 2026",
+      "summary": "Raschka 年度回顧：他統計 2026 年有 98 個主要 open-weight LLM 釋出，12 月最密集；文章涵蓋架構變化、訓練趨勢、text classifier 以 decision model 形式回歸，以及對 2027 的預測。適合當年度技術總整理。",
+      "priority": "medium",
+      "tags": [
+        "llm",
+        "open-weight",
+        "llm-architecture"
+      ],
+      "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+      "source": "Sebastian Raschka (Ahead of AI)",
+      "sourceUrl": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-009",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "Latent Space：#DeClaude — 開發者對 Anthropic 的情緒跌到新低",
+      "summary": "swyx 整理 #deClaude 風波：有人回報 Claude Desktop 內加密模組 Umber Finch 在離線 Windows 測試中做了 153 次系統查詢、產出 136 欄位報告，Anthropic 承認這是 12/15–27 的小規模測試；同時 Opus/Sonnet 5.6 仍被視為 SOTA。對依賴 Claude 工具鏈的開發者是值得追的信任議題。",
+      "priority": "medium",
+      "tags": [
+        "anthropic",
+        "claude",
+        "developer-sentiment",
+        "privacy"
+      ],
+      "url": "https://www.latent.space/p/ainews-declaude",
+      "source": "Latent Space (swyx)",
+      "sourceUrl": "https://www.latent.space/p/ainews-declaude",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270101-sw-010",
+      "radar": "software-dev",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "How LLMs work：直覺式視覺化 LLM 入門",
+      "summary": "Jonathan Huang 從 bigram language model 出發，用互動表格與視覺化一路講到 LLM 怎麼預測下一個 token；HN 上千分熱門，適合拿來向團隊解釋基本原理（文中數字為示意用）。",
+      "priority": "low",
+      "tags": [
+        "llm",
+        "education",
+        "visualization"
+      ],
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "source": "Jonathan Huang",
+      "sourceUrl": "https://www.jonathanlhuang.com/llms/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2026-12-31T04:11:16+08:00",
-  "updatedAt": "2026-12-31T04:11:16+08:00"
+  "lastUpdated": "2027-01-01T03:03:33+08:00",
+  "updatedAt": "2027-01-01T03:03:33+08:00"
 }
