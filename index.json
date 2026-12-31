@@ -161832,8 +161832,250 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20270101-ai-001",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "kerpopule/pocket-avatar ⭐49：單一照片在瀏覽器變成會說話的角色",
+      "summary": "用一張照片建立能說話、聆聽與回應的角色，繪製臉部的網路只有 2.1 MB，README 標示每秒 60 張畫面。下載後可離線執行，照片與自建聲音都留在使用者的瀏覽器中。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "infra_runtime",
+        "avatar",
+        "on-device"
+      ],
+      "url": "https://github.com/kerpopule/pocket-avatar",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/kerpopule/pocket-avatar",
+      "price": null,
+      "vram": "local-ready（瀏覽器執行，繪圖網路 2.1 MB）",
+      "license": "Apache-2.0（程式碼）；CC BY 4.0（模型與角色）"
+    },
+    {
+      "id": "20270101-ai-002",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "thedjcody/Voice-AI ⭐31：Windows 本地 voice cloning 與 voice design 桌面工具",
+      "summary": "以 Rust 撰寫、由 audio.cpp 驅動的 Windows TTS 工具，可用參考錄音複製聲音，或用自然語言描述來設計聲音。支援 CPU、CUDA、HIP 與 Vulkan，並整合模型管理、生成佇列與音訊資料庫。",
+      "priority": "high",
+      "tags": [
+        "svc_voice",
+        "voice cloning",
+        "audio.cpp"
+      ],
+      "url": "https://github.com/thedjcody/Voice-AI",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/thedjcody/Voice-AI",
+      "price": null,
+      "vram": "local-ready（應用程式本身；README 範例為 2.52 GB 的 Qwen3 TTS 0.6B，實際佔用依模型而定）",
+      "license": "未標示（語音模型各有授權）"
+    },
+    {
+      "id": "20270101-ai-003",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "ombori/deepseek-v4.1-flash-1214-rust-blackwell ⭐65：多張 Blackwell GPU 上的 Rust DeepSeek 推論引擎",
+      "summary": "原生 Rust + CUDA 推論引擎，專為 552B MoE 模型 DeepSeek-V4.1-Flash-1214 打造，支援 1M context，並以 KvPark 將閒置的 KV cache 移出 GPU。作者在多張 96 GiB RTX PRO 6000 Blackwell 上測試，非 5070 Ti 實測。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "infra_runtime",
+        "deepseek",
+        "cuda"
+      ],
+      "url": "https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell",
+      "price": null,
+      "vram": "cloud-only（552B MoE，面向多 GPU 工作站）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20270101-ai-004",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "inclusionAI/GroovaMusic ⭐122：從風格提示與歌詞生成 48 kHz 完整歌曲",
+      "summary": "端到端音樂生成專案，已公開 Producer 的推論程式與權重，使用連續音樂表徵，從 style prompt 與結構化歌詞生成 48 kHz stereo 歌曲。需要支援 CUDA 的 NVIDIA GPU，授權僅限非商業學術研究。",
+      "priority": "high",
+      "tags": [
+        "audio_music_ai",
+        "text-to-music"
+      ],
+      "url": "https://github.com/inclusionAI/GroovaMusic",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/inclusionAI/GroovaMusic",
+      "price": null,
+      "vram": "local-ready（兩組權重合計約 12.4 GB，已接近 16 GB；未公布推論時的峰值 VRAM）",
+      "license": "GroovaMusic Academic Research License（僅限非商業學術研究）"
+    },
+    {
+      "id": "20270101-ai-005",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "rgrluo/anytts-zh ⭐115：351 KB 起的純 C99 中文 TTS",
+      "summary": "純 C99 的中文神經語音合成引擎，執行時不做動態記憶體配置，輸出 24 kHz mono，也可在瀏覽器以 WASM 離線執行。最小的 tiny_3bit 連引擎共 351 KB，推薦的 s_q3 為 1.232 MiB；程式碼為 Apache-2.0，預訓練女聲權重僅限非商業科研。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "llm_inference",
+        "wasm"
+      ],
+      "url": "https://github.com/rgrluo/anytts-zh",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/rgrluo/anytts-zh",
+      "price": null,
+      "vram": "local-ready（CPU／瀏覽器即可）",
+      "license": "Apache-2.0（程式碼）；預訓練女聲權重僅限非商業科研"
+    },
+    {
+      "id": "20270101-ai-006",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "ggml-org/llama.cpp v1.3.0 ⭐141k：擴充 MoE 快取並新增多個模型支援",
+      "summary": "台北時間 12/31 22:33 發布彙整版本，新增 GLM-5.4、MiniCPM-o 5.5 等模型支援，MoE cache 加入 disk-backed host tier、warmup 與 automatic fitting。另新增 BF16 activations、sparse-KV offload、持久化的 server prompt cache，以及專用的 BPE pre-tokenizer。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "cuda"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "price": null,
+      "vram": "local-ready（推論 runtime；實際佔用依模型與量化而定）",
+      "license": "MIT"
+    },
+    {
+      "id": "20270101-ai-007",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "vllm-sr/mobius-1-flash：可讀文字、圖片、影片與 PDF 的多模態 decision model",
+      "summary": "約 7.9B 參數的 loop transformer，中間層會重複執行，針對文字、圖片、影片或 PDF 給出答案與信心程度，一次請求最多可處理 4,096 個問題。模型卡標示 BF16 需 24 GB 顯示卡，INT4 版佔用 6.4 GiB，FP8 版佔用 9.2 GiB。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "loop-transformer",
+        "multimodal"
+      ],
+      "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/vllm-sr/mobius-1-flash",
+      "price": null,
+      "vram": "quantize-ok（BF16 需 24 GB；可用 INT4 或 FP8）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20270101-ai-008",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "thalientlabs/subfp4 v0.7.0 ⭐5：約 2-bit 量化，讓 30B 模型在 16 GB 內跑長 context",
+      "summary": "針對 NVIDIA Blackwell 的 vLLM plugin，結合約 2-bit 權重量化與 E8-KV cache 壓縮；v0.7.0 於台北時間 01/01 01:54 發布。在 RTX PRO 6000 上，Muse-Glimmer-1.5-30B 於 1M context 的 active peak 為 12.9 GiB，非 5070 Ti 實測；作者註明 v0.7.0 尚未直接在 16 GB 消費級顯示卡上執行。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "quantization",
+        "kv-cache",
+        "blackwell"
+      ],
+      "url": "https://github.com/thalientlabs/subfp4",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/thalientlabs/subfp4",
+      "price": null,
+      "vram": "quantize-ok（使用 SubFP4 量化權重；約 12.9 GiB @ 1M）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20270101-ai-009",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "headroomlabs-ai/headroom ⭐83k：在送進 LLM 前壓縮 tool outputs、logs 與 RAG chunks",
+      "summary": "在本機壓縮 AI agent 讀取的 tool outputs、logs、RAG chunks、檔案與對話歷史，提供 Python／TypeScript library、proxy 與 MCP server。README 寫預設方式不需 API key 或下載模型，四個 agent 情境減少 21–57% input tokens，一般散文的壓縮效果較小。",
+      "priority": "medium",
+      "tags": [
+        "rag_knowledge",
+        "ai_devtools",
+        "context compression"
+      ],
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/headroomlabs-ai/headroom",
+      "price": null,
+      "vram": "local-ready（預設壓縮不需下載模型）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20270101-ai-010",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "PRoX2011/PRoX-AI ⭐193：用單張消費級 GPU 從零訓練小型 LLM",
+      "summary": "精簡的 PyTorch 程式庫，可從零訓練小型 LLM，內含 151M 的 Fluorite 與 304M、8,192 context 的 Quartz 等四個模型，其中兩個支援 wiki search。訓練需 8 GB 以上 VRAM 的 CUDA GPU，推論可用 GPU 或 CPU。",
+      "priority": "medium",
+      "tags": [
+        "llm_training",
+        "llm_inference",
+        "pytorch"
+      ],
+      "url": "https://github.com/PRoX2011/PRoX-AI",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/PRoX2011/PRoX-AI",
+      "price": null,
+      "vram": "local-ready（訓練需 8 GB+ VRAM）",
+      "license": "MIT"
+    },
+    {
+      "id": "20270101-ai-011",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "khalil1250/VoxRivet ⭐38：用本地 ComfyUI 把參考圖片批次轉成 3D GLB",
+      "summary": "透過本地 ComfyUI 執行 TRELLIS.2 與 Pixal3D，將參考圖片轉成有材質的 GLB，並可在匯入前檢查 mesh。CLI 可批次處理整個目錄、設定每個物件的 triangle budget，並從中斷處繼續；Windows 上以 16 GB 的 RTX 5080 測試過。",
+      "priority": "medium",
+      "tags": [
+        "image_gen",
+        "comfyui",
+        "image-to-3d"
+      ],
+      "url": "https://github.com/khalil1250/VoxRivet",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/khalil1250/VoxRivet",
+      "price": null,
+      "vram": "local-ready（作者以 16 GB VRAM 的 RTX 5080 測試）",
+      "license": "MIT（程式碼；模型權重各有授權）"
+    },
+    {
+      "id": "20270101-ai-012",
+      "radar": "ai-infra",
+      "date": "2027-01-01",
+      "cycle": "morning",
+      "title": "Tencent Cloud Cube Sandbox 1.0：預告支援持久化工作區的 AI agent sandbox",
+      "summary": "12/31 預告即將正式推出的開源 Cube Sandbox 1.0，以 RustVMM 與 KVM microVM 為 AI agent 提供隔離的執行環境。新版將加入持久化工作區、snapshots、rollback 與 Kubernetes 叢集管理，並支援單機或離線部署。",
+      "priority": "low",
+      "tags": [
+        "infra_runtime",
+        "sandbox",
+        "microvm"
+      ],
+      "url": "https://www.prnewswire.com/news-releases/tencent-cloud-previews-cube-sandbox-1-0--an-open-source-sandbox-platform-for-ai-agents-at-scale-302975794.html",
+      "source": "Tencent Cloud PR Newswire",
+      "sourceUrl": "https://www.prnewswire.com/news-releases/tencent-cloud-previews-cube-sandbox-1-0--an-open-source-sandbox-platform-for-ai-agents-at-scale-302975794.html",
+      "price": null,
+      "vram": "local-ready（CPU sandbox，本身不執行模型）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2027-01-01T03:03:33+08:00",
-  "updatedAt": "2027-01-01T03:03:33+08:00"
+  "lastUpdated": "2027-01-01T03:27:25+08:00",
+  "updatedAt": "2027-01-01T03:27:25+08:00"
 }
