@@ -162699,8 +162699,166 @@
       "price": null,
       "vram": "cloud-only（BF16 約需 84 GB GPU memory，模型卡未提供量化版）",
       "license": "Apache-2.0"
+    },
+    {
+      "id": "20270102-fm-001",
+      "radar": "founder-mind",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Hiten Shah：當初判定「不可能」的那些條件，現在可能已經不存在了",
+      "summary": "Hiten 提醒，很多「做不到」的判斷其實綁在當時的條件上，而條件會變。對 founder 來說，值得回頭檢查的不是結論本身，而是當初支撐那個結論的限制還在不在。如果限制已經消失，舊的不可能就只是過期的判斷。",
+      "priority": "mental-model",
+      "tags": [
+        "impossible-circumstances",
+        "stale-assumptions",
+        "revisit-constraints"
+      ],
+      "url": "https://x.com/hnshah/status/2139035672044618123",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2139035672044618123",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-fm-002",
+      "radar": "founder-mind",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Naval：對一個聰明人來說，環境裡最稀缺的是其他聰明人",
+      "summary": "Naval 把稀缺從資源改寫成人。聰明的人周圍最缺的，不是工具或資訊，而是能一起想事情的其他聰明人。這對 founder 的意思是：團隊與身邊的人，本身就是環境品質；找對能對話的人，比再多一個工具更難，也更關鍵。",
+      "priority": "mental-model",
+      "tags": [
+        "scarce-peers",
+        "intelligent-people",
+        "environment"
+      ],
+      "url": "https://x.com/naval/status/2137593804224098795",
+      "source": "Naval Ravikant • X",
+      "sourceUrl": "https://x.com/naval/status/2137593804224098795",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-fm-003",
+      "radar": "founder-mind",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "SaaStr：2027 年買 vendor 的四條規則——不登入、不簽年約、先證明再付錢、不要「先打電話」",
+      "summary": "Jason Lemkin 說 SaaStr 用 3 個人和 20+ 個 AI agents 在跑，多數付費工具的主要使用者已經是 agent。因此他訂了四條：產品若不能透過 MCP 或真正的 API 被 agent 操作，就不買，而且 MCP 要能寫入、auth 不能一直斷、rate limit 要扛得住 agent、好功能不能只活在 UI。年約也不再簽，除非該類別只有一家；他寧願月繳貴一點，也要保留離開的權利。付錢前讓 agent 用自己的資料實測。凡是要先通話才能開通、設定、拿 API key 或取消的產品，直接跳過。",
+      "priority": "operational",
+      "tags": [
+        "agent-as-buyer",
+        "no-annual-contract",
+        "mcp-write-access"
+      ],
+      "url": "https://www.saastr.com/4-things-i-wont-do-with-vendors-in-2027-no-logins-no-annual-contracts-no-trust-until-you-prove-it-and-no-get-on-the-phone/",
+      "source": "Jason Lemkin • SaaStr",
+      "sourceUrl": "https://www.saastr.com/4-things-i-wont-do-with-vendors-in-2027-no-logins-no-annual-contracts-no-trust-until-you-prove-it-and-no-get-on-the-phone/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-fm-004",
+      "radar": "founder-mind",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Hiten Shah：AI 接手工作之後，他低估了自己會再丟多少工作給自己",
+      "summary": "他說自己明顯低估了一件事：AI 開始替他做事之後，他反而給自己加了更多工作。槓桿沒有自動變成空出來的時間，而可能變成更高的產出期待。對正在把工作交給 AI 的 founder，這是一個操作上的提醒：省下的時間如果沒有被刻意守住，很快會被新的任務填滿。",
+      "priority": "operational",
+      "tags": [
+        "ai-induced-workload",
+        "leverage-not-slack",
+        "founder-time"
+      ],
+      "url": "https://x.com/hnshah/status/2138722860667752475",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138722860667752475",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-fm-005",
+      "radar": "founder-mind",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Jason Lemkin：2026 年沒有被 vibe code 掉的，是既有 vendor；真正發生的是 AI-first 競品把市場灌滿",
+      "summary": "他原本擔心大家會用 vibe coding 把既有 vendor 做掉。實際發生的是競品暴增，有些甚至好上一個數量級，但很多類別的預算並沒有跟著變大。結果是高品質、中高品質的競爭者同時出現，既有 B2B 的價值主張被沖淡。他也預期 2027 年大家會更想把 workflow 交給橫跨整天的 B2B agents，而不是逐一登入傳統 app。",
+      "priority": "operational",
+      "tags": [
+        "vendor-explosion",
+        "flat-budgets",
+        "death-of-traditional-app"
+      ],
+      "url": "https://x.com/jasonlk/status/2139043878644887815",
+      "source": "Jason Lemkin • X",
+      "sourceUrl": "https://x.com/jasonlk/status/2139043878644887815",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-fm-006",
+      "radar": "founder-mind",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Indie Hackers：174 則回覆裡，結尾是問句的，得到第二次回覆的比例大約是兩倍",
+      "summary": "Youssef 檢查自己最近三篇貼文下的 174 則回覆，其中 50 則讓對方再回一次（29%）。結尾有問句的 22 則裡，11 則得到第二次回覆（50%）；沒有問句的 152 則裡只有 39 則（26%）。回覆裡有數字、或回覆比較短，都沒有比較容易換來下一句。他接下來打算少回一點，而且每則只留一個只有對方答得出來的問題。",
+      "priority": "playbook",
+      "tags": [
+        "reply-with-question",
+        "community-conversation",
+        "indie-distribution"
+      ],
+      "url": "https://www.indiehackers.com/post/i-checked-174-of-my-replies-here-the-ones-ending-in-a-question-got-a-second-reply-twice-as-often-numbers-didnt-help-at-all-T9N9xjCOneG3lMEkoBR5",
+      "source": "Youssef • Indie Hackers",
+      "sourceUrl": "https://www.indiehackers.com/post/i-checked-174-of-my-replies-here-the-ones-ending-in-a-question-got-a-second-reply-twice-as-often-numbers-didnt-help-at-all-T9N9xjCOneG3lMEkoBR5",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-fm-007",
+      "radar": "founder-mind",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Paul Graham：Humans can do at least one thing AIs will never be able do to: they can write truthfully about their experiences as humans.",
+      "summary": "人至少還有一件 AI 做不到的事：誠實寫下自己作為人的經驗。",
+      "priority": "quotable",
+      "tags": [
+        "human-experience",
+        "truthful-writing"
+      ],
+      "url": "https://x.com/paulg/status/2138730097662202209",
+      "source": "Paul Graham • X",
+      "sourceUrl": "https://x.com/paulg/status/2138730097662202209",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-fm-008",
+      "radar": "founder-mind",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Hiten Shah：I’m having a hard time taking my goals for 2026 seriously given how little the person who set them knew about 2026.",
+      "summary": "訂下 2026 目標的那個人，當時對 2026 知道得太少，所以這些目標很難再被認真看待。",
+      "priority": "quotable",
+      "tags": [
+        "goals-outdated",
+        "year-in-review"
+      ],
+      "url": "https://x.com/hnshah/status/2138750291780714909",
+      "source": "Hiten Shah • X",
+      "sourceUrl": "https://x.com/hnshah/status/2138750291780714909",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2027-01-02T03:27:42+08:00",
-  "updatedAt": "2027-01-02T03:27:42+08:00"
+  "lastUpdated": "2027-01-02T03:35:24+08:00",
+  "updatedAt": "2027-01-02T03:35:24+08:00"
 }
