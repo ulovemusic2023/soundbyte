@@ -162575,8 +162575,132 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20270102-ai-001",
+      "radar": "ai-infra",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "AFewWordsFromLeo/Cantonese-TTS-Skill ⭐80：本機香港廣東話旁白與字幕 Agent Skill",
+      "summary": "12/31 建立的 Agent Skill，把稿件拆句後產生香港廣東話旁白 .wav 與書面語 .srt，並用香港廣東話 ASR 與強制對齊檢查漏讀、錯讀和句內怪停頓。預設 TTS 是 Pica-Qwen3-TTS-1.7B；Linux／Windows 可用 PyTorch CUDA、ROCm 或 CPU，README 寫 torch-local 在 8 GB+ GPU 或 CPU 可跑。",
+      "priority": "high",
+      "tags": [
+        "tts_speech",
+        "cantonese",
+        "agent skill"
+      ],
+      "url": "https://github.com/AFewWordsFromLeo/Cantonese-TTS-Skill",
+      "source": "GitHub",
+      "sourceUrl": "https://github.com/AFewWordsFromLeo/Cantonese-TTS-Skill",
+      "price": null,
+      "vram": "local-ready（README 寫 8 GB+ GPU 或 CPU 可跑）",
+      "license": "MIT（上游 Pica 與 HK-ASR 權重為 Apache-2.0）"
+    },
+    {
+      "id": "20270102-ai-002",
+      "radar": "ai-infra",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "pewdsiepie/Ajax-9B-GGUF：給 llama.cpp 的 9B agent 模型，Q4_K_M 為 5.8 GB",
+      "summary": "以 Qwen 3.5 9B 微調，面向搜尋與 agent 任務，作者建議搭配 Odysseus 使用。GGUF 提供 5.8 GB 的 Q4_K_M 與 9.8 GB 的 Q8_0，另外一定要載入 0.35 GB adapter；看圖再加 0.9 GB 的 mmproj。模型卡寫基礎模型先做過 refusal removal。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "gguf",
+        "agent",
+        "tool-use"
+      ],
+      "url": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF",
+      "price": null,
+      "vram": "local-ready（Q4_K_M 5.8 GB，加上 adapter 與 mmproj 仍在 16 GB 內）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20270102-ai-003",
+      "radar": "ai-infra",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "jesdga95/basalt v0.12.0 ⭐12k：加入 LoRA／control vector，並支援 Tencent Hy4.1-flash",
+      "summary": "台北時間 12/29 發布。LoRA adapter 與 control vector 可和 base model 共用一份權重，並各自有模型名稱；同時支援 Hy4.1-flash，Qwen4-35B-A3B 單卡 decode 約快 7%。作者在 RTX 5070 Ti 上記錄 Mistral 5 Nano 的 512-token read 從 77 提升到約 630 tok/s；Hy4.1-flash 的公開 pack 約 60.9 GiB 起，文件寫小卡可把多數 experts 放在系統記憶體。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "basalt",
+        "lora",
+        "hy4.1-flash"
+      ],
+      "url": "https://github.com/jesdga95/basalt/releases/tag/v0.12.0",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/jesdga95/basalt/releases/tag/v0.12.0",
+      "price": null,
+      "vram": "quantize-ok（引擎可在 16 GB 卡上跑；Hy4.1-flash pack 本身遠大於 16 GB，需量化並把 experts 放到 GPU 以外）",
+      "license": "MIT"
+    },
+    {
+      "id": "20270102-ai-004",
+      "radar": "ai-infra",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "unslothai/unsloth v0.1.945-beta ⭐86.5k：Creative Studio 修正，Qwen4 在 12 GB NVIDIA 卡上可到 131K context",
+      "summary": "台北時間 12/31 21:18 發布，是 Creative Studio 的後續版，含 350+ 項修正。Release note 寫 Qwen4 在 12 GB NVIDIA GPU 上 prompt 讀取最高快 1.45x，context 可由 32K 拉到 131K；並新增影片 Join clips，SDXL 在 RTX 30 以後的下載從 13.9 GB 降到 6.9 GB。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llm_training",
+        "unsloth",
+        "qwen4"
+      ],
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta",
+      "price": null,
+      "vram": "local-ready（release 寫 12 GB NVIDIA GPU 可用更長的 Qwen4 context）",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "20270102-ai-005",
+      "radar": "ai-infra",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "ggml-org/llama.cpp b13886 ⭐141k：CUDA 新增 Q4_K 與 Q5_K MoE experts 的 MMQ kernel",
+      "summary": "台北時間 01/02 01:40 發布。同一批後續 build 還包含 b13882：沒有 MMA 的裝置上，Q8_1 tile 的 scale 改用 FP32 相乘，避免 K-quant 的小 scale 在 F16 失去精度。b13893 本身只統一 jinja 的 string default filter。",
+      "priority": "high",
+      "tags": [
+        "llm_inference",
+        "llama.cpp",
+        "cuda",
+        "moe"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13886",
+      "source": "GitHub Releases",
+      "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13886",
+      "price": null,
+      "vram": "local-ready（推論 runtime；實際佔用依模型與量化而定）",
+      "license": "MIT"
+    },
+    {
+      "id": "20270102-ai-006",
+      "radar": "ai-infra",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Agnes-AI/Agnes-3.1-Flash：約 42B MoE 視覺語言模型，BF16 權重需要約 84 GB GPU memory",
+      "summary": "12/31 上架的 sparse MoE，語言模組約 42B、每個 token 啟用約 4.4B，支援圖片與影片輸入、1M-token context 與 tool calling。模型卡寫 BF16 權重在 KV cache 之前約需 84 GB GPU memory，並以單張 180 GB 或兩張 80 GB 卡為舒適配置；20B n-gram embedding 放在 host memory。",
+      "priority": "low",
+      "tags": [
+        "ai_devtools",
+        "multimodal",
+        "moe"
+      ],
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "source": "Hugging Face",
+      "sourceUrl": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "price": null,
+      "vram": "cloud-only（BF16 約需 84 GB GPU memory，模型卡未提供量化版）",
+      "license": "Apache-2.0"
     }
   ],
-  "lastUpdated": "2027-01-02T03:03:14+08:00",
-  "updatedAt": "2027-01-02T03:03:14+08:00"
+  "lastUpdated": "2027-01-02T03:27:42+08:00",
+  "updatedAt": "2027-01-02T03:27:42+08:00"
 }
