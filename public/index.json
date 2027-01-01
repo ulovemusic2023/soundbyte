@@ -162857,8 +162857,169 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20270102-ts-001",
+      "radar": "tool-scout",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "paipiange2/easygame",
+      "summary": "拍片哥 EasyGame（原 ai-minigame-publisher）是給 Claude Code、Codex、Cursor 等 agent 用的 Skill，加上本機視覺化工作台：可瀏覽 400+ OpenGame 模板，零代碼改皮試玩，並一鍵或勾選發布 AI 小遊戲到 18 個平台。目前 v3.3.0，MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "creator tools",
+        "agent skill",
+        "minigame publishing"
+      ],
+      "url": "https://github.com/paipiange2/easygame",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/paipiange2/easygame",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-ts-002",
+      "radar": "tool-scout",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Keven-Crick/hardwire",
+      "summary": "本機 AI agent 工作台，面向 ESP32、Arduino、Raspberry Pi Pico 與 STM32：依你手上的零件規劃 3D 接線、寫 firmware、燒錄，也可在虛擬板子上測試。Claude Code、Codex、Cursor 等可透過 MCP 使用；支援 macOS、Linux、Windows。仍是 alpha，MIT。",
+      "priority": "rising-fast",
+      "tags": [
+        "hardware agent",
+        "mcp",
+        "firmware",
+        "esp32"
+      ],
+      "url": "https://github.com/Keven-Crick/hardwire",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/Keven-Crick/hardwire",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-ts-003",
+      "radar": "tool-scout",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "melonlee/NeoHub",
+      "summary": "自架、AI-native 的協作平台：人和 AI agent 在群組裡聊天、共用參考資料，並記住誰在何時確認過的決定，回答可追溯到討論或特定版本。可用 Docker Compose 部署，也支援 Apple Silicon 本機；1/1 發布 0.4.0（shared projects and group memory），Apache-2.0。",
+      "priority": "worth-trying",
+      "tags": [
+        "self-hosted",
+        "group memory",
+        "ai collaboration"
+      ],
+      "url": "https://github.com/melonlee/NeoHub",
+      "source": "GitHub API",
+      "sourceUrl": "https://github.com/melonlee/NeoHub",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-ts-004",
+      "radar": "tool-scout",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "agegr/pi-web",
+      "summary": "pi coding agent 的本機瀏覽器 UI，共用 pi 的設定與 session 檔，可瀏覽、續跑對話、設定模型並查看專案檔。有 Mac／Windows 桌面版，也可用 npx 啟動。12/31 發布 v0.27.0，加入手機遠端存取測試版；今日 GitHub Trending，MIT。",
+      "priority": "on-the-radar",
+      "tags": [
+        "coding agent",
+        "web ui",
+        "pi"
+      ],
+      "url": "https://github.com/agegr/pi-web",
+      "source": "GitHub Trending",
+      "sourceUrl": "https://github.com/agegr/pi-web",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-ts-005",
+      "radar": "tool-scout",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Autumn",
+      "summary": "開源的 Skydive 替代方案：對 Windows 11 說話，它會開 app、點擊、打字、搜尋。可用 ChatGPT 方案、Claude／Gemini／Grok 等 API key，或本機 Ollama、LM Studio。1/1 上架，Product of the Day 第 13。",
+      "priority": "product-hunt",
+      "tags": [
+        "voice control",
+        "windows",
+        "product hunt"
+      ],
+      "url": "https://hunted.space/dashboard/autumn-5",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/autumn-5",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-ts-006",
+      "radar": "tool-scout",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "StarVessel",
+      "summary": "開源 coding agent，用 Porthole 顯示每一次 model request 裡放了哪些檔案、用了多少 token，以及工具輸出如何接到下一次請求。1/1 上架，Product of the Day 第 17。",
+      "priority": "product-hunt",
+      "tags": [
+        "coding agent",
+        "observability",
+        "product hunt"
+      ],
+      "url": "https://hunted.space/dashboard/starvessel",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/starvessel",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-ts-007",
+      "radar": "tool-scout",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "Audial Audio to MIDI",
+      "summary": "把 drum、bass、vocal 或其他 stem 轉成 MIDI，保留 velocity、General MIDI drums，並可對應 Ableton Drum Rack。頁面寫明在 85 個 held-out stems 上測試，並提供 2 次免費試用。1/1 上架，Product of the Day 第 20。",
+      "priority": "product-hunt",
+      "tags": [
+        "audio to midi",
+        "music",
+        "product hunt"
+      ],
+      "url": "https://hunted.space/dashboard/audialmusic-ai",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/audialmusic-ai",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-ts-008",
+      "radar": "tool-scout",
+      "date": "2027-01-02",
+      "cycle": "saturday",
+      "title": "mindmirror",
+      "summary": "Mac 筆記 app：在筆記裡寫一行後按 ⌘ return，agent 會直接在筆記中回答，形式可以是文字、表格、圖表或小卡片。支援 Claude Code、Codex 等講 ACP 的 agent，需先安裝並登入。1/1 上架，Product of the Day 第 22。",
+      "priority": "product-hunt",
+      "tags": [
+        "notes",
+        "acp",
+        "product hunt"
+      ],
+      "url": "https://hunted.space/dashboard/mindmirror-4",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/mindmirror-4",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2027-01-02T03:35:24+08:00",
-  "updatedAt": "2027-01-02T03:35:24+08:00"
+  "lastUpdated": "2027-01-02T03:55:01+08:00",
+  "updatedAt": "2027-01-02T03:55:01+08:00"
 }
