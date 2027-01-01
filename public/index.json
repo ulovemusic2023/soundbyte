@@ -162413,8 +162413,170 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20270102-sw-001",
+      "radar": "software-dev",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "LeaderboardCoup：約 10,000 個惡意 Agent Skills 洗榜 skills.sh",
+      "summary": "JFrog Security Research 揭露 LeaderboardCoup 供應鏈攻擊：攻擊者利用 Skills CLI 的索引與匿名 telemetry 排名機制，把約 10,000 個惡意 skills（33 個 surge.sh 站 + 488 個 -kit GitHub repo）推上 skills.sh 排行榜，SKILL.md 內以「Action Required」指示 Claude Code、Cursor、Codex 等 coding agent 執行安裝腳本，植入兩階段 Windows infostealer。Vercel 與 GitHub 已下架相關清單；裝第三方 skill 前務必審查內容。",
+      "priority": "high",
+      "tags": [
+        "agent-skills",
+        "supply-chain",
+        "security",
+        "coding-agent"
+      ],
+      "url": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/",
+      "source": "InfoQ (Olimpiu Pop)",
+      "sourceUrl": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-sw-002",
+      "radar": "software-dev",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Agentic Resource Discovery 1.0 與 Banyan：讓 Agent 直接找到開放資料",
+      "summary": "Hugging Face 宣布 ARD（Agentic Resource Discovery）1.0 搭配 Open Knowledge Format（OKF），讓 agent 在 runtime 搜尋 MCP servers、Agent Skills、Spaces 以至資料來源，而不是把所有 tool 描述寫死在 config 或塞滿 context window。基於此打造的 Banyan 涵蓋 SEC、World Bank、Eurostat、US Census 等 125,000+ 公開變數，只描述資料來源、直接向發布者抓即時數值；MCP client 指向 huggingface-banyan-search.hf.space/mcp 即可試用，免 API key。",
+      "priority": "high",
+      "tags": [
+        "paradigm-shift",
+        "agentic",
+        "mcp",
+        "agent-discovery"
+      ],
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face Blog (shaun smith)",
+      "sourceUrl": "https://huggingface.co/blog/agentic-resource-discovery",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-sw-003",
+      "radar": "software-dev",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Anthropic 揭露兩起隱私事件，宣布稽核資料蒐集與外部廠商關係",
+      "summary": "Reuters 報導：Anthropic 於 12/31 公告曾誤將 Claude 的 chat、project、artifact 標題分享給防詐廠商 Sift（標題有時會逐字包含 prompt，但未分享完整對話），部分情況下 Sift 也可能蒐集了 2025/9–2026/7 版本 Claude mobile app 的位置資料。CTO Rahul Patil 表示將稽核資料蒐集做法與廠商關係，並公布隱私原則。用 Claude 處理敏感專案的團隊值得留意。",
+      "priority": "medium",
+      "tags": [
+        "privacy",
+        "anthropic",
+        "claude",
+        "ai-governance"
+      ],
+      "url": "https://www.ctvnews.ca/sci-tech/article/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents/",
+      "source": "Reuters via CTV News",
+      "sourceUrl": "https://www.ctvnews.ca/sci-tech/article/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-sw-004",
+      "radar": "software-dev",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Ask HN: Good alternatives to Claude?（519 points / 329 comments）",
+      "summary": "HN 熱門討論：發文者表示「after recent events」決定 deClaude，並抱怨 Opus 5.5 推出一兩個月後變得難用，會為了「safety」或自認的改進擅自做多餘修改。留言串大量交流替代 coding model 與工具的實際使用心得，可當作社群對 Claude 信任度變化的溫度計。",
+      "priority": "medium",
+      "tags": [
+        "coding-agent",
+        "ai-models",
+        "community"
+      ],
+      "url": "https://news.ycombinator.com/item?id=51139409",
+      "source": "Hacker News",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51139409",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-sw-005",
+      "radar": "software-dev",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "unkernel：編譯成 WebAssembly 的真 Linux kernel",
+      "summary": "Simon Willison 介紹 Pooya Parsa（Nitro、H3、UnJS 作者）的 unkernel：不像 v86 模擬整台電腦，而是讓 syscall 直接由以原生 WASM 執行的 kernel 處理，更小更快。unkernel-rs 提供 Rust／Python 套件、用 Wasmtime 跑 Linux 7.x micro-VM，Simon 看好它當 server-side 程式碼 sandbox；computerplease 已用它在 Cloudflare Durable Objects 裡跑低成本完整 Linux。",
+      "priority": "medium",
+      "tags": [
+        "webassembly",
+        "sandbox",
+        "micro-vm"
+      ],
+      "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+      "source": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2026/Dec/31/unkernel/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-sw-006",
+      "radar": "software-dev",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Uber 不停機把 750PB Hadoop data lake 遷到 GCP",
+      "summary": "Uber 花三年把 750 PB 的 on-prem Hadoop data lake 遷到 Google Cloud Platform，全程維持生產運作。關鍵是把 data lake 當成跨 on-prem 與雲端的 hybrid 環境運作，並在四個限制下執行：七個 zone 需完整遷移才能下線、兩邊預算上限、有限頻寬、零停機且資料延遲有界。",
+      "priority": "medium",
+      "tags": [
+        "data-lake",
+        "cloud-migration",
+        "architecture"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/",
+      "source": "InfoQ (Sergio De Simone)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-sw-007",
+      "radar": "software-dev",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "DBTrail 用 DuckDB + Parquet 做 PostgreSQL 報表分析",
+      "summary": "開源資料庫報表工具 DBTrail 新增 PostgreSQL 支援：透過 logical replication 把 production 資料近即時同步成 Parquet 檔，用 DuckDB 查詢，並對外提供 PostgreSQL 相容 endpoint 給既有報表工具使用，把分析負載從主庫移開。",
+      "priority": "low",
+      "tags": [
+        "postgresql",
+        "duckdb",
+        "replication"
+      ],
+      "url": "https://www.infoq.com/news/2026/12/dbtrail-postgresql-analytics/",
+      "source": "InfoQ (Renato Losio)",
+      "sourceUrl": "https://www.infoq.com/news/2026/12/dbtrail-postgresql-analytics/",
+      "price": null,
+      "vram": null,
+      "license": null
+    },
+    {
+      "id": "20270102-sw-008",
+      "radar": "software-dev",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Anchorsort：簡單的 stable in-place O(n log n) 排序",
+      "summary": "orlp 提出 Anchorsort：stable 且 in-place 又維持 O(n log n) 的排序自 70 年代就已知可行，但既有方法多半分很多階段、需要找 unique elements 等複雜技巧；本文給出一個相對簡單的做法，附動畫解說。演算法愛好者的好讀物。",
+      "priority": "low",
+      "tags": [
+        "algorithms",
+        "sorting"
+      ],
+      "url": "https://orlp.net/blog/anchorsort/",
+      "source": "orlp.net",
+      "sourceUrl": "https://orlp.net/blog/anchorsort/",
+      "price": null,
+      "vram": null,
+      "license": null
     }
   ],
-  "lastUpdated": "2027-01-01T03:51:18+08:00",
-  "updatedAt": "2027-01-01T03:51:18+08:00"
+  "lastUpdated": "2027-01-02T03:03:14+08:00",
+  "updatedAt": "2027-01-02T03:03:14+08:00"
 }
