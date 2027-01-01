@@ -163018,8 +163018,187 @@
       "price": null,
       "vram": null,
       "license": null
+    },
+    {
+      "id": "20270102-mt-001",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "GroovaMusic：以 Composer 與 Producer 組成的端到端音樂生成 agent",
+      "summary": "這篇 12/30 的 arXiv 報告提出 GroovaMusic，分成 Composer 與 Producer。Composer 把多模態使用者請求轉成模型專用的風格提示與結構化歌詞，並可選擇生成、檢查與修正 ABC 譜來修旋律。Producer 是使用 continuous music representation 的 autoregressive text-to-music 模型，用來避免量化造成的細節損失；作者指出連續表徵的自回歸預測可能累積誤差，甚至在曲子後半崩潰，因此結合語意較豐富的音樂表徵、預訓練時的 supervision 與 perturbation、ABC chain-of-thought，以及多輪 reinforcement learning。摘要說這些做法改善優化穩定性並減輕生成崩潰，客觀指標表現強，內部專家的主觀評分也偏好，但沒有列出具體分數。",
+      "priority": "high",
+      "tags": [
+        "music generation",
+        "music agent",
+        "text-to-music",
+        "autoregressive"
+      ],
+      "url": "https://arxiv.org/abs/2612.48515",
+      "source": "arXiv",
+      "sourceUrl": "https://arxiv.org/abs/2612.48515"
+    },
+    {
+      "id": "20270102-mt-002",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Audial Audio to MIDI：把 drum、bass、vocal 或其他 stem 轉成 MIDI",
+      "summary": "Audial Audio to MIDI 在 2027-01-01 登上 Product Hunt，標語是「Turn any stem into MIDI. 94% of drum notes right.」。說明寫道可上傳 drum、bass、vocal 或其他 stem，產出給任何 DAW 的 MIDI，保留 velocity、General MIDI drums，並可對應 Ableton Drum Rack。頁面說在 85 個 held-out stems 上測試，並提供試聽比較與下載檔案，另有 2 次免費試用。當天為 Product of the Day 第 20，63 upvotes。",
+      "priority": "high",
+      "tags": [
+        "audio to midi",
+        "stem",
+        "music ai",
+        "ableton"
+      ],
+      "url": "https://hunted.space/dashboard/audialmusic-ai",
+      "source": "Product Hunt",
+      "sourceUrl": "https://hunted.space/dashboard/audialmusic-ai"
+    },
+    {
+      "id": "20270102-mt-003",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "2026：開源合成器從邊緣走進電子音樂主流討論的一年",
+      "summary": "Synthtopia 在 1/1 回顧 2026 的開源合成器發展：廠商公開 firmware 與應用程式碼，獨立開發者圍繞 open hardware 做新樂器，樂手也開始把小型商用合成器當成可改寫的平台。文章特別提醒 open firmware 不等於 open hardware，公開原始碼也不等於可自由重用。最大的草根故事是 M-VAVE FM-1：10 月推出的 FM1 Open 提供瀏覽器 workbench、application source 與開發套件，但底層 sound engine 仍是 proprietary binary SDK。Erica Synths 同月以 GPL-3.0-only 公開 LXR-02 鼓機與 LXR Eurorack 的 firmware，硬體本身並未開源。",
+      "priority": "medium",
+      "tags": [
+        "open source",
+        "synthesizer",
+        "firmware",
+        "m-vave fm-1"
+      ],
+      "url": "https://www.synthtopia.com/content/2027/01/01/2026-the-year-of-open-source-synthesizers/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2027/01/01/2026-the-year-of-open-source-synthesizers/"
+    },
+    {
+      "id": "20270102-mt-004",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Reverb 2026 電子音樂器材暢銷榜：Roland SP-404MKII 居首，社群改裝 firmware 成為年度現象",
+      "summary": "Reverb 的 2026 暢銷報告以訂單數計算，期間為 1/1 到 11/30，並合計新品與二手。電子器材總榜第一是 Roland SP-404MKII，接著是 Ableton Push 2 與 Teenage Engineering EP-133 K.O. II，Elektron Digitakt II 與原版 Digitakt 分居第四、第五。平價的 M-VAVE FM-1 與 Roland TR-8S 並列第六；文章指出社群用非官方 firmware 替 FM-1 加上 virtual analog、sampling 與多軌 sequencing。Reverb 把社群改裝列為 2026 電子器材的代表故事之一，並說 Top 30 裡至少十二款產品出現自訂修改。",
+      "priority": "medium",
+      "tags": [
+        "reverb",
+        "sampler",
+        "groovebox",
+        "custom firmware"
+      ],
+      "url": "https://www.synthtopia.com/content/2027/01/01/reverb-bestselling-electronic-music-gear-2026/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2027/01/01/reverb-bestselling-electronic-music-gear-2026/"
+    },
+    {
+      "id": "20270102-mt-005",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Klevgrand 與 Wintergatan 的音樂盒 plugin Speldosa 限時免費至 1/6",
+      "summary": "CDM 在 12/25 報導，Klevgrand 正在贈送與瑞典藝術家 Wintergatan（Martin Molin）合作的音樂盒樂器 Speldosa。這個取樣樂器讓音樂盒的音片與木吉他琴身共鳴，包含四種樂器模型、兩種 room simulation、algorithmic reverb 與新的 damper 設定。支援 macOS 與 Windows，格式為 AAX、AU、VST3。文章寫明免費至 January 6，領取頁為 Klevgrand 的 redeem 頁。",
+      "priority": "medium",
+      "tags": [
+        "plugin",
+        "music box",
+        "free plugin",
+        "klevgrand"
+      ],
+      "url": "https://cdm.link/klevgrand-wintergatan-music-box-free/",
+      "source": "CDM",
+      "sourceUrl": "https://cdm.link/klevgrand-wintergatan-music-box-free/"
+    },
+    {
+      "id": "20270102-mt-006",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Noisebud Fulcrum：為混音與 mastering 設計的 tilt EQ",
+      "summary": "Noisebud 在 12/29 釋出 Fulcrum，目標是加重低頻同時讓高頻保持清楚。Johannes Ahlberg 原本為實驗性 limiter 設計這個 tilt filter，用來補償 limiting 時的低頻損失，後來因為常只為了這段 EQ 打開 limiter，才把它做成獨立 plugin。單一 Tilt 控制會讓兩個寬的 minimum-phase shelving filter 朝相反方向移動；往下轉會帶出低頻，往上轉則讓低頻偏重的混音把中頻推到前面。可選 LUFS compensation 方便在接近的響度下比較，Delta monitoring 可只聽 EQ 改變的部分。Windows 與 macOS 的 VST3、AU，永久授權 42 美元。",
+      "priority": "medium",
+      "tags": [
+        "tilt eq",
+        "mixing",
+        "mastering",
+        "plugin"
+      ],
+      "url": "https://www.kvraudio.com/news/noisebud-releases-fulcrum---tilt-eq-70899",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/noisebud-releases-fulcrum---tilt-eq-70899"
+    },
+    {
+      "id": "20270102-mt-007",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Drumlabooh 15.0：免費開源鼓機加入 Tabla 鼓組，並可用拖放載入 one-shot 資料夾",
+      "summary": "Peter Semiletov 在 12/31 把免費開源的 Drumlabooh 更新到 15.0，支援 Windows 與 Linux 的 VST3／LV2。這版新增對應雙手演奏的 Tabla drumkit，把原本的 Ignore MIDI velocity 開關改成連續的 Vel Sens slider，並可把含 one-shots 或支援格式鼓組的資料夾直接拖進 plugin 視窗。stereo 版 mixer 架構改寫成與 multichannel 版一致，也更新內部 DSP、改善無效鼓組的處理。設定檔新增 scan_hydrogen_kits 與 scan_sfz_kits，Linux 另有新的 GUI installer。",
+      "priority": "medium",
+      "tags": [
+        "drum machine",
+        "vst3",
+        "open source",
+        "midi"
+      ],
+      "url": "https://www.kvraudio.com/news/peter-semiletov-updates-drumlabooh-free-open-source-vst3-lv2-to-v15-0-for-windows-and-linux-70930",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/peter-semiletov-updates-drumlabooh-free-open-source-vst3-lv2-to-v15-0-for-windows-and-linux-70930"
+    },
+    {
+      "id": "20270102-mt-008",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Faderfox Christa：82 顆高解析旋鈕的 MIDI controller",
+      "summary": "Faderfox 推出 Christa，是有 82 顆高解析旋鈕的通用 MIDI controller。每顆電位器約有 1,000 階解析度，高於標準 7-bit MIDI CC 的 128 階。它支援 CC、NRPN、pitch bend、program change、aftertouch 與 SysEx，並可在機身上依 channel、訊息類型、編號、模式、port 與 group 編程。機身有 4×20 字元 OLED、13 個按鈕（其中 10 個可指定），以及 128 組 preset、八個 group 與 16 個完整 setup。連線包含 class-compliant USB-C 的兩個 MIDI port，以及兩組 Type B TRS MIDI 輸入輸出。售價含稅 €1,000（未稅 €840）。",
+      "priority": "medium",
+      "tags": [
+        "midi controller",
+        "faderfox",
+        "hardware"
+      ],
+      "url": "https://www.synthtopia.com/content/2026/12/31/faderfox-christa-82-knob-midi-controller/",
+      "source": "Synthtopia",
+      "sourceUrl": "https://www.synthtopia.com/content/2026/12/31/faderfox-christa-82-knob-midi-controller/"
+    },
+    {
+      "id": "20270102-mt-009",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Atix Universe Rotofield：以軌道式移動處理立體聲定位的 panorama modulation plugin",
+      "summary": "Atix Universe 在 12/30 釋出 Rotofield，想讓立體聲定位超出傳統左右 auto-pan。它以 radar-guided Rotation core 做出軌道式空間軌跡，並搭配獨立的 AM 與 FM modulation depth、各 stage 的 phase offset，以及可切換的 Tempo Sync 或自由運行 Hz 波形控制。Tempo Sync 可把掃動鎖在專案 grid，自由運行則適合 ambient 與 sound design。目前是 Windows VST3，售價 66 美元。",
+      "priority": "medium",
+      "tags": [
+        "modulation",
+        "stereo",
+        "panning",
+        "plugin"
+      ],
+      "url": "https://www.kvraudio.com/news/atix-universe-releases-rotofield-orbital-panorama-modulation-plugin-70909",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/atix-universe-releases-rotofield-orbital-panorama-modulation-plugin-70909"
+    },
+    {
+      "id": "20270102-mt-010",
+      "radar": "music-tech",
+      "date": "2027-01-02",
+      "cycle": "morning",
+      "title": "Qtractor 1.7.2：Linux 開源多軌軟體的 End-of-Year'26 更新",
+      "summary": "rncbc.org 釋出 GNU/Linux 上的免費開源 Qtractor 1.7.2。MIDI clip editor 的虛擬鍵盤現在會在即時輸入時顯示多音高亮；Options 對話框新增 custom theme preset manager，可把色盤、widget style、style sheet 與 icon theme 存成可攜的 .qth 檔。這版也修正播放時未遵守 MIDI Bank MSB select mode、MP3 seek 定位，以及音訊 clip editor 最大化與短檔案縮放時的當機。授權為 GPL version 2 or later。",
+      "priority": "medium",
+      "tags": [
+        "daw",
+        "midi",
+        "linux",
+        "open source"
+      ],
+      "url": "https://www.kvraudio.com/news/rncbc-org-updates-qtractor-to-v1-7-2-for-linux-70894",
+      "source": "KVR Audio",
+      "sourceUrl": "https://www.kvraudio.com/news/rncbc-org-updates-qtractor-to-v1-7-2-for-linux-70894"
     }
   ],
-  "lastUpdated": "2027-01-02T03:55:01+08:00",
-  "updatedAt": "2027-01-02T03:55:01+08:00"
+  "lastUpdated": "2027-01-02T04:06:07+08:00",
+  "updatedAt": "2027-01-02T04:06:07+08:00"
 }
